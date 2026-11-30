@@ -1,17 +1,11 @@
 import { Component } from '@angular/core';
-import { UsuariosService } from "../../services/usuarios.service";
+import { UsuariosService } from '../../services/usuarios.service';
 import { FormBuilder, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
-import { CommonModule } from '@angular/common'
+import { HttpClientModule, HttpErrorResponse } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { IonInput, IonIcon, IonButton } from "@ionic/angular/standalone";
-
-interface Usuario {
-  email: String,
-  pwd: String,
-  token: String
-}
-
+import { IonInput, IonIcon, IonButton } from '@ionic/angular/standalone';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -21,74 +15,70 @@ interface Usuario {
   styleUrl: './login.component.scss'
 })
 export class LoginComponent {
-
   public formSubmint = false;
-  private tokenUsuario = '';
-  private idUsuario = '';
+  public avisoError = '';
+  public esperando = false;
 
-  public avisoError = false;
-
-  public esperando: boolean = false;
-
-
-  public loginForm = this.fb.group({
+  public loginForm = this.fb.nonNullable.group({
     email: [localStorage.getItem('email') || '', [Validators.required, Validators.email]],
     pwd: ['', Validators.required],
-    check: [Validators.required]
+    check: [true]
   });
 
-  
-  constructor( private fb: FormBuilder,
-               private usuarioService: UsuariosService,
-               private route: Router){}
+  constructor(private fb: FormBuilder,
+              private usuarioService: UsuariosService,
+              private route: Router) {}
 
- 
-
-  login(){
+  login() {
+    if (this.esperando) {
+      return;
+    }
 
     this.formSubmint = true;
-    
-    if (!this.loginForm.valid) {
-      console.warn('errores en el formulario');
+    this.avisoError = '';
+    const email = this.loginForm.controls.email.value.trim();
+    this.loginForm.controls.email.setValue(email);
+
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
     }
-    else{
 
-      this.esperando = true;
-
-      this.usuarioService.login( this.loginForm.value)
-      .subscribe( res =>{
-
-        console.log(this.loginForm.value);
-         
-        //Recordar sesion
-        if (this.loginForm.value.check) {
+    const { pwd, check } = this.loginForm.getRawValue();
+    this.esperando = true;
+    this.usuarioService.login({ email, pwd })
+      .pipe(finalize(() => this.esperando = false))
+      .subscribe({
+        next: res => {
+          // Los servicios priorizan sessionStorage: retiramos la sesión anterior.
+          sessionStorage.removeItem('tokenUsuario');
+          sessionStorage.removeItem('idUsuario');
           localStorage.setItem('tokenUsuario', res.token);
-          localStorage.setItem('idUsuario', res.idUsuario);
-          localStorage.setItem('email', res.email);    
+          localStorage.setItem('idUsuario', String(res.idUsuario));
+
+          if (check) {
+            localStorage.setItem('email', res.email);
+          } else {
+            localStorage.removeItem('email');
+          }
+
+          this.route.navigateByUrl('/home');
+        },
+        error: (error: HttpErrorResponse) => {
+          if (error.status === 0) {
+            this.avisoError = 'No se ha podido conectar con el servidor. Comprueba que la API está arrancada.';
+          } else if (error.error?.msg === 'Campos incorrectos') {
+            this.avisoError = 'Correo o contraseña incorrectos.';
+          } else if (typeof error.error?.msg === 'string' && error.error.msg !== 'errorLogin') {
+            this.avisoError = error.error.msg;
+          } else {
+            this.avisoError = 'No se ha podido iniciar sesión. Inténtalo de nuevo.';
+          }
         }
-        else{
-          localStorage.removeItem('email');
-          localStorage.setItem('tokenUsuario', res.token);
-          localStorage.setItem('idUsuario', res.idUsuario);
-
-        }
-
-        this.route.navigateByUrl('/home');
-
-      },(error) =>{
-        console.log('error')
-         // Swal.fire({
-        //    title: 'Error!',
-        //    text: error.error.msg,
-        //    icon: 'error',
-        //    confirmButtonText: 'Ok'
-       // })
-      })
-      this.esperando = false;
-    }   
+      });
   }
-  
-   campoValido(campo: string){
-     return this.loginForm.get(campo)!.valid || !this.formSubmint;
-   }
+
+  campoValido(campo: string) {
+    return this.loginForm.get(campo)!.valid || !this.formSubmint;
+  }
 }

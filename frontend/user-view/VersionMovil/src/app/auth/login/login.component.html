@@ -10,20 +10,20 @@
         </h2>
     </div>-->
     <div class="tarjeta">
-        <form (ngSubmit)="login()" [formGroup]="loginForm">
+        <form (ngSubmit)="login()" [formGroup]="loginForm" [attr.aria-busy]="esperando">
             <h2>Iniciar sesión</h2>
-            <label for=" email" class="formulario">
-                <input type="email" name="email" formControlName="email" id="email" placeholder="Correo electrónico"> 
+            <label for="email" class="formulario">
+                <input type="email" name="email" formControlName="email" id="email" autocomplete="username" placeholder="Correo electrónico">
             </label>
             <label for="pwd" class="formulario">
-                <input type="password" name="pwd" formControlName="pwd" id="pwd" placeholder="Contraseña">
+                <input type="password" name="pwd" formControlName="pwd" id="pwd" autocomplete="current-password" placeholder="Contraseña">
             </label>
-            <label for="recordarme">Recuérdame <input type="checkbox" formControlName="check" name="recordarme" id="recordarme" class="recuerdame" checked></label>
+            <label for="recordarme">Recuérdame <input type="checkbox" formControlName="check" name="recordarme" id="recordarme" class="recuerdame"></label>
             
             <div id="avisos">
                 <p class="text-danger" *ngIf="!campoValido('email')">El usuario es obligatorio y debe ser un email</p>
                 <p class="text-danger" *ngIf="!campoValido('pwd')">El campo contraseña es obligatorio</p>
-                <p class="text-danger" *ngIf="avisoError">Campos incorrectos</p>
+                <p class="text-danger" *ngIf="avisoError" role="alert">{{ avisoError }}</p>
             </div>
             <button type="submit" [disabled]="esperando" ><i id="iconoCarga" class="fas fa-spinner fa-spin" *ngIf="esperando" ></i> Entrar</button>
         </form>  

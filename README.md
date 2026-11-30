@@ -273,3 +273,16 @@ Commit: `feat(mobile): mostrar carga real del supermercado`.
 - Correctas 19 pruebas dirigidas de MotorEstructuras, lint dirigido y compilación móvil final de producción. Verificados en navegador los estados de carga, éxito, error y movimiento reducido, en 390 × 844, 320 × 640 y 1280 × 800, con API simulada y sin acceder a la API real ni a MariaDB. Revisión independiente sin hallazgos materiales.
 - [Código afectado, comprobaciones, límites y pasos de prueba](./docs/pantalla-carga-20261130.md). Para probarlo: MySQL en XAMPP, `npm start` desde la raíz y abrir `http://127.0.0.1:4201/home`; limitar la red en DevTools permite observar la carga si termina muy rápido.
 - El usuario confirma «motor check» y autoriza commit/push. La verificación conjunta y la prueba física siguen aplazadas por su indicación.
+
+### Núcleo 18 — Login móvil con cuentas registradas (30/11/2026)
+
+Estado: revisado por el usuario; commit y push autorizados en `local`.
+
+Commit: `fix(mobile): corregir estados y sesion del login`.
+
+- La API ya autentica cualquier cuenta registrada mediante correo y bcrypt; no había una limitación a cuentas demo. Corregidos los defectos del formulario: errores silenciosos, espera terminada antes de la respuesta, checkbox mal inicializado y persistencia del token de una sesión anterior.
+- El login recorta solo el contorno del correo, conserva la contraseña exacta, evita envíos repetidos y muestra el motivo del rechazo o del fallo de conexión. La sesión resultante utiliza la identidad devuelta por la API; se conserva el comportamiento del recuerdo del correo y el aspecto existente.
+- Correctas 12 pruebas unitarias, lint dirigido, compilación de producción y 11 comprobaciones de navegador con API real y MariaDB temporal: cuatro cuentas nuevas con contraseñas propias, los tres roles móviles, errores, reintento, sesión anterior y petición lenta. La base de trabajo permanece idéntica y el entorno temporal se ha retirado.
+- La corrección del formulario conserva registro, API y permisos. Posteriormente, con autorización expresa del usuario, se ha restablecido únicamente la contraseña de la cuenta local afectada y verificado su login por 4201, renovación de token y perfil autenticado, todos con HTTP 200. Conservados identidad, rol, lista y las otras cuentas. La nueva contraseña se comunicó por el chat; no se guarda en el repositorio.
+- Por indicación del usuario, eliminados tras las pruebas el spec del login y los scripts/configuraciones temporales de este bloque. Se conservan los resultados de las 12 pruebas unitarias y las 11 comprobaciones de navegador.
+- [Código, motivos, pruebas y pasos de uso](./docs/login-cuentas-20261130.md), [evidencia](./docs/login-cuentas-20261130.json). El usuario confirma «login check» y autoriza commit/push.

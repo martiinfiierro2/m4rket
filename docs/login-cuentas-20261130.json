@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-30",
+  "branch": "local",
+  "status": "revisado-commit-y-push-autorizados",
+  "scope": "Login existente de Ionic y restablecimiento posterior autorizado de una cuenta local; API y roles conservados",
+  "unitTests": {
+    "passed": 12,
+    "failed": 0,
+    "scope": "login.component.spec.ts",
+    "temporary": true,
+    "sourceRemovedAfterExecution": true
+  },
+  "lint": {
+    "errors": 0,
+    "scope": [
+      "frontend/user-view/VersionMovil/src/app/auth/login/login.component.ts",
+      "frontend/user-view/VersionMovil/src/app/auth/login/login.component.html",
+      "frontend/user-view/VersionMovil/src/app/auth/login/login.component.spec.ts"
+    ],
+    "scopeDescribesFilesAtVerification": true
+  },
+  "productionBuild": {
+    "passed": true,
+    "hash": "834632d782cf7a01"
+  },
+  "browser": {
+    "checks": [
+      {
+        "case": "registro-cuenta-nueva-a",
+        "status": 200,
+        "accountId": 7
+      },
+      {
+        "case": "login-posterior-cuenta-a",
+        "status": 200,
+        "identityCorrect": true
+      },
+      {
+        "case": "clave-incorrecta",
+        "status": 400,
+        "visibleError": true,
+        "retryEnabled": true
+      },
+      {
+        "case": "reintento-tras-clave-incorrecta",
+        "status": 200
+      },
+      {
+        "case": "registro-clave-con-espacios",
+        "status": 200,
+        "accountId": 8
+      },
+      {
+        "case": "cambio-de-cuenta-correo-con-espacios-clave-exacta",
+        "status": 200,
+        "identityCorrect": true,
+        "oldSessionRemoved": true,
+        "emailNotRemembered": true,
+        "trimmedPasswordRejected": true
+      },
+      {
+        "case": "cuenta-inexistente",
+        "status": 400,
+        "visibleError": true
+      },
+      {
+        "case": "peticion-lenta-envio-unico",
+        "status": 200,
+        "requests": 1
+      },
+      {
+        "case": "fallo-red-y-reintento",
+        "status": 200,
+        "visibleError": true,
+        "retryEnabled": true
+      },
+      {
+        "case": "nueva-cuenta-admin",
+        "status": 200,
+        "identityCorrect": true
+      },
+      {
+        "case": "nueva-cuenta-superAdmin",
+        "status": 200,
+        "identityCorrect": true
+      }
+    ],
+    "total": 11,
+    "uncaughtErrors": 0,
+    "api": "real-3031",
+    "database": "temporal-independiente",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "cleanup": {
+    "workingDataUnchanged": true,
+    "temporarySchemaRemoved": true,
+    "counts": {
+      "usuarios": 7,
+      "productos": 16,
+      "ubicaciones": 41,
+      "tipo_promocion": 3,
+      "promociones": 3,
+      "en_ubicacion": 16,
+      "en_promocion": 5,
+      "lista_compra": 6,
+      "datos_contadores": 343,
+      "datos_tiempo": 10
+    },
+    "temporaryTestFilesRemoved": true,
+    "testResultsRetained": true,
+    "scope": "Pruebas del formulario anteriores al restablecimiento autorizado"
+  },
+  "limits": [
+    "No se ha identificado la contraseña privada original. El acceso a la cuenta afectada se verificó después del restablecimiento autorizado.",
+    "La API original ya autentica correos registrados; no existía una lista de cuentas demo.",
+    "Las pruebas funcionales conjuntas y en teléfono físico siguen pendientes."
+  ],
+  "localAccountRecovery": {
+    "date": "2026-11-30",
+    "explicitlyAuthorized": true,
+    "affectedAccounts": 1,
+    "changedColumns": [
+      "pwd"
+    ],
+    "hashAlgorithm": "bcrypt",
+    "cost": 10,
+    "loginThrough4201": 200,
+    "tokenRenewal": 200,
+    "authenticatedProfile": 200,
+    "identityAndRolePreserved": true,
+    "otherAccountsUnchanged": true,
+    "shoppingListUnchanged": true,
+    "usersTotal": 7,
+    "temporaryTestFilesCreated": 0,
+    "applicationCodeChanged": false,
+    "existingUserServicesPreserved": true,
+    "credentialsExcludedFromDocumentation": true
+  },
+  "commit": "fix(mobile): corregir estados y sesion del login"
+}
