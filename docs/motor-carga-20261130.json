@@ -1,0 +1,113 @@
+{
+  "fecha": "2026-11-30",
+  "rama": "local",
+  "nucleo": 15,
+  "alcance": "Carga de texturas y control del bucle de cada malla del motor 3D Ionic",
+  "decisionesUsuario": {
+    "slider": "Panel inferior arrastrable; no es el control de giro",
+    "estadisticas": "Panel web y app móvil; métricas móviles pendientes de concretar"
+  },
+  "entorno": {
+    "node": "24.15.0",
+    "chrome": "158.0.0.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "baseDePruebas": "Esquema demo temporal independiente; sin reimportar m4rket_local"
+  },
+  "comprobaciones": {
+    "pruebasIonic": {
+      "total": 15,
+      "correctas": 15,
+      "nuevas": 14
+    },
+    "lintArchivosModificados": {
+      "archivos": 4,
+      "errores": 0,
+      "avisos": 0
+    },
+    "buildMobile": {
+      "correcto": true,
+      "hash": "e9d5a565ca26ba61",
+      "initialBytesAproximados": "584.27 kB",
+      "homeBytesAproximados": "1.74 MB",
+      "avisosCSSHeredados": 20
+    },
+    "navegador": {
+      "cargaNormal": {
+        "ubicaciones": 41,
+        "pines": 4,
+        "mallas": 55,
+        "buclesRegistrados": 55,
+        "subidasImagen": 55,
+        "descargasFotoMotor": 2,
+        "urlBlobPendientes": 0,
+        "subidasPrematuras": 0,
+        "rechazosSinGestionar": 0
+      },
+      "diezRecorridos": {
+        "mallas": 55,
+        "buclesRegistrados": 55,
+        "subidasImagen": 55,
+        "descargasFotoMotor": 2,
+        "recargasAdicionales": 0
+      },
+      "quitarComprados": {
+        "ubicaciones": 41,
+        "pines": 3,
+        "mallas": 54,
+        "buclesRegistrados": 54
+      },
+      "giro": {
+        "controlResponde": true
+      },
+      "decodificacionDemorada": {
+        "imagenesRetenidas": 54,
+        "subidasAntesDeLiberar": 0,
+        "buclesAntesDeLiberar": 0,
+        "subidasTrasLiberar": 54,
+        "urlBlobPendientesAlFinal": 0,
+        "subidasPrematuras": 0
+      },
+      "imagenDanada": {
+        "ubicaciones": 41,
+        "mallasConTexturaTemporal": 1,
+        "buclesRegistrados": 54,
+        "rechazosSinGestionar": 0
+      },
+      "reintentoTrasRespuestaCorrecta": {
+        "mallasConTexturaTemporal": 0,
+        "buclesRegistrados": 54,
+        "subidasImagen": 54,
+        "descargasFotoMotor": 3,
+        "urlBlobPendientes": 0,
+        "rechazosSinGestionar": 0
+      }
+    }
+  },
+  "limites": [
+    "Conserva un bucle por malla; no introduce todavía un bucle global de escena.",
+    "No cambia iluminación, shaders, geometría ni distribución.",
+    "Reintento en el siguiente recorrido; no hay nueva interfaz de reintento.",
+    "Pendientes: arranque sin WebGL, errores de modelos/shaders, ciclo completo al navegar y medidas en teléfono real.",
+    "Panel inferior, interfaz y estadísticas se abordarán en bloques posteriores."
+  ],
+  "limpieza": {
+    "recuentosBaseTrabajoConservados": true,
+    "recuentos": {
+      "usuarios": 7,
+      "productos": 16,
+      "ubicaciones": 41,
+      "tipo_promocion": 3,
+      "promociones": 3,
+      "en_ubicacion": 16,
+      "en_promocion": 5,
+      "lista_compra": 6,
+      "datos_contadores": 342,
+      "datos_tiempo": 10
+    },
+    "esquemaTemporalEliminado": true,
+    "navegadorYServiciosPropiosDetenidos": true
+  }
+}

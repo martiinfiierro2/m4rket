@@ -1,75 +1,66 @@
 import { TRecurso } from "./TRecurso";
-import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 export class TRecursoTextura extends TRecurso {
-    
-    constructor(nombre: string){
-        super(nombre)
-    }
-    
-    private url = '/api/uploads/fotoproducto/'
-    private http: HttpClient = {} as HttpClient; 
-    private token: string | null = localStorage.getItem('tokenUsuario');
-    private cabeceras = {
-        'x-token': this.token || '',
-    };
-
+    private readonly url = '/api/uploads/fotoproducto/';
+    private readonly cargas = new Map<string, Promise<Blob>>();
     private width!: number;
     private height!: number;
-
-    //Variables tipo imagen
     private imagenTextura!: Blob;
 
-    async getImagenTextura(){
+    constructor(nombre: string) {
+        super(nombre);
+    }
+
+    async getImagenTextura() {
         return this.imagenTextura;
     }
 
-    async getWidth(){
+    async getWidth() {
         return this.width;
     }
 
-    async getHeight(){
+    async getHeight() {
         return this.height;
     }
 
     override cargarFicheroAPI(filename: string): Promise<Blob> {
-        return new Promise((resolve, reject) => {
-            fetch(this.url+filename, { headers: this.cabeceras})
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-                    return response.blob();
-                })
-                .then((blob) => {
-                    resolve(blob);
-                })
-                .catch(error => {
-                    console.error("Error al cargar el archivo:", error);
-                    reject(error);
-                });
+        const token = sessionStorage.getItem('tokenUsuario') || localStorage.getItem('tokenUsuario') || '';
+        return this.descargar('api:' + filename, this.url + encodeURIComponent(filename), {
+            headers: { 'x-token': token }
         });
     }
 
     override cargarFichero(filename: string): Promise<Blob> {
-        return new Promise((resolve, reject) => {
-            fetch(`../../assets/motor/texturas/${filename}`)
-                .then(response => {
-                    if (!response.ok) {
-                        console.log(filename)
-                        throw new Error('Network response was not ok');
-                    }
-                    return response.blob();
-                })
-                .then((blob) => {
-                    resolve(blob);
-                })
-                .catch(error => {
-                    console.error("Error al cargar el archivo:", error);
-                    reject(error);
-                });
-        });
+        return this.descargar('local:' + filename, '../../assets/motor/texturas/' + encodeURIComponent(filename));
     }
+
+    invalidarFichero(filename: string, desdeAPI: boolean): void {
+        this.cargas.delete((desdeAPI ? 'api:' : 'local:') + filename);
+    }
+
+    private descargar(clave: string, url: string, opciones?: RequestInit): Promise<Blob> {
+        const existente = this.cargas.get(clave);
+        if (existente) return existente;
+
+        // Compartir tanto la descarga en curso como el Blob ya descargado.
+        // Un fallo se elimina para permitir otro intento con la sesión vigente.
+        const carga = fetch(url, opciones)
+            .then(response => {
+                if (!response.ok) throw new Error('No se pudo cargar la textura (HTTP ' + response.status + ').');
+                return response.blob();
+            })
+            .then(blob => {
+                this.imagenTextura = blob;
+                return blob;
+            })
+            .catch(error => {
+                this.cargas.delete(clave);
+                throw error;
+            });
+        this.cargas.set(clave, carga);
+        return carga;
+    }
+
     draw(): void {
     }
 }

@@ -1,6 +1,8 @@
 import { mat4, vec3, vec4 } from 'gl-matrix';
 import * as OBJ from 'webgl-obj-loader';
 import { motor } from '../motor.component';
+import type { TMotorTAG } from './TMotorTAG';
+import type { TRecursoTextura } from './TRecursoTextura';
 export class Malla {
     private mesh: any;
     private matTrans!: any;
@@ -13,16 +15,25 @@ export class Malla {
     private viewMatrix!: mat4;
     private color!: Float32Array;
     private id!: number;
+    private frameId: number | null = null;
+    private cargaTextura: Promise<void> | null = null;
+    private nombreTextura: string | null = null;
 
-    constructor(malla: string, filename: string) {
+    constructor(malla: string, filename: string, private readonly contexto: TMotorTAG = motor) {
         this.OBJfile = malla;
         this.nombre = filename;
         this.mesh = new OBJ.Mesh(this.OBJfile);
-        this.gl = motor.gl;
+        this.gl = this.contexto.gl;
     }
     
     
     public deleteBuffers(){
+        if (this.frameId !== null) {
+            cancelAnimationFrame(this.frameId);
+            this.frameId = null;
+        }
+        this.gl.deleteTexture(this.texture);
+        this.texture = null;
         if (this.mesh) {
             if (this.mesh.vertexBuffer) {
                 this.gl.deleteBuffer(this.mesh.vertexBuffer);
@@ -40,27 +51,65 @@ export class Malla {
         }
     }
 
-    async dibujar(id: number, textura: any, matTrans: any) {
+    async dibujar(id: number, textura: string, matTrans: mat4): Promise<void> {
+        if (!this.mesh) return;
         this.matTrans = matTrans;
         this.color = this.crearColor(id);
         this.id = id;
 
-        // Cargar textura
-        this.texture = await this.loadTexture(textura);
+        if (!this.texture) this.texture = this.crearTexturaTemporal();
+        if (this.nombreTextura !== textura) {
+            this.nombreTextura = textura;
+            const carga: Promise<void> = this.loadTexture(textura)
+                .then(texture => {
+                    // Una eliminación o un cambio de imagen puede ocurrir mientras se decodifica.
+                    if (!this.mesh || this.cargaTextura !== carga) {
+                        this.gl.deleteTexture(texture);
+                        return;
+                    }
+                    this.gl.deleteTexture(this.texture);
+                    this.texture = texture;
+                })
+                .catch(error => {
+                    if (this.mesh && this.cargaTextura === carga) {
+                        this.nombreTextura = null;
+                        console.warn('No se pudo preparar la textura del motor:', textura, error);
+                    }
+                })
+                .finally(() => {
+                    if (this.cargaTextura === carga) this.cargaTextura = null;
+                });
+            this.cargaTextura = carga;
+        }
+        await this.cargaTextura;
+        if (!this.mesh || this.frameId !== null) return;
 
-
+        // Cada malla conserva un único bucle aunque se recorra la escena varias veces.
         const draw = () => {
-            if(this.mesh){
-                this.dibujarBucle();
-                requestAnimationFrame(draw);
-            }
+            this.frameId = null;
+            if (!this.mesh) return;
+            this.dibujarBucle();
+            this.frameId = requestAnimationFrame(draw);
         };
-        draw();
+        this.frameId = requestAnimationFrame(draw);
+    }
+
+    private crearTexturaTemporal(): WebGLTexture {
+        const texture = this.gl.createTexture();
+        if (!texture) throw new Error('No se pudo crear la textura del motor.');
+        this.gl.bindTexture(this.gl.TEXTURE_2D, texture);
+        this.gl.texImage2D(this.gl.TEXTURE_2D, 0, this.gl.RGBA, 1, 1, 0,
+            this.gl.RGBA, this.gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
+        this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR);
+        this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
+        this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_WRAP_S, this.gl.CLAMP_TO_EDGE);
+        this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_WRAP_T, this.gl.CLAMP_TO_EDGE);
+        return texture;
     }
 
     dibujarBucle() {
         this.gl!.viewport(0, 0, this.gl!.canvas.width, this.gl!.canvas.height)
-        const camara = motor.camaraActiva.getEntidad();
+        const camara = this.contexto.camaraActiva.getEntidad();
     
         this.projectionMatrix = mat4.create();
         mat4.perspective(
@@ -75,7 +124,7 @@ export class Malla {
         const modelMatrix = mat4.create();
         mat4.copy(modelMatrix, this.matTrans);
     
-        let MatrizCamara = motor.camaraActiva.getMatrizTransf();
+        let MatrizCamara = this.contexto.camaraActiva.getMatrizTransf();
     
         // Extraer la posición de la cámara
         let cameraPosition = vec3.fromValues(
@@ -102,13 +151,13 @@ export class Malla {
         mat4.lookAt(this.viewMatrix, cameraPosition, target, up);
     
         // Aplica el zoom a la matriz de proyección
-        mat4.scale(this.projectionMatrix, this.projectionMatrix, [1, 1, motor.zoomFactor]);
+        mat4.scale(this.projectionMatrix, this.projectionMatrix, [1, 1, this.contexto.zoomFactor]);
     
         // Aplica el desplazamiento a la matriz de vista
-        mat4.translate(this.viewMatrix, this.viewMatrix, [motor.traslacionX, motor.traslacionY, 0]);
+        mat4.translate(this.viewMatrix, this.viewMatrix, [this.contexto.traslacionX, this.contexto.traslacionY, 0]);
     
         // Aplicar la rotación en torno al eje Y
-        mat4.rotate(this.viewMatrix, this.viewMatrix, motor.rotacion*(Math.PI / 180), [0, 1, 0]);
+        mat4.rotate(this.viewMatrix, this.viewMatrix, this.contexto.rotacion*(Math.PI / 180), [0, 1, 0]);
         
         /*const frustum = this.extractFrustumPlanes(this.projectionMatrix, this.viewMatrix);
 
@@ -152,15 +201,15 @@ export class Malla {
 
         
         // Tell the infoPrgram we bound the texture to texture unit 0
-        if(infoPrgram == motor.program){
+        if(infoPrgram == this.contexto.program){
             this.iniciarmesh();
             this.gl!.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uSampler'), 0);
             // Bind de la textura
             this.gl!.activeTexture(this.gl!.TEXTURE0);
             this.gl!.bindTexture(this.gl!.TEXTURE_2D, this.texture);
-        }else if(infoPrgram == motor.programColor){
+        }else if(infoPrgram == this.contexto.programColor){
             this.iniciarmeshColor();
-            let location = this.gl.getUniformLocation(motor.programColor, 'uColor');
+            let location = this.gl.getUniformLocation(this.contexto.programColor, 'uColor');
             this.gl.uniform4fv(location, this.color);
         }
     
@@ -346,63 +395,60 @@ export class Malla {
     }
     
 
-  async loadTexture(nomTextura: any) {
-    const texturaLocal = ['gris.jpg', 'grisclaro.jpeg', 'blanco.jpeg'].includes(nomTextura);
-    let textura = texturaLocal
-        ? await motor.gestorRecursos.getRecurso(nomTextura, 'textura')
-        : await motor.gestorRecursos.getRecursoAPI(nomTextura, 'textura');
-    
-        //Cargar textura
-        const texture = this.gl!.createTexture();
+    async loadTexture(nomTextura: string): Promise<WebGLTexture> {
+        const texturaLocal = ['gris.jpg', 'grisclaro.jpeg', 'blanco.jpeg'].includes(nomTextura);
+        const recurso = (texturaLocal
+            ? await this.contexto.gestorRecursos.getRecurso(nomTextura, 'textura')
+            : await this.contexto.gestorRecursos.getRecursoAPI(nomTextura, 'textura')) as TRecursoTextura;
+        const blob: Blob = texturaLocal
+            ? await recurso.cargarFichero(nomTextura)
+            : await recurso.cargarFicheroAPI(nomTextura);
 
-        // Crear una imagen para la textura
         const image = new Image();
-        if(nomTextura != 'gris.jpg' && nomTextura != 'grisclaro.jpeg' && nomTextura != 'blanco.jpeg'){
-            await textura.cargarFicheroAPI(nomTextura).then((blob: any) => {
-                image.crossOrigin = "anonymous"
-                image.onload = () => {
-                    this.gl!.bindTexture(this.gl!.TEXTURE_2D, texture);
-                    
-                    this.gl!.texImage2D(this.gl!.TEXTURE_2D, 0, this.gl!.RGBA, this.gl!.RGBA, this.gl!.UNSIGNED_BYTE, image);
-                    // Configurar parámetros de la textura
-                    if (this.isPot2(image.width) && this.isPot2(image.height)) {
-                        this.gl!.generateMipmap(this.gl!.TEXTURE_2D);
-                    }
-                    else{
-                        this.gl!.texParameteri(this.gl!.TEXTURE_2D, this.gl!.TEXTURE_WRAP_S, this.gl!.REPEAT);
-                        this.gl!.texParameteri(this.gl!.TEXTURE_2D, this.gl!.TEXTURE_WRAP_T, this.gl!.REPEAT);
-                        this.gl!.texParameteri(this.gl!.TEXTURE_2D, this.gl!.TEXTURE_MIN_FILTER, this.gl!.NEAREST);
-                    }
-                };
-                image.src = URL.createObjectURL(blob);
+        const objectURL = URL.createObjectURL(blob);
+        try {
+            await new Promise<void>((resolve, reject) => {
+                image.onload = () => resolve();
+                image.onerror = () => reject(new Error('La imagen de la textura no se pudo decodificar.'));
+                image.src = objectURL;
             });
+        } catch (error) {
+            // No reutilizar los bytes de una imagen dañada en el próximo intento.
+            recurso.invalidarFichero(nomTextura, !texturaLocal);
+            throw error;
+        } finally {
+            image.onload = null;
+            image.onerror = null;
+            URL.revokeObjectURL(objectURL);
         }
-        else{
-            await textura.cargarFichero(nomTextura).then((blob: any) => {
-                image.crossOrigin = "anonymous"
-                image.onload = () => {
-                    // Asignar la imagen a la textura
-                    this.gl!.bindTexture(this.gl!.TEXTURE_2D, texture);
-                    
-                    this.gl!.texImage2D(this.gl!.TEXTURE_2D, 0, this.gl!.RGBA, this.gl!.RGBA, this.gl!.UNSIGNED_BYTE, image);
-                    // Configurar parámetros de la textura
-                    if (this.isPot2(image.width) && this.isPot2(image.height)) {
-                        this.gl!.generateMipmap(this.gl!.TEXTURE_2D);
-                    }
-                    else{
-                        this.gl!.texParameteri(this.gl!.TEXTURE_2D, this.gl!.TEXTURE_WRAP_S, this.gl!.CLAMP_TO_EDGE);
-                        this.gl!.texParameteri(this.gl!.TEXTURE_2D, this.gl!.TEXTURE_WRAP_T, this.gl!.CLAMP_TO_EDGE);
-                        this.gl!.texParameteri(this.gl!.TEXTURE_2D, this.gl!.TEXTURE_MIN_FILTER, this.gl!.LINEAR);
-                    }
-                    
-                };
-                image.src = URL.createObjectURL(blob);
-            });
+        if (!this.mesh) throw new Error('La malla se eliminó durante la carga.');
+
+        // La promesa solo termina cuando la imagen está disponible en WebGL.
+        const texture = this.gl.createTexture();
+        if (!texture) throw new Error('No se pudo crear la textura del motor.');
+        try {
+            this.gl.bindTexture(this.gl.TEXTURE_2D, texture);
+            this.gl.texImage2D(this.gl.TEXTURE_2D, 0, this.gl.RGBA,
+                this.gl.RGBA, this.gl.UNSIGNED_BYTE, image);
+            const potenciaDeDos = this.isPot2(image.width) && this.isPot2(image.height);
+            const wrap = texturaLocal && potenciaDeDos ? this.gl.REPEAT : this.gl.CLAMP_TO_EDGE;
+            this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_WRAP_S, wrap);
+            this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_WRAP_T, wrap);
+            this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
+            if (potenciaDeDos) {
+                this.gl.generateMipmap(this.gl.TEXTURE_2D);
+                this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR_MIPMAP_LINEAR);
+            } else {
+                this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR);
+            }
+            return texture;
+        } catch (error) {
+            this.gl.deleteTexture(texture);
+            throw error;
         }
-        return texture;
     }
 
-  isPot2(valor: any) {
-    return (valor & (valor - 1)) === 0;
-  }
+    isPot2(valor: number): boolean {
+        return valor > 0 && (valor & (valor - 1)) === 0;
+    }
 }

@@ -235,3 +235,14 @@ Commit: `docs(audit): diagnosticar el estado fullstack y priorizar mejoras`.
 - Tests web bloqueados por una importación de node:console; test básico de Ionic correcto; lint móvil con 10 errores y 3 avisos. Auditoría de dependencias registrada por proyecto, diferenciando avisos del árbol y explotación demostrada; no se actualizan paquetes.
 - Propuesto un orden de mejoras de lógica, pruebas, interfaz y rendimiento. Los cambios de permisos, esquema, frameworks y funciones incompletas quedan sujetos a decisión antes de implementar.
 - Conservados los recuentos de las diez tablas de trabajo y la configuración privada. Eliminada únicamente la base creada para las pruebas; cerrados navegador y procesos propios, restaurando el estado inicial detenido.
+
+### Núcleo 15 — Carga de imágenes del motor 3D (30/11/2026)
+
+Commit: `fix(motor): estabilizar la carga de texturas y el dibujo`.
+
+- Corregida la secuencia descarga → decodificación → subida a WebGL. Las texturas se reutilizan por recurso, se descarga con la sesión vigente y se pueden reintentar errores de red o imágenes dañadas.
+- Evitados los bucles de dibujo adicionales al recorrer de nuevo una malla. Al eliminarla se cancelan sus callbacks y se liberan sus recursos; una imagen tardía no la vuelve a activar. Las fotografías usan filtrado lineal y bordes sin repetición.
+- Verificadas 15 pruebas Ionic, lint de los cuatro archivos implicados y build móvil de producción. En Chrome: 41 ubicaciones, diez recorridos sin nuevas descargas/subidas, quitar compras, giro, imágenes demoradas y recuperación tras una foto dañada. [Detalle y límites](./docs/motor-carga-20261130.md) · [Evidencia](./docs/motor-carga-20261130.json).
+- Conservados distribución, modelos, iluminación, shaders y funciones de compra. La caché no inventa fotos ausentes; la mejora visual del supermercado y su ciclo completo de arranque/navegación siguen en bloques pendientes.
+- Confirmado: el «slider» a revisar es el panel inferior arrastrable; habrá estadísticas en el panel web y en la app móvil. Sus métricas y las decisiones de diseño se concretarán antes de implementarlas. Se conservan todos los bocetos anteriores.
+- Base demo de pruebas eliminada al terminar; conservados los recuentos de las diez tablas de trabajo y la configuración privada. Servicios propios detenidos, como al inicio.
