@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy } from '@angular/core';
 import * as glMatrix from 'gl-matrix';
 import { TMotorTAG } from './clases/TMotorTAG';
 import { TNodo } from './clases/TNodo';
@@ -28,7 +28,7 @@ interface lista {
   templateUrl: './motor.component.html',
   styleUrls: ['./motor.component.scss'],
 })
-export class MotorComponent implements AfterViewInit {
+export class MotorComponent implements OnDestroy {
   private suelo!: TNodo;
   private mercado!: TNodo;
   private ubicaciones: TNodo[] = [];
@@ -62,25 +62,74 @@ export class MotorComponent implements AfterViewInit {
     @Inject(MotorService) private motorServicio: MotorService
   ) {}
 
-  ngAfterViewInit(): void {
-  }
-
   getMercado(){
     return this.mercado;
   }
 
-  async crearEscena() {
-    motor = new TMotorTAG();
+  public errorCarga: string | null = null;
+  private contexto!: TMotorTAG;
+  private cargaEscena: Promise<void> | null = null;
+  private versionEscena = 0;
+  private escenaLista = false;
+  private limpiarEventos: Array<() => void> = [];
+
+  ngOnDestroy(): void {
+    this.liberarEscena();
+  }
+
+  liberarEscena(): void {
+    this.versionEscena++;
+    for (const limpiar of this.limpiarEventos) limpiar();
+    this.limpiarEventos = [];
+    this.contexto?.liberar();
+    this.cargaEscena = null;
+    this.escenaLista = false;
+    this.ubicaciones = [];
+    this.listaCompra = [];
+    this.numero = 0;
+    this.translationX = this.translationY = 0;
+    this.zoomFactor = 1;
+    this.isPinching = this.isRightTouchDown = this.touchMoved = false;
+  }
+
+  crearEscena(): Promise<void> {
+    if (this.cargaEscena) return this.cargaEscena;
+    if (this.escenaLista) return Promise.resolve();
+    const version = this.versionEscena;
+    this.errorCarga = null;
+    const carga = this.construirEscena()
+      .then(() => {
+        if (version === this.versionEscena) this.escenaLista = true;
+      })
+      .catch(error => {
+        // Salir de la página cancela la escena anterior sin afectar a una nueva.
+        if (version !== this.versionEscena) return;
+        this.liberarEscena();
+        this.errorCarga = error instanceof Error ? error.message : 'No se pudo cargar el supermercado.';
+        throw error;
+      })
+      .finally(() => {
+        if (this.cargaEscena === carga) this.cargaEscena = null;
+      });
+    this.cargaEscena = carga;
+    return carga;
+  }
+
+  private async construirEscena(): Promise<void> {
+    const contexto = new TMotorTAG();
+    this.contexto = contexto;
+    motor = contexto;
+    const ubicaciones = this.ubicaciones;
 
     //Creamos nodo padre
-    this.mercado = await motor.crearNodo(
+    this.mercado = await contexto.crearNodo(
       null,
       glMatrix.vec3.fromValues(0, 0, 0),
       glMatrix.vec3.fromValues(0, 0, 0),
       glMatrix.vec3.fromValues(1, 1, 1)
     );
     //asignar camara
-    const camara: TNodo = await motor.crearCamara(
+    const camara: TNodo = await contexto.crearCamara(
       this.mercado,
       glMatrix.vec3.fromValues(0, 20, -60),
       glMatrix.vec3.fromValues(25 * (Math.PI / 180), 0, 0),
@@ -90,11 +139,11 @@ export class MotorComponent implements AfterViewInit {
       0.1,
       150
     );
-    await motor.registrarCamara(camara);
-    await motor.setCamara(camara);
+    await contexto.registrarCamara(camara);
+    await contexto.setCamara(camara);
 
     //asignar luces
-    const luzTop: TNodo = await motor.crearLuz(
+    const luzTop: TNodo = await contexto.crearLuz(
       null,
       glMatrix.vec3.fromValues(200, 200, 200),
       glMatrix.vec3.fromValues(0, 0, 0),
@@ -103,15 +152,15 @@ export class MotorComponent implements AfterViewInit {
       'Direccional',
       glMatrix.vec4.fromValues(20, 20, 20, 1)
     );
-    await motor.registrarLuz(luzTop);
-    await motor.setLuz(luzTop);
+    await contexto.registrarLuz(luzTop);
+    await contexto.setLuz(luzTop);
 
     //Iniciamos GL y Programa
-    await motor.iniciarGL();
-    await motor.iniciarPrograma("vertexShader.glsl", "fragmentShader.glsl");
-    await motor.iniciarPrograma("vertexColorPicking.glsl", "fragmentColorPicking.glsl");
+    await contexto.iniciarGL();
+    await contexto.iniciarPrograma("vertexShader.glsl", "fragmentShader.glsl");
+    await contexto.iniciarPrograma("vertexColorPicking.glsl", "fragmentColorPicking.glsl");
 
-    this.suelo = await motor.crearModelo(
+    this.suelo = await contexto.crearModelo(
       this.mercado,
       glMatrix.vec3.fromValues(0, 0, 0),
       glMatrix.vec3.fromValues(0, 215 * (Math.PI / 180), 0),
@@ -123,7 +172,7 @@ export class MotorComponent implements AfterViewInit {
       null,
     );
 
-    const puerta: TNodo = await motor.crearModelo(
+    const puerta: TNodo = await contexto.crearModelo(
       this.suelo,
       glMatrix.vec3.fromValues(-25, 0, 20),
       glMatrix.vec3.fromValues(0, 0, 0),
@@ -136,8 +185,8 @@ export class MotorComponent implements AfterViewInit {
     );
 
     //Fruta
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-8, 0, 18),
         glMatrix.vec3.fromValues(0, 0, 0),
@@ -149,8 +198,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-1, 0, 18),
         glMatrix.vec3.fromValues(0, 0, 0),
@@ -162,8 +211,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(6, 0, 18),
         glMatrix.vec3.fromValues(0, 0, 0),
@@ -175,8 +224,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(13, 0, 18),
         glMatrix.vec3.fromValues(0, 0, 0),
@@ -188,8 +237,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(20, 0, 18),
         glMatrix.vec3.fromValues(0, 0, 0),
@@ -203,8 +252,8 @@ export class MotorComponent implements AfterViewInit {
     );
 
     //Estanterias pasillo 1
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-14, 0, 7),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -216,8 +265,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-8, 0, 7),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -229,8 +278,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-2, 0, 7),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -242,8 +291,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-14, 0, 4),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -255,8 +304,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-8, 0, 4),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -268,8 +317,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-2, 0, 4),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -283,8 +332,8 @@ export class MotorComponent implements AfterViewInit {
     );
 
     //Estanterias pasillo 2
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-14, 0, -3),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -296,8 +345,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-8, 0, -3),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -309,8 +358,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-2, 0, -3),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -322,8 +371,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-14, 0, -6),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -335,8 +384,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-8, 0, -6),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -348,8 +397,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-2, 0, -6),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -363,8 +412,8 @@ export class MotorComponent implements AfterViewInit {
     );
 
     //Estanterias pasillo 3
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-14, 0, -13),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -376,8 +425,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-8, 0, -13),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -389,8 +438,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-2, 0, -13),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -402,8 +451,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-14, 0, -16),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -415,8 +464,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-8, 0, -16),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -428,8 +477,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-2, 0, -16),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -443,8 +492,8 @@ export class MotorComponent implements AfterViewInit {
     );
 
     //Estanterias fondo
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(12, 0, -10),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -456,8 +505,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(12, 0, -7),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -469,8 +518,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(18, 0, -10),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -482,8 +531,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(18, 0, -7),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -496,8 +545,8 @@ export class MotorComponent implements AfterViewInit {
       )
     );
 
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(12, 0, -2),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -509,8 +558,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(12, 0, 1),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -522,8 +571,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(18, 0, -2),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -535,8 +584,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(18, 0, 1),
         glMatrix.vec3.fromValues(0, 90 * (Math.PI / 180), 0),
@@ -550,8 +599,8 @@ export class MotorComponent implements AfterViewInit {
     );
 
     //Armarios
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(7, 0, -25),
         glMatrix.vec3.fromValues(0, 0, 0),
@@ -563,8 +612,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(14, 0, -25),
         glMatrix.vec3.fromValues(0, 0, 0),
@@ -576,8 +625,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(21, 0, -25),
         glMatrix.vec3.fromValues(0, 0, 0),
@@ -591,8 +640,8 @@ export class MotorComponent implements AfterViewInit {
     );
 
     //Frigos
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(28, 0, -8),
         glMatrix.vec3.fromValues(0, 0, 0),
@@ -604,8 +653,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(28, 0, -5),
         glMatrix.vec3.fromValues(0, 0, 0),
@@ -617,8 +666,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(28, 0, -2),
         glMatrix.vec3.fromValues(0, 0, 0),
@@ -630,8 +679,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(28, 0, 1),
         glMatrix.vec3.fromValues(0, 0, 0),
@@ -645,8 +694,8 @@ export class MotorComponent implements AfterViewInit {
     );
 
     //Mueble dobles
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-1, 0, -25),
         glMatrix.vec3.fromValues(0, 180 * (Math.PI / 180), 0),
@@ -658,8 +707,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-8, 0, -25),
         glMatrix.vec3.fromValues(0, 180 * (Math.PI / 180), 0),
@@ -671,8 +720,8 @@ export class MotorComponent implements AfterViewInit {
         null
       )
     );
-    this.ubicaciones.push(
-      await motor.crearModelo(
+    ubicaciones.push(
+      await contexto.crearModelo(
         this.suelo,
         glMatrix.vec3.fromValues(-15, 0, -25),
         glMatrix.vec3.fromValues(0, 180 * (Math.PI / 180), 0),
@@ -686,7 +735,7 @@ export class MotorComponent implements AfterViewInit {
     );
 
     //Cajas registradoras
-    const caja1: TNodo = await motor.crearModelo(
+    const caja1: TNodo = await contexto.crearModelo(
       this.suelo,
       glMatrix.vec3.fromValues(-25, 0, -14),
       glMatrix.vec3.fromValues(0, 0, 0),
@@ -697,7 +746,7 @@ export class MotorComponent implements AfterViewInit {
       -1,
       null
     );
-    const caja2: TNodo = await motor.crearModelo(
+    const caja2: TNodo = await contexto.crearModelo(
       this.suelo,
       glMatrix.vec3.fromValues(-25, 0, -8),
       glMatrix.vec3.fromValues(0, 0, 0),
@@ -708,7 +757,7 @@ export class MotorComponent implements AfterViewInit {
       -1,
       null
     );
-    const caja3: TNodo = await motor.crearModelo(
+    const caja3: TNodo = await contexto.crearModelo(
       this.suelo,
       glMatrix.vec3.fromValues(-25, 0, -2),
       glMatrix.vec3.fromValues(0, 0, 0),
@@ -719,7 +768,7 @@ export class MotorComponent implements AfterViewInit {
       -1,
       null
     );
-    const caja4: TNodo = await motor.crearModelo(
+    const caja4: TNodo = await contexto.crearModelo(
       this.suelo,
       glMatrix.vec3.fromValues(-25, 0, 4),
       glMatrix.vec3.fromValues(0, 0, 0),
@@ -730,7 +779,7 @@ export class MotorComponent implements AfterViewInit {
       -1,
       null
     );
-    const pantalla1: TNodo = await motor.crearModelo(
+    const pantalla1: TNodo = await contexto.crearModelo(
       caja1,
       glMatrix.vec3.fromValues(-0.3, -1.5, -0.3),
       glMatrix.vec3.fromValues(0, 0, 0),
@@ -741,7 +790,7 @@ export class MotorComponent implements AfterViewInit {
       -1,
       null
     );
-    const pantalla2: TNodo = await motor.crearModelo(
+    const pantalla2: TNodo = await contexto.crearModelo(
       caja2,
       glMatrix.vec3.fromValues(-0.3, -1.5, -0.3),
       glMatrix.vec3.fromValues(0, 0, 0),
@@ -752,7 +801,7 @@ export class MotorComponent implements AfterViewInit {
       -1,
       null
     );
-    const pantalla3: TNodo = await motor.crearModelo(
+    const pantalla3: TNodo = await contexto.crearModelo(
       caja3,
       glMatrix.vec3.fromValues(-0.3, -1.5, -0.3),
       glMatrix.vec3.fromValues(0, 0, 0),
@@ -763,7 +812,7 @@ export class MotorComponent implements AfterViewInit {
       -1,
       null
     );
-    const pantalla4: TNodo = await motor.crearModelo(
+    const pantalla4: TNodo = await contexto.crearModelo(
       caja4,
       glMatrix.vec3.fromValues(-0.3, -1.5, -0.3),
       glMatrix.vec3.fromValues(0, 0, 0),
@@ -780,6 +829,7 @@ export class MotorComponent implements AfterViewInit {
     const res: any = await this.productosService
       .getListaCompra(idUsu)
       .toPromise();
+    if (contexto.destruido) throw new Error('La escena se cerró durante la carga.');
     for (let j = 0; j < res.listacompra.length; j++) {
       this.listaCompra.push({
         id: res.listacompra[j].idProd,
@@ -787,179 +837,126 @@ export class MotorComponent implements AfterViewInit {
       });
     }
 
-    await this.crearPines(this.listaCompra, 1);
+    await this.crearPines(this.listaCompra, 1, contexto);
     await this.mercado.recorrer(mat4.create());
+    if (contexto.destruido) throw new Error('La escena se cerró durante la carga.');
 
-    //EVENTOS
-    let pinchTimeout: any;
-    let touchMoveTimeout: any;
-    let isWaitingForSingleTouch = false;
-
-    const handleRightDragMobile = (event: TouchEvent) => {
-      event.preventDefault();
-    
-      const touch = event.touches[0];
-      const touchX = touch.clientX;
-      const touchY = touch.clientY;
-    
-      if(this.isRightTouchDown){
-        this.translationX += (this.lastTouchX - touchX) * this.translationSpeed;
-        this.translationY += (this.lastTouchY - touchY) * this.translationSpeed;
-        motor.setTraslacion(this.translationX, this.translationY);
-      }
-      this.lastTouchX = touchX;
-      this.lastTouchY = touchY;
-    };
-    
-    const handlePinch = (event: TouchEvent) => {
-        event.preventDefault();
-    
-        let oldFactor = this.zoomFactor;
-        const touch1 = event.touches[0];
-        const touch2 = event.touches[1];
-    
-        // Calcula la distancia entre los dos puntos de contacto
-        const deltaX = touch1.clientX - touch2.clientX;
-        const deltaY = touch1.clientY - touch2.clientY;
-        const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-    
-        // Calcula la diferencia de distancia desde el último pellizco
-        const deltaDistance = this.lastPinchDistance - distance;
-    
-        // Ajusta el factor de zoom en función de la diferencia de distancia
-        this.zoomSpeed = 0.005; // Velocidad de zoom
-        this.zoomFactor *= 1 + deltaDistance * this.zoomSpeed;
-    
-        // Actualiza la última distancia de pellizco
-        this.lastPinchDistance = distance;
-        if(this.zoomFactor < 0.2){
-          this.zoomFactor = oldFactor;
-        }
-        else if (this.zoomFactor > 1.5){
-          this.zoomFactor = oldFactor;
-        }
-        motor.setZoom(this.zoomFactor);
-    };
-    
-    // Método para manejar el evento de final de pellizco (pinch)
-    const handlePinchEnd = (event: TouchEvent) => {
-        event.preventDefault();
-    
-        this.isPinching = false;
+    // Los handlers pertenecen a esta escena y se retiran al salir de la página.
+    const canvas = contexto.gl.canvas as HTMLCanvasElement;
+    const registrar = (tipo: string, handler: EventListener) => {
+      canvas.addEventListener(tipo, handler, { passive: false });
+      this.limpiarEventos.push(() => canvas.removeEventListener(tipo, handler));
     };
 
-    const handleMouseWheel = (event: WheelEvent) => {
-      const delta = event.deltaY;
-      let oldFactor = this.zoomFactor;
-
-      if(delta > 0){
-          this.zoomFactor += 0.01;
-      }
-      else if (delta < 0){
-          this.zoomFactor += -0.01;
-      }
-      if(this.zoomFactor < 0.2){
-        this.zoomFactor = oldFactor;
-      }
-      else if (this.zoomFactor > 1.5){
-        this.zoomFactor = oldFactor;
-      }
-      motor.setZoom(this.zoomFactor);
-  };
-    
-    // Manejar el evento de clic/touch
-    const handleClick = (event: TouchEvent) => {
-      motor.gl.clear(motor.gl.COLOR_BUFFER_BIT | motor.gl.DEPTH_BUFFER_BIT);
-      motor.useProgramColor(motor.gl);
-      // Obtener la primera posición de contacto
-      const canvas = document.querySelector("#mercado") as HTMLCanvasElement;
+    const seleccionar = (touch: Touch) => {
+      if (!this.escenaLista || contexto.destruido) return;
+      const gl = contexto.gl;
       const rect = canvas.getBoundingClientRect();
-      let touch = event.touches[0];
-      // Obtener coordenadas X e Y 
-      let x = touch.clientX - rect.left;;
-      let y = touch.clientY - rect.top;;
-      let ejeY = canvas.clientHeight - y;
-      let ejeX = x;
-      requestAnimationFrame(() => {
+      if (!rect.width || !rect.height) return;
+      const x = Math.floor((touch.clientX - rect.left) * gl.drawingBufferWidth / rect.width);
+      const y = gl.drawingBufferHeight - 1 -
+        Math.floor((touch.clientY - rect.top) * gl.drawingBufferHeight / rect.height);
+      if (x < 0 || y < 0 || x >= gl.drawingBufferWidth || y >= gl.drawingBufferHeight) return;
+
+      const dibujarModelos = () => {
+        for (const nodo of contexto.nodos) {
+          const recurso = nodo.getEntidad()?.getRecursoMalla?.();
+          for (const malla of recurso?.mallas || []) malla.dibujarBucle();
+        }
+      };
+      const dither = gl.isEnabled(gl.DITHER);
+      let id = -1;
+      try {
+        gl.disable(gl.DITHER);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        contexto.useProgramColor(gl);
+        // La lectura se hace en el mismo pase, sin depender del orden de callbacks RAF.
+        dibujarModelos();
         const pixel = new Uint8Array(4);
-        motor.gl.readPixels(ejeX, ejeY, 1, 1, motor.gl.RGBA, motor.gl.UNSIGNED_BYTE, pixel);
-        // Convertir los valores de 0-255 a 0-1
-        const color = new Float32Array([
-            pixel[0] / 255,
-            pixel[1] / 255,
-            pixel[2] / 255,
-            pixel[3] / 255
-        ]);
-        var id = this.colorToID(color);
-        var idString = id.toString();
-        if(id != -1){
-          this.motorServicio.getDrawer().getProducto(idString);
-        }
-        motor.useProgramMain(motor.gl);
-      });
+        gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+        id = this.colorToID(new Float32Array(Array.from(pixel, valor => valor / 255)));
+      } finally {
+        if (dither) gl.enable(gl.DITHER);
+        contexto.useProgramMain(gl);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        dibujarModelos();
+      }
+      if (id > 0 && contexto.nodos.some(nodo => nodo.getID() === id)) {
+        this.motorServicio.getDrawer().getProducto(String(id));
+      }
     };
-  
-    // Agregar el evento de clic derecho al canvas
-    // Agrega un evento touchstart para detectar cuando se toca la pantalla
-    motor.gl.canvas.addEventListener('wheel', (event: any) => {
-        // Verificar si el evento es una rueda del ratón y no un toque
-        if (event.type === 'wheel') {
-            handleMouseWheel(event as WheelEvent);
-        }
-    });
-    
-    // Agregar listeners de eventos táctiles al canvas
-    motor.gl.canvas.addEventListener('touchstart', (event: any) => {
-      this.touchStartTime = new Date().getTime();
-    
-      if (event.touches.length === 2) {
+
+    registrar('wheel', ((event: WheelEvent) => {
+      event.preventDefault();
+      const factor = this.zoomFactor + (event.deltaY > 0 ? 0.01 : event.deltaY < 0 ? -0.01 : 0);
+      if (factor >= 0.2 && factor <= 1.5) this.zoomFactor = factor;
+      contexto.setZoom(this.zoomFactor);
+    }) as EventListener);
+
+    let inicioX = 0;
+    let inicioY = 0;
+    registrar('touchstart', ((event: TouchEvent) => {
+      this.touchStartTime = Date.now();
+      if (event.touches.length > 1) {
+        this.touchMoved = true;
         this.isPinching = true;
-        this.lastPinchDistance = Math.sqrt(
-          Math.pow(event.touches[0].clientX - event.touches[1].clientX, 2) +
-          Math.pow(event.touches[0].clientY - event.touches[1].clientY, 2)
-        );
-      } else {
+        this.lastPinchDistance = Math.hypot(
+          event.touches[0].clientX - event.touches[1].clientX,
+          event.touches[0].clientY - event.touches[1].clientY);
+      } else if (event.touches.length === 1) {
+        this.touchMoved = false;
+        this.isPinching = false;
         this.isRightTouchDown = true;
+        inicioX = this.lastTouchX = event.touches[0].clientX;
+        inicioY = this.lastTouchY = event.touches[0].clientY;
+      }
+    }) as EventListener);
+
+    registrar('touchmove', ((event: TouchEvent) => {
+      event.preventDefault();
+      if (event.touches.length > 1) {
+        this.touchMoved = true;
+        this.isPinching = true;
+        const distancia = Math.hypot(
+          event.touches[0].clientX - event.touches[1].clientX,
+          event.touches[0].clientY - event.touches[1].clientY);
+        const factor = this.zoomFactor * (1 + (this.lastPinchDistance - distancia) * 0.005);
+        this.lastPinchDistance = distancia;
+        if (factor >= 0.2 && factor <= 1.5) this.zoomFactor = factor;
+        contexto.setZoom(this.zoomFactor);
+      } else if (event.touches.length === 1 && this.isRightTouchDown) {
         const touch = event.touches[0];
+        if (Math.hypot(touch.clientX - inicioX, touch.clientY - inicioY) > 6) this.touchMoved = true;
+        this.translationX += (this.lastTouchX - touch.clientX) * this.translationSpeed;
+        this.translationY += (this.lastTouchY - touch.clientY) * this.translationSpeed;
         this.lastTouchX = touch.clientX;
         this.lastTouchY = touch.clientY;
+        contexto.setTraslacion(this.translationX, this.translationY);
       }
-    
-      // Manejar el clic/touch dentro del evento 'touchstart'
-      handleClick(event);
-    });
-    
-    motor.gl.canvas.addEventListener('touchmove', (event: any) => {
-      if (event.touches.length === 2) {
-        handlePinch(event);
+    }) as EventListener);
+
+    registrar('touchend', ((event: TouchEvent) => {
+      this.touchEndTime = Date.now();
+      if (!event.touches.length) {
+        if (!this.touchMoved && !this.isPinching &&
+            this.touchEndTime - this.touchStartTime < 350 && event.changedTouches.length) {
+          seleccionar(event.changedTouches[0]);
+        }
+        this.isRightTouchDown = this.isPinching = false;
       } else {
-        handleRightDragMobile(event);
+        // Al acabar un pellizco, el dedo restante continúa sin seleccionar un producto.
+        this.touchMoved = true;
+        this.isPinching = false;
+        this.isRightTouchDown = true;
+        this.lastTouchX = event.touches[0].clientX;
+        this.lastTouchY = event.touches[0].clientY;
       }
-    });
-    
-    motor.gl.canvas.addEventListener('touchend', (event: any) => {
-      this.touchEndTime = new Date().getTime();
-    
-      if (event.touches.length === 0) {
-        this.isRightTouchDown = false;
-        handlePinchEnd(event);
-    
-        // Esperar un corto tiempo antes de manejar posibles eventos de arrastre
-        pinchTimeout = setTimeout(() => {
-          this.isRightTouchDown = false;
-          isWaitingForSingleTouch = false;
-        }, 200); // 200 ms es un ejemplo de tiempo de espera
-      } else if (event.touches.length === 1 && this.isPinching) {
-        // Set a flag and timeout to wait for potential single touch event
-        isWaitingForSingleTouch = true;
-        touchMoveTimeout = setTimeout(() => {
-          if (isWaitingForSingleTouch) {
-            this.isRightTouchDown = true;
-            isWaitingForSingleTouch = false;
-          }
-        }, 200); // Ajusta el tiempo según sea necesario
-      }
-    });  
+    }) as EventListener);
+
+    registrar('touchcancel', (() => {
+      this.touchMoved = true;
+      this.isRightTouchDown = this.isPinching = false;
+    }) as EventListener);
   }
 
   getUsuarioLog() {
@@ -974,30 +971,30 @@ export class MotorComponent implements AfterViewInit {
   }
 
   eliminarTodosPines(){
-    for(let i = motor.nodos.length - 1; i >= 3; i--){
-      const nodo = motor.nodos[i];
+    for(let i = this.contexto.nodos.length - 1; i >= 3; i--){
+      const nodo = this.contexto.nodos[i];
       const entidad = nodo.getEntidad();
       const recMalla = entidad.getRecursoMalla();
       if(recMalla.getNombre().startsWith('pin')){
         for(const malla of recMalla.mallas){ malla.deleteBuffers(); }
-        motor.gestorRecursos.borrarRecursos(recMalla, recMalla.mallas, entidad.recursoMalla.getNombre(), entidad.recursoTextura.getNombre());
+        this.contexto.gestorRecursos.borrarRecursos(recMalla, recMalla.mallas, entidad.recursoMalla.getNombre(), entidad.recursoTextura.getNombre());
         nodo.getPadre()!.eliminarHijo(nodo);
-        motor.nodos.splice(i, 1);
+        this.contexto.nodos.splice(i, 1);
       }
     }
     this.mercado.recorrer(mat4.create());
   }
 
   eliminarPin(idProd: number){
-    for(let i = 3; i < motor.nodos.length; i++){
-      const nodo = motor.nodos[i];
+    for(let i = 3; i < this.contexto.nodos.length; i++){
+      const nodo = this.contexto.nodos[i];
       const entidad = nodo.getEntidad();
       const recMalla = entidad.getRecursoMalla();
       if(nodo.getID() == idProd && recMalla.getNombre().startsWith('pin')){
         for(const malla of recMalla.mallas){ malla.deleteBuffers(); }
-        motor.gestorRecursos.borrarRecursos(recMalla, recMalla.mallas, entidad.recursoMalla.getNombre(), entidad.recursoTextura.getNombre());
+        this.contexto.gestorRecursos.borrarRecursos(recMalla, recMalla.mallas, entidad.recursoMalla.getNombre(), entidad.recursoTextura.getNombre());
         nodo.getPadre()!.eliminarHijo(nodo);
-        motor.nodos.splice(i, 1);
+        this.contexto.nodos.splice(i, 1);
         break;
       }
     }
@@ -1012,31 +1009,32 @@ export class MotorComponent implements AfterViewInit {
   }
 
   marcarComoComprado(idProd: number, comprado = true){
-    for(let i = 0; i < motor.nodos.length; i++){
-      if(motor.nodos[i].getID() == idProd){
-        motor.nodos[i].setComprado(comprado);
-        console.log(motor.nodos[i], idProd)
+    for(let i = 0; i < this.contexto.nodos.length; i++){
+      if(this.contexto.nodos[i].getID() == idProd){
+        this.contexto.nodos[i].setComprado(comprado);
+        console.log(this.contexto.nodos[i], idProd)
       }
     }
   }
 
   eliminarPinesComprados(){
-    for(let i = motor.nodos.length - 1; i >= 3; i--){
-      const nodo = motor.nodos[i];
+    for(let i = this.contexto.nodos.length - 1; i >= 3; i--){
+      const nodo = this.contexto.nodos[i];
       const entidad = nodo.getEntidad();
       const recMalla = entidad.getRecursoMalla();
       if(nodo.getComprado() && recMalla.getNombre().startsWith('pin')){
         for(const malla of recMalla.mallas){ malla.deleteBuffers(); }
-        motor.gestorRecursos.borrarRecursos(recMalla, recMalla.mallas, entidad.recursoMalla.getNombre(), entidad.recursoTextura.getNombre());
+        this.contexto.gestorRecursos.borrarRecursos(recMalla, recMalla.mallas, entidad.recursoMalla.getNombre(), entidad.recursoTextura.getNombre());
         nodo.getPadre()!.eliminarHijo(nodo);
-        motor.nodos.splice(i, 1);
+        this.contexto.nodos.splice(i, 1);
       }
     }
     this.mercado.recorrer(mat4.create());
   }
 
-  async crearPines(lista: lista[], number: number) {
-    const canvas = document.querySelector("#mercado") as HTMLCanvasElement;
+  async crearPines(lista: lista[], number: number, contexto: TMotorTAG = this.contexto) {
+    const ubicaciones = this.ubicaciones;
+    if (!contexto || contexto.destruido) return;
 
     for (let i = 0; i < lista.length; i++) {
         let valor = -1;
@@ -1045,15 +1043,16 @@ export class MotorComponent implements AfterViewInit {
         const producto: any = await this.productosService.getProductoId(lista[i].id).toPromise();
 
 
+        if (contexto.destruido) return;
         producto.productos.Ubicacions.forEach((ubicacion: any) => {
             valor = this.letraANumero(ubicacion.referencia) + ubicacion.posicion;
         });
 
-      if (!Number.isInteger(valor) || !this.ubicaciones[valor]) { continue; }
+      if (!Number.isInteger(valor) || !ubicaciones[valor]) { continue; }
       let pin;
       if(valor <= 4){
-        pin = await motor.crearModelo(
-          this.ubicaciones[valor],
+        pin = await contexto.crearModelo(
+          ubicaciones[valor],
           glMatrix.vec3.fromValues(0, 2, 0),
           glMatrix.vec3.fromValues(-90*(Math.PI / 180), 0, -45*(Math.PI / 180)),
           glMatrix.vec3.fromValues(1, 1, 1),
@@ -1065,8 +1064,8 @@ export class MotorComponent implements AfterViewInit {
         );
       }
       else if(valor > 4 && valor <= 30){
-        pin = await motor.crearModelo(
-          this.ubicaciones[valor],
+        pin = await contexto.crearModelo(
+          ubicaciones[valor],
           glMatrix.vec3.fromValues(0, 5, 0),
           glMatrix.vec3.fromValues(-90*(Math.PI / 180), 0, 45*(Math.PI / 180)),
           glMatrix.vec3.fromValues(2.5, 2.5, 2.5),
@@ -1078,8 +1077,8 @@ export class MotorComponent implements AfterViewInit {
         );
       }
       else if(valor > 30 && valor <= 33){
-        pin = await motor.crearModelo(
-          this.ubicaciones[valor],
+        pin = await contexto.crearModelo(
+          ubicaciones[valor],
           glMatrix.vec3.fromValues(0, 6, 0),
           glMatrix.vec3.fromValues(-90*(Math.PI / 180), 0, -45*(Math.PI / 180)),
           glMatrix.vec3.fromValues(1.5, 1.5, 1.5),
@@ -1091,8 +1090,8 @@ export class MotorComponent implements AfterViewInit {
         );
       }
       else if(valor > 33 && valor <= 37){
-        pin = await motor.crearModelo(
-          this.ubicaciones[valor],
+        pin = await contexto.crearModelo(
+          ubicaciones[valor],
           glMatrix.vec3.fromValues(0, 5, 0),
           glMatrix.vec3.fromValues(-90*(Math.PI / 180), 0, -30*(Math.PI / 180)),
           glMatrix.vec3.fromValues(1.5, 1.5, 1.5),
@@ -1104,8 +1103,8 @@ export class MotorComponent implements AfterViewInit {
         );
       }
       else if(valor > 37 && valor <= 40){
-        pin = await motor.crearModelo(
-          this.ubicaciones[valor],
+        pin = await contexto.crearModelo(
+          ubicaciones[valor],
           glMatrix.vec3.fromValues(0, 2, 0),
           glMatrix.vec3.fromValues(-90*(Math.PI / 180), 0, -30*(Math.PI / 180)),
           glMatrix.vec3.fromValues(1, 1, 1),
@@ -1117,7 +1116,7 @@ export class MotorComponent implements AfterViewInit {
         );
       }
       if(number == 0){
-        await this.ubicaciones[valor].recorrer(glMatrix.mat4.identity(glMatrix.mat4.create()));
+        await ubicaciones[valor].recorrer(glMatrix.mat4.identity(glMatrix.mat4.create()));
         break;
       }
     }
@@ -1146,10 +1145,10 @@ export class MotorComponent implements AfterViewInit {
 
   colorToID(color: Float32Array): number {
     // Obtener la cantidad de bits para cada componente del color
-    const redBits = motor.gl.getParameter(motor.gl.RED_BITS);
-    const greenBits = motor.gl.getParameter(motor.gl.GREEN_BITS);
-    const blueBits = motor.gl.getParameter(motor.gl.BLUE_BITS);
-    const alphaBits = motor.gl.getParameter(motor.gl.ALPHA_BITS);
+    const redBits = this.contexto.gl.getParameter(this.contexto.gl.RED_BITS);
+    const greenBits = this.contexto.gl.getParameter(this.contexto.gl.GREEN_BITS);
+    const blueBits = this.contexto.gl.getParameter(this.contexto.gl.BLUE_BITS);
+    const alphaBits = this.contexto.gl.getParameter(this.contexto.gl.ALPHA_BITS);
 
     // Convertir los componentes del color de 0-1 a 0-255
     const r = Math.round(color[0] * ((1 << redBits) - 1));

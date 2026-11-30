@@ -34,7 +34,7 @@ Destino personal público: [martiinfiierro2/m4rket](https://github.com/martiinfi
 
 En esta copia, `origin` apunta al repositorio personal y `espejo-local` al respaldo privado `.git/respaldo-original.git`. En GitHub se conservan las 21 ramas históricas de la copia revisada y la rama de recuperación `local`, separada de `main`.
 
-Se acuerda terminar cada apartado con su explicación en el README, un commit y un push de `local`. Se informará de si la subida se ha completado. Tras el primer push con seguimiento, los siguientes usan `git push`; `git pull --ff-only` sirve para traer cambios publicados desde otra copia. Los cambios hechos en esta misma carpeta ya aparecen directamente.
+Cada apartado empieza con diagnóstico y propuesta para aprobación del usuario. Tras aplicar lo autorizado, se explican el código, sus motivos y la validación en el chat y en el README. **El commit y el push de `local` requieren autorización posterior expresa del usuario; no se publican automáticamente.** Tras el primer push con seguimiento, los siguientes usan `git push`; `git pull --ff-only` sirve para traer cambios publicados desde otra copia. Los cambios hechos en esta misma carpeta ya aparecen directamente.
 
 El espejo local conserva íntegro el original universitario. La copia preparada para GitHub mantiene las ramas, autores, fechas, mensajes y relaciones entre commits, retirando credenciales, claves y archivos empaquetados que podían incluirlas. Sus hashes cambian y seis firmas originales no se trasladan. La configuración actual de MariaDB y JWT se guarda en `backend/.env.local`, ignorado por Git.
 
@@ -246,3 +246,16 @@ Commit: `fix(motor): estabilizar la carga de texturas y el dibujo`.
 - Conservados distribución, modelos, iluminación, shaders y funciones de compra. La caché no inventa fotos ausentes; la mejora visual del supermercado y su ciclo completo de arranque/navegación siguen en bloques pendientes.
 - Confirmado: el «slider» a revisar es el panel inferior arrastrable; habrá estadísticas en el panel web y en la app móvil. Sus métricas y las decisiones de diseño se concretarán antes de implementarlas. Se conservan todos los bocetos anteriores.
 - Base demo de pruebas eliminada al terminar; conservados los recuentos de las diez tablas de trabajo y la configuración privada. Servicios propios detenidos, como al inicio.
+
+### Núcleo 16 — Estructuras del motor corregidas (30/11/2026)
+
+**Estado: correcciones revisadas y commit autorizado por el usuario. Push pendiente de autorización.**
+
+Commit: `fix(motor): corregir estructuras de carga y ciclo de vida`.
+
+- Corregidos los cinco puntos del diagnóstico: parada y causa visible cuando falla el arranque, espera completa de la escena, reutilización de buffers, liberación al salir y selección táctil con escala correcta.
+- Las cargas concurrentes de fotos/shaders se comparten; las mallas conservan instancias separadas. Los fallos no se registran como recursos cargados y las respuestas de escenas cerradas se descartan.
+- Comprobadas 35 pruebas Ionic (20 nuevas), lint de motor/Home sin errores ni avisos y build de producción correcto. En Chrome: diez recorridos sin recrear los 220 buffers, salida/vuelta, cancelación, tres fallos de arranque, fotos dañadas, toque con canvas escalado y gestos sin aperturas accidentales.
+- Verificadas las operaciones existentes de añadir, quitar comprados y vaciar la lista: crean/liberan sus pines y conservan las 41 ubicaciones. Mantienen distribución, modelos, cámara, luces y shaders; se conserva un bucle por malla.
+- Conservados los datos de las diez tablas reales mediante comparación de huellas; eliminada la base temporal y cerrados los servicios propios. Conservada la edición previa del usuario en README_LOCAL.md.
+- [Código afectado, explicación y límites](./docs/motor-estructuras-20261130.md) · [Evidencia](./docs/motor-estructuras-20261130.json). Se entrega el código y sus motivos en el chat antes de pedir autorización para commit/push.

@@ -14,7 +14,7 @@ export class TRecursoShader extends TRecurso{
             fetch(`../../assets/motor/shaders/${filename}`)
                 .then(response => {
                     if (!response.ok) {
-                        throw new Error('Network response was not ok');
+                        throw new Error('No se pudo cargar el shader ' + filename + ' (HTTP ' + response.status + ').');
                     }
                     return response.text();
                 })

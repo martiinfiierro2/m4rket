@@ -36,6 +36,10 @@ describe('Malla: carga de imagen y ciclo de dibujo', () => {
             TEXTURE_MIN_FILTER: 10241, TEXTURE_MAG_FILTER: 10240,
             TEXTURE_WRAP_S: 10242, TEXTURE_WRAP_T: 10243,
             LINEAR: 9729, LINEAR_MIPMAP_LINEAR: 9987, CLAMP_TO_EDGE: 33071, REPEAT: 10497,
+            ARRAY_BUFFER:34962, ELEMENT_ARRAY_BUFFER:34963, STATIC_DRAW:35044, FLOAT:5126,
+            createBuffer: jasmine.createSpy('createBuffer').and.callFake(() => ({})),
+            bindBuffer: () => {}, bufferData: jasmine.createSpy('bufferData'),
+            getAttribLocation: () => 0, enableVertexAttribArray: () => {}, vertexAttribPointer: () => {},
             getParameter: jasmine.createSpy('getParameter').and.returnValue(8),
             createTexture: jasmine.createSpy('createTexture').and.callFake(() => ({ id: ++siguienteTextura })),
             bindTexture: jasmine.createSpy('bindTexture'),
@@ -188,4 +192,14 @@ describe('Malla: carga de imagen y ciclo de dibujo', () => {
         expect(frames).toHaveBeenCalledTimes(1);
         expect(revocar).toHaveBeenCalledOnceWith('blob:prueba-1');
     });
+    it('reutiliza los cuatro buffers en dibujos normales y de selección', () => {
+        malla.iniciarmesh();
+        malla.iniciarmesh();
+        malla.iniciarmeshColor();
+        expect(gl.createBuffer).toHaveBeenCalledTimes(4);
+        expect(gl.bufferData).toHaveBeenCalledTimes(4);
+        malla.deleteBuffers();
+        expect(gl.deleteBuffer).toHaveBeenCalledTimes(4);
+    });
+
 });

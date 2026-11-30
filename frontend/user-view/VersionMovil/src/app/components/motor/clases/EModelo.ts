@@ -22,26 +22,10 @@ export class EModelo {
         return this.recursoTextura;
     }
 
-    async dibujar(matTrans: any, id: number): Promise<void>{
-        await new Promise<void>(resolve => {
-            if(this.recursoMalla) {
-                resolve();
-            }
-            else {
-                const intervalo = setInterval(() => {
-                    if(this.recursoMalla) {
-                        clearInterval(intervalo);
-                        resolve();
-                    }
-                }, 100)
-            }
-        })
-
-        if(this.recursoMalla) {
-            this.recursoMalla.draw(id, matTrans, this.recursoTextura.getNombre());
+    async dibujar(matTrans: any, id: number): Promise<void> {
+        if (!this.recursoMalla || !this.recursoTextura) {
+            throw new Error('El modelo no tiene sus recursos preparados.');
         }
-        else {
-            console.log("Fallo dibujando la malla");
-        }
+        await this.recursoMalla.draw(id, matTrans, this.recursoTextura.getNombre());
     }
 }

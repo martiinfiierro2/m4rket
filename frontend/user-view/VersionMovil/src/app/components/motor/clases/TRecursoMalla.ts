@@ -1,11 +1,13 @@
 import { TRecurso } from "./TRecurso";
 import { Malla } from './Malla';
+import type { TMotorTAG } from './TMotorTAG';
 
 export class TRecursoMalla extends TRecurso {
     
     private mallas: Malla[] = [];
+    private eliminado = false;
 
-    constructor(nombre: string) {
+    constructor(nombre: string, private readonly contexto?: TMotorTAG) {
         super(nombre);
     }
 
@@ -22,13 +24,14 @@ export class TRecursoMalla extends TRecurso {
             fetch(`../../assets/motor/objetos/${obj}`)
                 .then(response => {
                     if (!response.ok) {
-                        throw new Error('Network response was not ok');
+                        throw new Error('No se pudo cargar el modelo ' + filename + ' (HTTP ' + response.status + ').');
                     }
                     return response.text();
                 })
                 .then(data => {
+                    if (this.eliminado) throw new Error('La malla se cerró durante la carga.');
                     const archivo = data;
-                    const _malla: Malla = new Malla(archivo, filename);// añadir malla y material
+                    const _malla: Malla = new Malla(archivo, filename, this.contexto);// añadir malla y material
                     this.mallas.push(_malla);
                     resolve();
                 })
@@ -39,9 +42,13 @@ export class TRecursoMalla extends TRecurso {
         });
     }
      
-    draw(id: number, matTrans: any, textura: any): void{
-        for(let i = 0; i < this.mallas.length; i++){
-            this.mallas[i].dibujar(id, textura, matTrans);  
-        }
+    async draw(id: number, matTrans: any, textura: string): Promise<void> {
+        await Promise.all(this.mallas.map(malla => malla.dibujar(id, textura, matTrans)));
+    }
+
+    liberar(): void {
+        this.eliminado = true;
+        for (const malla of this.mallas) malla.deleteBuffers();
+        this.mallas = [];
     }
 }

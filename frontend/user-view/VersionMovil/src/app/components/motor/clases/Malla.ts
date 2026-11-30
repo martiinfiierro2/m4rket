@@ -108,6 +108,7 @@ export class Malla {
     }
 
     dibujarBucle() {
+        if (!this.mesh || !this.matTrans || !this.texture || this.contexto.destruido) return;
         this.gl!.viewport(0, 0, this.gl!.canvas.width, this.gl!.canvas.height)
         const camara = this.contexto.camaraActiva.getEntidad();
     
@@ -226,7 +227,7 @@ export class Malla {
         if(!this.mesh){
             return
         }
-        OBJ.initMeshBuffers(this.gl, this.mesh);
+        if (!this.mesh.vertexBuffer) OBJ.initMeshBuffers(this.gl, this.mesh);
         let vertexPositionAttributeLocation = 0;
 
         this.gl!.enableVertexAttribArray(vertexPositionAttributeLocation);
@@ -242,7 +243,7 @@ export class Malla {
         if(!this.mesh){
             return
         }
-        OBJ.initMeshBuffers(this.gl, this.mesh);
+        if (!this.mesh.vertexBuffer) OBJ.initMeshBuffers(this.gl, this.mesh);
         let infoPrgramProgram = this.gl.getParameter(this.gl.CURRENT_PROGRAM);
         let vertexPositionAttributeLocation = this.gl.getAttribLocation(infoPrgramProgram, "aVertexPosition");
         let textureCoordAttributeLocation = this.gl.getAttribLocation(infoPrgramProgram, "aTextureCoord");

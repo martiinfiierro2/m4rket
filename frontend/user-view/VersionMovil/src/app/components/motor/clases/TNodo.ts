@@ -39,12 +39,10 @@ export class TNodo {
         }
 
         if (this.getEntidad() != null) {
-            this.entidad.dibujar(this.matrizTransf, this.getID());
+            await this.entidad.dibujar(this.matrizTransf, this.getID());
         }
 
-        for (let index = 0; index < this.hijos.length; index++) {
-            this.hijos[index].recorrer(this.matrizTransf);
-        }
+        await Promise.all(this.hijos.map(hijo => hijo.recorrer(this.matrizTransf)));
     }
 
     calcularMatriz() {

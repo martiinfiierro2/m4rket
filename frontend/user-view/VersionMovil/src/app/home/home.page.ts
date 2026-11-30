@@ -1,4 +1,4 @@
-import { Component, Inject, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { ProductosService } from '../services/productos.service';
 import { DrawerComponent } from '../components/drawer/drawer.component';
 import { environment } from '../environments/environment';
@@ -89,7 +89,7 @@ export interface Ubicacion {
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
 })
-export class HomePage {
+export class HomePage implements AfterViewInit, OnInit {
   //VERSION ANTIGUA
   productos: Producto[] = [];
   ubicaciones: Ubicacion[] = [];
@@ -156,12 +156,21 @@ export class HomePage {
   }
 
   ngAfterViewInit(): void {
-    //MARTIN
-   console.log(this.motorComponent)
-   this.motorComponent.crearEscena();
-   this.motorServicio.setMotor(this.motorComponent);
-   this.motorServicio.setDrawer(this.drawerComponent);
+    this.motorServicio.setMotor(this.motorComponent);
+    this.motorServicio.setDrawer(this.drawerComponent);
+  }
 
+  async ionViewDidEnter(): Promise<void> {
+    try {
+      await this.motorComponent.crearEscena();
+    } catch (error) {
+      // El componente muestra la causa y libera la escena que no pudo arrancar.
+      console.warn('No se pudo iniciar el motor:', error);
+    }
+  }
+
+  ionViewWillLeave(): void {
+    this.motorComponent.liberarEscena();
   }
 
   //VERSION ANTIGUA
