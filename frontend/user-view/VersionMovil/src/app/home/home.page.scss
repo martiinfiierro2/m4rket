@@ -374,3 +374,8 @@ label:after {
 }
 
 
+
+// El estado de carga/error debe cubrir el panel inferior (z-index 11).
+.contenedor--estado {
+  z-index: 20;
+}

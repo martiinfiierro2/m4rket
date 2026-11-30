@@ -1,6 +1,6 @@
 # Motor: correcciones de estructuras existentes
 
-30/11/2026 · Rama `local` · **Correcciones revisadas; commit autorizado. Sin push**.
+30/11/2026 · Rama `local` · **Correcciones revisadas y publicadas por autorización del usuario**.
 
 El usuario autorizó corregir los cinco puntos del diagnóstico y registrar los cambios en el README. Pide revisar el código y sus motivos antes de autorizar el commit. Esta instrucción sustituye la publicación automática por bloque.
 
@@ -57,6 +57,6 @@ Comprobadas las huellas y recuentos de las diez tablas de trabajo antes/después
 
 ## Revisión y publicación
 
-El usuario ha revisado las correcciones y autorizado expresamente el commit. Este bloque se registra en `local` con el mensaje `fix(motor): corregir estructuras de carga y ciclo de vida`. **El push queda pendiente de autorización; no se ha publicado en GitHub.**
+El usuario ha revisado las correcciones y autorizado expresamente el commit. Este bloque se registra en `local` con el mensaje `fix(motor): corregir estructuras de carga y ciclo de vida`. El commit `78afcc6c` se publicó en `origin/local` el 30/11/2026, tras la autorización expresa del usuario.
 
 El detalle de resultados está en [la evidencia JSON](./motor-estructuras-20261130.json). El código modificado está en `frontend/user-view/VersionMovil/src/app/components/motor` y en los hooks de `home/home.page.ts`. Las pruebas nuevas están en `MotorEstructuras.spec.ts` y en la ampliación de `Malla.spec.ts`.

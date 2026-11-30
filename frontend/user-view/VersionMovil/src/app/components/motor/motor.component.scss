@@ -1,3 +1,137 @@
-canvas{
-    align-items: center;
+:host {
+  display: block;
+}
+
+canvas {
+  align-items: center;
+}
+
+.carga-supermercado {
+  --carga-fondo: #f7f6f0;
+  --carga-pino: #214b42;
+  --carga-texto: #64716a;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: var(--carga-fondo);
+  color: var(--carga-pino);
+  font-family: var(--ion-font-family, system-ui, sans-serif);
+}
+
+.carga-supermercado__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+}
+
+.carga-supermercado__marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+
+  img {
+    display: block;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+}
+
+.carga-supermercado__estanteria {
+  display: block;
+  flex: none;
+  overflow: visible;
+
+  path {
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  rect {
+    fill: currentColor;
+  }
+}
+
+.carga-supermercado__productos {
+  opacity: 0;
+  animation: llenar-primero 2.4s linear infinite;
+}
+
+.carga-supermercado__productos--segundo {
+  animation-name: llenar-segundo;
+}
+
+.carga-supermercado__productos--tercero {
+  animation-name: llenar-tercero;
+}
+
+.carga-supermercado__texto {
+  margin: 0;
+  color: var(--carga-texto);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.carga-supermercado__error {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .carga-supermercado__texto {
+    color: var(--carga-pino);
+  }
+}
+
+.carga-supermercado__ayuda {
+  margin: 0;
+  color: var(--carga-texto);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@keyframes llenar-primero {
+  0%, 8%, 100% { opacity: 0; transform: translateY(2px); }
+  16%, 82% { opacity: 0.85; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+}
+
+@keyframes llenar-segundo {
+  0%, 22%, 100% { opacity: 0; transform: translateY(2px); }
+  30%, 82% { opacity: 0.85; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+}
+
+@keyframes llenar-tercero {
+  0%, 36%, 100% { opacity: 0; transform: translateY(2px); }
+  44%, 82% { opacity: 0.85; transform: translateY(0); }
+  92% { opacity: 0; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carga-supermercado__productos {
+    animation: atenuar-productos 3s linear infinite;
+    transform: none;
+  }
+}
+
+@keyframes atenuar-productos {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 0.9; }
 }

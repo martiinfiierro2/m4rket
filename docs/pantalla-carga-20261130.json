@@ -1,0 +1,78 @@
+{
+  "fecha": "2026-11-30",
+  "rama": "local",
+  "estado": "Revisado por el usuario; commit y push autorizados",
+  "alcance": "Pantalla de carga minimalista con estantería conectada al estado real del supermercado",
+  "comprobaciones": {
+    "build": {
+      "correcto": true,
+      "hash": "4c070afd5f4306c5"
+    },
+    "lintDirigido": {
+      "errores": 0,
+      "avisos": 0
+    },
+    "pruebasDirigidas": {
+      "correctas": 19,
+      "total": 19,
+      "archivo": "MotorEstructuras.spec.ts"
+    }
+  },
+  "revisionVisual": {
+    "apiSimulada": true,
+    "mariaDBUtilizada": false,
+    "tamanos": [
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 320,
+        "height": 640
+      },
+      {
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "cubreViewportYDrawer": true,
+    "logoExistenteCargado": true,
+    "gruposAnimados": 3,
+    "controlesInertDuranteCarga": true,
+    "alTerminar": {
+      "pantallaRetirada": true,
+      "cargando": false,
+      "ubicaciones": 41,
+      "controlesHabilitados": true,
+      "erroresSinGestionar": 0
+    },
+    "movimientoReducido": {
+      "soloOpacidad": true,
+      "sinTraslacion": true
+    },
+    "errorSimulado": {
+      "tipo": "Modelo suelo.obj HTTP 404",
+      "animacionDetenida": true,
+      "causaVisible": true,
+      "instruccionRecargarVisible": true,
+      "erroresSinGestionar": 0
+    },
+    "revisionIndependiente": {
+      "disposition": "ship",
+      "hallazgosMateriales": 0,
+      "contrasteTexto": 4.72,
+      "contrastePino": 9.02,
+      "alcance": "Capturas y lectura del código; sin prueba física ni lector real"
+    }
+  },
+  "conservacion": {
+    "sinNuevasDependencias": true,
+    "sinPorcentajesNiEsperaArtificial": true,
+    "apiYDatosSinCambios": true,
+    "modeloCamaraEIluminacionSinCambios": true
+  },
+  "pruebasGlobales": "Aplazadas por el usuario; la prueba real la hará al arrancar la app.",
+  "limpieza": "Navegador y servidor de revisión cerrados. API y MariaDB no se han arrancado.",
+  "herramientas": "Criterios de animate e Impeccable; detector solo señala Arial preexistente fuera del alcance.",
+  "commit": "feat(mobile): mostrar carga real del supermercado"
+}

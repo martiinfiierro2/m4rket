@@ -34,7 +34,7 @@ Destino personal público: [martiinfiierro2/m4rket](https://github.com/martiinfi
 
 En esta copia, `origin` apunta al repositorio personal y `espejo-local` al respaldo privado `.git/respaldo-original.git`. En GitHub se conservan las 21 ramas históricas de la copia revisada y la rama de recuperación `local`, separada de `main`.
 
-Cada apartado empieza con diagnóstico y propuesta para aprobación del usuario. Tras aplicar lo autorizado, se explican el código, sus motivos y la validación en el chat y en el README. **El commit y el push de `local` requieren autorización posterior expresa del usuario; no se publican automáticamente.** Tras el primer push con seguimiento, los siguientes usan `git push`; `git pull --ff-only` sirve para traer cambios publicados desde otra copia. Los cambios hechos en esta misma carpeta ya aparecen directamente.
+Cada apartado empieza con diagnóstico y propuesta para aprobación del usuario. Tras aplicar lo autorizado, se explican el código, sus motivos y la validación en el chat y en el README. **El commit y el push de `local` requieren autorización posterior expresa del usuario; no se publican automáticamente.** Los nuevos archivos de prueba serán temporales y se eliminarán después de ejecutar las comprobaciones, por indicación del usuario; sus resultados quedarán documentados. Tras el primer push con seguimiento, los siguientes usan `git push`; `git pull --ff-only` sirve para traer cambios publicados desde otra copia. Los cambios hechos en esta misma carpeta ya aparecen directamente.
 
 El espejo local conserva íntegro el original universitario. La copia preparada para GitHub mantiene las ramas, autores, fechas, mensajes y relaciones entre commits, retirando credenciales, claves y archivos empaquetados que podían incluirlas. Sus hashes cambian y seis firmas originales no se trasladan. La configuración actual de MariaDB y JWT se guarda en `backend/.env.local`, ignorado por Git.
 
@@ -249,7 +249,7 @@ Commit: `fix(motor): estabilizar la carga de texturas y el dibujo`.
 
 ### Núcleo 16 — Estructuras del motor corregidas (30/11/2026)
 
-**Estado: correcciones revisadas y commit autorizado por el usuario. Push pendiente de autorización.**
+**Estado: commit revisado y publicado en origin/local por autorización del usuario.**
 
 Commit: `fix(motor): corregir estructuras de carga y ciclo de vida`.
 
@@ -259,3 +259,17 @@ Commit: `fix(motor): corregir estructuras de carga y ciclo de vida`.
 - Verificadas las operaciones existentes de añadir, quitar comprados y vaciar la lista: crean/liberan sus pines y conservan las 41 ubicaciones. Mantienen distribución, modelos, cámara, luces y shaders; se conserva un bucle por malla.
 - Conservados los datos de las diez tablas reales mediante comparación de huellas; eliminada la base temporal y cerrados los servicios propios. Conservada la edición previa del usuario en README_LOCAL.md.
 - [Código afectado, explicación y límites](./docs/motor-estructuras-20261130.md) · [Evidencia](./docs/motor-estructuras-20261130.json). Se entrega el código y sus motivos en el chat antes de pedir autorización para commit/push.
+
+### Núcleo 17 — Pantalla de carga minimalista con estantería (30/11/2026)
+
+**Estado: revisada por el usuario; commit y push autorizados.**
+
+Commit: `feat(mobile): mostrar carga real del supermercado`.
+
+- El commit anterior del motor, `78afcc6c`, ya está publicado en `origin/local` por autorización del usuario. La publicación de esta ampliación está autorizada por el usuario.
+- Implementado el [boceto aprobado de carga con estantería](./docs/bocetos-redisenio/09-app-carga-estanteria.png), a petición del usuario: «créamelo en código así lo arranco y lo pruebo». Se conservan las [notas y variantes del boceto](./docs/bocetos-redisenio/09-app-carga.md).
+- Pantalla fija marfil/pino con el logo existente, dos baldas, seis productos geométricos que aparecen por columnas y «Cargando supermercado…». Animación CSS de 2,4 s; con movimiento reducido, solo opacidad. Sin porcentajes, espera artificial ni bibliotecas nuevas.
+- El canvas sigue montado mientras WebGL prepara la escena. Los controles y el panel inferior permanecen cubiertos e inactivos hasta que termina la carga vigente; el error detiene la animación, conserva la causa y propone recargar.
+- Correctas 19 pruebas dirigidas de MotorEstructuras, lint dirigido y compilación móvil final de producción. Verificados en navegador los estados de carga, éxito, error y movimiento reducido, en 390 × 844, 320 × 640 y 1280 × 800, con API simulada y sin acceder a la API real ni a MariaDB. Revisión independiente sin hallazgos materiales.
+- [Código afectado, comprobaciones, límites y pasos de prueba](./docs/pantalla-carga-20261130.md). Para probarlo: MySQL en XAMPP, `npm start` desde la raíz y abrir `http://127.0.0.1:4201/home`; limitar la red en DevTools permite observar la carga si termina muy rápido.
+- El usuario confirma «motor check» y autoriza commit/push. La verificación conjunta y la prueba física siguen aplazadas por su indicación.

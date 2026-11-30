@@ -1,6 +1,8 @@
 <ion-content scrollY="false">
-  <div class="contenedor">
-    <div class="botones-accion">
+  <div class="contenedor" [class.contenedor--estado]="mapa.cargando || !!mapa.errorCarga">
+    <div class="botones-accion"
+      [attr.inert]="mapa.escenaLista ? null : ''"
+      [attr.aria-hidden]="mapa.escenaLista ? null : 'true'">
       <div class="boton-desplegar">
         <input id="menu" type="checkbox" />
         <label for="menu"></label>
@@ -24,7 +26,7 @@
       <div id="canvas"></div>
     </div>
     -->
-    <app-motor></app-motor>
+    <app-motor #mapa></app-motor>
   </div>
   
   <!-- ?Chatbot icono!!! -->
@@ -42,5 +44,8 @@
   }
 </style>
 <!-- Chatbot externo excluido de la recuperación local. -->
-  <app-drawer></app-drawer>
+  <app-drawer
+    [attr.inert]="mapa.escenaLista ? null : ''"
+    [attr.aria-hidden]="mapa.escenaLista ? null : 'true'">
+  </app-drawer>
 </ion-content>

@@ -1,8 +1,8 @@
 # Bocetos de rediseño de M4RKET
 
-27/11/2026 · Referencias visuales para revisar · Ocho PNG independientes.
+27/11/2026 · Bocetos iniciales; pantalla de carga añadida el 30/11/2026 · Nueve bocetos; variantes de carga con barra y estantería.
 
-Son propuestas de aspecto sobre las funciones existentes. No se han cambiado la API, la base de datos, Angular, Ionic ni el motor. Las imágenes no son capturas de una implementación terminada.
+Son propuestas de aspecto sobre las funciones existentes. El boceto 09 añade el estado visual de carga solicitado por el usuario, todavía sin implementar. No se han cambiado la API, la base de datos, Angular, Ionic ni el motor. Las imágenes no son capturas de una implementación terminada.
 
 ## Galería
 
@@ -16,6 +16,7 @@ Son propuestas de aspecto sobre las funciones existentes. No se han cambiado la 
 | 06 · Web: funcionamiento | [Sección explicativa](./06-web-como-funciona.png) | Presentación visual de buscar, añadir y localizar. |
 | 07 · Administración: estadísticas | [Estadísticas](./07-admin-estadisticas.png) | Lectura de métricas existentes, actividad y productos más buscados. |
 | 08 · Administración: stock | [Stock](./08-admin-stock.png) | Tabla con fotos, cantidades, precios, ubicación y acciones existentes. |
+| 09 · App: carga con estantería | [Pantalla de carga](./09-app-carga-estanteria.png) · [Notas](./09-app-carga.md) | Marca pequeña, estantería de trazo fino y un único texto de carga, sin porcentaje. |
 
 La web se representa mediante dos secciones horizontales separadas. La app y la administración se muestran en imágenes individuales para poder ampliar cada pantalla.
 
@@ -33,7 +34,7 @@ Recomendaciones sencillas que ilustran los bocetos:
 
 Preparados con criterios de **Impeccable**, **imagegen-frontend-mobile** e **imagegen-frontend-web**, y generados con la herramienta de imágenes integrada. Se usaron como referencia la app y el catálogo actuales, los bocetos 3D previamente conservados, la maqueta C y las fotografías de Valor, Lay’s, Dulcesol y Gillette del repositorio.
 
-Las ocho entregas son imágenes PNG. El acabado de 02 se inspira en la maqueta vectorial C; su archivo es una imagen raster. Los SVG originales de C se conservan en [bocetos-mapa](../bocetos-mapa/LEEME.md).
+Los nueve bocetos son imágenes PNG; se conservan las variantes anteriores de carga. El acabado de 02 se inspira en la maqueta vectorial C; su archivo es una imagen raster. Los SVG originales de C se conservan en [bocetos-mapa](../bocetos-mapa/LEEME.md).
 
 La distribución del supermercado es conceptual: no garantiza las coordenadas de las 41 ubicaciones. Las fotos, textos, marcas y cifras pueden estar reinterpretados por la generación; los indicadores del panel son ilustrativos, no mediciones nuevas de MariaDB. Las imágenes sirven para elegir dirección visual, no como especificación exacta de datos o controles.
 
@@ -72,3 +73,9 @@ El alcance se limita a presentar funciones existentes. Las propuestas no incluye
 ### 08 · Administración: stock
 
 ![Administración: stock](./08-admin-stock.png)
+
+### 09 · App: carga minimalista con estantería
+
+![App: carga con estantería](./09-app-carga-estanteria.png)
+
+Boceto aprobado e implementado en Ionic; publicación autorizada el 30/11/2026. [Descripción, alcance y prompt](./09-app-carga.md).

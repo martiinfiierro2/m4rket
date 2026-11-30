@@ -191,12 +191,14 @@ describe('Motor: estructuras y cargas', () => {
         const carga = pendiente<void>();
         const construir = spyOn<any>(component, 'construirEscena').and.returnValue(carga.promise);
         const primera = component.crearEscena();
+        expect(component.cargando).toBeTrue();
         expect(component.crearEscena()).toBe(primera);
         const rechazo = expectAsync(primera).toBeRejectedWithError('modelo no encontrado');
         carga.reject(new Error('modelo no encontrado'));
         await rechazo;
         expect(construir).toHaveBeenCalledTimes(1);
         expect(component.errorCarga).toBe('modelo no encontrado');
+        expect(component.cargando).toBeFalse();
     });
 
     it('una carga cancelada no cierra ni marca como fallida una escena posterior', async () => {
@@ -209,8 +211,10 @@ describe('Motor: estructuras y cargas', () => {
         antigua.reject(new Error('cancelada'));
         await primera;
         expect(component.errorCarga).toBeNull();
+        expect(component.cargando).toBeTrue();
         nueva.resolve(); await segunda;
-        expect((component as any).escenaLista).toBeTrue();
+        expect(component.escenaLista).toBeTrue();
+        expect(component.cargando).toBeFalse();
     });
 
     it('retira los handlers y limpia los datos al liberar el componente', () => {
@@ -223,5 +227,6 @@ describe('Motor: estructuras y cargas', () => {
         expect(quitar).toHaveBeenCalledTimes(1);
         expect(liberar).toHaveBeenCalledTimes(1);
         expect((component as any).ubicaciones.length).toBe(0);
+        expect(component.cargando).toBeFalse();
     });
 });

@@ -67,10 +67,11 @@ export class MotorComponent implements OnDestroy {
   }
 
   public errorCarga: string | null = null;
+  public cargando = true;
   private contexto!: TMotorTAG;
   private cargaEscena: Promise<void> | null = null;
   private versionEscena = 0;
-  private escenaLista = false;
+  public escenaLista = false;
   private limpiarEventos: Array<() => void> = [];
 
   ngOnDestroy(): void {
@@ -84,6 +85,7 @@ export class MotorComponent implements OnDestroy {
     this.contexto?.liberar();
     this.cargaEscena = null;
     this.escenaLista = false;
+    this.cargando = false;
     this.ubicaciones = [];
     this.listaCompra = [];
     this.numero = 0;
@@ -97,9 +99,13 @@ export class MotorComponent implements OnDestroy {
     if (this.escenaLista) return Promise.resolve();
     const version = this.versionEscena;
     this.errorCarga = null;
+    this.cargando = true;
     const carga = this.construirEscena()
       .then(() => {
-        if (version === this.versionEscena) this.escenaLista = true;
+        if (version === this.versionEscena) {
+          this.escenaLista = true;
+          this.cargando = false;
+        }
       })
       .catch(error => {
         // Salir de la página cancela la escena anterior sin afectar a una nueva.
