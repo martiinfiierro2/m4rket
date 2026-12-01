@@ -47,18 +47,20 @@
 
   </script>
   <div class="tarjeta">
-    <div class="ion-text-center" (click)="toggleDrawer()">
-      <div class="drawer-pull" > </div>
-    </div>
+    <button #tirador type="button" class="ion-text-center drawer-handle" (click)="toggleDrawer()"
+      [attr.aria-expanded]="position !== 3" aria-label="Cambiar altura del panel de productos">
+      <span class="drawer-pull" aria-hidden="true"></span>
+    </button>
+    <p *ngIf="avisoError" class="aviso-drawer" role="alert">{{ avisoError }}</p>
     <div class="contenido-drawer">
       <div class="contenido-buscador" *ngIf="!productoSelect" [@fadeAnimation]>
         <div class="drawer-header">
-          <ion-searchbar (ionChange)="getBusquedaProducto($event.detail.value)" [debounce]="50" show-clear-button="never" show-cancel-button="focus" cancel-button-text="Cancelar" 
+          <ion-searchbar (ionInput)="getBusquedaProducto($event.detail.value)" [debounce]="50" show-clear-button="never" show-cancel-button="focus" cancel-button-text="Cancelar"
             placeholder="Buscar en M4rket" class="buscador" (ionFocus)="toggleDrawer2(1)" (ionCancel)="borrarBusqueda();">
           </ion-searchbar>
 
   
-          <div *ngIf="position != 1" class="profile" #profile (click)="logoutAndRedirectToLogin();"><i class="fas fa-sign-out-alt logout-icon"></i></div>
+          <div *ngIf="position !== 1" class="profile" #profile (click)="logoutAndRedirectToLogin();"><i class="fas fa-sign-out-alt logout-icon"></i></div>
         </div>
         <div *ngIf="mostrarBusqueda">
           <div *ngFor="let producto of productos" class="producto-container" (click)="buscado(producto)">
@@ -160,10 +162,10 @@
                   <p class="dispo">{{dispo}}</p>
                 </div>
                 <div class="precio">
-                  <p *ngIf="productoSelect.Promocions.length == 0 || productoSelect.Promocions[0].en_promocion.precio == productoSelect.precio" class="precio_producto">{{ productoSelect.precio }}€</p>
-                  <p *ngIf="productoSelect.Promocions.length == 0 || productoSelect.Promocions[0].en_promocion.precio == productoSelect.precio" class="precio_kg_producto">{{ productoSelect.precio }}€/kg</p>
-                  <p *ngIf="productoSelect.Promocions.length > 0 && productoSelect.Promocions[0].en_promocion.precio != productoSelect.precio" class="precio_kg_producto" class="precio_producto">{{ productoSelect.Promocions[0].en_promocion.precio }}€</p>
-                  <p *ngIf="productoSelect.Promocions.length > 0 && productoSelect.Promocions[0].en_promocion.precio != productoSelect.precio" style="text-decoration: line-through; color: gray;" >{{ productoSelect.precio }}€</p>
+                  <p *ngIf="productoSelect.Promocions.length === 0 || productoSelect.Promocions[0].en_promocion.precio === productoSelect.precio" class="precio_producto">{{ productoSelect.precio }}€</p>
+                  <p *ngIf="productoSelect.Promocions.length === 0 || productoSelect.Promocions[0].en_promocion.precio === productoSelect.precio" class="precio_kg_producto">{{ productoSelect.precio_kg }}€/kg</p>
+                  <p *ngIf="productoSelect.Promocions.length > 0 && productoSelect.Promocions[0].en_promocion.precio !== productoSelect.precio" class="precio_producto">{{ productoSelect.Promocions[0].en_promocion.precio }}€</p>
+                  <p *ngIf="productoSelect.Promocions.length > 0 && productoSelect.Promocions[0].en_promocion.precio !== productoSelect.precio" style="text-decoration: line-through; color: gray;" >{{ productoSelect.precio }}€</p>
                 </div>
               </div>
                 <div class="cantidades" *ngIf="productoSelect.enListaCompra">

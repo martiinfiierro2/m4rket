@@ -1,4 +1,6 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, Inject} from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, OnInit, OnDestroy, Inject, NgZone } from '@angular/core';
+import type { Gesture } from '@ionic/core';
+import { Observable, Subject, Subscription, firstValueFrom, takeUntil } from 'rxjs';
 import { GestureController, Platform } from '@ionic/angular';
 import { ProductosService } from 'src/app/services/productos.service';
 import { EstadisticasService } from 'src/app/services/estadisticas.service';
@@ -110,24 +112,39 @@ export class DatosContadores{
         style({ opacity: 0 }),
         animate('0.3s', style({ opacity: 1 })),
       ]),
-      transition(':leave', [animate('0.3s', style({ opacity: 0 }))]),
     ]),
   ],
 })
-export class DrawerComponent implements AfterViewInit {
+export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild('drawer', { read: ElementRef }) drawer!: ElementRef;
+  @ViewChild('tirador', { read: ElementRef }) tirador!: ElementRef<HTMLButtonElement>;
   // @Output('openStateChanged') openState: EventEmitter<boolean> = new EventEmitter();
   @ViewChild('botonchatbot', { read: ElementRef }) botonchatbot!: ElementRef;
   @ViewChild('chatbot', { read: ElementRef }) chatbot!: ElementRef;
   @ViewChild('lista', { read: ElementRef }) lista!: ElementRef;
   @ViewChild('profile', { read: ElementRef }) profile!: ElementRef;
-  @ViewChild('recarga', { read: HomePage }) recarga!: HomePage;
 
 
   isOpen = true;
   openHeight = 0;
   isMiddle = true;
-  position = 3;
+  position = 2;
+  public avisoError = '';
+  private destruido = false;
+  private readonly destruir$ = new Subject<void>();
+  private gesto?: Gesture;
+  private animacionDrawer?: Animation;
+  private inicioArrastre = 0;
+  private bloquearClickHasta = 0;
+  private posicionY = 0;
+  private readonly limpiarEventos: Array<() => void> = [];
+  private busquedaPendiente?: Subscription;
+  private fichaPendiente?: Subscription;
+  private versionFavoritos = 0;
+  private versionLista = 0;
+  private grafico?: echarts.ECharts;
+  private frameGrafico: number | null = null;
+  private colaCambios: Promise<void> = Promise.resolve();
 
 
   //PRODUCTO SELECCIONADO
@@ -169,45 +186,25 @@ export class DrawerComponent implements AfterViewInit {
   }
 
   async getContadoresMasBuscados() {
-    this.buscados = [];
-    this.favoritos = [];
-    if(this.fechaFin !== "" && this.fechaInicio !== ""){
-      try {
-        const res = await this.estadisticasService.getCountBuscadosFecha(this.fechaInicio, this.fechaFin, this.idUsu).toPromise();
-        for (let index = 0; index < res.datosContadores.length; index++) {
-          let contador = new DatosContadores();
-    
-          const res2 = await this.productosService.getProductoId(res.datosContadores[index].idProd).toPromise();
-          contador.nombre = res2.productos.nombre;
-          contador.precio = res2.productos.precio;
-          contador.foto = res2.productos.foto;
-          contador.id = res2.productos.id;
-          this.buscados.push(contador);
-          this.favoritos.push(res2.productos);
-        }
-        this.compararListaFavoritos();
-      } catch (error) {
-        console.error(error);
-      }
+    if (!this.fechaInicio || !this.fechaFin || this.destruido) return;
+    const version = ++this.versionFavoritos;
+    try {
+      const res = await this.leer(this.estadisticasService.getCountBuscadosFecha(this.fechaInicio, this.fechaFin, this.idUsu));
+      const ids = [...new Set((res.datosContadores || []).map((item: any) => String(item.idProd)))];
+      const productos = await Promise.all(ids.map(id => this.leer(this.productosService.getProductoId(String(id)))));
+      if (this.destruido || version !== this.versionFavoritos) return;
+      this.favoritos = productos.map(respuesta => respuesta.productos).filter(Boolean);
+      this.buscados = this.favoritos.map(producto => Object.assign(new DatosContadores(), {
+        id: producto.id, nombre: producto.nombre, precio: Number(producto.precio), foto: producto.foto
+      }));
+      this.compararListaFavoritos();
+    } catch {
+      if (!this.destruido && version === this.versionFavoritos) this.avisoError = 'No se han podido cargar tus productos favoritos.';
     }
   }
-  async compararListaFavoritos() {
-    await this.getListaCompraUsu();
-    
-    this.listaCompra.forEach((productoCompra) => {
-      const productoEncontrado = this.favoritos.find(
-        (producto) => productoCompra.idProd === parseInt(producto.id)
-      );
-      if (productoEncontrado) {
-        productoEncontrado.enListaCompra = true;
-        productoEncontrado.cantidad = productoCompra.cantidad;
-        productoEncontrado.idLista = productoCompra.id;
-        productoEncontrado.comprado = productoCompra.comprado;
-        //console.log(`Producto con id ${productoEncontrado.id} está en la lista y su cantidad es ${productoEncontrado.cantidad}`);
-      } else {
-        // console.log(`No se encontró el producto con idProd ${productoCompra.idProd} en la lista de productos`);
-      }
-    });
+
+  compararListaFavoritos() {
+    this.aplicarLista(this.favoritos);
   }
 
   //VARIABLES FOTO
@@ -226,146 +223,163 @@ export class DrawerComponent implements AfterViewInit {
     private estadisticasService: EstadisticasService,
     private rotacionService: RotacionService,
     private homeService: HomePage,
-    @Inject(MotorService) private motorServicio: MotorService
+    @Inject(MotorService) private motorServicio: MotorService,
+    private zona: NgZone
   ) {
   
   }
 
-  async borrarProductosCompradosEnServidor() {
-    const productosComprados = await this.listaCompra.filter(producto => producto.comprado);
+  private leer<T>(peticion: Observable<T>): Promise<T> {
+    return firstValueFrom(peticion.pipe(takeUntil(this.destruir$)));
+  }
 
-    for (const producto of productosComprados) {
-        await this.productosService.deleteListaCompra(producto.id).toPromise();
+  private aplicarLista(productos: Producto[]) {
+    const porProducto = new Map(this.listaCompra.map(item => [Number(item.idProd), item]));
+    for (const producto of productos) {
+      const linea = porProducto.get(Number(producto.id));
+      producto.enListaCompra = !!linea;
+      producto.cantidad = linea?.cantidad ?? 0;
+      producto.idLista = linea?.id ?? '';
+      producto.comprado = !!linea?.comprado;
     }
+  }
 
-    this.listaCompra = await new Promise((resolve) => {
-      resolve(this.listaCompra.filter(producto => !producto.comprado));
+  private ejecutarCambio(cambio: () => Promise<void>): Promise<void> {
+    this.colaCambios = this.colaCambios.then(async () => {
+      if (this.destruido) return;
+      this.avisoError = '';
+      try {
+        await cambio();
+      } catch {
+        if (!this.destruido) {
+          this.avisoError = 'No se ha podido actualizar tu lista. Inténtalo de nuevo.';
+          try { await this.getListaCompraUsu(); } catch { /* Se conserva el aviso. */ }
+        }
+      }
     });
-    await this.getListaCompraUsu();
-    this.refrescarDrawer();
+    return this.colaCambios;
+  }
 
-    this.motorServicio.getMotor().eliminarPinesComprados();
-  }
+  borrarProductosCompradosEnServidor(): Promise<void> {
+    return this.ejecutarCambio(async () => {
+      await this.getListaCompraUsu();
+      for (const producto of this.listaCompra.filter(item => item.comprado)) {
+        await this.leer(this.productosService.deleteListaCompra(producto.id));
+        this.motorServicio.getMotor()?.eliminarPin(Number(producto.idProd));
+      }
+      await this.getListaCompraUsu();
+      await this.getContadoresMasBuscados();
+      if (this.productoSelect && !this.productoSelect.enListaCompra) this.EliminarProductoSelect();
+    });
+  }
 
-  borrarTodaLaLista() {
-    this.productosService.getListaCompra(this.idUsu).subscribe((result) => {
-      if (result.listacompra) {
-        const listasCompra = result.listacompra;
-        const deletePromises = listasCompra.map((listaCompra: any) => {
-          return this.productosService.deleteListaCompra(listaCompra.id).toPromise();
-        });
-  
-        Promise.all(deletePromises).then(() => {
-          this.getListaCompraUsu();
-          this.refrescarDrawer();
-          this.motorServicio.getMotor().eliminarTodosPines();
-        }).catch((error) => {
-        });
-      }
-    });
-  }
+  borrarTodaLaLista(): Promise<void> {
+    return this.ejecutarCambio(async () => {
+      await this.getListaCompraUsu();
+      for (const producto of this.listaCompra) {
+        await this.leer(this.productosService.deleteListaCompra(producto.id));
+        this.motorServicio.getMotor()?.eliminarPin(Number(producto.idProd));
+      }
+      await this.getListaCompraUsu();
+      await this.getContadoresMasBuscados();
+      if (this.productoSelect) this.EliminarProductoSelect();
+    });
+  }
 
   onInputChange(event: Event) {
-    const valorRotacion = document.querySelector<HTMLInputElement>('#rotacion');
-    const rotation = parseInt(valorRotacion!.value);
-    motor.setRotacion(rotation);
+    const rotation = Number((event.target as HTMLInputElement).value);
+    if (Number.isFinite(rotation)) motor?.setRotacion(rotation);
   }
 
-  async ngAfterViewInit() {
-    const drawer = this.drawer.nativeElement;
-    this.openHeight = this.plt.height() / 100;
-    const botonchatbot = this.botonchatbot.nativeElement;
-    //const chatbot = this.chatbot.nativeElement;
-    const profile = this.profile.nativeElement;
-
-    drawer.style.transform = `translateY(500px)`;
-
-    const gesture = await this.gestureCtrl.create({
-      el: drawer,
-      gestureName: 'swipe',
-      direction: 'y',
-      onMove: (ev) => {
-        //console.log(ev);
-        if (ev.deltaY < -this.openHeight || ev.deltaY > this.openHeight) return;
-        drawer.style.transform = `translateY(${ev.deltaY}px)`;
+  ngAfterViewInit(): void {
+    this.actualizarAlturas();
+    this.gesto = this.gestureCtrl.create({
+      el: this.tirador.nativeElement,
+      gestureName: 'drawer-supermercado', direction: 'y', threshold: 8,
+      onStart: () => {
+        this.inicioArrastre = this.leerPosicion();
+        this.posicionY = this.inicioArrastre;
+        this.animacionDrawer?.cancel();
+        this.animacionDrawer = undefined;
+        this.drawer.nativeElement.style.transform = this.transformacion(this.inicioArrastre);
       },
-      onEnd: (ev) => {
-        if (this.isMiddle) {
-          if (ev.deltaY < -50) {
-            drawer.style.transition = '.4s ease-out';
-            drawer.style.transform = `translateY(${this.openHeight * 3}px)`; // Ir a la posición superior
-            this.isMiddle = false;
-            this.isOpen = true;
-            botonchatbot.style.display = 'none';
-            profile.style.display = 'none';
-            this.position = 1;
-          } else if (ev.deltaY > 50) {
-            drawer.style.transition = '.4s ease-out';
-            drawer.style.transform = `translateY(${this.openHeight * 84}px)`; // Ir a la posición inferior
-            this.isMiddle = false;
-            this.isOpen = false;
-            this.position = 3;
-            botonchatbot.style.display = 'flex';
-          } else {
-            drawer.style.transition = '.4s ease-out';
-            drawer.style.transform = `translateY(${this.openHeight * 60}px)`;
-            botonchatbot.style.display = 'flex';
-            this.position = 2;
-          }
-        } else if (this.isOpen) {
-          if (ev.deltaY > 50) {
-            drawer.style.transition = '.4s ease-out';
-            drawer.style.transform = `translateY(${this.openHeight * 60}px)`; // Ir a la posición media
-            this.isOpen = false;
-            this.isMiddle = true;
-            this.position = 2;
-            botonchatbot.style.display = 'flex';
-          }
-        } else {
-          if (ev.deltaY < -50) {
-            drawer.style.transition = '.4s ease-out';
-            drawer.style.transform = `translateY(${this.openHeight * 60}px)`; // Ir a la posición media
-            this.isOpen = true;
-            this.isMiddle = true;
-            this.position = 2;
-            botonchatbot.style.display = 'flex';
-          }
-        }
+      onMove: ev => {
+        const y = Math.max(this.openHeight * 3, Math.min(this.openHeight * 84, this.inicioArrastre + ev.deltaY));
+        this.posicionY = y;
+        this.drawer.nativeElement.style.transform = this.transformacion(y);
       },
+      onEnd: ev => {
+        this.bloquearClickHasta = performance.now() + 200;
+        const proyectada = this.inicioArrastre + ev.deltaY + ev.velocityY * 120;
+        const posiciones = [1, 2, 3];
+        const destino = posiciones.reduce((mejor, posicion) =>
+          Math.abs(this.alturaPosicion(posicion) - proyectada) < Math.abs(this.alturaPosicion(mejor) - proyectada) ? posicion : mejor);
+        this.zona.run(() => this.toggleDrawer2(destino));
+      }
     });
-    gesture.enable(true);
+    this.gesto.enable(true);
+    const redimensionar = () => this.zona.run(() => this.actualizarAlturas());
+    window.addEventListener('resize', redimensionar);
+    window.visualViewport?.addEventListener('resize', redimensionar);
+    this.limpiarEventos.push(() => window.removeEventListener('resize', redimensionar),
+      () => window.visualViewport?.removeEventListener('resize', redimensionar));
   }
 
-  toggleDrawer2(position: number) {
-    const drawer = this.drawer.nativeElement;
-    const botonchatbot = this.botonchatbot.nativeElement;
-    // 1 -> Arriba
-    // 2 -> Medio
-    // 3 -> Abajo
-    if (position == 1) {
-      drawer.style.transition = '.4s ease-out';
-      drawer.style.transform = `translateY(${this.openHeight * 3}px)`;
-      this.isMiddle = false;
-      this.isOpen = true;
-      this.position = 1;
-      botonchatbot.style.display = 'none';
+  private transformacion(y: number): string {
+    return 'translate3d(0, ' + y + 'px, 0)';
+  }
+
+  private alturaPosicion(posicion: number): number {
+    return this.openHeight * (posicion === 1 ? 3 : posicion === 2 ? 60 : 84);
+  }
+
+  private leerPosicion(): number {
+    const transform = getComputedStyle(this.drawer.nativeElement).transform;
+    return transform && transform !== 'none' ? new DOMMatrixReadOnly(transform).m42 : this.posicionY;
+  }
+
+  private actualizarAlturas(): void {
+    if (this.destruido || !this.drawer) return;
+    this.openHeight = (window.visualViewport?.height || this.plt.height()) / 100;
+    this.drawer.nativeElement.style.height = this.openHeight * 97 + 'px';
+    this.toggleDrawer2(this.position, false);
+    this.grafico?.resize();
+  }
+
+  toggleDrawer2(position: number, animar = true): void {
+    if (this.destruido || !this.drawer || ![1, 2, 3].includes(position)) return;
+    const drawer = this.drawer.nativeElement as HTMLElement;
+    const desde = this.leerPosicion();
+    this.animacionDrawer?.cancel();
+    this.animacionDrawer = undefined;
+    this.position = position;
+    this.isOpen = position !== 3;
+    this.isMiddle = position === 2;
+    this.posicionY = this.alturaPosicion(position);
+    const destino = this.transformacion(this.posicionY);
+    drawer.style.transform = destino;
+    this.botonchatbot.nativeElement.style.display = position === 1 ? 'none' : 'flex';
+    if (animar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && desde !== this.posicionY) {
+      const animacion = drawer.animate([{transform: this.transformacion(desde)}, {transform: destino}], {duration: 400, easing: 'ease-out'});
+      this.animacionDrawer = animacion;
+      animacion.onfinish = () => { if (this.animacionDrawer === animacion) this.animacionDrawer = undefined; };
     }
-    if (position == 2) {
-      drawer.style.transition = '.4s ease-out';
-      drawer.style.transform = `translateY(${this.openHeight * 60}px)`;
-      this.isMiddle = true;
-      this.isOpen = true;
-      this.position = 2;
-      botonchatbot.style.display = 'flex';
-    }
-    if (position == 3) {
-      drawer.style.transition = '.4s ease-out';
-      drawer.style.transform = `translateY(${this.openHeight * 84}px)`;
-      this.isMiddle = false;
-      this.isOpen = false;
-      this.position = 3;
-      botonchatbot.style.display = 'flex';
-    }
+  }
+
+  ngOnDestroy(): void {
+    this.destruido = true;
+    this.gesto?.destroy();
+    this.animacionDrawer?.cancel();
+    for (const limpiar of this.limpiarEventos) limpiar();
+    this.limpiarEventos.length = 0;
+    this.destruir$.next();
+    this.destruir$.complete();
+    this.busquedaPendiente?.unsubscribe();
+    this.fichaPendiente?.unsubscribe();
+    if (this.frameGrafico !== null) cancelAnimationFrame(this.frameGrafico);
+    this.frameGrafico = null;
+    this.grafico?.dispose();
+    this.grafico = undefined;
   }
 
   Recarguita() {
@@ -376,78 +390,45 @@ export class DrawerComponent implements AfterViewInit {
   }
 
   toggleDrawer() {
-    const drawer = this.drawer.nativeElement;
-    const botonchatbot = this.botonchatbot.nativeElement;
-    if (this.isOpen && this.isMiddle) {
-      drawer.style.transition = '.4s ease-out';
-      drawer.style.transform = `translateY(${this.openHeight * 3}px)`;
-      this.isMiddle = false;
-      this.isOpen = true;
-      this.position = 1;
-      botonchatbot.style.display = 'none';
-    } else if (this.isOpen && !this.isMiddle) {
-      drawer.style.transition = '.4s ease-out';
-      drawer.style.transform = `translateY(${this.openHeight * 84}px)`;
-      this.isMiddle = false;
-      this.isOpen = false;
-      this.position = 3;
-      botonchatbot.style.display = 'flex';
-    } else if (!this.isOpen) {
-      drawer.style.transition = '.4s ease-out';
-      drawer.style.transform = `translateY(${this.openHeight * 60}px)`;
-      this.isMiddle = true;
-      this.isOpen = true;
-      this.position = 2;
-      botonchatbot.style.display = 'flex';
-    }
+    if (performance.now() < this.bloquearClickHasta) return;
+    this.toggleDrawer2(this.position === 2 ? 1 : this.position === 1 ? 3 : 2);
   }
 
   //PRODUCTO SELECCIONADO
   getProducto(idProd: string) {
+    this.fichaPendiente?.unsubscribe();
+    if (this.frameGrafico !== null) cancelAnimationFrame(this.frameGrafico);
     this.seleccionado = true;
     this.toggleDrawer2(1);
-    this.productosService.getProductoId(idProd).subscribe((result) => {
-      this.productoSelect = result.productos;
-      //console.log(this.productoSelect.nombre);
-      this.getDetalle(idProd);
-      if (this.productoSelect && this.productoSelect.grasas) {
-        // Move actualizarGraficoPie() to a callback
-        setTimeout(() => {
-          this.actualizarGraficoPie();
-        }, 100); // Adjust timeout as needed
-      }
+    this.fichaPendiente = this.productosService.getProductoId(idProd).pipe(takeUntil(this.destruir$)).subscribe({
+      next: result => {
+        if (!result.productos) return;
+        this.grafico?.dispose();
+        this.grafico = undefined;
+        this.productoSelect = result.productos;
+        this.getDetalle(idProd);
+        this.frameGrafico = requestAnimationFrame(() => {
+          this.frameGrafico = null;
+          if (!this.destruido && this.productoSelect?.id === result.productos.id) this.actualizarGraficoPie();
+        });
+      },
+      error: () => { this.avisoError = 'No se ha podido cargar el producto. Inténtalo de nuevo.'; }
     });
   }
 
   getDetalle(idProd: string) {
-    const productoEncontrado = this.listaCompra.find(
-      (item) => item.idProd === Number(idProd)
-    );
-    if (productoEncontrado) {
-      this.productoSelect!.cantidad = productoEncontrado.cantidad;
-      this.productoSelect!.idLista = productoEncontrado.id;
-      this.productoSelect!.enListaCompra = true;
-      this.productoSelect!.comprado = productoEncontrado.comprado;
-      //console.log('Valores asignados:', this.productoSelect);
-    } else {
-      console.log('Producto no encontrado en listaCompra');
-    }
+    if (this.productoSelect && Number(this.productoSelect.id) === Number(idProd)) this.aplicarLista([this.productoSelect]);
   }
 
-  actualizarGraficoPie () {
-    var valoresNutricionales = document.getElementById('valores-nutricionales');
-    if(valoresNutricionales)
-    var myChart = echarts.getInstanceByDom(valoresNutricionales);
-    
-    // Forzar la destrucción del gráfico existente si hay uno
-    if (myChart) {
-        myChart.dispose();
+  actualizarGraficoPie() {
+    const valoresNutricionales = this.drawer.nativeElement.querySelector('#valores-nutricionales') as HTMLElement | null;
+    if (this.destruido || !valoresNutricionales || !this.productoSelect) return;
+    if (!this.grafico || this.grafico.isDisposed() || this.grafico.getDom() !== valoresNutricionales) {
+      this.grafico?.dispose();
+      this.grafico = echarts.getInstanceByDom(valoresNutricionales) || echarts.init(valoresNutricionales);
     }
 
-    // Inicializar el nuevo gráfico
-    myChart = echarts.init(valoresNutricionales);
-
-    var option = {
+    const option: echarts.EChartsOption = {
         tooltip: {
             trigger: 'item',
             formatter: '{a} <br/>{b}: {c} ({d}%)'
@@ -474,22 +455,22 @@ export class DrawerComponent implements AfterViewInit {
                     show: false
                 },
                 data: [
-                    {value: this.productoSelect!.grasas, name: 'Grasas'},
-                    {value: this.productoSelect!.hidratos_carbono, name: 'Hidratos de carbono'},
-                    {value: this.productoSelect!.fibra, name: 'Fibra'},
-                    {value: this.productoSelect!.proteina, name: 'Proteina'},
-                    {value: this.productoSelect!.sal, name: 'Sal'}
+                    {value: Number(this.productoSelect!.grasas) || 0, name: 'Grasas'},
+                    {value: Number(this.productoSelect!.hidratos_carbono) || 0, name: 'Hidratos de carbono'},
+                    {value: Number(this.productoSelect!.fibra) || 0, name: 'Fibra'},
+                    {value: Number(this.productoSelect!.proteina) || 0, name: 'Proteina'},
+                    {value: Number(this.productoSelect!.sal) || 0, name: 'Sal'}
                 ]
             }
         ]
     };
 
-    myChart.setOption(option);
+    this.grafico.setOption(option, true);
 }
 
 
   colorStock(disponibilidad: number): any {
-    if ((disponibilidad = 0)) {
+    if (disponibilidad <= 0) {
       this.dispo = 'Agotado';
       return { color: 'red' };
     } else {
@@ -499,6 +480,11 @@ export class DrawerComponent implements AfterViewInit {
   }
 
   EliminarProductoSelect() {
+    this.fichaPendiente?.unsubscribe();
+    if (this.frameGrafico !== null) cancelAnimationFrame(this.frameGrafico);
+    this.frameGrafico = null;
+    this.grafico?.dispose();
+    this.grafico = undefined;
     this.productoSelect = null;
     this.seleccionado = false;
     this.toggleDrawer2(3);
@@ -515,10 +501,13 @@ export class DrawerComponent implements AfterViewInit {
 
   private idUsu: string = '';
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
     this.getUsuarioLog();
-    this.getListaCompraUsu();
-    this.fechasDefecto();
+    try {
+      await Promise.all([this.getListaCompraUsu(), this.fechasDefecto()]);
+    } catch {
+      if (!this.destruido) this.avisoError = 'No se ha podido cargar tu lista. Inténtalo de nuevo.';
+    }
   }
 
   getUsuarioLog() {
@@ -534,19 +523,13 @@ export class DrawerComponent implements AfterViewInit {
 
   cantidadProducto: number = 1;
 
-  incrementar(productoDetalle: any) {
-    productoDetalle.cantidad++;
-    this.actualizarCantidad(
-      productoDetalle.id,
-      productoDetalle.cantidad,
-      productoDetalle.idLista,
-      productoDetalle.comprado
-    );
-    this.getListaCompraUsu();
-    let tipo = 'anadido';
-    let fecha = new Date();
-    let tiempo = 0;
-    this.estadistica(productoDetalle.id, tipo, fecha, tiempo);
+  incrementar(producto: Producto): Promise<void> {
+    return this.ejecutarCambio(async () => {
+      const linea = this.listaCompra.find(item => Number(item.idProd) === Number(producto.id));
+      if (!linea) return;
+      await this.actualizarCantidad(producto.id, linea.cantidad + 1, linea.id, linea.comprado);
+      this.estadistica(producto.id, 'anadido', new Date(), 0);
+    });
   }
 
   //Estadisticas
@@ -561,171 +544,93 @@ export class DrawerComponent implements AfterViewInit {
     this.estadisticasService.postContador(post);
   }
 
-  decrementar(productoDetalle: any) {
-    if (productoDetalle.cantidad > 1) {
-      productoDetalle.cantidad--;
-      this.actualizarCantidad(
-        productoDetalle.id,
-        productoDetalle.cantidad,
-        productoDetalle.idLista,
-        productoDetalle.comprado
-      );
-    } else if (productoDetalle.cantidad <= 1) {
-      this.eliminar(productoDetalle);
-    } else {
-      productoDetalle.cantidad--;
-      this.actualizarCantidad(
-        productoDetalle.id,
-        productoDetalle.cantidad,
-        productoDetalle.idLista,
-        productoDetalle.comprado
-      );
-      let tipo = 'eliminado';
-      let fecha = new Date();
-      let tiempo = 0;
-      this.estadistica(productoDetalle.id, tipo, fecha, tiempo);
-    }
-  }
-
-  async eliminar(producto: any) {
-    producto.enListaCompra = false;
-    await this.borrarProd(producto.idLista);
-    this.getListaCompraUsu();
-
-    //ESTADISTICAS
-    let tipo = 'eliminado';
-    let fecha = new Date();
-    let tiempo = 0;
-    this.estadistica(producto.id, tipo, fecha, tiempo);
-    this.motorServicio.getMotor().eliminarPin(producto.id);
-  }
-
-  async anadirProducto(producto: any) {
-    this.nuevoPin = [];
-    const productoEnLista = this.listaCompra.find(item => item.idProd === producto.id);
-    if (productoEnLista) {
-      console.log('El producto ya está en la lista de la compra.');
-      return; // No hace falta añadir el producto nuevamente
-    }
-
-    const fechaActual = new Date().toISOString().split('T')[0];
-    const body = {
-      idUsu: this.idUsu,
-      idProd: producto.id,
-      fecha: fechaActual,
-      cantidad: 1,
-      comprado: false,
-    };
-    this.productosService.postListaCompra(body).subscribe(async (result) => {
-          this.getListaCompraUsu();
-      let tipo = 'anadido';
-      let fecha = new Date();
-      let tiempo = 0;
-      this.estadistica(producto.id, tipo, fecha, tiempo);
-      try{
-        await this.getListaCompraUsu();
-        this.nuevoPin.push({id: producto.id, estado: false});
-        await this.motorServicio.getMotor().crearPines(this.nuevoPin, 0)
-        this.refrescarDrawer();
-        this.EliminarProductoSelect();
-        this.borrarBusqueda();
-
-      } catch (error) {
-        console.error('Error al recargar el modelo:', error);
+  decrementar(producto: Producto): Promise<void> {
+    return this.ejecutarCambio(async () => {
+      const linea = this.listaCompra.find(item => Number(item.idProd) === Number(producto.id));
+      if (!linea) return;
+      if (linea.cantidad > 1) {
+        await this.actualizarCantidad(producto.id, linea.cantidad - 1, linea.id, linea.comprado);
+      } else {
+        await this.borrarProd(linea.id);
+        this.motorServicio.getMotor()?.eliminarPin(Number(producto.id));
       }
-    });    
-    //this.Recarguita();
-    
-  }
-
-
-  getBusquedaProducto(event: any) {
-    const query = (event || '').toLowerCase();
-    this.mostrarBusqueda = true;
-
-    this.productosService.getBusquedaProducto(query).subscribe((res) => {
-      this.productos = res.productos;
-
-      this.compararListaBusqueda();
+      this.estadistica(producto.id, 'eliminado', new Date(), 0);
     });
   }
 
-  mostrarBusqueda: boolean = false;
-  borrarBusqueda(){
-    this.mostrarBusqueda = false;
+  eliminar(producto: Producto): Promise<void> {
+    return this.ejecutarCambio(async () => {
+      const linea = this.listaCompra.find(item => Number(item.idProd) === Number(producto.id));
+      if (!linea) return;
+      await this.borrarProd(linea.id);
+      this.estadistica(producto.id, 'eliminado', new Date(), 0);
+      this.motorServicio.getMotor()?.eliminarPin(Number(producto.id));
+    });
   }
+
+  anadirProducto(producto: Producto): Promise<void> {
+    return this.ejecutarCambio(async () => {
+      if (this.listaCompra.some(item => Number(item.idProd) === Number(producto.id))) return;
+      await this.leer(this.productosService.postListaCompra({idUsu: this.idUsu, idProd: producto.id,
+        fecha: new Date().toISOString().split('T')[0], cantidad: 1, comprado: false}));
+      await this.getListaCompraUsu();
+      this.estadistica(producto.id, 'anadido', new Date(), 0);
+      await this.motorServicio.getMotor()?.crearPines([{id: producto.id, estado: false}], 0);
+      await this.getContadoresMasBuscados();
+      this.EliminarProductoSelect();
+      this.borrarBusqueda();
+    });
+  }
+
+  getBusquedaProducto(event: any) {
+    this.busquedaPendiente?.unsubscribe();
+    const query = String(event || '').trim().toLowerCase();
+    this.avisoError = '';
+    if (!query) { this.borrarBusqueda(); return; }
+    this.mostrarBusqueda = true;
+    this.busquedaPendiente = this.productosService.getBusquedaProducto(query).pipe(takeUntil(this.destruir$)).subscribe({
+      next: res => { this.productos = res.productos || []; this.compararListaBusqueda(); },
+      error: () => { this.productos = []; this.avisoError = 'No se ha podido completar la búsqueda. Inténtalo de nuevo.'; }
+    });
+  }
+
+  mostrarBusqueda = false;
+  borrarBusqueda() {
+    this.busquedaPendiente?.unsubscribe();
+    this.mostrarBusqueda = false;
+    this.productos = [];
+  }
+
   async getListaCompraUsu() {
-    const result = await this.productosService.getListaCompra(this.idUsu).toPromise();
-      if (result.listacompra) {
-        this.listaCompra = result.listacompra.map((item: ListaCompra) => ({
-          idProd: item.idProd,
-          cantidad: item.cantidad,
-          id: item.id,
-          comprado: item.comprado,
-          fecha: item.fecha
-        }));
-        // Contador de productos en la lista de compra
-        this.totalProductos = this.listaCompra.length;
-
-        // Contador de productos marcados como comprados
-        this.totalComprados = this.listaCompra.reduce((total, item) => {
-          return total + (item.comprado ? 1 : 0);
-        }, 0);
-
-        let a = document.getElementById('contador-p');
-        if (a)
-          a.innerHTML =
-        '<p>' + this.totalComprados + '/' + this.totalProductos + '<i style="margin-left: 10px; font-size: 16px;" class="fa-solid fa-cart-shopping"></i></p>';
-      }
+    if (this.destruido) return;
+    const version = ++this.versionLista;
+    const result = await this.leer(this.productosService.getListaCompra(this.idUsu));
+    if (this.destruido || version !== this.versionLista) return;
+    this.listaCompra = (result.listacompra || []).map((item: ListaCompra) => ({...item,
+      idProd: Number(item.idProd), cantidad: Number(item.cantidad), comprado: !!item.comprado}));
+    this.totalProductos = this.listaCompra.length;
+    this.totalComprados = this.listaCompra.filter(item => item.comprado).length;
+    this.compararListaBusqueda();
+    this.compararListaFavoritos();
+    if (this.productoSelect) this.aplicarLista([this.productoSelect]);
+    this.RecargarValoresLista();
   }
 
   compararListaBusqueda() {
-    this.listaCompra.forEach((productoCompra) => {
-      const productoEncontrado = this.productos.find(
-        (producto) => productoCompra.idProd === parseInt(producto.id)
-      );
-      if (productoEncontrado) {
-        productoEncontrado.enListaCompra = true;
-        productoEncontrado.cantidad = productoCompra.cantidad;
-        productoEncontrado.idLista = productoCompra.id;
-        productoEncontrado.comprado = productoCompra.comprado;
-        //console.log(`Producto con id ${productoEncontrado.id} está en la lista y su cantidad es ${productoEncontrado.cantidad}`);
-      } else {
-        // console.log(`No se encontró el producto con idProd ${productoCompra.idProd} en la lista de productos`);
-      }
-    });
+    this.aplicarLista(this.productos);
   }
 
   async borrarProd(idLista: string) {
-    await this.productosService.deleteListaCompra(idLista).toPromise();
-    this.EliminarProductoSelect();
+    const linea = this.listaCompra.find(item => String(item.id) === String(idLista));
+    await this.leer(this.productosService.deleteListaCompra(idLista));
+    if (this.productoSelect && Number(this.productoSelect.id) === Number(linea?.idProd)) this.EliminarProductoSelect();
     await this.getListaCompraUsu();
   }
 
-  actualizarCantidad(
-    idProd: string,
-    nuevaCantidad: number,
-    idLista: string,
-    comprado: boolean
-  ) {
-    const fechaActual = new Date().toISOString().split('T')[0];
-    const body = {
-      idUsu: this.idUsu,
-      idProd: idProd,
-      fecha: fechaActual,
-      cantidad: nuevaCantidad,
-      comprado: comprado,
-    };
-
-    this.productosService.putListaCompra(idLista, body).subscribe(
-      (res) => {
-        this.RecargarValoresLista();
-        this.getListaCompraUsu(); // Llamar a getListaCompraUsu() después de la actualización
-      },
-      (error) => {
-        console.error('Error en la solicitud PUT:', error);
-      }
-    );
+  async actualizarCantidad(idProd: string, nuevaCantidad: number, idLista: string, comprado: boolean) {
+    await this.leer(this.productosService.putListaCompra(idLista, {idUsu: this.idUsu, idProd,
+      fecha: new Date().toISOString().split('T')[0], cantidad: nuevaCantidad, comprado}));
+    await this.getListaCompraUsu();
   }
 
   sendRotacion(event: any) {
@@ -733,37 +638,28 @@ export class DrawerComponent implements AfterViewInit {
   }
 
   //MARCAR COMO COMPRADO
-  marcarComprado(producto: any) {
-    producto.comprado = true;
-    this.actualizarCantidad(
-      producto.id,
-      producto.cantidad,
-      producto.idLista,
-      producto.comprado
-    );
-    let tipo = "comprado";
-    let fecha = new Date()
-    let tiempo = 0;
-    this.estadistica(producto.id, tipo, fecha, tiempo );
-    this.motorServicio.getMotor().marcarComoComprado(producto.id);
+  marcarComprado(producto: Producto): Promise<void> {
+    return this.ejecutarCambio(async () => {
+      const linea = this.listaCompra.find(item => Number(item.idProd) === Number(producto.id));
+      if (!linea) return;
+      await this.actualizarCantidad(producto.id, linea.cantidad, linea.id, true);
+      this.estadistica(producto.id, 'comprado', new Date(), 0);
+      this.motorServicio.getMotor()?.marcarComoComprado(Number(producto.id));
+    });
   }
 
-  eliminarComprado(producto: any) {
-    producto.comprado = false;
-    this.motorServicio.getMotor().marcarComoComprado(producto.id, false);
-    this.actualizarCantidad(
-      producto.id,
-      producto.cantidad,
-      producto.idLista,
-      producto.comprado
-    );
+  eliminarComprado(producto: Producto): Promise<void> {
+    return this.ejecutarCambio(async () => {
+      const linea = this.listaCompra.find(item => Number(item.idProd) === Number(producto.id));
+      if (!linea) return;
+      await this.actualizarCantidad(producto.id, linea.cantidad, linea.id, false);
+      this.motorServicio.getMotor()?.marcarComoComprado(Number(producto.id), false);
+    });
   }
 
   RecargarValoresLista() {
-    let a = document.getElementById('contador-p');
-    if (a)
-      a.innerHTML =
-    '<p>' + this.totalComprados + '/' + this.totalProductos + '<i style="margin-left: 10px; font-size: 16px;" class="fa-solid fa-cart-shopping"></i></p>';
+    this.homeService.totalProductos = this.totalProductos;
+    this.homeService.totalComprados = this.totalComprados;
   }
 
   //CHATBOT
@@ -837,8 +733,7 @@ export class DrawerComponent implements AfterViewInit {
   }
 
   refrescarDrawer() {
-    this.favoritos = []; // Limpiar la lista actual de favoritos
-    this.getContadoresMasBuscados(); // Por ejemplo, recargar la lista de favoritos
+    return this.getContadoresMasBuscados();
   }
 }
 

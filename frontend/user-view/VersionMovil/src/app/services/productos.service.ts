@@ -92,7 +92,7 @@ export class ProductosService {
 
   getBusquedaProducto(busqueda: string): Observable<any> {
     this.cargarCabeceras();
-    let urlCompleta = this.url + '/' + busqueda;
+    let urlCompleta = this.url + '/' + encodeURIComponent(busqueda);
 
     return this.http.get(urlCompleta, { headers: this.cabeceras });
   }

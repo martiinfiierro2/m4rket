@@ -286,3 +286,16 @@ Commit: `fix(mobile): corregir estados y sesion del login`.
 - La corrección del formulario conserva registro, API y permisos. Posteriormente, con autorización expresa del usuario, se ha restablecido únicamente la contraseña de la cuenta local afectada y verificado su login por 4201, renovación de token y perfil autenticado, todos con HTTP 200. Conservados identidad, rol, lista y las otras cuentas. La nueva contraseña se comunicó por el chat; no se guarda en el repositorio.
 - Por indicación del usuario, eliminados tras las pruebas el spec del login y los scripts/configuraciones temporales de este bloque. Se conservan los resultados de las 12 pruebas unitarias y las 11 comprobaciones de navegador.
 - [Código, motivos, pruebas y pasos de uso](./docs/login-cuentas-20261130.md), [evidencia](./docs/login-cuentas-20261130.json). El usuario confirma «login check» y autoriza commit/push.
+
+### Núcleo 19 — Optimización del drawer existente (01/12/2026)
+
+Estado: revisado por el usuario; commit autorizado en `local`. Push pendiente de autorización.
+
+Commit: `fix(mobile): optimizar drawer y sincronizacion de lista`.
+
+- Publicados antes de este trabajo los bloques revisados de carga (`94febe5f`) y login (`07af1dcb`) en `origin/local`, por autorización expresa.
+- Corregidos el arrastre desde su punto de partida, la coherencia de las tres posiciones y la adaptación al viewport. El tirador permite gesto y teclado, el contenido mantiene su scroll y se respeta movimiento reducido. La animación se puede interrumpir y solo desplaza transform.
+- Canceladas peticiones obsoletas de búsqueda/ficha; favoritos deduplicados y leídos en paralelo. Reducidas las lecturas repetidas de lista; operaciones de escritura ordenadas, altas sin duplicados y actualización de cantidades, pines y contadores tras confirmar el servidor. Errores visibles y reintento.
+- Liberados gesto, listeners, peticiones, frame y gráfico al cerrar/destruir. Corregidos stock cero, precio por kilo y búsqueda de nombres con símbolos como «Chocolate puro 92%». Retirada la salida animada que dejaba buscador y ficha superpuestos.
+- Correctas 28 pruebas unitarias temporales, 13 comprobaciones de navegador con API y base temporal, lint dirigido y compilación de producción. Conservadas las diez tablas de trabajo; eliminados los archivos temporales de prueba y su base, y restaurado el estado de MariaDB. No se han instalado dependencias.
+- [Archivos, código, motivos, comprobaciones y límites](./docs/drawer-20261201.md) · [Evidencia](./docs/drawer-20261201.json). Se conserva la edición previa del usuario en README_LOCAL.md.

@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-01",
+  "branch": "local",
+  "status": "revisado-commit-autorizado-push-pendiente",
+  "files": [
+    "frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.ts",
+    "frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.html",
+    "frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.scss",
+    "frontend/user-view/VersionMovil/src/app/services/productos.service.ts"
+  ],
+  "publishedBeforeThisBlock": [
+    {
+      "commit": "94febe5f",
+      "scope": "Pantalla de carga del supermercado"
+    },
+    {
+      "commit": "07af1dcb",
+      "scope": "Login de cuentas registradas"
+    }
+  ],
+  "dependenciesInstalled": [],
+  "verification": {
+    "unitTests": {
+      "passed": 28,
+      "failed": 0,
+      "temporarySourcesRemoved": true,
+      "usesIsolatedServiceAndGestureDoubles": true
+    },
+    "browser": {
+      "checks": [
+        "tirador-abre",
+        "ciclo-tres-posiciones",
+        "arrastre-real-sigue-puntero",
+        "busqueda-mientras-se-escribe",
+        "ficha-y-grafico",
+        "alta-rapida-unica-y-limpieza-grafico",
+        "cantidades-rapidas-en-orden",
+        "marcar-y-desmarcar-comprado",
+        "error-escritura-y-reintento",
+        "quitar-comprados",
+        "vaciar-conserva-41-ubicaciones",
+        "resize-320-y-1280",
+        "movimiento-reducido"
+      ],
+      "total": 13,
+      "uncaughtErrors": 0,
+      "temporaryApi": 3031,
+      "realApiResponses": true,
+      "scenePreserved": {
+        "locations": 41,
+        "pins": 0
+      }
+    },
+    "lint": {
+      "errors": 0,
+      "scope": [
+        "frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.ts",
+        "frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.html",
+        "frontend/user-view/VersionMovil/src/app/services/productos.service.ts",
+        "spec temporal eliminado"
+      ]
+    },
+    "productionBuild": {
+      "passed": true,
+      "hash": "8bf912cb58872742"
+    },
+    "performance": {
+      "gesture": "Solo transform en onMove; fuera de la zona de Angular",
+      "settle": "Web Animations API, transform, 400ms ease-out; interrumpible desde la posicion visible",
+      "reducedMotion": "Cambio de posicion sin animacion",
+      "deviceFrameRateMeasured": false
+    }
+  },
+  "cleanup": {
+    "temporarySchemaRemoved": true,
+    "workingDataUnchanged": true,
+    "changedWorkingTables": [],
+    "counts": {
+      "usuarios": 8,
+      "productos": 16,
+      "ubicaciones": 41,
+      "tipo_promocion": 3,
+      "promociones": 3,
+      "en_ubicacion": 16,
+      "en_promocion": 5,
+      "lista_compra": 6,
+      "datos_contadores": 349,
+      "datos_tiempo": 10
+    },
+    "temporaryTestFilesRemoved": true,
+    "temporaryApiStopped": true,
+    "testBrowserClosed": true,
+    "mariaDbRestoredToInitiallyStoppedState": true,
+    "existingUserNodeServicesPreserved": true
+  },
+  "limits": [
+    "La verificacion se limita al drawer y a su servicio de busqueda; no se ha repetido el verificador CRUD global.",
+    "No se ha medido la fluidez en un telefono fisico, ni con su teclado real.",
+    "Se conserva la arquitectura existente de Home/Motor y los elementos excluidos del chatbot; no se implementan funcionalidades nuevas."
+  ],
+  "commit": "fix(mobile): optimizar drawer y sincronizacion de lista",
+  "authorization": {
+    "commit": true,
+    "push": false
+  }
+}
