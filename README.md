@@ -385,7 +385,7 @@ Estado: disposición aprobada y publicada en origin/local, commit `93745de8`.
 
 ### Núcleo 27 — Acabado visual y supermercado de tamaño estable (02/12/2026)
 
-Estado: aspecto revisado por el usuario; commit y push autorizados. Publicado primero el núcleo 26 aprobado, commit `93745de8`.
+Estado: aspecto aprobado y publicado en origin/local, commit `b11102d9`. Publicado primero el núcleo 26 aprobado, commit `93745de8`.
 
 - Aplicado el aspecto del boceto principal a la vista móvil existente: marfil, pino y salvia; cabecera, cesta, buscador, panel, productos y ficha coherentes, en una única apariencia clara. Conservados los contenidos y las acciones existentes, con fotografías originales de producto.
 - Cámara inicial de 45° y zoom 0,62 para una vista más oblicua y cercana. El drawer se superpone al supermercado: moverlo ya no reduce el canvas ni recalcula su cámara. En 390 × 844 conserva 390 × 504 px y matrices idénticas en las tres posiciones y durante el arrastre. Un cambio real de viewport sigue ajustando el encuadre.
@@ -393,3 +393,15 @@ Estado: aspecto revisado por el usuario; commit y push autorizados. Publicado pr
 - Correctos build móvil de producción, lint, 28 pruebas existentes, 25 comprobaciones de navegador y 7 de gestos/selección táctil emulada. Revisados cuatro tamaños, nombres largos, contraste y apariencia clara incluso con la preferencia oscura del sistema. Conservadas las 41 ubicaciones y los 51 modelos, sin errores de JavaScript o WebGL. API simulada: sin conectar las pruebas a MariaDB. Sin dependencias nuevas; scripts temporales de prueba eliminados al terminar.
 - Conservados mobiliario, texturas, luces, shaders y lógica de las operaciones; se cambia el fondo de WebGL a transparente para integrarlo con la paleta. Se conserva la edición previa del usuario en README_LOCAL.md. La prueba en un teléfono físico queda pendiente.
 - [Código, archivos y motivos](./docs/visual-app-20261202.md) · [Evidencia](./docs/visual-app-20261202.json) · [Boceto principal](./docs/bocetos-redisenio/12-boceto-principal.png) · [Vista aplicada](./docs/bocetos-redisenio/13-visual-inicial.png) · [Panel](./docs/bocetos-redisenio/14-visual-panel.png) · [Ficha](./docs/bocetos-redisenio/15-visual-detalle.png).
+
+### Núcleo 28 — Máscara verde de productos comprados (02/12/2026)
+
+Estado: marcado de comprados aprobado por el usuario; commit y push autorizados. Publicado primero el aspecto aprobado, commit `b11102d9`.
+
+- Los pines comprados del supermercado llevan una máscara verde #429c62 al 55 % sobre todo el recuadro, incluido el fondo blanco. Las transparencias del PNG se componen sobre blanco antes de teñirlas. Se añade un contorno verde pino y una insignia de verificación blanca para distinguir los comprados por color y forma. Desmarcar recupera los colores y la transparencia originales; los productos ya comprados recuperan la máscara al cargar la lista.
+- TNodo propaga su estado existente a la malla, Malla lo envía al shader y fragmentShader dibuja el filtro, el contorno y la marca solo en las fotografías compradas. No se sustituyen imágenes ni se añaden descargas, objetos o pases de dibujo.
+- Conservados la cámara, el tamaño del supermercado al mover el drawer, el mobiliario, las luces, los gestos, la selección y la apariencia clara. El estado visual cambia después de la escritura existente: un fallo del servidor no muestra una compra que no se ha guardado.
+- Correctos build móvil de producción, lint, 28 pruebas existentes y 17 comprobaciones de navegador con API simulada, sin acceder a MariaDB. Comprobados color real, cobertura del fondo blanco y transparente, restauración del alfa al desmarcar, recarga, dos estados independientes, fallo de servidor y toque táctil emulado. El refuerzo visual cambia solo el shader; se repiten build y 17 comprobaciones de navegador. No se recrean texturas ni buffers; cámara y canvas se conservan. Scripts temporales eliminados al terminar, sin tests nuevos ni dependencias.
+- [Código y motivos](./docs/motor-comprados-20261202.md) · [Evidencia](./docs/motor-comprados-20261202.json) · [Antes](./docs/bocetos-mapa/comprados-antes.png) · [Después](./docs/bocetos-mapa/comprados-verde.png) · [Detalle](./docs/bocetos-mapa/comprados-detalle.png). Prueba en teléfono físico pendiente del usuario.
+
+- La revisión de la orientación de las imágenes queda a cargo del usuario, por indicación expresa. No se aplica ninguna corrección de orientación en este bloque.

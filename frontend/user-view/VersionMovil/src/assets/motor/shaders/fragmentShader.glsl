@@ -6,6 +6,7 @@ varying vec2 TextureCoord;
 uniform mat4 uViewMatrix;
 uniform sampler2D uSampler;
 uniform bool uEsFotografia;
+uniform bool uComprado;
 uniform bool uEsSuelo;
 
 vec3 aLineal(vec3 color) {
@@ -36,11 +37,39 @@ vec3 tonoACES(vec3 color) {
     return clamp(salida * (a / b), 0.0, 1.0);
 }
 
+float distanciaSegmento(vec2 p, vec2 a, vec2 b) {
+    vec2 ab = b - a;
+    float t = clamp(dot(p - a, ab) / dot(ab, ab), 0.0, 1.0);
+    return length(p - (a + t * ab));
+}
+
 void main() {
     vec4 texel = texture2D(uSampler, TextureCoord);
-    // Las fotos son información de producto, sin tintarlas con la luz del mobiliario.
+    // Las fotos conservan su color sin iluminación; solo los comprados llevan una máscara verde.
     if (uEsFotografia) {
-        gl_FragColor = texel;
+        if (!uComprado) {
+            gl_FragColor = texel;
+            return;
+        }
+        // El filtro cubre también el fondo blanco o transparente del recuadro.
+        vec3 base = mix(vec3(1.0), texel.rgb, texel.a);
+        vec3 foto = mix(base, vec3(0.258824, 0.611765, 0.384314), 0.55);
+        vec3 pino = vec3(0.129412, 0.294118, 0.258824);
+        vec2 uv = clamp(TextureCoord, vec2(0.0), vec2(1.0));
+        float distanciaBorde = min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y));
+        float borde = 1.0 - smoothstep(0.045, 0.065, distanciaBorde);
+        foto = mix(foto, pino, borde);
+
+        // Insignia y verificación dibujadas sobre la foto, sin otra textura ni geometría.
+        float insignia = 1.0 - smoothstep(0.17, 0.19, length(uv - vec2(0.77, 0.23)));
+        foto = mix(foto, pino, insignia);
+        float trazo = min(
+            distanciaSegmento(uv, vec2(0.68, 0.23), vec2(0.75, 0.30)),
+            distanciaSegmento(uv, vec2(0.75, 0.30), vec2(0.86, 0.15))
+        );
+        float marca = 1.0 - smoothstep(0.02, 0.035, trazo);
+        foto = mix(foto, vec3(1.0), marca);
+        gl_FragColor = vec4(foto, 1.0);
         return;
     }
 

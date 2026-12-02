@@ -96,6 +96,8 @@ export class TNodo {
 
     async setComprado(comprado: boolean | null){
         this.comprado = comprado;
+        const recurso = this.entidad?.getRecursoMalla?.();
+        for (const malla of recurso?.mallas || []) malla.comprado = comprado === true;
     }
 
     async setID(id: number) {
@@ -104,6 +106,8 @@ export class TNodo {
 
     async setEntidad(entidadAnyadir: any) {
         this.entidad = entidadAnyadir;
+        // El estado puede asignarse antes de preparar la entidad al recuperar la lista.
+        await this.setComprado(this.comprado);
     }
 
     async setDibujar(dibujar: boolean) {

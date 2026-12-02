@@ -5,6 +5,7 @@ import type { TMotorTAG } from './TMotorTAG';
 import type { TRecursoTextura } from './TRecursoTextura';
 import { CAMPO_VISION } from './encuadre-estable';
 export class Malla {
+    public comprado = false;
     private mesh: any;
     private matTrans!: any;
     private gl!: WebGL2RenderingContext;
@@ -215,6 +216,7 @@ export class Malla {
             this.iniciarmesh();
             this.gl.uniformMatrix4fv(this.gl.getUniformLocation(infoPrgram, 'uNormalMatrix'), false, normalMatrix);
             this.gl.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uEsFotografia'), this.nombre.startsWith('pin') ? 1 : 0);
+            this.gl.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uComprado'), this.comprado ? 1 : 0);
             this.gl.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uEsSuelo'), this.nombre === 'suelo.obj' ? 1 : 0);
             this.gl!.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uSampler'), 0);
             // Bind de la textura
