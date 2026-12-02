@@ -185,7 +185,7 @@ export class Malla {
     
         // Crear matriz normales
         const normalMatrix = mat4.create();
-        mat4.invert(normalMatrix, modelViewMatrix);
+        mat4.invert(normalMatrix, modelMatrix);
         mat4.transpose(normalMatrix, normalMatrix);
    
         //Usar el programa de infoPrgrams
@@ -213,6 +213,9 @@ export class Malla {
         // Tell the infoPrgram we bound the texture to texture unit 0
         if(infoPrgram == this.contexto.program){
             this.iniciarmesh();
+            this.gl.uniformMatrix4fv(this.gl.getUniformLocation(infoPrgram, 'uNormalMatrix'), false, normalMatrix);
+            this.gl.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uEsFotografia'), this.nombre.startsWith('pin') ? 1 : 0);
+            this.gl.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uEsSuelo'), this.nombre === 'suelo.obj' ? 1 : 0);
             this.gl!.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uSampler'), 0);
             // Bind de la textura
             this.gl!.activeTexture(this.gl!.TEXTURE0);
@@ -460,12 +463,21 @@ export class Malla {
             this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_WRAP_S, wrap);
             this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_WRAP_T, wrap);
             this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
-            // El atlas mantiene sus colores separados incluso en baldas pequeñas.
-            if (potenciaDeDos && !esAtlas) {
+            // Dos niveles reducen el parpadeo sin cruzar el margen de cuatro píxeles del atlas.
+            if (potenciaDeDos) {
+                if (esAtlas) this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAX_LEVEL, 2);
                 this.gl.generateMipmap(this.gl.TEXTURE_2D);
                 this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR_MIPMAP_LINEAR);
             } else {
                 this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR);
+            }
+            // Filtrado oblicuo opcional solo para los dos materiales del supermercado.
+            if (texturaNueva) {
+                const anisotropia = this.gl.getExtension('EXT_texture_filter_anisotropic');
+                if (anisotropia) {
+                    const maximo = this.gl.getParameter(anisotropia.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
+                    this.gl.texParameterf(this.gl.TEXTURE_2D, anisotropia.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(4, maximo));
+                }
             }
             return texture;
         } catch (error) {
