@@ -868,7 +868,7 @@ export class MotorComponent implements OnDestroy {
       this.limpiarEventos.push(() => canvas.removeEventListener(tipo, handler));
     };
 
-    const seleccionar = (touch: Touch) => {
+    const seleccionar = (touch: { clientX: number; clientY: number }) => {
       if (!this.escenaLista || contexto.destruido) return;
       const gl = contexto.gl;
       const rect = canvas.getBoundingClientRect();
@@ -913,70 +913,86 @@ export class MotorComponent implements OnDestroy {
       contexto.setZoom(this.zoomFactor);
     }) as EventListener);
 
-    let inicioX = 0;
-    let inicioY = 0;
-    registrar('touchstart', ((event: TouchEvent) => {
-      this.touchStartTime = Date.now();
-      if (event.touches.length > 1) {
-        this.touchMoved = true;
-        this.isPinching = true;
-        this.lastPinchDistance = Math.hypot(
-          event.touches[0].clientX - event.touches[1].clientX,
-          event.touches[0].clientY - event.touches[1].clientY);
-      } else if (event.touches.length === 1) {
-        this.touchMoved = false;
-        this.isPinching = false;
-        this.isRightTouchDown = true;
-        inicioX = this.lastTouchX = event.touches[0].clientX;
-        inicioY = this.lastTouchY = event.touches[0].clientY;
-      }
-    }) as EventListener);
-
-    registrar('touchmove', ((event: TouchEvent) => {
+    const punteros = new Map<number, { x: number; y: number }>();
+    let anclaX = 0, anclaY = 0, inicioX = 0, inicioY = 0, inicio = 0;
+    let movido = false, multiple = false, desplazar = false;
+    let distanciaInicial = 0, zoomInicial = 1, centroX = 0, centroY = 0;
+    const prepararDosDedos = () => {
+      const [a, b] = Array.from(punteros.values());
+      distanciaInicial = Math.hypot(a.x - b.x, a.y - b.y);
+      zoomInicial = this.zoomFactor;
+      centroX = (a.x + b.x) / 2; centroY = (a.y + b.y) / 2;
+      movido = multiple = true;
+    };
+    registrar('contextmenu', (event => event.preventDefault()) as EventListener);
+    registrar('pointerdown', ((event: PointerEvent) => {
+      if (event.pointerType === 'mouse' && event.button !== 0 && event.button !== 2) return;
       event.preventDefault();
-      if (event.touches.length > 1) {
-        this.touchMoved = true;
-        this.isPinching = true;
-        const distancia = Math.hypot(
-          event.touches[0].clientX - event.touches[1].clientX,
-          event.touches[0].clientY - event.touches[1].clientY);
-        const factor = this.zoomFactor * (1 + (this.lastPinchDistance - distancia) * 0.005);
-        this.lastPinchDistance = distancia;
-        if (factor >= 0.2 && factor <= 1.5) this.zoomFactor = factor;
-        contexto.setZoom(this.zoomFactor);
-      } else if (event.touches.length === 1 && this.isRightTouchDown) {
-        const touch = event.touches[0];
-        if (Math.hypot(touch.clientX - inicioX, touch.clientY - inicioY) > 6) this.touchMoved = true;
-        this.translationX += (this.lastTouchX - touch.clientX) * this.translationSpeed;
-        this.translationY += (this.lastTouchY - touch.clientY) * this.translationSpeed;
-        this.lastTouchX = touch.clientX;
-        this.lastTouchY = touch.clientY;
-        contexto.setTraslacion(this.translationX, this.translationY);
-      }
-    }) as EventListener);
-
-    registrar('touchend', ((event: TouchEvent) => {
-      this.touchEndTime = Date.now();
-      if (!event.touches.length) {
-        if (!this.touchMoved && !this.isPinching &&
-            this.touchEndTime - this.touchStartTime < 350 && event.changedTouches.length) {
-          seleccionar(event.changedTouches[0]);
-        }
-        this.isRightTouchDown = this.isPinching = false;
+      punteros.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (event.isTrusted) canvas.setPointerCapture(event.pointerId);
+      if (punteros.size === 1) {
+        inicio = performance.now(); movido = multiple = false;
+        inicioX = anclaX = event.clientX; inicioY = anclaY = event.clientY;
+        desplazar = event.pointerType === 'mouse' && event.button === 2;
       } else {
-        // Al acabar un pellizco, el dedo restante continúa sin seleccionar un producto.
-        this.touchMoved = true;
-        this.isPinching = false;
-        this.isRightTouchDown = true;
-        this.lastTouchX = event.touches[0].clientX;
-        this.lastTouchY = event.touches[0].clientY;
+        prepararDosDedos();
       }
     }) as EventListener);
-
-    registrar('touchcancel', (() => {
-      this.touchMoved = true;
-      this.isRightTouchDown = this.isPinching = false;
+    registrar('pointermove', ((event: PointerEvent) => {
+      if (!punteros.has(event.pointerId)) return;
+      event.preventDefault();
+      punteros.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (punteros.size >= 2) {
+        const [a, b] = Array.from(punteros.values());
+        const distancia = Math.hypot(a.x - b.x, a.y - b.y);
+        const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
+        if (distancia > 0 && distanciaInicial > 0) {
+          this.zoomFactor = Math.max(0.2, Math.min(1.5, zoomInicial * distanciaInicial / distancia));
+          contexto.setZoom(this.zoomFactor);
+        }
+        this.translationX += (centroX - x) * this.translationSpeed;
+        this.translationY += (centroY - y) * this.translationSpeed;
+        contexto.setTraslacion(this.translationX, this.translationY);
+        centroX = x; centroY = y;
+        return;
+      }
+      if (!movido && Math.hypot(event.clientX - inicioX, event.clientY - inicioY) <= 6) return;
+      movido = true;
+      const dx = event.clientX - anclaX, dy = event.clientY - anclaY;
+      anclaX = event.clientX; anclaY = event.clientY;
+      if (desplazar) {
+        this.translationX -= dx * this.translationSpeed;
+        this.translationY -= dy * this.translationSpeed;
+        contexto.setTraslacion(this.translationX, this.translationY);
+      } else {
+        const rect = canvas.getBoundingClientRect();
+        const giro = contexto.rotacion + dx * 180 / Math.max(1, rect.width);
+        const inclinacion = contexto.inclinacion + dy * Math.PI / (2 * Math.max(1, rect.height));
+        contexto.setRotacion(((giro + 180) % 360 + 360) % 360 - 180, inclinacion);
+      }
     }) as EventListener);
+    const terminar = (event: PointerEvent, cancelado: boolean) => {
+      if (!punteros.has(event.pointerId)) return;
+      const seleccionarProducto = !cancelado && punteros.size === 1 && !movido && !multiple &&
+        !desplazar && performance.now() - inicio < 350;
+      punteros.delete(event.pointerId);
+      if (punteros.size >= 2) {
+        prepararDosDedos();
+      } else if (punteros.size === 1) {
+        const restante = Array.from(punteros.values())[0];
+        anclaX = restante.x; anclaY = restante.y;
+        movido = multiple = true;
+      }
+      if (seleccionarProducto) seleccionar(event);
+    };
+    registrar('pointerup', (event => terminar(event as PointerEvent, false)) as EventListener);
+    registrar('pointercancel', (event => terminar(event as PointerEvent, true)) as EventListener);
+    registrar('lostpointercapture', (event => terminar(event as PointerEvent, true)) as EventListener);
+    this.limpiarEventos.push(() => {
+      for (const id of punteros.keys()) if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+      punteros.clear();
+    });
+
   }
 
   private observarTamanoLienzo(canvas: HTMLCanvasElement, contexto: TMotorTAG): void {

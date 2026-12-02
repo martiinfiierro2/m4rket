@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-02",
+  "publishedLighting": "4691677c",
+  "scope": "Giro directo con barra conservada para revisión del usuario",
+  "limitsDegrees": [
+    25,
+    70
+  ],
+  "initialInclinationDegrees": 35,
+  "gestures": {
+    "tests": [
+      {
+        "label": "ratón: arrastre horizontal gira sin desplazar",
+        "ok": true
+      },
+      {
+        "label": "barra sincronizada tras el gesto",
+        "ok": true
+      },
+      {
+        "label": "tope superior de 70 grados",
+        "ok": true
+      },
+      {
+        "label": "inversión inmediata al salir del tope",
+        "ok": true
+      },
+      {
+        "label": "tope inferior de 25 grados",
+        "ok": true
+      },
+      {
+        "label": "distancia estable durante giro e inclinación",
+        "ok": true
+      },
+      {
+        "label": "barra original conserva teclado e inclinación",
+        "ok": true
+      },
+      {
+        "label": "vuelta completa sin bloqueo ni salto de orientación",
+        "ok": true
+      },
+      {
+        "label": "botón derecho desplaza sin girar",
+        "ok": true
+      },
+      {
+        "label": "rueda conserva el zoom",
+        "ok": true
+      },
+      {
+        "label": "un dedo gira mediante eventos táctiles nativos",
+        "ok": true
+      },
+      {
+        "label": "pellizco nativo acerca sin giro",
+        "ok": true
+      },
+      {
+        "label": "dos dedos desplazan conservando zoom",
+        "ok": true
+      },
+      {
+        "label": "desplazamiento en el límite de zoom no deriva",
+        "ok": true
+      },
+      {
+        "label": "cancelación no deja el control bloqueado",
+        "ok": true
+      },
+      {
+        "label": "dos dedos a uno sin salto al levantar un dedo",
+        "ok": true
+      },
+      {
+        "label": "captura de ratón continúa fuera del canvas",
+        "ok": true
+      },
+      {
+        "label": "sin errores de WebGL después de todos los gestos",
+        "ok": true
+      }
+    ],
+    "fullTurnDegrees": 415.38461538461434,
+    "transition": {
+      "before": 0,
+      "after": 0,
+      "next": 9.230769230769283
+    },
+    "final": {
+      "yaw": 0,
+      "pitch": 35,
+      "zoom": 1,
+      "x": 0,
+      "y": 0,
+      "bar": 0,
+      "distance": 58.78307093721346,
+      "error": 0
+    }
+  },
+  "selection": {
+    "tests": [
+      {
+        "label": "pin visible con la nueva cámara",
+        "ok": true
+      },
+      {
+        "label": "clic corto abre el producto",
+        "ok": true
+      },
+      {
+        "label": "arrastrar desde un pin no abre su ficha",
+        "ok": true
+      },
+      {
+        "label": "pin visible en la inclinación máxima",
+        "ok": true
+      },
+      {
+        "label": "toque nativo selecciona a 70 grados",
+        "ok": true
+      },
+      {
+        "label": "cancelar un toque no abre la ficha",
+        "ok": true
+      },
+      {
+        "label": "cambiar el tamaño conserva giro e inclinación",
+        "ok": true
+      },
+      {
+        "label": "liberar y reconstruir retira los recursos anteriores",
+        "ok": true
+      },
+      {
+        "label": "volver a entrar no duplica el gesto ni provoca errores WebGL",
+        "ok": true
+      }
+    ],
+    "cycle": {
+      "oldDestroyed": true,
+      "newContext": true,
+      "locations": 41
+    },
+    "final": {
+      "yaw": 36.92307692307679,
+      "pitch": 35,
+      "error": 0
+    }
+  },
+  "framing": {
+    "cases": 1800,
+    "uniqueVertices": 16498,
+    "results": [
+      {
+        "width": 320,
+        "height": 430,
+        "oldDistance": 69.26432424932308,
+        "newDistance": 69.86345233215641,
+        "peakNDC": 0.9232312923158384
+      },
+      {
+        "width": 390,
+        "height": 434,
+        "oldDistance": 58.120143589392974,
+        "newDistance": 58.78307093721346,
+        "peakNDC": 0.9255649182135364
+      },
+      {
+        "width": 430,
+        "height": 434,
+        "oldDistance": 53.16381428031212,
+        "newDistance": 53.86330114087169,
+        "peakNDC": 0.9259258758791826
+      },
+      {
+        "width": 430,
+        "height": 240,
+        "oldDistance": 38.99562825439995,
+        "newDistance": 48.83474283400152,
+        "peakNDC": 0.9256621204995827
+      },
+      {
+        "width": 430,
+        "height": 650,
+        "oldDistance": 77.41896358486726,
+        "newDistance": 77.98258821443596,
+        "peakNDC": 0.9233467287202595
+      }
+    ]
+  },
+  "checks": {
+    "existingUnitTests": 28,
+    "lint": "passed",
+    "productionBuild": "passed",
+    "api": "simulada, sin acceso a MariaDB",
+    "physicalPhone": "pendiente de prueba del usuario"
+  },
+  "sliderRemoval": {
+    "barRemoved": true,
+    "locations": 41,
+    "ready": true,
+    "glError": 0,
+    "drawerPosition": 2,
+    "yaw": 46.15384615384619,
+    "errors": [],
+    "lint": "passed",
+    "productionBuild": "passed",
+    "userApproved": true
+  }
+}

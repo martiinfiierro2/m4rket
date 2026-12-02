@@ -5,7 +5,7 @@ import { GestureController, Platform } from '@ionic/angular';
 import { ProductosService } from 'src/app/services/productos.service';
 import { EstadisticasService } from 'src/app/services/estadisticas.service';
 import { ModeloService } from 'src/app/services/modelo.service';
-import { MotorComponent, motor } from '../motor/motor.component';
+import { MotorComponent } from '../motor/motor.component';
 import { TRecursoMalla } from '../motor/clases/TRecursoMalla';
 
 import { trigger, transition, style, animate } from '@angular/animations';
@@ -119,7 +119,6 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild('drawer', { read: ElementRef }) drawer!: ElementRef;
   @ViewChild('tirador', { read: ElementRef }) tirador!: ElementRef<HTMLButtonElement>;
   // @Output('openStateChanged') openState: EventEmitter<boolean> = new EventEmitter();
-  @ViewChild('botonchatbot', { read: ElementRef }) botonchatbot!: ElementRef;
   @ViewChild('chatbot', { read: ElementRef }) chatbot!: ElementRef;
   @ViewChild('lista', { read: ElementRef }) lista!: ElementRef;
   @ViewChild('profile', { read: ElementRef }) profile!: ElementRef;
@@ -288,10 +287,6 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     });
   }
 
-  onInputChange(event: Event) {
-    const rotation = Number((event.target as HTMLInputElement).value);
-    if (Number.isFinite(rotation)) motor?.setRotacion(rotation);
-  }
 
   ngAfterViewInit(): void {
     this.actualizarAlturas();
@@ -365,7 +360,6 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     contenido?.style.setProperty('--mapa-fin', this.alturaPosicion(this.posicionMapa) + 'px');
     const destino = this.transformacion(this.posicionY);
     drawer.style.transform = destino;
-    this.botonchatbot.nativeElement.style.display = position === 1 ? 'none' : 'flex';
     if (animar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && desde !== this.posicionY) {
       const animacion = drawer.animate([{transform: this.transformacion(desde)}, {transform: destino}], {duration: 400, easing: 'ease-out'});
       this.animacionDrawer = animacion;

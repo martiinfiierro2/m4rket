@@ -24,21 +24,6 @@
 .aviso-drawer { margin: 8px 20px; color: #b42318; font-size: 14px; }
 
 
-input[type="range"] {
-  width: 100%;
-  height: 10px;
-}
-
-/*input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px; 
-  height: 20px;
-  background-color: #51877a; 
-  cursor: pointer;
-  border: solid #FFF 3px;
-  border-radius: 50%;
-}*/
 
 .botonchatbot{
 background: #fff;
@@ -474,27 +459,5 @@ opacity: 1;
   color: #51877a;
   @media (prefers-color-scheme: dark) {
     color: #9dbbb3;
-  }
-}
-input[type=range] {
-  margin-bottom: 10px;
-  -webkit-appearance: none;
-  appearance: none;
-  color: #51877a;
-  background-color: #e7e7e7;
-  @media (prefers-color-scheme: dark) {
-    background-color: #575757;
-  }
-
-  &::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 20px; 
-    height: 20px;
-    border-radius: 30px;
-    background-color: #51877a;
-    @media (prefers-color-scheme: dark) {
-      background-color: #8ebaad;
-    }
   }
 }

@@ -8,7 +8,7 @@ import { TRecursoTextura } from './TRecursoTextura';
 import * as glMatrix from 'gl-matrix';
 import { RotacionService } from '../../../services/rotacion.service';
 import { vec3 } from 'gl-matrix';
-import { calcularVista, INCLINACION, VistaSupermercado } from './encuadre-estable';
+import { calcularVista, INCLINACION, INCLINACION_MINIMA, INCLINACION_MAXIMA, VistaSupermercado } from './encuadre-estable';
 interface Viewport{
     x: number, 
     y: number,
@@ -37,16 +37,23 @@ export class TMotorTAG {
     public traslacionX: number = 0;
     public traslacionY: number = 0;
     public rotacion: number = 0;
+    public inclinacion: number = INCLINACION;
     public zoomFactor: number = 1;
     public cambiarPrograma: boolean = false;
     public vistaSupermercado: VistaSupermercado | null = null;
     private puntosVista: vec3[] = [];
     private reservaPines: vec3[] = [];
 
-    async setRotacion(rotacion: number){
-        if (!Number.isFinite(rotacion)) return;
+    async setRotacion(rotacion: number, inclinacion = this.inclinacion){
+        if (!Number.isFinite(rotacion) || !Number.isFinite(inclinacion)) return;
         this.rotacion = rotacion;
-        this.limpiarVista();
+        const limitada = Math.max(INCLINACION_MINIMA, Math.min(INCLINACION_MAXIMA, inclinacion));
+        if (limitada !== this.inclinacion) {
+            this.inclinacion = limitada;
+            this.actualizarVista(false);
+        } else {
+            this.limpiarVista();
+        }
     }
 
     async setTraslacion(traslacionX: number, traslacionY: number){
@@ -67,13 +74,16 @@ export class TMotorTAG {
         this.actualizarVista();
     }
 
-    actualizarVista(): void {
+    actualizarVista(recalcular = true): void {
         if (this.destruido || !this.gl || !this.camaraActiva) return;
-        const vista = calcularVista(this.puntosVista, this.gl.canvas.width, this.gl.canvas.height, this.reservaPines);
+        const vista = recalcular ? calcularVista(this.puntosVista, this.gl.canvas.width, this.gl.canvas.height,
+            this.reservaPines, [INCLINACION_MINIMA, INCLINACION_MAXIMA]) : this.vistaSupermercado;
         if (!vista) return;
         this.vistaSupermercado = vista;
-        this.camaraActiva.setRotacion(vec3.fromValues(INCLINACION, 0, 0));
-        this.camaraActiva.setTraslacion(vista.posicion);
+        this.camaraActiva.setRotacion(vec3.fromValues(this.inclinacion, 0, 0));
+        this.camaraActiva.setTraslacion(vec3.fromValues(vista.centro[0],
+            vista.centro[1] + vista.distancia * Math.sin(this.inclinacion),
+            vista.centro[2] - vista.distancia * Math.cos(this.inclinacion)));
         this.camaraActiva.getEntidad().setLejano(vista.lejano);
         this.limpiarVista();
     }
