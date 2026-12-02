@@ -1,7 +1,7 @@
 
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from "@angular/common/http";
-import { Observable } from 'rxjs';
+import { Observable, firstValueFrom, timeout } from 'rxjs';
 import { environment } from "../../environments/environment";
 
 @Injectable({
@@ -78,16 +78,15 @@ export class EstadisticasService {
     return this.http.get(urlCompleta, {headers: this.cabeceras});
   }
 
-  postContador(body: any){
+  async postContador(body: any): Promise<boolean> {
     this.cargarCabeceras();
-    return this.http.post(this.url, body, {headers: this.cabeceras}).subscribe(
-      (res) => {
-        //console.log('Respuesta correcta:', res);
-      },
-      (error) => {
-        console.error('Error en la solicitud Post: again', error);
-      }
-    );
+    try {
+      await firstValueFrom(this.http.post(this.url, body, {headers: this.cabeceras}).pipe(timeout(5000)));
+      return true;
+    } catch {
+      console.warn('No se ha podido guardar la estadística.');
+      return false;
+    }
   }
 
   deleteContador(idCont: string){

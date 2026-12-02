@@ -289,7 +289,7 @@ Commit: `fix(mobile): corregir estados y sesion del login`.
 
 ### Núcleo 19 — Optimización del drawer existente (01/12/2026)
 
-Estado: revisado por el usuario; commit autorizado en `local`. Push pendiente de autorización.
+Estado: publicado en `origin/local`, commit `c37f203d`.
 
 Commit: `fix(mobile): optimizar drawer y sincronizacion de lista`.
 
@@ -299,3 +299,14 @@ Commit: `fix(mobile): optimizar drawer y sincronizacion de lista`.
 - Liberados gesto, listeners, peticiones, frame y gráfico al cerrar/destruir. Corregidos stock cero, precio por kilo y búsqueda de nombres con símbolos como «Chocolate puro 92%». Retirada la salida animada que dejaba buscador y ficha superpuestos.
 - Correctas 28 pruebas unitarias temporales, 13 comprobaciones de navegador con API y base temporal, lint dirigido y compilación de producción. Conservadas las diez tablas de trabajo; eliminados los archivos temporales de prueba y su base, y restaurado el estado de MariaDB. No se han instalado dependencias.
 - [Archivos, código, motivos, comprobaciones y límites](./docs/drawer-20261201.md) · [Evidencia](./docs/drawer-20261201.json). Se conserva la edición previa del usuario en README_LOCAL.md.
+
+### Núcleo 20 — Home: lista, temporizador y cierre de sesión (01/12/2026)
+
+Estado: implementado y comprobado en `local`; commit y push autorizados por el usuario el 02/12/2026. Prueba en teléfono físico pendiente.
+
+- Publicado el commit del drawer `c37f203d` en `origin/local`, por autorización expresa antes de empezar esta optimización.
+- Retirada la carga auxiliar de lista/fichas de Home al entrar. El drawer sincroniza también su lista y los contadores de Home; el arranque realiza las dos lecturas necesarias del drawer y del motor. Los métodos antiguos se conservan.
+- Temporizador ligado a la vista activa, con pausas excluidas, parada idempotente y envíos pendientes ordenados. Inicialización compartida y suscripciones de plataforma liberadas al destruir la pantalla.
+- El servicio de estadísticas devuelve una promesa real y limita la espera a cinco segundos. Cierre de sesión sin espera artificial, protegido ante doble clic y con limpieza de credenciales incluso si el envío falla. Se conservan interfaz y datos enviados.
+- Correctas 22 pruebas unitarias temporales, 11 comprobaciones de navegador con API/base temporal, tipos, lint dirigido y compilación de producción. Archivos de prueba eliminados, base temporal retirada y datos reales conservados. No se han instalado dependencias.
+- [Código, archivos, motivos, límites y pasos para probar](./docs/home-20261201.md) · [Evidencia](./docs/home-20261201.json). La publicación de este bloque está autorizada; la prueba en teléfono físico continúa pendiente.

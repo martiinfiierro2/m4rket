@@ -1,7 +1,7 @@
 {
   "date": "2026-12-01",
   "branch": "local",
-  "status": "revisado-commit-autorizado-push-pendiente",
+  "status": "publicado-en-origin-local",
   "files": [
     "frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.ts",
     "frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.html",
@@ -101,6 +101,7 @@
   "commit": "fix(mobile): optimizar drawer y sincronizacion de lista",
   "authorization": {
     "commit": true,
-    "push": false
-  }
+    "push": true
+  },
+  "publishedCommit": "c37f203d600fa8e9022dc722648c38d2f8b12d98"
 }

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Inject, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Inject, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { ProductosService } from '../services/productos.service';
 import { DrawerComponent } from '../components/drawer/drawer.component';
 import { environment } from '../environments/environment';
@@ -6,7 +6,7 @@ import { getLocaleFirstDayOfWeek } from '@angular/common';
 import { EstadisticasService } from '../services/estadisticas.service';
 import { UbicacionesService } from '../services/ubicaciones.service';
 import { json } from 'express';
-import { forkJoin } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 
 
@@ -89,7 +89,7 @@ export interface Ubicacion {
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
 })
-export class HomePage implements AfterViewInit, OnInit {
+export class HomePage implements AfterViewInit, OnInit, OnDestroy {
   //VERSION ANTIGUA
   productos: Producto[] = [];
   ubicaciones: Ubicacion[] = [];
@@ -119,7 +119,14 @@ export class HomePage implements AfterViewInit, OnInit {
   @ViewChild(DrawerComponent) drawerComponent!: DrawerComponent;
 
 
-  startTime: number = 0; 
+  startTime = 0;
+  private readonly eventosPlataforma = new Subscription();
+  private inicializacion: Promise<void> | null = null;
+  private vistaActiva = false;
+  private appEnPausa = false;
+  private destruido = false;
+  private temporizadorActivo = false;
+  private guardandoUso: Promise<void> | null = null;
 
   llamarFuncionDrawer(idProd: string) {
     // Llama a la función del componente Drawer
@@ -152,7 +159,6 @@ export class HomePage implements AfterViewInit, OnInit {
   ) {
     this.scene = new THREE.Scene();
     this.primeravez = true;
-    this.initializeApp();
   }
 
   ngAfterViewInit(): void {
@@ -161,6 +167,11 @@ export class HomePage implements AfterViewInit, OnInit {
   }
 
   async ionViewDidEnter(): Promise<void> {
+    this.vistaActiva = true;
+    this.getUsuarioLog();
+    await this.initializeApp();
+    if (this.destruido || !this.vistaActiva) return;
+    this.startTimer();
     try {
       await this.motorComponent.crearEscena();
     } catch (error) {
@@ -170,24 +181,33 @@ export class HomePage implements AfterViewInit, OnInit {
   }
 
   ionViewWillLeave(): void {
+    this.vistaActiva = false;
+    void this.stopTimer().catch(() => console.warn('No se pudo guardar el tiempo de uso al salir.'));
     this.motorComponent.liberarEscena();
+  }
+
+  ngOnDestroy(): void {
+    this.destruido = true;
+    this.vistaActiva = false;
+    this.eventosPlataforma.unsubscribe();
+    void this.stopTimer().catch(() => console.warn('No se pudo guardar el tiempo de uso al cerrar.'));
   }
 
   //VERSION ANTIGUA
   ngOnInit(): void {
     this.getUsuarioLog();
-    this.getListaCompraUsu();
+    void this.initializeApp();
     //this.CargarModelo();
     //this.RecargarModelo();
     // Chatbot externo excluido de la recuperación local.
   }
 
   borrarProductosCompradosEnServidorHome(){
-    this.drawerComponent.borrarProductosCompradosEnServidor();
+    return this.drawerComponent.borrarProductosCompradosEnServidor();
   }
 
   BorrarListaCompraCompleta() {
-    this.drawerComponent.borrarTodaLaLista();
+    return this.drawerComponent.borrarTodaLaLista();
   }
   //ESTADISTICAS
   //ABRE LA APP
@@ -200,51 +220,51 @@ export class HomePage implements AfterViewInit, OnInit {
     this.estadistica(producto, tipo, fecha);
     }
     */
-    initializeApp() {
-      this.platform.ready().then(() => {
-
-        this.platform.resume.subscribe(() => {
-          this.startTimer();
-        });
-  
-        this.platform.pause.subscribe(() => {
-          this.stopTimer();
-        });
-  
-        this.startTimer();
-      });
-    }
-  
-    startTimer() {
-      this.startTime = Date.now();
-    }
-  
-    stopTimer(): Promise<void> {
-      return new Promise<void>((resolve) => {
-          const endTime = Date.now();
-          const timeSpent = Math.floor((endTime - this.startTime) / 1000); // Tiempo en segundos
-          console.log(`Tiempo de uso: ${timeSpent} segundos`);
-          this.tiempoDeUso(timeSpent).then(() => {
-              resolve();
-          });
-      });
+  initializeApp(): Promise<void> {
+    if (this.inicializacion) return this.inicializacion;
+    this.inicializacion = this.platform.ready().then(() => {
+      if (this.destruido) return;
+      this.eventosPlataforma.add(this.platform.resume.subscribe(() => {
+        this.appEnPausa = false;
+        if (this.vistaActiva) this.startTimer();
+      }));
+      this.eventosPlataforma.add(this.platform.pause.subscribe(() => {
+        this.appEnPausa = true;
+        void this.stopTimer().catch(() => console.warn('No se pudo guardar el tiempo de uso al pausar.'));
+      }));
+      if (this.vistaActiva) this.startTimer();
+    }).catch(() => console.warn('No se pudo preparar el seguimiento del tiempo de uso.'));
+    return this.inicializacion;
   }
-  
-  async tiempoDeUso(time: number): Promise<void> {
-      let tipo = 'activo';
-      let fecha = new Date();
-      const post: Stats = {
-          nombre: tipo,
-          idProd: 66,
-          fecha: fecha,
-          id_usuario: this.idUsu,
-          tiempo_uso: time,
-      };
-      await this.estadisticasService.postContador(post);
-  }
-  
 
-  
+  startTimer(): void {
+    if (this.destruido || !this.vistaActiva || this.appEnPausa || this.temporizadorActivo || !this.idUsu) return;
+    this.startTime = Date.now();
+    this.temporizadorActivo = true;
+  }
+
+  stopTimer(): Promise<void> {
+    if (!this.temporizadorActivo) return this.guardandoUso || Promise.resolve();
+    this.temporizadorActivo = false;
+    const timeSpent = Math.max(0, Math.floor((Date.now() - this.startTime) / 1000));
+    const idUsuario = this.idUsu;
+    const fecha = new Date();
+    this.startTime = 0;
+    const envio = (this.guardandoUso || Promise.resolve()).then(() => this.tiempoDeUso(timeSpent, idUsuario, fecha));
+    const pendiente = envio.finally(() => {
+      if (this.guardandoUso === pendiente) this.guardandoUso = null;
+    });
+    this.guardandoUso = pendiente;
+    return pendiente;
+  }
+
+  async tiempoDeUso(time: number, idUsuario = this.idUsu, fecha = new Date()): Promise<void> {
+    if (!idUsuario) return;
+    const post: Stats = {
+      nombre: 'activo', idProd: 66, fecha, id_usuario: idUsuario, tiempo_uso: time
+    };
+    await this.estadisticasService.postContador(post);
+  }
 
   //Funciones para sacar el valor de los productos a partit de la ubicacion del motor gráfico
   getIdUbicacion(referencia: any, posicion: any) {

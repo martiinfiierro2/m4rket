@@ -145,6 +145,7 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   private grafico?: echarts.ECharts;
   private frameGrafico: number | null = null;
   private colaCambios: Promise<void> = Promise.resolve();
+  private cerrandoSesion = false;
 
 
   //PRODUCTO SELECCIONADO
@@ -658,6 +659,7 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   RecargarValoresLista() {
+    this.homeService.listaCompra = this.listaCompra.map(item => ({...item, idProd: String(item.idProd)}));
     this.homeService.totalProductos = this.totalProductos;
     this.homeService.totalComprados = this.totalComprados;
   }
@@ -704,17 +706,21 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
 
   abrirPerfil() {}
 
-  logoutAndRedirectToLogin(): void {
-    this.homeService.stopTimer().then(() => {
-        setTimeout(() => {
-            sessionStorage.removeItem('tokenUsuario');
-            sessionStorage.removeItem('idUsuario');
-            localStorage.removeItem('tokenUsuario');
-            localStorage.removeItem('idUsuario');
-            window.location.href = '/login';
-        }, 100);
-    });
-}
+  async logoutAndRedirectToLogin(): Promise<void> {
+    if (this.cerrandoSesion) return;
+    this.cerrandoSesion = true;
+    try {
+      await this.homeService.stopTimer();
+    } catch {
+      console.warn('No se pudo completar el envío del tiempo de uso.');
+    } finally {
+      sessionStorage.removeItem('tokenUsuario');
+      sessionStorage.removeItem('idUsuario');
+      localStorage.removeItem('tokenUsuario');
+      localStorage.removeItem('idUsuario');
+      window.location.href = '/login';
+    }
+  }
   //CHATBOT
   //!Chatbot!!!
   loadChatbotScript() {
