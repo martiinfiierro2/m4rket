@@ -136,3 +136,4 @@ Esta copia conserva dentro de `.local` el Node portable anterior, descargas y ce
 - Chatbot, OVH, Prometheus, dominio y compilación nativa Android/iOS quedan fuera. No se necesita contratar servicios para ejecutar esta copia local.
 - Las pruebas de navegador no cubren todos los dispositivos, gestos posibles ni todas las combinaciones de datos. Se detallan los recorridos comprobados en el informe.
 - El espejo local conserva el original completo. La copia preparada para publicación pública en `martiinfiierro2/m4rket` retira credenciales y claves del historial, conservando autores, fechas, mensajes y ramas. Sus hashes cambian y seis firmas originales no se trasladan. La recuperación continúa en `local`, separada de `main`. El remoto `origin` apunta a GitHub y `espejo-local` apunta al respaldo privado `.git/respaldo-original.git`. Las credenciales actuales de MariaDB y JWT están en `backend/.env.local`, ignorado por Git.
+ 
