@@ -162,7 +162,8 @@ export class MotorComponent implements OnDestroy {
     await contexto.setLuz(luzTop);
 
     //Iniciamos GL y Programa
-    await contexto.iniciarGL();
+    const lienzo = await contexto.iniciarGL();
+    this.observarTamanoLienzo(lienzo, contexto);
     await contexto.iniciarPrograma("vertexShader.glsl", "fragmentShader.glsl");
     await contexto.iniciarPrograma("vertexColorPicking.glsl", "fragmentColorPicking.glsl");
 
@@ -963,6 +964,30 @@ export class MotorComponent implements OnDestroy {
       this.touchMoved = true;
       this.isRightTouchDown = this.isPinching = false;
     }) as EventListener);
+  }
+
+  private observarTamanoLienzo(canvas: HTMLCanvasElement, contexto: TMotorTAG): void {
+    const ajustar = () => {
+      if (contexto.destruido) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      // Se limita la resolución en pantallas densas para no multiplicar el coste 3D.
+      const escala = Math.min(2, window.devicePixelRatio || 1);
+      const ancho = Math.max(1, Math.round(rect.width * escala));
+      const alto = Math.max(1, Math.round(rect.height * escala));
+      if (canvas.width === ancho && canvas.height === alto) return;
+      canvas.width = ancho;
+      canvas.height = alto;
+      contexto.gl.clear(contexto.gl.COLOR_BUFFER_BIT | contexto.gl.DEPTH_BUFFER_BIT);
+    };
+    const observador = new ResizeObserver(ajustar);
+    observador.observe(canvas);
+    window.addEventListener('resize', ajustar);
+    this.limpiarEventos.push(() => {
+      observador.disconnect();
+      window.removeEventListener('resize', ajustar);
+    });
+    ajustar();
   }
 
   getUsuarioLog() {

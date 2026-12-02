@@ -310,3 +310,13 @@ Estado: implementado y comprobado en `local`; commit y push autorizados por el u
 - El servicio de estadísticas devuelve una promesa real y limita la espera a cinco segundos. Cierre de sesión sin espera artificial, protegido ante doble clic y con limpieza de credenciales incluso si el envío falla. Se conservan interfaz y datos enviados.
 - Correctas 22 pruebas unitarias temporales, 11 comprobaciones de navegador con API/base temporal, tipos, lint dirigido y compilación de producción. Archivos de prueba eliminados, base temporal retirada y datos reales conservados. No se han instalado dependencias.
 - [Código, archivos, motivos, límites y pasos para probar](./docs/home-20261201.md) · [Evidencia](./docs/home-20261201.json). La publicación de este bloque está autorizada; la prueba en teléfono físico continúa pendiente.
+
+### Núcleo 21 — Marco móvil y canvas adaptable (02/12/2026)
+
+Estado: revisado por el usuario; commit y push autorizados el 02/12/2026.
+
+- App centrada en ordenador con un máximo de 430 px; ancho completo en dispositivos táctiles. Drawer, controles y carga quedan contenidos en ese marco, respetando la interfaz existente.
+- Canvas adaptado al área disponible entre las acciones y el drawer, con resolución limitada a densidad 2. Observador y listener liberados al cerrar la escena.
+- Retirado el encuadre automático de la primera versión de este bloque. Malla.ts, TMotorTAG.ts y TRecursoMalla.ts restaurados al commit base; eliminado encuadre.ts. Se conservan posición/orientación de cámara, proyección, pivote de giro, zoom y desplazamiento anteriores.
+- Verificación actual: 19 pruebas existentes del motor, 15 comprobaciones de navegador, lint dirigido y compilación de producción correctos. Datos de API simulados, sin conexión de la prueba a MariaDB. Script temporal eliminado y servicios del usuario conservados. No se han instalado dependencias.
+- [Archivos, código final, motivos, capturas y pasos para probar](./docs/encuadre-20261202.md) · [Evidencia vigente](./docs/encuadre-20261202.json). La prueba física y la publicación quedan pendientes.

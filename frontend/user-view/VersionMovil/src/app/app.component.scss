@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #e9e7e7;
+}
+
+ion-app {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  margin-inline: auto;
+  overflow: hidden;
+  // También limita los elementos fixed y los overlays de Ionic a la app.
+  contain: size layout style;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host { background: #121212; }
+}
+
+// En dispositivos táctiles se aprovecha también el ancho en horizontal.
+@media (hover: none) and (pointer: coarse) {
+  ion-app { max-width: 100%; }
+}

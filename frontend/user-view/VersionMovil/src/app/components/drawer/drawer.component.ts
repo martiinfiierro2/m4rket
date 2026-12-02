@@ -129,6 +129,7 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   openHeight = 0;
   isMiddle = true;
   position = 2;
+  private posicionMapa = 2;
   public avisoError = '';
   private destruido = false;
   private readonly destruir$ = new Subject<void>();
@@ -341,7 +342,8 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
 
   private actualizarAlturas(): void {
     if (this.destruido || !this.drawer) return;
-    this.openHeight = (window.visualViewport?.height || this.plt.height()) / 100;
+    const marco = this.drawer.nativeElement.closest('ion-app') as HTMLElement | null;
+    this.openHeight = (marco?.clientHeight || window.visualViewport?.height || this.plt.height()) / 100;
     this.drawer.nativeElement.style.height = this.openHeight * 97 + 'px';
     this.toggleDrawer2(this.position, false);
     this.grafico?.resize();
@@ -357,6 +359,10 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     this.isOpen = position !== 3;
     this.isMiddle = position === 2;
     this.posicionY = this.alturaPosicion(position);
+    // Al abrirlo por completo se conserva el último encuadre del mapa oculto.
+    if (position !== 1) this.posicionMapa = position;
+    const contenido = drawer.closest('ion-content');
+    contenido?.style.setProperty('--mapa-fin', this.alturaPosicion(this.posicionMapa) + 'px');
     const destino = this.transformacion(this.posicionY);
     drawer.style.transform = destino;
     this.botonchatbot.nativeElement.style.display = position === 1 ? 'none' : 'flex';

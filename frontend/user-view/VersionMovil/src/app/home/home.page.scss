@@ -1,7 +1,8 @@
 .botones-accion {
-  margin-top: 30px;
-  margin-left: 10px;
-  margin-right: 10px;
+  position: absolute;
+  top: max(30px, env(safe-area-inset-top));
+  left: 10px;
+  right: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -149,7 +150,8 @@
 
 //ESTILOS ANTERIORES
 .contenedor {
-  position: fixed;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   background-color: #ffffff;
@@ -378,4 +380,13 @@ label:after {
 // El estado de carga/error debe cubrir el panel inferior (z-index 11).
 .contenedor--estado {
   z-index: 20;
+}
+
+// El mapa usa el espacio entre las acciones y el panel de productos.
+app-motor {
+  position: absolute;
+  top: calc(max(30px, env(safe-area-inset-top)) + 42px);
+  left: 0;
+  right: 0;
+  bottom: calc(100% - var(--mapa-fin, 60%));
 }

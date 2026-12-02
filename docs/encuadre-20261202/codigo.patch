@@ -1,0 +1,195 @@
+diff --git a/frontend/user-view/VersionMovil/src/app/app.component.scss b/frontend/user-view/VersionMovil/src/app/app.component.scss
+index e69de29b..79e157cd 100644
+--- a/frontend/user-view/VersionMovil/src/app/app.component.scss
++++ b/frontend/user-view/VersionMovil/src/app/app.component.scss
+@@ -0,0 +1,26 @@
++:host {
++  display: block;
++  width: 100%;
++  height: 100%;
++  background: #e9e7e7;
++}
++
++ion-app {
++  position: relative;
++  width: 100%;
++  max-width: 430px;
++  height: 100%;
++  margin-inline: auto;
++  overflow: hidden;
++  // También limita los elementos fixed y los overlays de Ionic a la app.
++  contain: size layout style;
++}
++
++@media (prefers-color-scheme: dark) {
++  :host { background: #121212; }
++}
++
++// En dispositivos táctiles se aprovecha también el ancho en horizontal.
++@media (hover: none) and (pointer: coarse) {
++  ion-app { max-width: 100%; }
++}
+diff --git a/frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.scss b/frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.scss
+index 62f2f211..195469b1 100644
+--- a/frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.scss
++++ b/frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.scss
+@@ -3,8 +3,7 @@
+   top: 0;
+   left: 0;
+   width: 100%;
+-  height: 97vh;
+-  height: 97dvh;
++  height: 97%;
+   z-index: 11;
+   display: flex;
+   flex-direction: column;
+diff --git a/frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.ts b/frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.ts
+index 8dc2e433..c0778d9b 100644
+--- a/frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.ts
++++ b/frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.ts
+@@ -129,6 +129,7 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
+   openHeight = 0;
+   isMiddle = true;
+   position = 2;
++  private posicionMapa = 2;
+   public avisoError = '';
+   private destruido = false;
+   private readonly destruir$ = new Subject<void>();
+@@ -341,7 +342,8 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
+ 
+   private actualizarAlturas(): void {
+     if (this.destruido || !this.drawer) return;
+-    this.openHeight = (window.visualViewport?.height || this.plt.height()) / 100;
++    const marco = this.drawer.nativeElement.closest('ion-app') as HTMLElement | null;
++    this.openHeight = (marco?.clientHeight || window.visualViewport?.height || this.plt.height()) / 100;
+     this.drawer.nativeElement.style.height = this.openHeight * 97 + 'px';
+     this.toggleDrawer2(this.position, false);
+     this.grafico?.resize();
+@@ -357,6 +359,10 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
+     this.isOpen = position !== 3;
+     this.isMiddle = position === 2;
+     this.posicionY = this.alturaPosicion(position);
++    // Al abrirlo por completo se conserva el último encuadre del mapa oculto.
++    if (position !== 1) this.posicionMapa = position;
++    const contenido = drawer.closest('ion-content');
++    contenido?.style.setProperty('--mapa-fin', this.alturaPosicion(this.posicionMapa) + 'px');
+     const destino = this.transformacion(this.posicionY);
+     drawer.style.transform = destino;
+     this.botonchatbot.nativeElement.style.display = position === 1 ? 'none' : 'flex';
+diff --git a/frontend/user-view/VersionMovil/src/app/components/motor/motor.component.html b/frontend/user-view/VersionMovil/src/app/components/motor/motor.component.html
+index 1d252cbd..3cdfa116 100644
+--- a/frontend/user-view/VersionMovil/src/app/components/motor/motor.component.html
++++ b/frontend/user-view/VersionMovil/src/app/components/motor/motor.component.html
+@@ -47,8 +47,6 @@
+ 
+ <canvas
+   id="mercado"
+-  width="425"
+-  height="700"
+   aria-label="Mapa del supermercado"
+   [attr.aria-hidden]="escenaLista ? null : 'true'"
+   [attr.aria-busy]="cargando"
+diff --git a/frontend/user-view/VersionMovil/src/app/components/motor/motor.component.scss b/frontend/user-view/VersionMovil/src/app/components/motor/motor.component.scss
+index 4dde6770..abb8ce50 100644
+--- a/frontend/user-view/VersionMovil/src/app/components/motor/motor.component.scss
++++ b/frontend/user-view/VersionMovil/src/app/components/motor/motor.component.scss
+@@ -1,9 +1,14 @@
+ :host {
+   display: block;
++  min-width: 0;
++  min-height: 0;
+ }
+ 
+ canvas {
+-  align-items: center;
++  display: block;
++  width: 100%;
++  height: 100%;
++  touch-action: none;
+ }
+ 
+ .carga-supermercado {
+diff --git a/frontend/user-view/VersionMovil/src/app/components/motor/motor.component.ts b/frontend/user-view/VersionMovil/src/app/components/motor/motor.component.ts
+index da232bf7..afdd1896 100644
+--- a/frontend/user-view/VersionMovil/src/app/components/motor/motor.component.ts
++++ b/frontend/user-view/VersionMovil/src/app/components/motor/motor.component.ts
+@@ -162,7 +162,8 @@ export class MotorComponent implements OnDestroy {
+     await contexto.setLuz(luzTop);
+ 
+     //Iniciamos GL y Programa
+-    await contexto.iniciarGL();
++    const lienzo = await contexto.iniciarGL();
++    this.observarTamanoLienzo(lienzo, contexto);
+     await contexto.iniciarPrograma("vertexShader.glsl", "fragmentShader.glsl");
+     await contexto.iniciarPrograma("vertexColorPicking.glsl", "fragmentColorPicking.glsl");
+ 
+@@ -965,6 +966,30 @@ export class MotorComponent implements OnDestroy {
+     }) as EventListener);
+   }
+ 
++  private observarTamanoLienzo(canvas: HTMLCanvasElement, contexto: TMotorTAG): void {
++    const ajustar = () => {
++      if (contexto.destruido) return;
++      const rect = canvas.getBoundingClientRect();
++      if (rect.width <= 0 || rect.height <= 0) return;
++      // Se limita la resolución en pantallas densas para no multiplicar el coste 3D.
++      const escala = Math.min(2, window.devicePixelRatio || 1);
++      const ancho = Math.max(1, Math.round(rect.width * escala));
++      const alto = Math.max(1, Math.round(rect.height * escala));
++      if (canvas.width === ancho && canvas.height === alto) return;
++      canvas.width = ancho;
++      canvas.height = alto;
++      contexto.gl.clear(contexto.gl.COLOR_BUFFER_BIT | contexto.gl.DEPTH_BUFFER_BIT);
++    };
++    const observador = new ResizeObserver(ajustar);
++    observador.observe(canvas);
++    window.addEventListener('resize', ajustar);
++    this.limpiarEventos.push(() => {
++      observador.disconnect();
++      window.removeEventListener('resize', ajustar);
++    });
++    ajustar();
++  }
++
+   getUsuarioLog() {
+     const idUsuario = localStorage.getItem('idUsuario');
+     let idUsu = '';
+diff --git a/frontend/user-view/VersionMovil/src/app/home/home.page.scss b/frontend/user-view/VersionMovil/src/app/home/home.page.scss
+index e59b3aa5..725f73e9 100644
+--- a/frontend/user-view/VersionMovil/src/app/home/home.page.scss
++++ b/frontend/user-view/VersionMovil/src/app/home/home.page.scss
+@@ -1,7 +1,8 @@
+ .botones-accion {
+-  margin-top: 30px;
+-  margin-left: 10px;
+-  margin-right: 10px;
++  position: absolute;
++  top: max(30px, env(safe-area-inset-top));
++  left: 10px;
++  right: 10px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+@@ -149,7 +150,8 @@
+ 
+ //ESTILOS ANTERIORES
+ .contenedor {
+-  position: fixed;
++  position: absolute;
++  inset: 0;
+   width: 100%;
+   height: 100%;
+   background-color: #ffffff;
+@@ -379,3 +381,12 @@ label:after {
+ .contenedor--estado {
+   z-index: 20;
+ }
++
++// El mapa usa el espacio entre las acciones y el panel de productos.
++app-motor {
++  position: absolute;
++  top: calc(max(30px, env(safe-area-inset-top)) + 42px);
++  left: 0;
++  right: 0;
++  bottom: calc(100% - var(--mapa-fin, 60%));
++}
