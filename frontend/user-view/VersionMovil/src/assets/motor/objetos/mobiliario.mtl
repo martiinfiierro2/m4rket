@@ -1,0 +1,9 @@
+# m4rket | material compartido
+newmtl Mobiliario
+Ka 0.8 0.8 0.8
+Kd 1 1 1
+Ks 0.08 0.08 0.08
+Ns 40
+d 1
+illum 2
+map_Kd ../texturas/mobiliario-atlas.png

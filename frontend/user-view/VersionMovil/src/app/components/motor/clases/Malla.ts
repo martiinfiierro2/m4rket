@@ -416,7 +416,9 @@ export class Malla {
     
 
     async loadTexture(nomTextura: string): Promise<WebGLTexture> {
-        const texturaLocal = ['gris.jpg', 'grisclaro.jpeg', 'blanco.jpeg'].includes(nomTextura);
+        const esAtlas = nomTextura === 'mobiliario-atlas.png';
+        const texturaNueva = esAtlas || nomTextura === 'suelo-baldosa.png';
+        const texturaLocal = texturaNueva || ['gris.jpg', 'grisclaro.jpeg', 'blanco.jpeg'].includes(nomTextura);
         const recurso = (texturaLocal
             ? await this.contexto.gestorRecursos.getRecurso(nomTextura, 'textura')
             : await this.contexto.gestorRecursos.getRecursoAPI(nomTextura, 'textura')) as TRecursoTextura;
@@ -446,16 +448,20 @@ export class Malla {
         // La promesa solo termina cuando la imagen está disponible en WebGL.
         const texture = this.gl.createTexture();
         if (!texture) throw new Error('No se pudo crear la textura del motor.');
+        const flipYAnterior = texturaNueva ? this.gl.getParameter(this.gl.UNPACK_FLIP_Y_WEBGL) : false;
         try {
             this.gl.bindTexture(this.gl.TEXTURE_2D, texture);
+            // Los UV de los nuevos OBJ usan el origen inferior de las texturas.
+            if (texturaNueva) this.gl.pixelStorei(this.gl.UNPACK_FLIP_Y_WEBGL, true);
             this.gl.texImage2D(this.gl.TEXTURE_2D, 0, this.gl.RGBA,
                 this.gl.RGBA, this.gl.UNSIGNED_BYTE, image);
             const potenciaDeDos = this.isPot2(image.width) && this.isPot2(image.height);
-            const wrap = texturaLocal && potenciaDeDos ? this.gl.REPEAT : this.gl.CLAMP_TO_EDGE;
+            const wrap = texturaLocal && potenciaDeDos && !esAtlas ? this.gl.REPEAT : this.gl.CLAMP_TO_EDGE;
             this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_WRAP_S, wrap);
             this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_WRAP_T, wrap);
             this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MAG_FILTER, this.gl.LINEAR);
-            if (potenciaDeDos) {
+            // El atlas mantiene sus colores separados incluso en baldas pequeñas.
+            if (potenciaDeDos && !esAtlas) {
                 this.gl.generateMipmap(this.gl.TEXTURE_2D);
                 this.gl.texParameteri(this.gl.TEXTURE_2D, this.gl.TEXTURE_MIN_FILTER, this.gl.LINEAR_MIPMAP_LINEAR);
             } else {
@@ -465,6 +471,8 @@ export class Malla {
         } catch (error) {
             this.gl.deleteTexture(texture);
             throw error;
+        } finally {
+            if (texturaNueva) this.gl.pixelStorei(this.gl.UNPACK_FLIP_Y_WEBGL, flipYAnterior);
         }
     }
 

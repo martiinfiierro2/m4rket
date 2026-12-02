@@ -330,3 +330,16 @@ Estado: revisado por el usuario; commit y push autorizados el 02/12/2026.
 - Separadas las matrices locales y mundiales de los muebles, corregidas las actualizaciones repetidas y la herencia del padre al crear pines. Comparados los 51 modelos iniciales: posición, giro, escala y matriz mundial conservados. La distribución original no se cambia.
 - Correctas 32 pruebas unitarias y 19 comprobaciones por Playwright CLI, incluida una secuencia de 46 giros, alta de pin, tamaños y selección táctil. Lint y compilación correctos. API simulada, sin conexión de la prueba a MariaDB; archivos temporales eliminados y servicios del usuario conservados. Sin dependencias nuevas.
 - [Código, motivos, medidas, vistas y pasos para probar](./docs/motor-ux-20261202.md) · [Evidencia](./docs/motor-ux-20261202.json). El estado actual de la cámara es el de este núcleo; el núcleo 21 documenta el estado previo.
+
+### Núcleo 23 — Mobiliario 3D y texturas aprobados (02/12/2026)
+
+Estado: sustitución revisada; commit y push autorizados por el usuario.
+
+- Sustituidos los nueve OBJ activos por los modelos aprobados: estanterías, mueble doble, armario, frutero, frigorífico, mostrador, pantalla, puerta y suelo. Incluyen baldas, huecos, cantos biselados, normales y UV.
+- Añadidos dos PNG originales de 512 × 512 y dos MTL con rutas relativas. El atlas aporta marfil, salvia, verde y madera; el suelo usa baldosa cálida. No se añaden alimentos ni decoración.
+- El motor no interpreta los MTL: las 50 instancias de muebles usan mobiliario-atlas.png y el suelo usa suelo-baldosa.png. Malla.ts reconoce ambos como recursos locales, orienta correctamente los PNG y restablece el estado de subida de WebGL. El suelo repite la textura; el atlas conserva sus franjas de color sin mezclarlas mediante mipmaps.
+- Conservadas las 41 ubicaciones, las 51 transformaciones de muebles, los pines/fotografías de productos, el cálculo de cámara, giro, zoom, distribución y shaders existentes. Los nuevos muebles respetan sus orígenes y límites; el suelo añade un canto de 0,24 unidades locales hacia abajo y la puerta usa un marco más fino con su orientación original.
+- Los nueve modelos suman 4.076 triángulos; la escena de 51 objetos suma 30.908, antes de añadir pines. Comprobada su lectura con webgl-obj-loader, el mismo importador de la aplicación, y los límites de índices Uint16.
+- Comprobados build móvil de producción, 28 pruebas existentes de mallas/estructuras y carga real por Playwright CLI en 390 × 844 y 1280 × 900. Cargan los 51 objetos y los dos PNG (una descarga por textura), con 41 ubicaciones, transformaciones originales idénticas y sin errores de JavaScript, recursos o WebGL en los cuatro giros probados. Verificado además un pin con foto de producto, sin invertirla ni cambiar sus bordes. API simulada: sin conectar la prueba a MariaDB. No se han añadido archivos de prueba al proyecto.
+- Los renders aprobados usaban luz y sombras de un visor independiente; este bloque conserva la iluminación y los shaders del motor, por lo que su acabado no es idéntico.
+- No se instalan dependencias ni se cambia la API o la base de datos. Se conserva la edición previa del usuario en README_LOCAL.md.

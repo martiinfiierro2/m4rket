@@ -175,7 +175,7 @@ export class MotorComponent implements OnDestroy {
       glMatrix.vec3.fromValues(0.425, 0.425, 0.425),
       'suelo.obj',
       'malla',
-      'gris.jpg',
+      'suelo-baldosa.png',
       -1,
       null,
     );
@@ -187,7 +187,7 @@ export class MotorComponent implements OnDestroy {
       glMatrix.vec3.fromValues(1, 1, 1),
       'puerta.obj',
       'malla',
-      'grisclaro.jpeg',
+      'mobiliario-atlas.png',
       -1,
       null
     );
@@ -201,7 +201,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(2.5, 2.5, 2.5),
         'mueblefrutas.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -214,7 +214,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(2.5, 2.5, 2.5),
         'mueblefrutas.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -227,7 +227,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(2.5, 2.5, 2.5),
         'mueblefrutas.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -240,7 +240,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(2.5, 2.5, 2.5),
         'mueblefrutas.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -253,7 +253,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(2.5, 2.5, 2.5),
         'mueblefrutas.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -268,7 +268,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -281,7 +281,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -294,7 +294,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -307,7 +307,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -320,7 +320,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -333,7 +333,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -348,7 +348,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -361,7 +361,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -374,7 +374,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -387,7 +387,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -400,7 +400,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -413,7 +413,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -428,7 +428,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -441,7 +441,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -454,7 +454,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -467,7 +467,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -480,7 +480,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -493,7 +493,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -508,7 +508,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -521,7 +521,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -534,7 +534,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -547,7 +547,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -561,7 +561,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -574,7 +574,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -587,7 +587,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -600,7 +600,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(1, 1, 1),
         'estanteria.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -615,7 +615,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(2, 2, 2),
         'armario.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -628,7 +628,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(2, 2, 2),
         'armario.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -641,7 +641,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(2, 2, 2),
         'armario.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -656,7 +656,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(2, 2, 2),
         'frigo.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -669,7 +669,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(2, 2, 2),
         'frigo.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -682,7 +682,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(2, 2, 2),
         'frigo.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -695,7 +695,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(2, 2, 2),
         'frigo.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -710,7 +710,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(3.3, 3.3, 3.3),
         'muebledoble.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -723,7 +723,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(3.3, 3.3, 3.3),
         'muebledoble.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -736,7 +736,7 @@ export class MotorComponent implements OnDestroy {
         glMatrix.vec3.fromValues(3.3, 3.3, 3.3),
         'muebledoble.obj',
         'malla',
-        'grisclaro.jpeg',
+        'mobiliario-atlas.png',
         -1,
         null
       )
@@ -750,7 +750,7 @@ export class MotorComponent implements OnDestroy {
       glMatrix.vec3.fromValues(4, 4, 4),
       'cajaregistradora.obj',
       'malla',
-      'blanco.jpeg',
+      'mobiliario-atlas.png',
       -1,
       null
     );
@@ -761,7 +761,7 @@ export class MotorComponent implements OnDestroy {
       glMatrix.vec3.fromValues(4, 4, 4),
       'cajaregistradora.obj',
       'malla',
-      'blanco.jpeg',
+      'mobiliario-atlas.png',
       -1,
       null
     );
@@ -772,7 +772,7 @@ export class MotorComponent implements OnDestroy {
       glMatrix.vec3.fromValues(4, 4, 4),
       'cajaregistradora.obj',
       'malla',
-      'blanco.jpeg',
+      'mobiliario-atlas.png',
       -1,
       null
     );
@@ -783,7 +783,7 @@ export class MotorComponent implements OnDestroy {
       glMatrix.vec3.fromValues(4, 4, 4),
       'cajaregistradora.obj',
       'malla',
-      'blanco.jpeg',
+      'mobiliario-atlas.png',
       -1,
       null
     );
@@ -794,7 +794,7 @@ export class MotorComponent implements OnDestroy {
       glMatrix.vec3.fromValues(2, 2, 2),
       'ladrilloregistrador.obj',
       'malla',
-      'blanco.jpeg',
+      'mobiliario-atlas.png',
       -1,
       null
     );
@@ -805,7 +805,7 @@ export class MotorComponent implements OnDestroy {
       glMatrix.vec3.fromValues(2, 2, 2),
       'ladrilloregistrador.obj',
       'malla',
-      'blanco.jpeg',
+      'mobiliario-atlas.png',
       -1,
       null
     );
@@ -816,7 +816,7 @@ export class MotorComponent implements OnDestroy {
       glMatrix.vec3.fromValues(2, 2, 2),
       'ladrilloregistrador.obj',
       'malla',
-      'blanco.jpeg',
+      'mobiliario-atlas.png',
       -1,
       null
     );
@@ -827,7 +827,7 @@ export class MotorComponent implements OnDestroy {
       glMatrix.vec3.fromValues(2, 2, 2),
       'ladrilloregistrador.obj',
       'malla',
-      'blanco.jpeg',
+      'mobiliario-atlas.png',
       -1,
       null
     );
