@@ -1,12 +1,13 @@
 .botones-accion {
   position: absolute;
-  top: max(30px, env(safe-area-inset-top));
+  top: var(--cabecera-top);
+  min-height: 44px;
   left: 10px;
   right: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  z-index: 2;
+  z-index: 13;
 }
 
 .mapa {
@@ -385,8 +386,17 @@ label:after {
 // El mapa usa el espacio entre las acciones y el panel de productos.
 app-motor {
   position: absolute;
-  top: calc(max(30px, env(safe-area-inset-top)) + 42px);
+  top: var(--mapa-inicio);
   left: 0;
   right: 0;
   bottom: calc(100% - var(--mapa-fin, 60%));
 }
+
+// Solo disposición: se reutilizan las superficies y controles existentes.
+ion-content {
+  --cabecera-top: max(12px, env(safe-area-inset-top));
+  --buscador-top: calc(var(--cabecera-top) + 52px);
+  --mapa-inicio: calc(var(--buscador-top) + 64px);
+}
+.marca-home { display: flex; align-items: center; gap: 8px; margin-inline: auto; }
+.marca-home img { width: 28px; height: 28px; object-fit: contain; }

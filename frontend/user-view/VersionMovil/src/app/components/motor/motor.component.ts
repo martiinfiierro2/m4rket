@@ -859,6 +859,10 @@ export class MotorComponent implements OnDestroy {
       reservaPines.push(...pinEnvolvente.obtenerVerticesTransformados(mundo));
     }
     contexto.prepararVista(reservaPines);
+    // Vista inicial más cercana para el mapa protagonista; mismos controles de zoom y giro.
+    this.zoomFactor = 0.7;
+    contexto.setRotacion(0, 60 * Math.PI / 180);
+    contexto.setZoom(this.zoomFactor);
     if (contexto.destruido) throw new Error('La escena se cerró durante la carga.');
 
     // Los handlers pertenecen a esta escena y se retiran al salir de la página.

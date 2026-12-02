@@ -117,6 +117,7 @@ export class DatosContadores{
 })
 export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild('drawer', { read: ElementRef }) drawer!: ElementRef;
+  @ViewChild('buscadorSuperior', { read: ElementRef }) buscadorSuperior!: ElementRef<HTMLElement>;
   @ViewChild('tirador', { read: ElementRef }) tirador!: ElementRef<HTMLButtonElement>;
   // @Output('openStateChanged') openState: EventEmitter<boolean> = new EventEmitter();
   @ViewChild('chatbot', { read: ElementRef }) chatbot!: ElementRef;
@@ -124,11 +125,11 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild('profile', { read: ElementRef }) profile!: ElementRef;
 
 
-  isOpen = true;
+  isOpen = false;
   openHeight = 0;
-  isMiddle = true;
-  position = 2;
-  private posicionMapa = 2;
+  isMiddle = false;
+  position = 3;
+  private posicionMapa = 3;
   public avisoError = '';
   private destruido = false;
   private readonly destruir$ = new Subject<void>();
@@ -301,8 +302,9 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
         this.drawer.nativeElement.style.transform = this.transformacion(this.inicioArrastre);
       },
       onMove: ev => {
-        const y = Math.max(this.openHeight * 3, Math.min(this.openHeight * 84, this.inicioArrastre + ev.deltaY));
+        const y = Math.max(this.alturaPosicion(1), Math.min(this.alturaPosicion(3), this.inicioArrastre + ev.deltaY));
         this.posicionY = y;
+        this.drawer.nativeElement.style.height = this.openHeight * 100 - y + 'px';
         this.drawer.nativeElement.style.transform = this.transformacion(y);
       },
       onEnd: ev => {
@@ -315,6 +317,9 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
       }
     });
     this.gesto.enable(true);
+    const cabecera = new ResizeObserver(() => this.zona.run(() => this.actualizarAlturas()));
+    cabecera.observe(this.buscadorSuperior.nativeElement);
+    this.limpiarEventos.push(() => cabecera.disconnect());
     const redimensionar = () => this.zona.run(() => this.actualizarAlturas());
     window.addEventListener('resize', redimensionar);
     window.visualViewport?.addEventListener('resize', redimensionar);
@@ -327,7 +332,12 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   private alturaPosicion(posicion: number): number {
-    return this.openHeight * (posicion === 1 ? 3 : posicion === 2 ? 60 : 84);
+    const alto = this.openHeight * 100;
+    const marco = this.drawer.nativeElement.closest('ion-app')?.getBoundingClientRect();
+    const buscador = this.buscadorSuperior.nativeElement.getBoundingClientRect();
+    const superior = Math.max(0, Math.min(buscador.bottom - (marco?.top || 0) + 6, alto - 72));
+    const inferior = Math.max(superior, alto - Math.min(190, alto * 0.26));
+    return posicion === 1 ? superior : posicion === 2 ? Math.max(superior, Math.min(inferior, alto * 0.52)) : inferior;
   }
 
   private leerPosicion(): number {
@@ -338,8 +348,8 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   private actualizarAlturas(): void {
     if (this.destruido || !this.drawer) return;
     const marco = this.drawer.nativeElement.closest('ion-app') as HTMLElement | null;
-    this.openHeight = (marco?.clientHeight || window.visualViewport?.height || this.plt.height()) / 100;
-    this.drawer.nativeElement.style.height = this.openHeight * 97 + 'px';
+    const alto = marco?.clientHeight || this.plt.height();
+    this.openHeight = Math.min(alto, window.visualViewport?.height || alto) / 100;
     this.toggleDrawer2(this.position, false);
     this.grafico?.resize();
   }
@@ -354,6 +364,7 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     this.isOpen = position !== 3;
     this.isMiddle = position === 2;
     this.posicionY = this.alturaPosicion(position);
+    drawer.style.height = this.openHeight * 100 - this.posicionY + 'px';
     // Al abrirlo por completo se conserva el último encuadre del mapa oculto.
     if (position !== 1) this.posicionMapa = position;
     const contenido = drawer.closest('ion-content');

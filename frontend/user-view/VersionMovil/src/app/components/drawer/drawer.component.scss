@@ -461,3 +461,29 @@ opacity: 1;
     color: #9dbbb3;
   }
 }
+
+// Cambia la posición y el reparto; colores, fuentes, bordes y sombras se conservan.
+.buscador-superior {
+  position: fixed;
+  top: var(--buscador-top, 64px);
+  left: 0;
+  right: 0;
+  z-index: 12;
+  min-height: 64px;
+  box-sizing: border-box;
+}
+.buscador-superior .profile { flex-shrink: 0; }
+.cabecera-panel { flex-shrink: 0; }
+.cabecera-panel p { margin-block: 4px 10px; }
+.producto-container {
+  width: calc(100% - 20px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+}
+.navegador-producto { min-width: 0; width: 100%; align-items: center; }
+.producto-container img { flex-shrink: 0; max-width: 73px; object-fit: contain; }
+.product-text { min-width: 0; }
+.product-text h3 { overflow-wrap: anywhere; }
+.product-buttons { position: static; align-self: end; }

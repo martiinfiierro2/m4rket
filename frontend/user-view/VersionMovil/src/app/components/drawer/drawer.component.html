@@ -35,6 +35,15 @@
 
   </div>>
 </div>
+        <div class="drawer-header buscador-superior" #buscadorSuperior>
+          <ion-searchbar (ionInput)="getBusquedaProducto($event.detail.value)" [debounce]="50" show-clear-button="never" show-cancel-button="focus" cancel-button-text="Cancelar"
+            placeholder="Buscar en M4rket" class="buscador" (ionFocus)="EliminarProductoSelect(); toggleDrawer2(1)" (ionCancel)="borrarBusqueda();">
+          </ion-searchbar>
+
+
+          <div class="profile" #profile (click)="logoutAndRedirectToLogin();"><i class="fas fa-sign-out-alt logout-icon"></i></div>
+        </div>
+
 <div class="drawer" #drawer>
     
   
@@ -48,17 +57,11 @@
       [attr.aria-expanded]="position !== 3" aria-label="Cambiar altura del panel de productos">
       <span class="drawer-pull" aria-hidden="true"></span>
     </button>
+    <div class="recientes cabecera-panel" *ngIf="!productoSelect && !mostrarBusqueda"><p>Tus productos favoritos</p></div>
     <p *ngIf="avisoError" class="aviso-drawer" role="alert">{{ avisoError }}</p>
     <div class="contenido-drawer">
       <div class="contenido-buscador" *ngIf="!productoSelect" [@fadeAnimation]>
-        <div class="drawer-header">
-          <ion-searchbar (ionInput)="getBusquedaProducto($event.detail.value)" [debounce]="50" show-clear-button="never" show-cancel-button="focus" cancel-button-text="Cancelar"
-            placeholder="Buscar en M4rket" class="buscador" (ionFocus)="toggleDrawer2(1)" (ionCancel)="borrarBusqueda();">
-          </ion-searchbar>
 
-  
-          <div *ngIf="position !== 1" class="profile" #profile (click)="logoutAndRedirectToLogin();"><i class="fas fa-sign-out-alt logout-icon"></i></div>
-        </div>
         <div *ngIf="mostrarBusqueda">
           <div *ngFor="let producto of productos" class="producto-container" (click)="buscado(producto)">
             <div class="navegador-producto" (click)="getProducto(producto.id)">
@@ -89,7 +92,7 @@
           </div>
         </div>
         <div class="recientes">
-          <p>Tus productos favoritos<p>
+
         
         <div *ngFor="let producto of favoritos" class="producto-container">
           <div class="navegador-producto" (click)="getProducto(producto.id)">
