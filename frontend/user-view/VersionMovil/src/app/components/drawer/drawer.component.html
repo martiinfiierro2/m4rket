@@ -37,11 +37,11 @@
 </div>
         <div class="drawer-header buscador-superior" #buscadorSuperior>
           <ion-searchbar (ionInput)="getBusquedaProducto($event.detail.value)" [debounce]="50" show-clear-button="never" show-cancel-button="focus" cancel-button-text="Cancelar"
-            placeholder="Buscar en M4rket" class="buscador" (ionFocus)="EliminarProductoSelect(); toggleDrawer2(1)" (ionCancel)="borrarBusqueda();">
+            aria-label="Buscar un producto" placeholder="Buscar un producto" class="buscador" (ionFocus)="EliminarProductoSelect(); toggleDrawer2(1)" (ionCancel)="borrarBusqueda();">
           </ion-searchbar>
 
 
-          <div class="profile" #profile (click)="logoutAndRedirectToLogin();"><i class="fas fa-sign-out-alt logout-icon"></i></div>
+          <button type="button" class="profile" #profile aria-label="Cerrar sesión" (click)="logoutAndRedirectToLogin();"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v16h5m5-12 4 4-4 4m-6-4h14"/></svg></button>
         </div>
 
 <div class="drawer" #drawer>
@@ -57,64 +57,67 @@
       [attr.aria-expanded]="position !== 3" aria-label="Cambiar altura del panel de productos">
       <span class="drawer-pull" aria-hidden="true"></span>
     </button>
-    <div class="recientes cabecera-panel" *ngIf="!productoSelect && !mostrarBusqueda"><p>Tus productos favoritos</p></div>
+    <div class="recientes cabecera-panel" *ngIf="!productoSelect"><p>{{ mostrarBusqueda ? 'Resultados' : 'Tus favoritos' }}</p></div>
     <p *ngIf="avisoError" class="aviso-drawer" role="alert">{{ avisoError }}</p>
     <div class="contenido-drawer">
       <div class="contenido-buscador" *ngIf="!productoSelect" [@fadeAnimation]>
 
-        <div *ngIf="mostrarBusqueda">
+        <p class="estado-vacio" *ngIf="mostrarBusqueda && buscando" role="status">Buscando productos…</p>
+        <p class="estado-vacio" *ngIf="mostrarBusqueda && !buscando && !productos.length && !avisoError">No se han encontrado productos.</p>
+        <div *ngIf="mostrarBusqueda && !buscando">
           <div *ngFor="let producto of productos" class="producto-container" (click)="buscado(producto)">
-            <div class="navegador-producto" (click)="getProducto(producto.id)">
-                <img [src]="urlFotoProducto + producto.foto + '?token=' +tokenUsuario" alt="Product Image" />
+            <button type="button" class="navegador-producto" (click)="getProducto(producto.id)">
+                <img [src]="urlFotoProducto + producto.foto + '?token=' +tokenUsuario" [alt]="producto.nombre" />
                <div class="product-text">
                 <h3>{{producto.nombre}}</h3>
-                <p> {{ producto.precio }}€</p>
+                <p> {{ formatearPrecio(producto.precio) }}</p>
               </div>
-            </div>
+            </button>
           
             <div class="product-buttons">
               <button *ngIf="!producto.enListaCompra" (click)="anadirProducto(producto); buscado(producto)"class="add" >Añadir  
-                <ion-icon class="add-button" name="add-circle-outline"></ion-icon>
+                <ion-icon class="add-button" name="add-outline"></ion-icon>
               </button>
               <div *ngIf="producto.enListaCompra" class="add2">
-                <button (click)="decrementar(producto)">
-                  <ion-icon class="add-button" name="remove-circle-outline"></ion-icon>
+                <button type="button" aria-label="Reducir cantidad" (click)="decrementar(producto)">
+                  <ion-icon class="add-button" name="remove-outline"></ion-icon>
                 </button>
                 <span>{{ producto.cantidad }}</span>
-                <button (click)="incrementar(producto)">
-                  <ion-icon class="add-button" name="add-circle-outline"></ion-icon>
+                <button type="button" aria-label="Aumentar cantidad" (click)="incrementar(producto)">
+                  <ion-icon class="add-button" name="add-outline"></ion-icon>
                 </button>
-                <button (click)="eliminar(producto);">
+                <button type="button" aria-label="Eliminar de la lista" (click)="eliminar(producto);">
                   <ion-icon class="add-button" name="trash-outline"></ion-icon>
                 </button>
               </div>
             </div>
           </div>
         </div>
-        <div class="recientes">
+        <div class="recientes" *ngIf="!mostrarBusqueda">
+        <p class="estado-vacio" *ngIf="!favoritos.length">Tus búsquedas frecuentes aparecerán aquí.</p>
 
         
         <div *ngFor="let producto of favoritos" class="producto-container">
-          <div class="navegador-producto" (click)="getProducto(producto.id)">
-              <img [src]="urlFotoProducto + producto.foto + '?token=' +tokenUsuario" alt="Product Image" />
+          <button type="button" class="navegador-producto" (click)="getProducto(producto.id)">
+              <img [src]="urlFotoProducto + producto.foto + '?token=' +tokenUsuario" [alt]="producto.nombre" />
              <div class="product-text">
               <h3>{{producto.nombre}}</h3>
-              <p> {{ producto.precio }}€</p>
+              <p> {{ formatearPrecio(producto.precio) }}</p>
             </div>
-          </div>
+          </button>
           <div class="product-buttons">
             <button *ngIf="!producto.enListaCompra" (click)="anadirProducto(producto)" class="add" >Añadir  
-              <ion-icon class="add-button" name="add-circle-outline"></ion-icon>
+              <ion-icon class="add-button" name="add-outline"></ion-icon>
             </button>
             <div *ngIf="producto.enListaCompra" class="add2">
-              <button (click)="decrementar(producto)">
-                <ion-icon class="add-button" name="remove-circle-outline"></ion-icon>
+              <button type="button" aria-label="Reducir cantidad" (click)="decrementar(producto)">
+                <ion-icon class="add-button" name="remove-outline"></ion-icon>
               </button>
               <span>{{ producto.cantidad }}</span>
-              <button (click)="incrementar(producto)">
-                <ion-icon class="add-button" name="add-circle-outline"></ion-icon>
+              <button type="button" aria-label="Aumentar cantidad" (click)="incrementar(producto)">
+                <ion-icon class="add-button" name="add-outline"></ion-icon>
               </button>
-              <button (click)="eliminar(producto);">
+              <button type="button" aria-label="Eliminar de la lista" (click)="eliminar(producto);">
                 <ion-icon class="add-button" name="trash-outline"></ion-icon>
               </button>
             </div>
@@ -123,17 +126,17 @@
         <!--
           <div class="product-buttons">
             <button *ngIf="!producto.enListaCompra" (click)="anadirProducto(producto); buscado(producto)"class="add" >Añadir  
-              <ion-icon class="add-button" name="add-circle-outline"></ion-icon>
+              <ion-icon class="add-button" name="add-outline"></ion-icon>
             </button>
             <div *ngIf="producto.enListaCompra" class="add2">
-              <button (click)="decrementar(producto)">
-                <ion-icon class="add-button" name="remove-circle-outline"></ion-icon>
+              <button type="button" aria-label="Reducir cantidad" (click)="decrementar(producto)">
+                <ion-icon class="add-button" name="remove-outline"></ion-icon>
               </button>
               <span>{{ producto.cantidad }}</span>
-              <button (click)="incrementar(producto)">
-                <ion-icon class="add-button" name="add-circle-outline"></ion-icon>
+              <button type="button" aria-label="Aumentar cantidad" (click)="incrementar(producto)">
+                <ion-icon class="add-button" name="add-outline"></ion-icon>
               </button>
-              <button (click)="eliminar(producto);">
+              <button type="button" aria-label="Eliminar de la lista" (click)="eliminar(producto);">
                 <ion-icon class="add-button" name="trash-outline"></ion-icon>
               </button>
             </div>
@@ -146,7 +149,7 @@
       <div class="contenido-producto"  *ngIf="productoSelect" [@fadeAnimation] >
         <div class="drawer-header">
           <h2 class="nombre_producto">{{ productoSelect.nombre }}</h2>
-          <button (click)="EliminarProductoSelect()" class="cerrar-tarjeta">X</button>  
+          <button (click)="EliminarProductoSelect()" class="cerrar-tarjeta" aria-label="Cerrar ficha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         </div>
         <div class="contenido-scroll">
             <div *ngIf="productoSelect.enListaCompra">
@@ -162,20 +165,20 @@
                   <p class="dispo">{{dispo}}</p>
                 </div>
                 <div class="precio">
-                  <p *ngIf="productoSelect.Promocions.length === 0 || productoSelect.Promocions[0].en_promocion.precio === productoSelect.precio" class="precio_producto">{{ productoSelect.precio }}€</p>
-                  <p *ngIf="productoSelect.Promocions.length === 0 || productoSelect.Promocions[0].en_promocion.precio === productoSelect.precio" class="precio_kg_producto">{{ productoSelect.precio_kg }}€/kg</p>
-                  <p *ngIf="productoSelect.Promocions.length > 0 && productoSelect.Promocions[0].en_promocion.precio !== productoSelect.precio" class="precio_producto">{{ productoSelect.Promocions[0].en_promocion.precio }}€</p>
-                  <p *ngIf="productoSelect.Promocions.length > 0 && productoSelect.Promocions[0].en_promocion.precio !== productoSelect.precio" style="text-decoration: line-through; color: gray;" >{{ productoSelect.precio }}€</p>
+                  <p *ngIf="productoSelect.Promocions.length === 0 || productoSelect.Promocions[0].en_promocion.precio === productoSelect.precio" class="precio_producto">{{ formatearPrecio(productoSelect.precio) }}</p>
+                  <p *ngIf="productoSelect.precio_kg != null && (productoSelect.Promocions.length === 0 || productoSelect.Promocions[0].en_promocion.precio === productoSelect.precio)" class="precio_kg_producto">{{ formatearPrecio(productoSelect.precio_kg) }}/kg</p>
+                  <p *ngIf="productoSelect.Promocions.length > 0 && productoSelect.Promocions[0].en_promocion.precio !== productoSelect.precio" class="precio_producto">{{ formatearPrecio(productoSelect.Promocions[0].en_promocion.precio) }}</p>
+                  <p *ngIf="productoSelect.Promocions.length > 0 && productoSelect.Promocions[0].en_promocion.precio !== productoSelect.precio" class="precio-anterior" >{{ formatearPrecio(productoSelect.precio) }}</p>
                 </div>
               </div>
                 <div class="cantidades" *ngIf="productoSelect.enListaCompra">
                   <div class="add2">
-                    <button (click)="decrementar(productoSelect)">
-                      <ion-icon class="add-button" name="remove-circle-outline"></ion-icon>
+                    <button type="button" aria-label="Reducir cantidad" (click)="decrementar(productoSelect)">
+                      <ion-icon class="add-button" name="remove-outline"></ion-icon>
                     </button>
                     <span>{{ productoSelect.cantidad }}</span>
-                    <button (click)="incrementar(productoSelect)">
-                      <ion-icon class="add-button" name="add-circle-outline"></ion-icon>
+                    <button type="button" aria-label="Aumentar cantidad" (click)="incrementar(productoSelect)">
+                      <ion-icon class="add-button" name="add-outline"></ion-icon>
                     </button>
                   </div>
                   <div>
@@ -187,7 +190,7 @@
                 </div>
             </div>
             <div class="foto_producto">
-              <img [src]="urlFotoProducto + productoSelect.foto + '?token=' +tokenUsuario" alt="Product Image" />
+              <img [src]="urlFotoProducto + productoSelect.foto + '?token=' +tokenUsuario" [alt]="productoSelect.nombre" />
             </div>
             <div *ngIf="productoSelect.ingredientes && productoSelect.ingredientes.length > 0" class="ingredientes">
               <p>Ingredientes:</p>

@@ -1,0 +1,1146 @@
+{
+  "date": "2026-12-02",
+  "branch": "local",
+  "publishedLayoutCommit": "93745de8fe5f7a6f8a2a5d629eb5d8e3acc2689b",
+  "remoteBranch": "93745de8fe5f7a6f8a2a5d629eb5d8e3acc2689b",
+  "visualBlock": "uncommitted, awaiting user review",
+  "scope": "Vista principal de app movil; sin cambios en API, base de datos, servicios web ni dependencias",
+  "fixtures": "API interceptada por Playwright; productos y fotografias originales 11 y 12; sin conectar las pruebas a MariaDB",
+  "verification": {
+    "build": {
+      "success": true,
+      "hash": "822b490620f866cb",
+      "warnings": []
+    },
+    "lint": {
+      "exitCode": 0,
+      "files": [
+        "home.page.ts",
+        "drawer.component.ts",
+        "motor.component.ts",
+        "TMotorTAG.ts"
+      ]
+    },
+    "existingUnitTests": {
+      "passed": 28
+    },
+    "browser": {
+      "checks": [
+        {
+          "name": "Camara inicial del boceto",
+          "ok": true,
+          "details": {
+            "rect": {
+              "x": 0,
+              "y": 128,
+              "width": 390,
+              "height": 504
+            },
+            "pixels": [
+              390,
+              504
+            ],
+            "camera": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0.7071067690849304,
+              0.7071067690849304,
+              0,
+              0,
+              -0.7071067690849304,
+              0.7071067690849304,
+              0,
+              0.3034334182739258,
+              49.262577056884766,
+              -45.14130401611328,
+              1
+            ],
+            "projection": [
+              3.1199066638946533,
+              0,
+              0,
+              0,
+              0,
+              2.4142136573791504,
+              0,
+              0,
+              0.015428518876433372,
+              -0.0666329562664032,
+              -0.6208271980285645,
+              -0.6200000047683716,
+              0,
+              0,
+              -0.20013342797756195,
+              0
+            ],
+            "view": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0.7071067690849304,
+              0.7071067690849304,
+              0,
+              0,
+              0.7071067690849304,
+              -0.7071067690849304,
+              0,
+              0.3034334182739258,
+              -2.914180040359497,
+              -66.75362396240234,
+              1
+            ],
+            "zoom": 0.62,
+            "distance": 67.38500530147957,
+            "pitch": 45,
+            "yaw": 0
+          }
+        },
+        {
+          "name": "Canvas y matrices identicos en tres posiciones",
+          "ok": true,
+          "details": [
+            {
+              "position": 3,
+              "rect": {
+                "x": 0,
+                "y": 128,
+                "width": 390,
+                "height": 504
+              },
+              "zoom": 0.62
+            },
+            {
+              "position": 2,
+              "rect": {
+                "x": 0,
+                "y": 128,
+                "width": 390,
+                "height": 504
+              },
+              "zoom": 0.62
+            },
+            {
+              "position": 1,
+              "rect": {
+                "x": 0,
+                "y": 128,
+                "width": 390,
+                "height": 504
+              },
+              "zoom": 0.62
+            },
+            {
+              "position": 3,
+              "rect": {
+                "x": 0,
+                "y": 128,
+                "width": 390,
+                "height": 504
+              },
+              "zoom": 0.62
+            }
+          ]
+        },
+        {
+          "name": "Arrastre real no cambia camara",
+          "ok": true
+        },
+        {
+          "name": "Precio espanol en favoritos",
+          "ok": true
+        },
+        {
+          "name": "Ficha accesible por teclado",
+          "ok": true
+        },
+        {
+          "name": "Precio y kilo de ficha",
+          "ok": true
+        },
+        {
+          "name": "Aumentar cantidad conserva accion",
+          "ok": true
+        },
+        {
+          "name": "Reducir cantidad conserva accion",
+          "ok": true
+        },
+        {
+          "name": "Menu visible sobre buscador y accesible por teclado",
+          "ok": true
+        },
+        {
+          "name": "Estado de espera de busqueda",
+          "ok": true
+        },
+        {
+          "name": "Busqueda sin favoritos mezclados",
+          "ok": true
+        },
+        {
+          "name": "Busqueda vacia explicada",
+          "ok": true
+        },
+        {
+          "name": "Error de busqueda visible",
+          "ok": true
+        },
+        {
+          "name": "Reintento tras error",
+          "ok": true
+        },
+        {
+          "name": "Sin desbordamiento en 320",
+          "ok": true,
+          "details": {
+            "frame": {
+              "x": 0,
+              "width": 320
+            },
+            "headingLeft": 0,
+            "rows": [
+              {
+                "x": 16,
+                "right": 304,
+                "width": 288,
+                "scroll": 288,
+                "client": 288
+              },
+              {
+                "x": 16,
+                "right": 304,
+                "width": 288,
+                "scroll": 288,
+                "client": 288
+              }
+            ],
+            "search": {
+              "x": 0,
+              "y": 64,
+              "width": 320,
+              "height": 64,
+              "top": 64,
+              "right": 320,
+              "bottom": 128,
+              "left": 0
+            }
+          }
+        },
+        {
+          "name": "Sin desbordamiento en 390",
+          "ok": true,
+          "details": {
+            "frame": {
+              "x": 0,
+              "width": 390
+            },
+            "headingLeft": 0,
+            "rows": [
+              {
+                "x": 16,
+                "right": 374,
+                "width": 358,
+                "scroll": 358,
+                "client": 358
+              },
+              {
+                "x": 16,
+                "right": 374,
+                "width": 358,
+                "scroll": 358,
+                "client": 358
+              }
+            ],
+            "search": {
+              "x": 0,
+              "y": 64,
+              "width": 390,
+              "height": 64,
+              "top": 64,
+              "right": 390,
+              "bottom": 128,
+              "left": 0
+            }
+          }
+        },
+        {
+          "name": "Sin desbordamiento en 430",
+          "ok": true,
+          "details": {
+            "frame": {
+              "x": 0,
+              "width": 430
+            },
+            "headingLeft": 0,
+            "rows": [
+              {
+                "x": 16,
+                "right": 414,
+                "width": 398,
+                "scroll": 398,
+                "client": 398
+              },
+              {
+                "x": 16,
+                "right": 414,
+                "width": 398,
+                "scroll": 398,
+                "client": 398
+              }
+            ],
+            "search": {
+              "x": 0,
+              "y": 64,
+              "width": 430,
+              "height": 64,
+              "top": 64,
+              "right": 430,
+              "bottom": 128,
+              "left": 0
+            }
+          }
+        },
+        {
+          "name": "Sin desbordamiento en 1280",
+          "ok": true,
+          "details": {
+            "frame": {
+              "x": 425,
+              "width": 430
+            },
+            "headingLeft": 425,
+            "rows": [
+              {
+                "x": 441,
+                "right": 839,
+                "width": 398,
+                "scroll": 398,
+                "client": 398
+              },
+              {
+                "x": 441,
+                "right": 839,
+                "width": 398,
+                "scroll": 398,
+                "client": 398
+              }
+            ],
+            "search": {
+              "x": 425,
+              "y": 64,
+              "width": 430,
+              "height": 64,
+              "top": 64,
+              "right": 855,
+              "bottom": 128,
+              "left": 425
+            }
+          }
+        },
+        {
+          "name": "Vista clara aunque el sistema prefiera oscuro",
+          "ok": true,
+          "details": {
+            "background": "rgb(252, 251, 247)",
+            "color": "rgb(33, 75, 66)"
+          }
+        },
+        {
+          "name": "Ultima fila alcanzable con nombres largos",
+          "ok": true,
+          "details": {
+            "x": 16,
+            "y": 672.53125,
+            "width": 358,
+            "height": 159.59375
+          }
+        },
+        {
+          "name": "Giro directo sigue operativo",
+          "ok": true,
+          "details": {
+            "before": 0,
+            "after": 36,
+            "pitch": 49.50000217982701
+          }
+        },
+        {
+          "name": "No se abre ficha al girar",
+          "ok": true
+        },
+        {
+          "name": "Zoom de rueda sigue operativo",
+          "ok": true
+        },
+        {
+          "name": "Sin errores JavaScript",
+          "ok": true,
+          "details": []
+        },
+        {
+          "name": "Sin endpoints nuevos",
+          "ok": true,
+          "details": []
+        }
+      ],
+      "initial": {
+        "rect": {
+          "x": 0,
+          "y": 128,
+          "width": 390,
+          "height": 504
+        },
+        "pixels": [
+          390,
+          504
+        ],
+        "camera": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0.7071067690849304,
+          0.7071067690849304,
+          0,
+          0,
+          -0.7071067690849304,
+          0.7071067690849304,
+          0,
+          0.3034334182739258,
+          49.262577056884766,
+          -45.14130401611328,
+          1
+        ],
+        "projection": [
+          3.1199066638946533,
+          0,
+          0,
+          0,
+          0,
+          2.4142136573791504,
+          0,
+          0,
+          0.015428518876433372,
+          -0.0666329562664032,
+          -0.6208271980285645,
+          -0.6200000047683716,
+          0,
+          0,
+          -0.20013342797756195,
+          0
+        ],
+        "view": [
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0.7071067690849304,
+          0.7071067690849304,
+          0,
+          0,
+          0.7071067690849304,
+          -0.7071067690849304,
+          0,
+          0.3034334182739258,
+          -2.914180040359497,
+          -66.75362396240234,
+          1
+        ],
+        "zoom": 0.62,
+        "distance": 67.38500530147957,
+        "pitch": 45,
+        "yaw": 0
+      },
+      "fixed": [
+        {
+          "position": 3,
+          "rect": {
+            "x": 0,
+            "y": 128,
+            "width": 390,
+            "height": 504
+          },
+          "pixels": [
+            390,
+            504
+          ],
+          "camera": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0.7071067690849304,
+            0.7071067690849304,
+            0,
+            0,
+            -0.7071067690849304,
+            0.7071067690849304,
+            0,
+            0.3034334182739258,
+            49.262577056884766,
+            -45.14130401611328,
+            1
+          ],
+          "projection": [
+            3.1199066638946533,
+            0,
+            0,
+            0,
+            0,
+            2.4142136573791504,
+            0,
+            0,
+            0.015428518876433372,
+            -0.0666329562664032,
+            -0.6208271980285645,
+            -0.6200000047683716,
+            0,
+            0,
+            -0.20013342797756195,
+            0
+          ],
+          "view": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0.7071067690849304,
+            0.7071067690849304,
+            0,
+            0,
+            0.7071067690849304,
+            -0.7071067690849304,
+            0,
+            0.3034334182739258,
+            -2.914180040359497,
+            -66.75362396240234,
+            1
+          ],
+          "zoom": 0.62,
+          "distance": 67.38500530147957,
+          "pitch": 45,
+          "yaw": 0
+        },
+        {
+          "position": 2,
+          "rect": {
+            "x": 0,
+            "y": 128,
+            "width": 390,
+            "height": 504
+          },
+          "pixels": [
+            390,
+            504
+          ],
+          "camera": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0.7071067690849304,
+            0.7071067690849304,
+            0,
+            0,
+            -0.7071067690849304,
+            0.7071067690849304,
+            0,
+            0.3034334182739258,
+            49.262577056884766,
+            -45.14130401611328,
+            1
+          ],
+          "projection": [
+            3.1199066638946533,
+            0,
+            0,
+            0,
+            0,
+            2.4142136573791504,
+            0,
+            0,
+            0.015428518876433372,
+            -0.0666329562664032,
+            -0.6208271980285645,
+            -0.6200000047683716,
+            0,
+            0,
+            -0.20013342797756195,
+            0
+          ],
+          "view": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0.7071067690849304,
+            0.7071067690849304,
+            0,
+            0,
+            0.7071067690849304,
+            -0.7071067690849304,
+            0,
+            0.3034334182739258,
+            -2.914180040359497,
+            -66.75362396240234,
+            1
+          ],
+          "zoom": 0.62,
+          "distance": 67.38500530147957,
+          "pitch": 45,
+          "yaw": 0
+        },
+        {
+          "position": 1,
+          "rect": {
+            "x": 0,
+            "y": 128,
+            "width": 390,
+            "height": 504
+          },
+          "pixels": [
+            390,
+            504
+          ],
+          "camera": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0.7071067690849304,
+            0.7071067690849304,
+            0,
+            0,
+            -0.7071067690849304,
+            0.7071067690849304,
+            0,
+            0.3034334182739258,
+            49.262577056884766,
+            -45.14130401611328,
+            1
+          ],
+          "projection": [
+            3.1199066638946533,
+            0,
+            0,
+            0,
+            0,
+            2.4142136573791504,
+            0,
+            0,
+            0.015428518876433372,
+            -0.0666329562664032,
+            -0.6208271980285645,
+            -0.6200000047683716,
+            0,
+            0,
+            -0.20013342797756195,
+            0
+          ],
+          "view": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0.7071067690849304,
+            0.7071067690849304,
+            0,
+            0,
+            0.7071067690849304,
+            -0.7071067690849304,
+            0,
+            0.3034334182739258,
+            -2.914180040359497,
+            -66.75362396240234,
+            1
+          ],
+          "zoom": 0.62,
+          "distance": 67.38500530147957,
+          "pitch": 45,
+          "yaw": 0
+        },
+        {
+          "position": 3,
+          "rect": {
+            "x": 0,
+            "y": 128,
+            "width": 390,
+            "height": 504
+          },
+          "pixels": [
+            390,
+            504
+          ],
+          "camera": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0.7071067690849304,
+            0.7071067690849304,
+            0,
+            0,
+            -0.7071067690849304,
+            0.7071067690849304,
+            0,
+            0.3034334182739258,
+            49.262577056884766,
+            -45.14130401611328,
+            1
+          ],
+          "projection": [
+            3.1199066638946533,
+            0,
+            0,
+            0,
+            0,
+            2.4142136573791504,
+            0,
+            0,
+            0.015428518876433372,
+            -0.0666329562664032,
+            -0.6208271980285645,
+            -0.6200000047683716,
+            0,
+            0,
+            -0.20013342797756195,
+            0
+          ],
+          "view": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0.7071067690849304,
+            0.7071067690849304,
+            0,
+            0,
+            0.7071067690849304,
+            -0.7071067690849304,
+            0,
+            0.3034334182739258,
+            -2.914180040359497,
+            -66.75362396240234,
+            1
+          ],
+          "zoom": 0.62,
+          "distance": 67.38500530147957,
+          "pitch": 45,
+          "yaw": 0
+        }
+      ],
+      "views": [
+        {
+          "size": {
+            "width": 320,
+            "height": 640
+          },
+          "metrics": {
+            "frame": {
+              "x": 0,
+              "width": 320
+            },
+            "headingLeft": 0,
+            "rows": [
+              {
+                "x": 16,
+                "right": 304,
+                "width": 288,
+                "scroll": 288,
+                "client": 288
+              },
+              {
+                "x": 16,
+                "right": 304,
+                "width": 288,
+                "scroll": 288,
+                "client": 288
+              }
+            ],
+            "search": {
+              "x": 0,
+              "y": 64,
+              "width": 320,
+              "height": 64,
+              "top": 64,
+              "right": 320,
+              "bottom": 128,
+              "left": 0
+            }
+          }
+        },
+        {
+          "size": {
+            "width": 390,
+            "height": 844
+          },
+          "metrics": {
+            "frame": {
+              "x": 0,
+              "width": 390
+            },
+            "headingLeft": 0,
+            "rows": [
+              {
+                "x": 16,
+                "right": 374,
+                "width": 358,
+                "scroll": 358,
+                "client": 358
+              },
+              {
+                "x": 16,
+                "right": 374,
+                "width": 358,
+                "scroll": 358,
+                "client": 358
+              }
+            ],
+            "search": {
+              "x": 0,
+              "y": 64,
+              "width": 390,
+              "height": 64,
+              "top": 64,
+              "right": 390,
+              "bottom": 128,
+              "left": 0
+            }
+          }
+        },
+        {
+          "size": {
+            "width": 430,
+            "height": 932
+          },
+          "metrics": {
+            "frame": {
+              "x": 0,
+              "width": 430
+            },
+            "headingLeft": 0,
+            "rows": [
+              {
+                "x": 16,
+                "right": 414,
+                "width": 398,
+                "scroll": 398,
+                "client": 398
+              },
+              {
+                "x": 16,
+                "right": 414,
+                "width": 398,
+                "scroll": 398,
+                "client": 398
+              }
+            ],
+            "search": {
+              "x": 0,
+              "y": 64,
+              "width": 430,
+              "height": 64,
+              "top": 64,
+              "right": 430,
+              "bottom": 128,
+              "left": 0
+            }
+          }
+        },
+        {
+          "size": {
+            "width": 1280,
+            "height": 900
+          },
+          "metrics": {
+            "frame": {
+              "x": 425,
+              "width": 430
+            },
+            "headingLeft": 425,
+            "rows": [
+              {
+                "x": 441,
+                "right": 839,
+                "width": 398,
+                "scroll": 398,
+                "client": 398
+              },
+              {
+                "x": 441,
+                "right": 839,
+                "width": 398,
+                "scroll": 398,
+                "client": 398
+              }
+            ],
+            "search": {
+              "x": 425,
+              "y": 64,
+              "width": 430,
+              "height": 64,
+              "top": 64,
+              "right": 855,
+              "bottom": 128,
+              "left": 425
+            }
+          }
+        }
+      ],
+      "errors": [],
+      "unexpected": [],
+      "endpoints": [
+        "GET /api/token",
+        "GET /api/listacompra",
+        "GET /api/contadores",
+        "GET /api/productos",
+        "GET /api/uploads/fotoproducto/a9650c0e-2669-46a2-8e44-3135bc4d78d1.png",
+        "GET /api/uploads/fotoproducto/18905e4a-6c4a-45d0-9544-e639f7432724.png",
+        "PUT /api/listacompra/1",
+        "POST /api/contadores",
+        "GET /api/productos/chocolate",
+        "GET /api/productos/sin%20coincidencia",
+        "GET /api/productos/error%20controlado",
+        "GET /api/productos/patatas"
+      ]
+    },
+    "touch": {
+      "checks": [
+        {
+          "name": "Giro con un dedo",
+          "ok": true,
+          "details": {
+            "yaw": 36.923076923076906,
+            "pitch": 49.46428571428571,
+            "zoom": 0.62,
+            "distance": 67.38500530147957,
+            "error": 0,
+            "clear": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "name": "Pellizco con dos dedos",
+          "ok": true,
+          "details": {
+            "yaw": 36.923076923076906,
+            "pitch": 49.46428571428571,
+            "zoom": 0.3875,
+            "distance": 67.38500530147957,
+            "error": 0,
+            "clear": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "name": "Los gestos no abren ficha",
+          "ok": true
+        },
+        {
+          "name": "Pin visible en pase de seleccion",
+          "ok": true,
+          "details": {
+            "len": 17,
+            "x": 221.5,
+            "y": 151,
+            "expected": [
+              0,
+              0,
+              0,
+              11
+            ],
+            "clientX": 222,
+            "clientY": 480.5,
+            "error": 0
+          }
+        },
+        {
+          "name": "Toque nativo abre el pin correcto",
+          "ok": true
+        },
+        {
+          "name": "Fondo transparente no selecciona productos",
+          "ok": true
+        },
+        {
+          "name": "Fondo WebGL transparente sin errores",
+          "ok": true,
+          "details": {
+            "yaw": 0,
+            "pitch": 45,
+            "zoom": 0.62,
+            "distance": 67.38500530147957,
+            "error": 0,
+            "clear": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "finish": {
+      "detail": {
+        "priceGap": "8px",
+        "headingSize": "20px",
+        "bodySize": "16px",
+        "productSize": "26px",
+        "images": [
+          {
+            "loaded": true,
+            "alt": "Chocolate puro 92%",
+            "url": "http://127.0.0.1:4201/api/uploads/fotoproducto/a9650c0e-2669-46a2-8e44-3135bc4d78d1.png?token=vista-previa"
+          }
+        ],
+        "nullPrice": "Precio no disponible",
+        "decimalPrice": "1,20 €"
+      },
+      "contrast": [
+        {
+          "name": "pine/ivory",
+          "ratio": 9.022090757492917
+        },
+        {
+          "name": "secondary/surface",
+          "ratio": 4.853459038754963
+        },
+        {
+          "name": "pine/sage",
+          "ratio": 7.9223749404271935
+        }
+      ],
+      "appearance": "Una sola apariencia clara; variante oscura nueva retirada por indicacion del usuario."
+    },
+    "capture": {
+      "locations": 41,
+      "staticMeshes": 51,
+      "glError": 0,
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Chocolate puro 92%"
+        },
+        {
+          "loaded": true,
+          "alt": "Patatas fritas normales"
+        }
+      ]
+    },
+    "designReview": {
+      "ranOnce": true,
+      "findings": [
+        {
+          "antipattern": "broken-image",
+          "name": "Broken or placeholder image",
+          "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+          "severity": "warning",
+          "category": "quality",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\user-view\\VersionMovil\\src\\app\\components\\drawer\\drawer.component.html",
+          "line": 0,
+          "snippet": "<img> with no src attribute"
+        },
+        {
+          "antipattern": "broken-image",
+          "name": "Broken or placeholder image",
+          "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+          "severity": "warning",
+          "category": "quality",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\user-view\\VersionMovil\\src\\app\\components\\drawer\\drawer.component.html",
+          "line": 0,
+          "snippet": "<img> with no src attribute"
+        },
+        {
+          "antipattern": "broken-image",
+          "name": "Broken or placeholder image",
+          "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+          "severity": "warning",
+          "category": "quality",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\user-view\\VersionMovil\\src\\app\\components\\drawer\\drawer.component.html",
+          "line": 0,
+          "snippet": "<img> with no src attribute"
+        },
+        {
+          "antipattern": "flat-type-hierarchy",
+          "name": "Flat type hierarchy",
+          "description": "Dominant heading and body roles are separated by less than 1.25× at every step, leaving the size hierarchy flat. Add at least one stronger size step.",
+          "severity": "warning",
+          "category": "slop",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\user-view\\VersionMovil\\src\\app\\components\\drawer\\drawer.component.html",
+          "line": 0,
+          "snippet": "Role sizes: body 16px, h2 16px, h3 16px (largest adjacent step 1.00:1; target 1.25:1)"
+        }
+      ],
+      "manualDisposition": "Tres avisos broken-image no reconocen el binding Angular [src]; fotografias originales cargadas en navegador. Flat-type-hierarchy no resuelve el SCSS asociado: ficha h2 20px, cuerpo 16px y precio 26px medidos en Chrome. Sin suprimir reglas ni cambiar configuracion de la skill."
+    }
+  },
+  "files": [
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/app.component.scss",
+      "sha256": "0be8b4217ac7c12777ced8fa38773b70bda4461be989536e73d01aa7b4a863d5"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/home/home.page.html",
+      "sha256": "cf0b711ee299d002ebb32a7bdca89e59261c7775f25b8cf84a949a7926a61c0f"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/home/home.page.scss",
+      "sha256": "ad71f0a3bd84d82ffb6e0f961576cc98b35ba75834a820204f1790c95e7e30b1"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.html",
+      "sha256": "1a8d2cecc0f3de375b1e0ca6df26509906749982e9e39de5f095037c66febf23"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.scss",
+      "sha256": "78a3e7457ed0f8082e386d1dc377b6b7d4378f4360eef01f0d0bf69479a4db54"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.ts",
+      "sha256": "edcbc407e6bf073d31a9ee95470d9d641bf2770f04c72f77e56926b27bb7bda0"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/components/motor/motor.component.ts",
+      "sha256": "d34aed7a72098fab1561caa611453122269807bd8e2e96ea7413c1b28b2442a5"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/components/motor/motor.component.scss",
+      "sha256": "f964550cd72e4f88f066268c791a1a906774f901708738232ee232398de46d3f"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/components/motor/clases/TMotorTAG.ts",
+      "sha256": "9091ce19ee71a9a4a28b65846c9063ac05d0fc728951af59fa015f87906e9280"
+    }
+  ],
+  "userReadmeSha256": "a07692ada64b1e806cd8820747c24932dd70cf13a99393dda75ad8bbdb892600",
+  "limitations": [
+    "Prueba en telefono fisico pendiente del usuario.",
+    "Vista inicial cercana: parte del perimetro queda fuera de pantalla y se puede explorar con los gestos existentes.",
+    "El mapa conserva su escala al mover el drawer; un cambio real de viewport sigue recalculando el encuadre.",
+    "Las sombras y los muebles son los ya aprobados; no se anaden objetos ni un pase de sombras."
+  ]
+}

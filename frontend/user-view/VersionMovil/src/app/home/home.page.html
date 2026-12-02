@@ -4,7 +4,7 @@
       [attr.inert]="mapa.escenaLista ? null : ''"
       [attr.aria-hidden]="mapa.escenaLista ? null : 'true'">
       <div class="boton-desplegar">
-        <input id="menu" type="checkbox" />
+        <input id="menu" type="checkbox" aria-label="Menú de lista" />
         <label for="menu"></label>
         <div class="menu">
           <ul>
@@ -18,8 +18,8 @@
         >Recargar_Modelo</ion-button>-->
       <div class="marca-home"><img src="assets/images/logoM4RKET.webp" alt="" /><span>M4RKET</span></div>
       <div class="contador-productos" id="contador-p">
-        <span class="icon"><i class="fa-solid fa-cart-shopping"></i></span>
-        <p> {{ totalComprados }}/{{ totalProductos }} </p>
+        <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 12H5L3 9Z"/><path d="m7 9 4-7m6 7-4-7"/></svg></span>
+        <p> {{ totalComprados }} de {{ totalProductos }} </p>
       </div>
     </div>
     <!--

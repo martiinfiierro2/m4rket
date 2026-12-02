@@ -373,7 +373,7 @@ Estado: giro aprobado por el usuario; retirada de barra y publicación autorizad
 
 ### Núcleo 26 — Disposición de la app con los estilos existentes (02/12/2026)
 
-Estado: disposición aprobada por el usuario; commit y push autorizados.
+Estado: disposición aprobada y publicada en origin/local, commit `93745de8`.
 
 - Aplicada la disposición de los bocetos manteniendo los componentes actuales. Cabecera con menú y contador originales más la marca ya existente; buscador y cierre de sesión fuera del drawer, en la parte superior. El menú se coloca por encima del buscador para conservar el acceso a sus acciones.
 - El panel inferior arranca recogido y conserva las tres posiciones. Su posición superior respeta el buscador y su altura coincide con el área visible, de modo que el último producto se puede alcanzar mediante scroll. Se recalculan sus límites al cambiar el tamaño de pantalla, el viewport visible o la altura del buscador; el observador se libera al destruir el componente.
@@ -382,3 +382,14 @@ Estado: disposición aprobada por el usuario; commit y push autorizados.
 - Conservados colores, tipografías, tamaños de texto, bordes y sombras. Comparadas siete propiedades visuales en ocho controles antes y después: coinciden. Las reglas SCSS nuevas afectan a posición, dimensiones, capas, reparto y ajuste del contenido. Se conserva el modo oscuro.
 - Correctos build móvil de producción, lint, 28 pruebas existentes y 23 comprobaciones de navegador con API simulada: panel, búsqueda, fichas, cantidades, menú, enlace al cierre de sesión, scroll con nombres largos, giro y cuatro tamaños entre 320 × 640 y 1280 × 900. Sin errores de JavaScript o WebGL ni acceso de las pruebas a MariaDB. Scripts temporales eliminados al terminar; sin dependencias nuevas. Se conserva la edición previa del usuario en README_LOCAL.md.
 - [Evidencia y comparación visual](./docs/disposicion-app-20261202.json) · [Disposición inicial](./docs/bocetos-redisenio/10-disposicion-actual.png) · [Panel desplegado](./docs/bocetos-redisenio/11-panel-actual.png). Las capturas usan datos simulados. La prueba en el teléfono del usuario queda pendiente.
+
+### Núcleo 27 — Acabado visual y supermercado de tamaño estable (02/12/2026)
+
+Estado: aspecto revisado por el usuario; commit y push autorizados. Publicado primero el núcleo 26 aprobado, commit `93745de8`.
+
+- Aplicado el aspecto del boceto principal a la vista móvil existente: marfil, pino y salvia; cabecera, cesta, buscador, panel, productos y ficha coherentes, en una única apariencia clara. Conservados los contenidos y las acciones existentes, con fotografías originales de producto.
+- Cámara inicial de 45° y zoom 0,62 para una vista más oblicua y cercana. El drawer se superpone al supermercado: moverlo ya no reduce el canvas ni recalcula su cámara. En 390 × 844 conserva 390 × 504 px y matrices idénticas en las tres posiciones y durante el arrastre. Un cambio real de viewport sigue ajustando el encuadre.
+- Precios en formato español, estados de búsqueda de espera/vacío/error, botones accesibles por teclado y controles de 44 px. En pantallas menores de 360 px las cantidades pasan debajo del producto para conservar la legibilidad. Sin añadir estadísticas, pestañas ni peticiones.
+- Correctos build móvil de producción, lint, 28 pruebas existentes, 25 comprobaciones de navegador y 7 de gestos/selección táctil emulada. Revisados cuatro tamaños, nombres largos, contraste y apariencia clara incluso con la preferencia oscura del sistema. Conservadas las 41 ubicaciones y los 51 modelos, sin errores de JavaScript o WebGL. API simulada: sin conectar las pruebas a MariaDB. Sin dependencias nuevas; scripts temporales de prueba eliminados al terminar.
+- Conservados mobiliario, texturas, luces, shaders y lógica de las operaciones; se cambia el fondo de WebGL a transparente para integrarlo con la paleta. Se conserva la edición previa del usuario en README_LOCAL.md. La prueba en un teléfono físico queda pendiente.
+- [Código, archivos y motivos](./docs/visual-app-20261202.md) · [Evidencia](./docs/visual-app-20261202.json) · [Boceto principal](./docs/bocetos-redisenio/12-boceto-principal.png) · [Vista aplicada](./docs/bocetos-redisenio/13-visual-inicial.png) · [Panel](./docs/bocetos-redisenio/14-visual-panel.png) · [Ficha](./docs/bocetos-redisenio/15-visual-detalle.png).

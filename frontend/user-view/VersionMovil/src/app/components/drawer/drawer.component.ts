@@ -129,8 +129,9 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   openHeight = 0;
   isMiddle = false;
   position = 3;
-  private posicionMapa = 3;
+
   public avisoError = '';
+  public buscando = false;
   private destruido = false;
   private readonly destruir$ = new Subject<void>();
   private gesto?: Gesture;
@@ -148,6 +149,13 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   private colaCambios: Promise<void> = Promise.resolve();
   private cerrandoSesion = false;
 
+
+  private readonly moneda = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+
+  formatearPrecio(valor: unknown): string {
+    const numero = valor == null || valor === '' ? NaN : Number(valor);
+    return Number.isFinite(numero) ? this.moneda.format(numero) : 'Precio no disponible';
+  }
 
   //PRODUCTO SELECCIONADO
   productoSelect: Producto | null = null;
@@ -336,7 +344,7 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     const marco = this.drawer.nativeElement.closest('ion-app')?.getBoundingClientRect();
     const buscador = this.buscadorSuperior.nativeElement.getBoundingClientRect();
     const superior = Math.max(0, Math.min(buscador.bottom - (marco?.top || 0) + 6, alto - 72));
-    const inferior = Math.max(superior, alto - Math.min(190, alto * 0.26));
+    const inferior = Math.max(superior, alto - Math.min(212, alto * 0.3));
     return posicion === 1 ? superior : posicion === 2 ? Math.max(superior, Math.min(inferior, alto * 0.52)) : inferior;
   }
 
@@ -365,10 +373,9 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     this.isMiddle = position === 2;
     this.posicionY = this.alturaPosicion(position);
     drawer.style.height = this.openHeight * 100 - this.posicionY + 'px';
-    // Al abrirlo por completo se conserva el último encuadre del mapa oculto.
-    if (position !== 1) this.posicionMapa = position;
+    // El panel se superpone: el canvas conserva siempre el área de la posición recogida.
     const contenido = drawer.closest('ion-content');
-    contenido?.style.setProperty('--mapa-fin', this.alturaPosicion(this.posicionMapa) + 'px');
+    contenido?.style.setProperty('--mapa-fin', this.alturaPosicion(3) + 'px');
     const destino = this.transformacion(this.posicionY);
     drawer.style.transform = destino;
     if (animar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && desde !== this.posicionY) {
@@ -600,9 +607,10 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     this.avisoError = '';
     if (!query) { this.borrarBusqueda(); return; }
     this.mostrarBusqueda = true;
+    this.buscando = true;
     this.busquedaPendiente = this.productosService.getBusquedaProducto(query).pipe(takeUntil(this.destruir$)).subscribe({
-      next: res => { this.productos = res.productos || []; this.compararListaBusqueda(); },
-      error: () => { this.productos = []; this.avisoError = 'No se ha podido completar la búsqueda. Inténtalo de nuevo.'; }
+      next: res => { this.buscando = false; this.productos = res.productos || []; this.compararListaBusqueda(); },
+      error: () => { this.buscando = false; this.productos = []; this.avisoError = 'No se ha podido completar la búsqueda. Inténtalo de nuevo.'; }
     });
   }
 
@@ -610,6 +618,7 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   borrarBusqueda() {
     this.busquedaPendiente?.unsubscribe();
     this.mostrarBusqueda = false;
+    this.buscando = false;
     this.productos = [];
   }
 

@@ -2,7 +2,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  background: #e9e7e7;
+  background: #edebe4;
 }
 
 ion-app {
@@ -14,10 +14,6 @@ ion-app {
   overflow: hidden;
   // También limita los elementos fixed y los overlays de Ionic a la app.
   contain: size layout style;
-}
-
-@media (prefers-color-scheme: dark) {
-  :host { background: #121212; }
 }
 
 // En dispositivos táctiles se aprovecha también el ancho en horizontal.

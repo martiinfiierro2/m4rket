@@ -132,7 +132,7 @@ export class TMotorTAG {
         const gl = canvas.getContext('webgl2');
         if (!gl) throw new Error('No se puede mostrar el supermercado: WebGL 2 no está disponible.');
         this.gl = gl;
-        gl.clearColor(1, 1, 1, 1);
+        gl.clearColor(0, 0, 0, 0);
         gl.clearDepth(1);
         gl.enable(gl.DEPTH_TEST);
         gl.depthFunc(gl.LEQUAL);

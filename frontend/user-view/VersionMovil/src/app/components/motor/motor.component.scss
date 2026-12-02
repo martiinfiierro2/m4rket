@@ -16,9 +16,9 @@ canvas {
 }
 
 .carga-supermercado {
-  --carga-fondo: #f7f6f0;
-  --carga-pino: #214b42;
-  --carga-texto: #64716a;
+  --carga-fondo: var(--m4-fondo, #f7f6f0);
+  --carga-pino: var(--m4-tinta, #214b42);
+  --carga-texto: var(--m4-secundario, #64716a);
 
   position: fixed;
   inset: 0;
