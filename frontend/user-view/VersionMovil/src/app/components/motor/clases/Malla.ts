@@ -3,6 +3,7 @@ import * as OBJ from 'webgl-obj-loader';
 import { motor } from '../motor.component';
 import type { TMotorTAG } from './TMotorTAG';
 import type { TRecursoTextura } from './TRecursoTextura';
+import { CAMPO_VISION } from './encuadre-estable';
 export class Malla {
     private mesh: any;
     private matTrans!: any;
@@ -115,7 +116,7 @@ export class Malla {
         this.projectionMatrix = mat4.create();
         mat4.perspective(
             this.projectionMatrix,
-            (45 * Math.PI) / 180,
+            CAMPO_VISION,
             this.gl!.canvas.width / this.gl!.canvas.height,
             camara.cercano,
             camara.lejano
@@ -151,6 +152,11 @@ export class Malla {
         this.viewMatrix = mat4.create();
         mat4.lookAt(this.viewMatrix, cameraPosition, target, up);
     
+        if (this.contexto.vistaSupermercado) {
+            this.projectionMatrix[8] = this.contexto.vistaSupermercado.desplazamientoX;
+            this.projectionMatrix[9] = this.contexto.vistaSupermercado.desplazamientoY;
+        }
+
         // Aplica el zoom a la matriz de proyección
         mat4.scale(this.projectionMatrix, this.projectionMatrix, [1, 1, this.contexto.zoomFactor]);
     
@@ -158,7 +164,10 @@ export class Malla {
         mat4.translate(this.viewMatrix, this.viewMatrix, [this.contexto.traslacionX, this.contexto.traslacionY, 0]);
     
         // Aplicar la rotación en torno al eje Y
+        const centro = this.contexto.vistaSupermercado?.centro;
+        if (centro) mat4.translate(this.viewMatrix, this.viewMatrix, centro);
         mat4.rotate(this.viewMatrix, this.viewMatrix, this.contexto.rotacion*(Math.PI / 180), [0, 1, 0]);
+        if (centro) mat4.translate(this.viewMatrix, this.viewMatrix, vec3.negate(vec3.create(), centro));
         
         /*const frustum = this.extractFrustumPlanes(this.projectionMatrix, this.viewMatrix);
 
@@ -263,6 +272,16 @@ export class Malla {
 
         this.gl.bindBuffer(this.gl.ELEMENT_ARRAY_BUFFER, this.mesh.indexBuffer);
         return this.mesh;
+    }
+
+    obtenerVerticesTransformados(matriz: mat4): vec3[] {
+        const puntos: vec3[] = [];
+        if (!this.mesh) return puntos;
+        for (let i = 0; i < this.mesh.vertices.length; i += 3) {
+            const punto = vec3.fromValues(this.mesh.vertices[i], this.mesh.vertices[i + 1], this.mesh.vertices[i + 2]);
+            puntos.push(vec3.transformMat4(punto, punto, matriz));
+        }
+        return puntos;
     }
 
     calculateBoundingBox() {

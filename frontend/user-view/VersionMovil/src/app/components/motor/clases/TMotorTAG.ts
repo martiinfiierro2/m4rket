@@ -8,6 +8,7 @@ import { TRecursoTextura } from './TRecursoTextura';
 import * as glMatrix from 'gl-matrix';
 import { RotacionService } from '../../../services/rotacion.service';
 import { vec3 } from 'gl-matrix';
+import { calcularVista, INCLINACION, VistaSupermercado } from './encuadre-estable';
 interface Viewport{
     x: number, 
     y: number,
@@ -38,18 +39,47 @@ export class TMotorTAG {
     public rotacion: number = 0;
     public zoomFactor: number = 1;
     public cambiarPrograma: boolean = false;
+    public vistaSupermercado: VistaSupermercado | null = null;
+    private puntosVista: vec3[] = [];
+    private reservaPines: vec3[] = [];
 
     async setRotacion(rotacion: number){
+        if (!Number.isFinite(rotacion)) return;
         this.rotacion = rotacion;
+        this.limpiarVista();
     }
 
     async setTraslacion(traslacionX: number, traslacionY: number){
         this.traslacionX = traslacionX;
         this.traslacionY = traslacionY;
+        this.limpiarVista();
     }
 
     async setZoom(zoom: number){
         this.zoomFactor = zoom;
+        this.limpiarVista();
+    }
+
+    prepararVista(reservaPines: vec3[] = []): void {
+        this.reservaPines = reservaPines;
+        this.puntosVista = this.nodos.filter(nodo => !(nodo.getID() > 0)).flatMap(nodo =>
+            nodo.getEntidad()?.getRecursoMalla?.()?.obtenerVerticesTransformados(nodo.getMatrizTransf()) || []);
+        this.actualizarVista();
+    }
+
+    actualizarVista(): void {
+        if (this.destruido || !this.gl || !this.camaraActiva) return;
+        const vista = calcularVista(this.puntosVista, this.gl.canvas.width, this.gl.canvas.height, this.reservaPines);
+        if (!vista) return;
+        this.vistaSupermercado = vista;
+        this.camaraActiva.setRotacion(vec3.fromValues(INCLINACION, 0, 0));
+        this.camaraActiva.setTraslacion(vista.posicion);
+        this.camaraActiva.getEntidad().setLejano(vista.lejano);
+        this.limpiarVista();
+    }
+
+    private limpiarVista(): void {
+        if (!this.destruido && this.gl) this.gl.clear(this.gl.COLOR_BUFFER_BIT | this.gl.DEPTH_BUFFER_BIT);
     }
 
     async registrarCamara(nodoCamara: TNodo) {
@@ -177,6 +207,9 @@ export class TMotorTAG {
             if (this.programColor) this.gl.deleteProgram(this.programColor);
             this.gl.clear(this.gl.COLOR_BUFFER_BIT | this.gl.DEPTH_BUFFER_BIT);
         }
+        this.puntosVista = [];
+        this.reservaPines = [];
+        this.vistaSupermercado = null;
         this.nodos = [];
         this.gestorCamaras = [];
         this.gestorLuces = [];

@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-02",
+  "branch": "local",
+  "status": "revisado-commit-y-push-autorizados",
+  "files": [
+    "frontend/user-view/VersionMovil/src/app/components/motor/clases/TNodo.ts",
+    "frontend/user-view/VersionMovil/src/app/components/motor/clases/TMotorTAG.ts",
+    "frontend/user-view/VersionMovil/src/app/components/motor/clases/Malla.ts",
+    "frontend/user-view/VersionMovil/src/app/components/motor/clases/TRecursoMalla.ts",
+    "frontend/user-view/VersionMovil/src/app/components/motor/clases/encuadre-estable.ts",
+    "frontend/user-view/VersionMovil/src/app/components/motor/motor.component.ts"
+  ],
+  "dependenciesInstalled": [],
+  "measurement": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "canvas": {
+      "width": 390,
+      "height": 434.40625,
+      "y": 72
+    },
+    "before": {
+      "occupancy": {
+        "width": 0.785294687904361,
+        "height": 0.23965658883335733
+      },
+      "centerOffsetPx": {
+        "x": 2.625416240372277,
+        "y": -64.41612130040531
+      }
+    },
+    "after": {
+      "occupancy": {
+        "width": 0.8662535688295647,
+        "height": 0.4491242149143958
+      },
+      "centerOffsetPx": {
+        "x": 0.000002557038792372346,
+        "y": -0.00038051933221417604
+      }
+    },
+    "furnitureModelsCompared": 51,
+    "furnitureLocalAndWorldTransformsInitiallyUnchanged": true
+  },
+  "verification": {
+    "unitTests": {
+      "passed": 32,
+      "newTemporary": 13,
+      "existing": 19,
+      "temporarySourceRemoved": true
+    },
+    "playwrightCli": {
+      "passed": 19,
+      "checks": [
+        "46-angulos-camara-proyeccion-fijas-sin-recortes",
+        "pivote-estable-durante-giro",
+        "muebles-estables-durante-giro",
+        "cinco-recorridos-no-desplazan-muebles",
+        "nuevo-pin-no-desplaza-mueble-ni-camara",
+        "pin-hereda-transformacion-correcta-del-mueble",
+        "encuadre-y-marco-320x568",
+        "encuadre-y-marco-360x800",
+        "encuadre-y-marco-430x932",
+        "encuadre-y-marco-1440x900",
+        "encuadre-y-marco-568x320",
+        "panel-bajo-mapa-completo",
+        "zoom-manual-se-conserva-al-redimensionar",
+        "sin-errores-de-ejecucion",
+        "movil-denso-resolucion-limitada-a-dos",
+        "pin-visible",
+        "seleccion-tactil-alineada",
+        "movil-horizontal-ancho-completo",
+        "movil-sin-errores"
+      ],
+      "errors": [],
+      "continuousRotation": {
+        "angles": 46,
+        "maxPivotDriftNdc": 4.948849163799451e-9
+      },
+      "api": "Respuestas simuladas; imágenes, modelos, shaders y WebGL reales; sin conexión de la prueba a MariaDB",
+      "physicalPhone": false
+    },
+    "lint": {
+      "passed": true,
+      "scope": "Seis archivos TypeScript"
+    },
+    "productionBuild": {
+      "passed": true,
+      "hash": "1c1f23d79472aebc"
+    },
+    "layoutScan": {
+      "findings": 0
+    }
+  },
+  "behavior": {
+    "inclinationDegrees": 35,
+    "fieldOfViewDegrees": 45,
+    "rotationKeepsCameraAndProjectionFixed": true,
+    "viewRecomputedOnCanvasSizeChange": true,
+    "rotationPivotIsStoreCenter": true,
+    "meshTransformsComposeAsParentTimesLocal": true,
+    "meshLocalOrder": "T * Rx * Ry * Rz * S",
+    "pinTransformsSharedWithFraming": true,
+    "reservesActualPinGeometryFor41Positions": true,
+    "originalShelfLayoutAndModelsPreserved": true,
+    "manualZoomAndPanPreserved": true
+  },
+  "cleanup": {
+    "temporaryTestFilesRemoved": true,
+    "ownCliBrowsersClosed": true,
+    "userServicesPreserved": true,
+    "previousReadmeLocalEditPreserved": true
+  },
+  "limits": [
+    "La emulación de móvil no sustituye una prueba en teléfono físico.",
+    "El encuadre se calcula para la órbita completa con el zoom inicial; el usuario puede acercarse o desplazar la vista hasta recortar parte del supermercado.",
+    "El centro de giro permanece fijo; la silueta puede variar naturalmente por la distribución asimétrica del supermercado."
+  ],
+  "authorization": {
+    "commit": true,
+    "push": true,
+    "date": "2026-12-02"
+  }
+}

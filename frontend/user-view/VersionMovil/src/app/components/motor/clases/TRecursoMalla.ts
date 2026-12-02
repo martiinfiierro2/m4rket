@@ -1,6 +1,7 @@
 import { TRecurso } from "./TRecurso";
 import { Malla } from './Malla';
 import type { TMotorTAG } from './TMotorTAG';
+import { mat4, vec3 } from 'gl-matrix';
 
 export class TRecursoMalla extends TRecurso {
     
@@ -44,6 +45,10 @@ export class TRecursoMalla extends TRecurso {
      
     async draw(id: number, matTrans: any, textura: string): Promise<void> {
         await Promise.all(this.mallas.map(malla => malla.dibujar(id, textura, matTrans)));
+    }
+
+    obtenerVerticesTransformados(matriz: mat4): vec3[] {
+        return this.mallas.flatMap(malla => malla.obtenerVerticesTransformados(matriz));
     }
 
     liberar(): void {

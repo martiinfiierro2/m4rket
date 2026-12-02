@@ -320,3 +320,13 @@ Estado: revisado por el usuario; commit y push autorizados el 02/12/2026.
 - Retirado el encuadre automático de la primera versión de este bloque. Malla.ts, TMotorTAG.ts y TRecursoMalla.ts restaurados al commit base; eliminado encuadre.ts. Se conservan posición/orientación de cámara, proyección, pivote de giro, zoom y desplazamiento anteriores.
 - Verificación actual: 19 pruebas existentes del motor, 15 comprobaciones de navegador, lint dirigido y compilación de producción correctos. Datos de API simulados, sin conexión de la prueba a MariaDB. Script temporal eliminado y servicios del usuario conservados. No se han instalado dependencias.
 - [Archivos, código final, motivos, capturas y pasos para probar](./docs/encuadre-20261202.md) · [Evidencia vigente](./docs/encuadre-20261202.json). La prueba física y la publicación quedan pendientes.
+
+### Núcleo 22 — Cámara estable, giro central y cálculo de muebles (02/12/2026)
+
+Estado: revisado por el usuario; commit y push autorizados el 02/12/2026.
+
+- Medido con Playwright CLI: en 390 × 844, el ancho visible pasa de 78,5 % a 86,6 % del área del mapa y el alto de 24,0 % a 44,9 %. Corregido el centro inicial, antes 64,4 px por encima del centro del área.
+- Cámara calculada para toda la órbita y los pines reales, con inclinación de 35° y campo de visión de 45°. El giro mantiene cámara y proyección estables; el zoom/desplazamiento manuales se conservan.
+- Separadas las matrices locales y mundiales de los muebles, corregidas las actualizaciones repetidas y la herencia del padre al crear pines. Comparados los 51 modelos iniciales: posición, giro, escala y matriz mundial conservados. La distribución original no se cambia.
+- Correctas 32 pruebas unitarias y 19 comprobaciones por Playwright CLI, incluida una secuencia de 46 giros, alta de pin, tamaños y selección táctil. Lint y compilación correctos. API simulada, sin conexión de la prueba a MariaDB; archivos temporales eliminados y servicios del usuario conservados. Sin dependencias nuevas.
+- [Código, motivos, medidas, vistas y pasos para probar](./docs/motor-ux-20261202.md) · [Evidencia](./docs/motor-ux-20261202.json). El estado actual de la cámara es el de este núcleo; el núcleo 21 documenta el estado previo.

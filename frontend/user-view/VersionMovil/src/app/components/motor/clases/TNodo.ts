@@ -7,10 +7,9 @@ export class TNodo {
     private padre!: TNodo | undefined;
     public traslacion: glMatrix.vec3 = glMatrix.vec3.create();
     private rotacion: glMatrix.vec3 = glMatrix.vec3.create();
-    private escalado: glMatrix.vec3 = glMatrix.vec3.create();
+    private escalado: glMatrix.vec3 = glMatrix.vec3.fromValues(1, 1, 1);
     private matrizTransf: glMatrix.mat4 = glMatrix.mat4.create();
-    private matAcum: glMatrix.mat4 = glMatrix.mat4.create();
-    private actualizarMatriz: Boolean = false;
+    private matrizLocal: glMatrix.mat4 = glMatrix.mat4.create();
     private dibujar: Boolean = true;
     private id!: number;
     private comprado!: boolean | null;
@@ -32,11 +31,7 @@ export class TNodo {
     }
 
     async recorrer(matrizAcum: any) {
-        let matrix!: glMatrix.mat4;
-        if (this.actualizarMatriz) {
-            matrix = glMatrix.mat4.multiply(this.matrizTransf, matrizAcum, this.matrizTransf);
-            this.actualizarMatriz = false;
-        }
+        glMatrix.mat4.multiply(this.matrizTransf, matrizAcum, this.matrizLocal);
 
         if (this.getEntidad() != null) {
             await this.entidad.dibujar(this.matrizTransf, this.getID());
@@ -45,94 +40,58 @@ export class TNodo {
         await Promise.all(this.hijos.map(hijo => hijo.recorrer(this.matrizTransf)));
     }
 
-    calcularMatriz() {
-        let matTrasladada = glMatrix.mat4.create();
-        let matEscalada = glMatrix.mat4.create();
-
-        glMatrix.mat4.translate(matTrasladada, matTrasladada, this.traslacion);
-        glMatrix.mat4.scale(matEscalada, matEscalada, this.escalado);
-
-        let rotMatrixX = glMatrix.mat4.create();
-        let rotMatrixY = glMatrix.mat4.create();
-        let rotMatrixZ = glMatrix.mat4.create();
-
-        glMatrix.mat4.fromXRotation(rotMatrixX, this.rotacion[0]);
-        glMatrix.mat4.fromYRotation(rotMatrixY, this.rotacion[1]);
-        glMatrix.mat4.fromZRotation(rotMatrixZ, this.rotacion[2]);
-
-        let combinedRotMatrix = glMatrix.mat4.create();
-        glMatrix.mat4.multiply(combinedRotMatrix, rotMatrixZ, rotMatrixY);
-        glMatrix.mat4.multiply(combinedRotMatrix, combinedRotMatrix, rotMatrixX);
-
-        let transformMatrix = glMatrix.mat4.create();
-        glMatrix.mat4.multiply(transformMatrix, matTrasladada, matEscalada);
-        glMatrix.mat4.multiply(transformMatrix, transformMatrix, combinedRotMatrix);
-
-        return transformMatrix;
+    calcularMatriz(): glMatrix.mat4 {
+        const matriz = glMatrix.mat4.fromTranslation(glMatrix.mat4.create(), this.traslacion);
+        glMatrix.mat4.rotateX(matriz, matriz, this.rotacion[0]);
+        glMatrix.mat4.rotateY(matriz, matriz, this.rotacion[1]);
+        glMatrix.mat4.rotateZ(matriz, matriz, this.rotacion[2]);
+        glMatrix.mat4.scale(matriz, matriz, this.escalado);
+        return matriz;
     }
 
-    trasladar(valoresTrasladar: glMatrix.vec3) {
-        this.traslacion[0] += valoresTrasladar[0];
-        this.traslacion[1] += valoresTrasladar[1];
-        this.traslacion[2] += valoresTrasladar[2];
-
-        glMatrix.mat4.translate(this.matrizTransf, this.matrizTransf, this.traslacion);
-        this.actualizarMatriz = true;
+    private actualizarTransformacion(): void {
+        this.matrizLocal = this.calcularMatriz();
+        this.actualizarMatrizMundo();
     }
 
-    rotar(valoresRotar: glMatrix.vec3) {
-        this.rotacion[0] += valoresRotar[0];
-        this.rotacion[1] += valoresRotar[1];
-        this.rotacion[2] += valoresRotar[2];
-
-        glMatrix.mat4.rotateX(this.matrizTransf, this.matrizTransf, this.rotacion[0]);
-        glMatrix.mat4.rotateY(this.matrizTransf, this.matrizTransf, this.rotacion[1]);
-        glMatrix.mat4.rotateZ(this.matrizTransf, this.matrizTransf, this.rotacion[2]);
-
-        this.actualizarMatriz = true;
+    private actualizarMatrizMundo(): void {
+        glMatrix.mat4.multiply(this.matrizTransf,
+            this.padre?.getMatrizTransf() || glMatrix.mat4.create(), this.matrizLocal);
     }
 
-    escalar(valoresEscalado: glMatrix.vec3) {
-        this.escalado[0] *= valoresEscalado[0];
-        this.escalado[1] *= valoresEscalado[1];
-        this.escalado[2] *= valoresEscalado[2];
-
-        glMatrix.mat4.scale(this.matrizTransf, this.matrizTransf, this.escalado);
-        this.actualizarMatriz = true;
+    trasladar(valores: glMatrix.vec3): void {
+        glMatrix.vec3.add(this.traslacion, this.traslacion, valores);
+        this.actualizarTransformacion();
     }
 
-    async setTraslacion(valoresTrasladar: glMatrix.vec3) {
-        this.traslacion[0] = valoresTrasladar[0];
-        this.traslacion[1] = valoresTrasladar[1];
-        this.traslacion[2] = valoresTrasladar[2];
-
-        glMatrix.mat4.translate(this.matrizTransf, this.matrizTransf, this.traslacion);
-        this.actualizarMatriz = true;
+    rotar(valores: glMatrix.vec3): void {
+        glMatrix.vec3.add(this.rotacion, this.rotacion, valores);
+        this.actualizarTransformacion();
     }
 
-    async setRotacion(valoresRotar: glMatrix.vec3) {
-        this.rotacion[0] = valoresRotar[0];
-        this.rotacion[1] = valoresRotar[1];
-        this.rotacion[2] = valoresRotar[2];
-
-        glMatrix.mat4.rotateX(this.matrizTransf, this.matrizTransf, this.rotacion[0]);
-        glMatrix.mat4.rotateY(this.matrizTransf, this.matrizTransf, this.rotacion[1]);
-        glMatrix.mat4.rotateZ(this.matrizTransf, this.matrizTransf, this.rotacion[2]);
-        this.actualizarMatriz = true;
+    escalar(valores: glMatrix.vec3): void {
+        glMatrix.vec3.multiply(this.escalado, this.escalado, valores);
+        this.actualizarTransformacion();
     }
 
-    async setEscalado(valoresEscalar: glMatrix.vec3) {
-        this.escalado[0] = valoresEscalar[0];
-        this.escalado[1] = valoresEscalar[1];
-        this.escalado[2] = valoresEscalar[2];
-
-        glMatrix.mat4.scale(this.matrizTransf, this.matrizTransf, this.escalado);
-        this.actualizarMatriz = true;
+    async setTraslacion(valores: glMatrix.vec3): Promise<void> {
+        glMatrix.vec3.copy(this.traslacion, valores);
+        this.actualizarTransformacion();
     }
 
-    async setMatrizTransf(valorMatrizTransf: glMatrix.mat4) {
-        this.matrizTransf = valorMatrizTransf;
-        this.actualizarMatriz = true;
+    async setRotacion(valores: glMatrix.vec3): Promise<void> {
+        glMatrix.vec3.copy(this.rotacion, valores);
+        this.actualizarTransformacion();
+    }
+
+    async setEscalado(valores: glMatrix.vec3): Promise<void> {
+        glMatrix.vec3.copy(this.escalado, valores);
+        this.actualizarTransformacion();
+    }
+
+    async setMatrizTransf(matriz: glMatrix.mat4): Promise<void> {
+        glMatrix.mat4.copy(this.matrizLocal, matriz);
+        this.actualizarMatrizMundo();
     }
 
     async setComprado(comprado: boolean | null){

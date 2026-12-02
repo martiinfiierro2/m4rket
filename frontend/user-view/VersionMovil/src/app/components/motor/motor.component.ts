@@ -8,6 +8,7 @@ import { UbicacionesService } from 'src/app/services/ubicaciones.service';
 import { TRecursoTextura } from './clases/TRecursoTextura';
 import { mat4 } from 'gl-matrix';
 import { Malla } from './clases/Malla';
+import { TRecursoMalla } from './clases/TRecursoMalla';
 
 export let motor: TMotorTAG;
 
@@ -846,6 +847,18 @@ export class MotorComponent implements OnDestroy {
 
     await this.crearPines(this.listaCompra, 1, contexto);
     await this.mercado.recorrer(mat4.create());
+    const pinEnvolvente = await contexto.gestorRecursos.getRecurso('pin-encuadre.obj', 'malla') as TRecursoMalla;
+    const reservaPines: glMatrix.vec3[] = [];
+    for (let i = 0; i < ubicaciones.length; i++) {
+      const datos = this.transformacionPin(i);
+      const local = mat4.fromTranslation(mat4.create(), datos.traslacion);
+      mat4.rotateX(local, local, datos.rotacion[0]);
+      mat4.rotateZ(local, local, datos.rotacion[2]);
+      mat4.scale(local, local, datos.escala);
+      const mundo = mat4.multiply(mat4.create(), ubicaciones[i].getMatrizTransf(), local);
+      reservaPines.push(...pinEnvolvente.obtenerVerticesTransformados(mundo));
+    }
+    contexto.prepararVista(reservaPines);
     if (contexto.destruido) throw new Error('La escena se cerró durante la carga.');
 
     // Los handlers pertenecen a esta escena y se retiran al salir de la página.
@@ -978,6 +991,7 @@ export class MotorComponent implements OnDestroy {
       if (canvas.width === ancho && canvas.height === alto) return;
       canvas.width = ancho;
       canvas.height = alto;
+      contexto.actualizarVista();
       contexto.gl.clear(contexto.gl.COLOR_BUFFER_BIT | contexto.gl.DEPTH_BUFFER_BIT);
     };
     const observador = new ResizeObserver(ajustar);
@@ -1063,6 +1077,17 @@ export class MotorComponent implements OnDestroy {
     this.mercado.recorrer(mat4.create());
   }
 
+  private transformacionPin(indice: number): { traslacion: glMatrix.vec3; rotacion: glMatrix.vec3; escala: glMatrix.vec3 } {
+    // Mismos grupos y valores del motor original, compartidos por dibujo y encuadre.
+    const grupo = indice <= 4 ? [2, 1, -45] : indice <= 30 ? [5, 2.5, 45] :
+      indice <= 33 ? [6, 1.5, -45] : indice <= 37 ? [5, 1.5, -30] : [2, 1, -30];
+    return {
+      traslacion: glMatrix.vec3.fromValues(0, grupo[0], 0),
+      rotacion: glMatrix.vec3.fromValues(-Math.PI / 2, 0, grupo[2] * Math.PI / 180),
+      escala: glMatrix.vec3.fromValues(grupo[1], grupo[1], grupo[1])
+    };
+  }
+
   async crearPines(lista: lista[], number: number, contexto: TMotorTAG = this.contexto) {
     const ubicaciones = this.ubicaciones;
     if (!contexto || contexto.destruido) return;
@@ -1080,74 +1105,15 @@ export class MotorComponent implements OnDestroy {
         });
 
       if (!Number.isInteger(valor) || !ubicaciones[valor]) { continue; }
-      let pin;
-      if(valor <= 4){
-        pin = await contexto.crearModelo(
-          ubicaciones[valor],
-          glMatrix.vec3.fromValues(0, 2, 0),
-          glMatrix.vec3.fromValues(-90*(Math.PI / 180), 0, -45*(Math.PI / 180)),
-          glMatrix.vec3.fromValues(1, 1, 1),
-          nameMalla,
-          'malla',
-          producto.productos.foto,
-          producto.productos.id,
-          Boolean(lista[i].estado)
-        );
-      }
-      else if(valor > 4 && valor <= 30){
-        pin = await contexto.crearModelo(
-          ubicaciones[valor],
-          glMatrix.vec3.fromValues(0, 5, 0),
-          glMatrix.vec3.fromValues(-90*(Math.PI / 180), 0, 45*(Math.PI / 180)),
-          glMatrix.vec3.fromValues(2.5, 2.5, 2.5),
-          nameMalla,
-          'malla',
-          producto.productos.foto,
-          producto.productos.id,
-          Boolean(lista[i].estado)
-        );
-      }
-      else if(valor > 30 && valor <= 33){
-        pin = await contexto.crearModelo(
-          ubicaciones[valor],
-          glMatrix.vec3.fromValues(0, 6, 0),
-          glMatrix.vec3.fromValues(-90*(Math.PI / 180), 0, -45*(Math.PI / 180)),
-          glMatrix.vec3.fromValues(1.5, 1.5, 1.5),
-          nameMalla,
-          'malla',
-          producto.productos.foto,
-          producto.productos.id,
-          Boolean(lista[i].estado)
-        );
-      }
-      else if(valor > 33 && valor <= 37){
-        pin = await contexto.crearModelo(
-          ubicaciones[valor],
-          glMatrix.vec3.fromValues(0, 5, 0),
-          glMatrix.vec3.fromValues(-90*(Math.PI / 180), 0, -30*(Math.PI / 180)),
-          glMatrix.vec3.fromValues(1.5, 1.5, 1.5),
-          nameMalla,
-          'malla',
-          producto.productos.foto,
-          producto.productos.id,
-          Boolean(lista[i].estado)
-        );
-      }
-      else if(valor > 37 && valor <= 40){
-        pin = await contexto.crearModelo(
-          ubicaciones[valor],
-          glMatrix.vec3.fromValues(0, 2, 0),
-          glMatrix.vec3.fromValues(-90*(Math.PI / 180), 0, -30*(Math.PI / 180)),
-          glMatrix.vec3.fromValues(1, 1, 1),
-          nameMalla,
-          'malla',
-          producto.productos.foto,
-          producto.productos.id,
-          Boolean(lista[i].estado)
-        );
-      }
+      const datos = this.transformacionPin(valor);
+      await contexto.crearModelo(
+        ubicaciones[valor], datos.traslacion, datos.rotacion, datos.escala,
+        nameMalla, 'malla', producto.productos.foto, producto.productos.id,
+        Boolean(lista[i].estado)
+      );
       if(number == 0){
-        await ubicaciones[valor].recorrer(glMatrix.mat4.identity(glMatrix.mat4.create()));
+        await ubicaciones[valor].recorrer(
+          ubicaciones[valor].getPadre()?.getMatrizTransf() || mat4.create());
         break;
       }
     }

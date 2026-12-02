@@ -86,6 +86,8 @@
     "userServicesPreserved": true,
     "previousReadmeLocalEditPreserved": true
   },
+  "followedBy": "docs/motor-ux-20261202.md",
+  "cameraStateSupersededBy": "nucleo-22",
   "authorization": {
     "commit": true,
     "push": true,
