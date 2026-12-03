@@ -495,3 +495,12 @@ Estado: aprobado por el usuario para commit y push en la rama `local`.
 - Canceladas peticiones anteriores y liberados gráfico y observador al salir. Estados de espera, error/reintento y vacío; fuentes y significado de datos explicados. Sin captura móvil nueva ni alteración de la base real.
 - Build web correcto, 94 comprobaciones de API sobre MariaDB aislada y 38 de navegador sobre el recorrido completo. Sin dependencias nuevas ni tests permanentes.
 - [TXT sencillo: indicadores y fórmulas](./ESTADISTICAS_WEB.txt) · [Archivos y explicación técnica](./docs/estadisticas-web-20261203.md) · [Evidencia](./docs/estadisticas-web-20261203.json) · [Panel](./docs/bocetos-redisenio/32-estadisticas-web.png).
+
+### Núcleo 35 — Estilo privado coherente con la app (03/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local`.
+
+- Panel posterior al acceso en marfil, pino y salvia: navegación, tablas de stock/promociones/ubicaciones/cuentas y formularios. Logo original, foco visible, controles cómodos y salida en rojo suave; apariencia clara.
+- Tema compartido limitado a admin-shell y un archivo específico para formularios. Menú compacto conservado y navegación horizontal en pantallas estrechas. Se mantienen campos, pasos, acciones y roles.
+- Landing, dataset público, login web, app móvil y motor intactos. Comparados aspecto y contenido de la página pública antes y después; revisados el panel y los formularios hasta 320 px sin desbordamientos.
+- [Código y motivos](./docs/estadisticas-web-20261203.md) · [Stock](./docs/bocetos-redisenio/33-panel-stock.png) · [Formulario](./docs/bocetos-redisenio/34-panel-formulario.png) · [Vista estrecha](./docs/bocetos-redisenio/35-estadisticas-web-390.png).

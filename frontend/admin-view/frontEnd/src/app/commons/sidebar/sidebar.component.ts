@@ -15,7 +15,7 @@ import { CommonModule } from '@angular/common';
 export class SidebarComponent {
 
 
-  private nombreUsuario: string = '';
+  nombreUsuario: string = '';
   superAdmin: Boolean = false;
   private usuario;
   clase = 'linea';
@@ -37,9 +37,9 @@ export class SidebarComponent {
     this.usuarioService.getUsuario(localStorage['idUsuario'])
       .subscribe( res => {
         this.usuario = res.usuarios;        
-        document.getElementById('nombreUsuario')!.innerHTML = 'Hola, ' + this.usuario.nombre;
+        this.nombreUsuario = this.usuario?.nombre || '';
         this.paginaActual();
-      })
+      }, () => { this.nombreUsuario = ''; })
   }
   
   toggleNightMode(): void {
