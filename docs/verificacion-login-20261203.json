@@ -1,0 +1,264 @@
+{
+  "date": "2026-12-03T20:05:45.937Z",
+  "status": "Implementado y comprobado; aprobado para commit y push en la rama local",
+  "diagnosis": {
+    "httpStatus": 400,
+    "msg": "errorLogin",
+    "cause": "ER_DBACCESS_DENIED_ERROR",
+    "systemTable": "mysql.db",
+    "ariaError": 176
+  },
+  "repair": {
+    "previouslyAuthorized": true,
+    "backupRetained": true,
+    "trialOnBackupPassed": true,
+    "permissionTableRowsBefore": 2,
+    "rowsRecovered": 0,
+    "corruptRowsDiscarded": 2,
+    "exactDiscardedRowContentsRecovered": false,
+    "knownApplicationPermissionsRestored": [
+      {
+        "user": "m4rket_app",
+        "host": "localhost",
+        "schema": "m4rket_local",
+        "privileges": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE"
+        ]
+      },
+      {
+        "user": "m4rket_app",
+        "host": "127.0.0.1",
+        "schema": "m4rket_local",
+        "privileges": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE"
+        ]
+      }
+    ],
+    "permissionTableChecks": [
+      {
+        "Table": "mysql.global_priv",
+        "Op": "check",
+        "Msg_type": "status",
+        "Msg_text": "OK"
+      },
+      {
+        "Table": "mysql.db",
+        "Op": "check",
+        "Msg_type": "status",
+        "Msg_text": "OK"
+      },
+      {
+        "Table": "mysql.tables_priv",
+        "Op": "check",
+        "Msg_type": "status",
+        "Msg_text": "OK"
+      },
+      {
+        "Table": "mysql.columns_priv",
+        "Op": "check",
+        "Msg_type": "status",
+        "Msg_text": "OK"
+      },
+      {
+        "Table": "mysql.procs_priv",
+        "Op": "check",
+        "Msg_type": "status",
+        "Msg_text": "OK"
+      },
+      {
+        "Table": "mysql.roles_mapping",
+        "Op": "check",
+        "Msg_type": "status",
+        "Msg_text": "OK"
+      },
+      {
+        "Table": "mysql.proxies_priv",
+        "Op": "check",
+        "Msg_type": "status",
+        "Msg_text": "OK"
+      }
+    ]
+  },
+  "preservation": {
+    "accountAuthenticationUnchanged": true,
+    "applicationTables": {
+      "datos_contadores": {
+        "rows": 441,
+        "identical": true
+      },
+      "datos_tiempo": {
+        "rows": 10,
+        "identical": true
+      },
+      "en_promocion": {
+        "rows": 5,
+        "identical": true
+      },
+      "en_ubicacion": {
+        "rows": 16,
+        "identical": true
+      },
+      "lista_compra": {
+        "rows": 9,
+        "identical": true
+      },
+      "productos": {
+        "rows": 16,
+        "identical": true
+      },
+      "promociones": {
+        "rows": 3,
+        "identical": true
+      },
+      "tipo_promocion": {
+        "rows": 3,
+        "identical": true
+      },
+      "ubicaciones": {
+        "rows": 41,
+        "identical": true
+      },
+      "usuarios": {
+        "rows": 8,
+        "identical": true
+      }
+    },
+    "privateConfigurationUnchanged": true
+  },
+  "verification": {
+    "http": {
+      "http": [
+        {
+          "port": 3030,
+          "email": "usuario@m4rket.test",
+          "status": 200,
+          "role": "usuario"
+        },
+        {
+          "port": 3030,
+          "email": "admin@m4rket.test",
+          "status": 200,
+          "role": "admin"
+        },
+        {
+          "port": 3030,
+          "email": "superadmin@m4rket.test",
+          "status": 200,
+          "role": "superAdmin"
+        },
+        {
+          "port": 4200,
+          "email": "usuario@m4rket.test",
+          "status": 200,
+          "role": "usuario"
+        },
+        {
+          "port": 4200,
+          "email": "admin@m4rket.test",
+          "status": 200,
+          "role": "admin"
+        },
+        {
+          "port": 4200,
+          "email": "superadmin@m4rket.test",
+          "status": 200,
+          "role": "superAdmin"
+        },
+        {
+          "port": 4201,
+          "email": "usuario@m4rket.test",
+          "status": 200,
+          "role": "usuario"
+        },
+        {
+          "port": 4201,
+          "email": "admin@m4rket.test",
+          "status": 200,
+          "role": "admin"
+        },
+        {
+          "port": 4201,
+          "email": "superadmin@m4rket.test",
+          "status": 200,
+          "role": "superAdmin"
+        }
+      ],
+      "wrongPassword": {
+        "status": 400,
+        "rejected": true
+      },
+      "authenticated": [
+        {
+          "port": 3030,
+          "endpoint": "/api/token",
+          "status": 200
+        },
+        {
+          "port": 3030,
+          "endpoint": "/api/usuarios?id=3",
+          "status": 200
+        },
+        {
+          "port": 3030,
+          "endpoint": "/api/estadisticas?inicio=2026-12-01&fin=2026-12-03",
+          "status": 200
+        },
+        {
+          "port": 4200,
+          "endpoint": "/api/token",
+          "status": 200
+        },
+        {
+          "port": 4200,
+          "endpoint": "/api/usuarios?id=3",
+          "status": 200
+        },
+        {
+          "port": 4200,
+          "endpoint": "/api/estadisticas?inicio=2026-12-01&fin=2026-12-03",
+          "status": 200
+        },
+        {
+          "port": 4201,
+          "endpoint": "/api/token",
+          "status": 200
+        },
+        {
+          "port": 4201,
+          "endpoint": "/api/usuarios?id=3",
+          "status": 200
+        },
+        {
+          "port": 4201,
+          "endpoint": "/api/estadisticas?inicio=2026-12-01&fin=2026-12-03",
+          "status": 200
+        }
+      ],
+      "success": true
+    },
+    "browser": {
+      "method": "Formulario real con Playwright CLI, sin API simulada",
+      "loginStatus": 200,
+      "role": "superAdmin",
+      "productsNavigationPassed": true,
+      "statisticsNavigationPassed": true,
+      "accountManagementVisible": true,
+      "finalUrl": "http://localhost:4200/estadisticas"
+    },
+    "codeChanged": false,
+    "passwordsChanged": false,
+    "configurationChanged": false,
+    "dependenciesInstalled": false,
+    "serversRestarted": false
+  },
+  "limitations": [
+    "Incidencia recurrente de Aria; causa de la corrupción física sin determinar.",
+    "La reparación descartó dos filas ilegibles de permisos. Sus contenidos exactos no se recuperaron; se repusieron los permisos conocidos de la aplicación."
+  ]
+}

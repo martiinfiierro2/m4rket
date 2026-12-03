@@ -504,3 +504,13 @@ Estado: aprobado por el usuario para commit y push en la rama `local`.
 - Tema compartido limitado a admin-shell y un archivo específico para formularios. Menú compacto conservado y navegación horizontal en pantallas estrechas. Se mantienen campos, pasos, acciones y roles.
 - Landing, dataset público, login web, app móvil y motor intactos. Comparados aspecto y contenido de la página pública antes y después; revisados el panel y los formularios hasta 320 px sin desbordamientos.
 - [Código y motivos](./docs/estadisticas-web-20261203.md) · [Stock](./docs/bocetos-redisenio/33-panel-stock.png) · [Formulario](./docs/bocetos-redisenio/34-panel-formulario.png) · [Vista estrecha](./docs/bocetos-redisenio/35-estadisticas-web-390.png).
+
+### Núcleo 36 — Recuperación del acceso local (03/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local`.
+
+- El login devolvía 400/errorLogin por ER_DBACCESS_DENIED_ERROR: mysql.db tenía de nuevo corrupción Aria (checksum), y m4rket_app no podía abrir m4rket_local. La cuenta superadmin y su contraseña demo eran correctas.
+- Guardado un respaldo privado de los archivos de permisos y de las seis cuentas. Ensayada la reparación sobre una copia y repetido el procedimiento autorizado. Descartadas dos filas ilegibles; su contenido exacto no pudo recuperarse. Repuestos los permisos conocidos SELECT/INSERT/UPDATE/DELETE sobre m4rket_local para m4rket_app en localhost y 127.0.0.1.
+- Siete tablas de permisos pasan CHECK TABLE EXTENDED y FLUSH PRIVILEGES. Las diez tablas de la aplicación conservan sus datos completos, comprobados por huella y recuento: 8 usuarios, 16 productos y 441 contadores, entre otros. Conservadas las seis cuentas del servidor, sus credenciales y la configuración privada. Sin cambios en el código de login ni reinicio de los servicios.
+- Verificados los tres roles por API 3030 y ambos proxies 4200/4201, todos con HTTP 200; token, perfil y estadísticas también responden 200. Una contraseña incorrecta sigue siendo rechazada con 400. Formulario real de superadmin comprobado con Playwright CLI: entra en productos, accede a estadísticas y ve la gestión de cuentas. Sin tests permanentes ni dependencias nuevas.
+- Incidencia recurrente: la causa de la corrupción física de Aria no se ha determinado. [Evidencia sin credenciales](./docs/verificacion-login-20261203.json).
