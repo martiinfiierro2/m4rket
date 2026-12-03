@@ -461,3 +461,13 @@ Estado: aprobado por el usuario para commit y push en la rama `local`.
 - Ignorados los eventos con debounce que llegan tras seleccionar o cancelar, para que no reaparezcan el texto o los resultados antiguos. Se conservan las operaciones de producto, los estilos y las medidas de las filas, los comprados al final, favoritos y el motor.
 - Cambiados solo el HTML y el TypeScript del drawer. Build móvil y lint correctos; 27 comprobaciones de navegador con API simulada en cuatro tamaños, sin errores JavaScript ni recursos fallidos. Sin acceder a MariaDB, dependencias nuevas ni tests permanentes. Prueba del teclado en teléfono físico pendiente.
 - [Código exacto y motivos](./docs/buscador-movil-20261203.md) · [Evidencia](./docs/buscador-movil-20261203.json) · [Buscador vacío](./docs/bocetos-redisenio/22-buscador-vacio.png) · [Selección con el campo limpio](./docs/bocetos-redisenio/24-buscador-seleccion.png).
+
+### Núcleo 32 — Recuperación de favoritos en el buscador (03/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local`.
+
+- Al abrir el buscador sin texto aparecen «Búsquedas favoritas»; al escribir se sustituyen por resultados y al borrar reaparecen. «Cancelar» recupera la lista de compra.
+- Reutilizados los favoritos conservados: hasta cinco productos más buscados por el usuario en los últimos 30 días. Se conserva la carga existente y no se añaden consultas al abrir el buscador.
+- Favoritos y resultados usan las mismas filas y acciones: ficha, foto, precio, añadir, cantidades y eliminar de la compra. El aviso sin historial se muestra en el buscador y deja de aparecer en la lista de compra.
+- Cambiada solo la plantilla HTML del drawer. TypeScript y estilos intactos respecto al bloque anterior. Build móvil y 29 comprobaciones de navegador correctos, con API simulada y cuatro tamaños, sin errores JavaScript ni recursos fallidos. Sin acceder a MariaDB, dependencias nuevas ni tests permanentes.
+- [Código exacto y motivos](./docs/favoritos-buscador-20261203.md) · [Evidencia](./docs/favoritos-buscador-20261203.json) · [Favoritos recuperados](./docs/bocetos-redisenio/25-favoritos-buscador.png).

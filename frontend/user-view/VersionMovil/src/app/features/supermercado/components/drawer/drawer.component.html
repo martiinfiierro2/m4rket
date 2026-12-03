@@ -57,16 +57,16 @@
       [attr.aria-expanded]="position !== 3" aria-label="Cambiar altura del panel de productos">
       <span class="drawer-pull" aria-hidden="true"></span>
     </button>
-    <div class="recientes cabecera-panel" *ngIf="!productoSelect"><p>{{ mostrarBusqueda ? 'Resultados' : 'Tu Lista' }}</p></div>
+    <div class="recientes cabecera-panel" *ngIf="!productoSelect"><p>{{ mostrarBusqueda ? (valueBusquedaInput.trim() ? 'Resultados' : 'Búsquedas favoritas') : 'Tu Lista' }}</p></div>
     <p *ngIf="avisoError" class="aviso-drawer" role="alert">{{ avisoError }}</p>
     <div class="contenido-drawer">
       <div class="contenido-buscador" *ngIf="!productoSelect" [@fadeAnimation]>
 
-        <p class="estado-vacio" *ngIf="mostrarBusqueda && !valueBusquedaInput.trim()">Escribe el nombre de un producto.</p>
+        <p class="estado-vacio" *ngIf="mostrarBusqueda && !valueBusquedaInput.trim() && !favoritos.length && !avisoError">Tus búsquedas frecuentes aparecerán aquí.</p>
         <p class="estado-vacio" *ngIf="mostrarBusqueda && buscando" role="status">Buscando productos…</p>
         <p class="estado-vacio" *ngIf="mostrarBusqueda && valueBusquedaInput.trim() && !buscando && !productos.length && !avisoError">No se han encontrado productos.</p>
         <div *ngIf="mostrarBusqueda && !buscando">
-          <div *ngFor="let producto of productos" class="producto-container" (click)="buscado(producto)">
+          <div *ngFor="let producto of (valueBusquedaInput.trim() ? productos : favoritos)" class="producto-container" (click)="buscado(producto)">
             <button type="button" class="navegador-producto" (click)="getProducto(producto.id)">
                 <img [src]="urlFotoProducto + producto.foto + '?token=' +tokenUsuario" [alt]="producto.nombre" />
                <div class="product-text">
@@ -95,7 +95,7 @@
           </div>
         </div>
         <div class="recientes" *ngIf="!mostrarBusqueda">
-        <p class="estado-vacio" *ngIf="!favoritos.length">Tus búsquedas frecuentes aparecerán aquí.</p>
+
 
         <ng-container *ngIf="productosLista.length > 0; else listaVacia">
           <div *ngFor="let producto of productosLista" class="producto-container producto-lista"

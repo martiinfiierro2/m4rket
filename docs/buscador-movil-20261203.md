@@ -2,6 +2,8 @@
 
 Estado: aprobado por el usuario para commit y push en la rama `local`.
 
+La vista sin texto se completa posteriormente con [los favoritos recuperados](./favoritos-buscador-20261203.md). El diff y las capturas de este documento conservan la instantánea anterior a esa recuperación.
+
 ## Diagnóstico
 
 El ion-searchbar no enlazaba su valor a valueBusquedaInput, por lo que limpiar el estado interno no vaciaba el campo. mostrarBusqueda se activaba únicamente tras escribir una consulta: tocar el buscador ampliaba el panel pero seguía mostrando la compra. Además, seleccionar con escritura pendiente podía conservar el foco del input.
