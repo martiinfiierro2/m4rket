@@ -28,6 +28,30 @@ La rama de recuperación se llama `local`, separada de `main`. Las ramas se sele
 
 `.local`, con punto, guarda los archivos de preparación anteriores. El arranque normal usa Node/npm instalados y MariaDB de XAMPP. La [guía local](./README_LOCAL.md) detalla el entorno y las cuentas demo.
 
+## Código de la app móvil
+
+El código móvil está en `frontend/user-view/VersionMovil/src`:
+
+```text
+src/
+├── app/
+│   ├── core/                      Guards y servicios de API.
+│   ├── features/
+│   │   ├── auth/pages/             Login, registro y recuperación.
+│   │   └── supermercado/
+│   │       ├── pages/home/         Pantalla principal.
+│   │       ├── components/         Drawer e integración del motor.
+│   │       ├── engine/             Escena, entidades, renderizado y recursos.
+│   │       └── services/           Servicios propios del supermercado.
+│   └── shared/layouts/            Layouts originales.
+├── assets/                        Imágenes, modelos, texturas y shaders.
+├── environments/                  Desarrollo y producción, sin duplicados.
+├── theme/                         Variables de Ionic.
+└── global.scss y archivos de arranque de Ionic/Angular.
+```
+
+La [guía de la estructura móvil](./docs/estructura-src-movil-20261203.md) explica cada carpeta y contiene el mapa de los 54 archivos trasladados. Las URL `/login`, `/registro`, `/home` y `/api` se conservan. Favoritos y métodos existentes se mantienen por indicación del usuario.
+
 ## Ramas y sincronización con GitHub
 
 Destino personal público: [martiinfiierro2/m4rket](https://github.com/martiinfiierro2/m4rket). La copia histórica contiene 21 ramas originales, con sus commits, autores y fechas. `main` conserva la línea histórica del proyecto; el espejo local mantiene el commit original `70c9d37a`. La copia pública retira credenciales y, por ello, sus hashes difieren. La recuperación se desarrolla en `local`. `local` identifica la rama de recuperación y `m4rket` la carpeta del proyecto.
@@ -396,7 +420,7 @@ Estado: aspecto aprobado y publicado en origin/local, commit `b11102d9`. Publica
 
 ### Núcleo 28 — Máscara verde de productos comprados (02/12/2026)
 
-Estado: marcado de comprados aprobado por el usuario; commit y push autorizados. Publicado primero el aspecto aprobado, commit `b11102d9`.
+Estado: marcado de comprados aprobado y publicado en origin/local, commit `4a6c5c2f`. Publicado primero el aspecto aprobado, commit `b11102d9`.
 
 - Los pines comprados del supermercado llevan una máscara verde #429c62 al 55 % sobre todo el recuadro, incluido el fondo blanco. Las transparencias del PNG se componen sobre blanco antes de teñirlas. Se añade un contorno verde pino y una insignia de verificación blanca para distinguir los comprados por color y forma. Desmarcar recupera los colores y la transparencia originales; los productos ya comprados recuperan la máscara al cargar la lista.
 - TNodo propaga su estado existente a la malla, Malla lo envía al shader y fragmentShader dibuja el filtro, el contorno y la marca solo en las fotografías compradas. No se sustituyen imágenes ni se añaden descargas, objetos o pases de dibujo.
@@ -405,3 +429,14 @@ Estado: marcado de comprados aprobado por el usuario; commit y push autorizados.
 - [Código y motivos](./docs/motor-comprados-20261202.md) · [Evidencia](./docs/motor-comprados-20261202.json) · [Antes](./docs/bocetos-mapa/comprados-antes.png) · [Después](./docs/bocetos-mapa/comprados-verde.png) · [Detalle](./docs/bocetos-mapa/comprados-detalle.png). Prueba en teléfono físico pendiente del usuario.
 
 - La revisión de la orientación de las imágenes queda a cargo del usuario, por indicación expresa. No se aplica ninguna corrección de orientación en este bloque.
+
+### Núcleo 29 — Documentación de la estructura móvil y enlaces (03/12/2026)
+
+Estado: documentación revisada por el usuario; commit y push autorizados. La reorganización del código ya está incorporada en `fba87324`, junto con los cambios posteriores del usuario en la lista.
+
+- Documentadas las responsabilidades de `core`, `features/auth`, `features/supermercado`, su motor separado en escena/entidades/renderizado/recursos y los layouts de `shared`. Añadidos el árbol resumido al README y el mapa completo de los 54 archivos reubicados a la guía.
+- Documentada la unificación de los entornos duplicados y la conservación de los estilos estándar de Ionic y las rutas de imágenes, modelos, texturas y shaders.
+- Corregidos 19 enlaces al código en cinco documentos históricos y ajustadas tres referencias a líneas. Las URL públicas de la app y de la API no cambian.
+- Registrados los cambios posteriores del usuario: vista de la lista de compra y estado «Pendiente/Comprado» desde cada fila. Se conservan favoritos, métodos existentes, orientación y comportamiento actual; este bloque no modifica código ni datos.
+- Comprobadas las rutas de los enlaces y la conservación de `src` y `README_LOCAL.md`. La guía distingue las pruebas del 02/12, la revisión del código actual del 03/12 y las cuestiones que siguen pendientes, incluida la configuración antigua del motor y el caso de error de ficha tras guardar una compra.
+- [Estructura y mapa de archivos](./docs/estructura-src-movil-20261203.md) · [Verificación documental](./docs/estructura-src-movil-20261203.json).

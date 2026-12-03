@@ -44,7 +44,7 @@ Con una contraseña incorrecta, la API devuelve 400 y la pantalla no muestra «C
 
 Corregiría el método existente para gestionar éxito, error y finalización; mostrar el mensaje de error y mantener un único envío pendiente. Retiraría también el log del formulario que incluye la contraseña.
 
-Código: [login móvil](../frontend/user-view/VersionMovil/src/app/auth/login/login.component.ts#L29).
+Código: [login móvil](../frontend/user-view/VersionMovil/src/app/features/auth/pages/login/login.component.ts#L32).
 
 ### 2. Precio por kilogramo equivocado — prioridad alta
 
@@ -52,7 +52,7 @@ En la ficha de «Macarrones 500 g» se muestra **0,95 €/kg**, aunque `precio_k
 
 Usaría el campo correcto, un formato monetario coherente y una presentación explícita cuando no exista precio unitario. No cambiaría los precios guardados.
 
-Código: [ficha móvil, línea 164](../frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.html#L164).
+Código: [ficha móvil: precio por kilo](../frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.html#L182).
 
 ### 3. Comparativa anual y etiqueta de estadísticas — prioridad alta
 
@@ -84,7 +84,7 @@ Código: [dataset](../frontend/admin-view/frontEnd/src/app/pages/dataset/dataset
 
 Recuperaría primero los archivos originales. Crear esas páginas o un servicio de recuperación de contraseña requiere un acuerdo de alcance. Evitaría presentarlos como funciones terminadas en el portafolio.
 
-Código: [rutas web](../frontend/admin-view/frontEnd/src/app/app.routes.ts), [plantilla de recuperación móvil](../frontend/user-view/VersionMovil/src/app/auth/recovery/recovery.component.ts).
+Código: [rutas web](../frontend/admin-view/frontEnd/src/app/app.routes.ts), [plantilla de recuperación móvil](../frontend/user-view/VersionMovil/src/app/features/auth/pages/recovery/recovery.component.ts).
 
 ### 7. Validación insuficiente en la API — prioridad alta
 
@@ -100,7 +100,7 @@ Dos altas simultáneas del mismo producto para un usuario generan **dos filas**.
 
 Serializaría las acciones pendientes por producto y restauraría el estado si falla la petición. Después de confirmar la regla «una fila por usuario y producto», prepararía limpieza de duplicados, índice único y operación transaccional. Cambiar la estructura de la base y resolver duplicados existentes exige revisar y aprobar una migración.
 
-Código: [alta en la app](../frontend/user-view/VersionMovil/src/app/components/drawer/drawer.component.ts#L603), [esquema de listas](../database/m4rket_local.sql#L46).
+Código: [alta en la app](../frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.ts#L592), [esquema de listas](../database/m4rket_local.sql#L46).
 
 ### 9. Contratos de respuesta y conteos — prioridad media
 

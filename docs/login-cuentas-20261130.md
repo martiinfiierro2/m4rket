@@ -16,11 +16,11 @@ Se ha corregido el login existente con la autorización del usuario. Se mantiene
 
 | Archivo | Cambio y motivo |
 | --- | --- |
-| [login.component.ts](../frontend/user-view/VersionMovil/src/app/auth/login/login.component.ts) | Recorta solo los espacios de los extremos del correo antes de validarlo, conserva la contraseña exacta y envía únicamente email/pwd. El checkbox tiene un valor booleano real. |
+| [login.component.ts](../frontend/user-view/VersionMovil/src/app/features/auth/pages/login/login.component.ts) | Recorta solo los espacios de los extremos del correo antes de validarlo, conserva la contraseña exacta y envía únicamente email/pwd. El checkbox tiene un valor booleano real. |
 | Mismo componente | Bloquea un segundo envío y utiliza finalize para liberar la espera tanto al completar como al fallar la petición. Elimina el log que imprimía el formulario con la contraseña. |
 | Mismo componente | Tras autenticar, retira únicamente tokenUsuario/idUsuario de la sesión anterior y guarda token e identidad devueltos por la API. Conserva el comportamiento previo de «Recuérdame»: controla el recuerdo del correo; el token se sigue guardando en localStorage. |
 | Mismo componente | Muestra credenciales incorrectas, fallo de conexión o el mensaje legible de la API. El mensaje técnico errorLogin y las respuestas sin msg tienen un texto de respaldo. Limpia el aviso al reintentar. |
-| [login.component.html](../frontend/user-view/VersionMovil/src/app/auth/login/login.component.html) | Renderiza el aviso con role=alert, anuncia la espera con aria-busy, corrige la etiqueta del correo y añade autocomplete de usuario/contraseña. El checkbox queda controlado por el formulario. Se mantiene el aspecto existente. |
+| [login.component.html](../frontend/user-view/VersionMovil/src/app/features/auth/pages/login/login.component.html) | Renderiza el aviso con role=alert, anuncia la espera con aria-busy, corrige la etiqueta del correo y añade autocomplete de usuario/contraseña. El checkbox queda controlado por el formulario. Se mantiene el aspecto existente. |
 | `login.component.spec.ts` (temporal, eliminado) | Se ejecutaron 12 pruebas de regresión de validación, contraseña exacta, envío único, espera, errores, reintento, sesión, recuerdo y los tres roles ya admitidos en móvil. Tras superarlas, se retiró el archivo por indicación del usuario. |
 
 El código completo del componente y su plantilla está en los archivos enlazados. El diff de este bloque se conserva en `.local/login-20261130/cambios-codigo.patch`; los archivos de prueba de este bloque fueron temporales y se han eliminado tras las comprobaciones, por indicación del usuario. Se conservan los resultados documentados.
