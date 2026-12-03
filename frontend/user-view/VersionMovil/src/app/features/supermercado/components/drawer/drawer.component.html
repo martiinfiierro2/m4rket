@@ -36,8 +36,8 @@
   </div>>
 </div>
         <div class="drawer-header buscador-superior" #buscadorSuperior>
-          <ion-searchbar (ionInput)="getBusquedaProducto($event.detail.value)" [debounce]="50" show-clear-button="never" show-cancel-button="focus" cancel-button-text="Cancelar"
-            aria-label="Buscar un producto" placeholder="Buscar un producto" class="buscador" (ionFocus)="EliminarProductoSelect(); toggleDrawer2(1)" (ionCancel)="borrarBusqueda();">
+          <ion-searchbar [value]="valueBusquedaInput" (ionInput)="getBusquedaProducto($event.detail.value)" [debounce]="50" show-clear-button="never" show-cancel-button="focus" cancel-button-text="Cancelar"
+            aria-label="Buscar un producto" placeholder="Buscar un producto" class="buscador" (ionFocus)="EliminarProductoSelect(); mostrarBusqueda = true; toggleDrawer2(1)" (ionCancel)="borrarBusqueda();">
           </ion-searchbar>
 
 
@@ -62,8 +62,9 @@
     <div class="contenido-drawer">
       <div class="contenido-buscador" *ngIf="!productoSelect" [@fadeAnimation]>
 
+        <p class="estado-vacio" *ngIf="mostrarBusqueda && !valueBusquedaInput.trim()">Escribe el nombre de un producto.</p>
         <p class="estado-vacio" *ngIf="mostrarBusqueda && buscando" role="status">Buscando productos…</p>
-        <p class="estado-vacio" *ngIf="mostrarBusqueda && !buscando && !productos.length && !avisoError">No se han encontrado productos.</p>
+        <p class="estado-vacio" *ngIf="mostrarBusqueda && valueBusquedaInput.trim() && !buscando && !productos.length && !avisoError">No se han encontrado productos.</p>
         <div *ngIf="mostrarBusqueda && !buscando">
           <div *ngFor="let producto of productos" class="producto-container" (click)="buscado(producto)">
             <button type="button" class="navegador-producto" (click)="getProducto(producto.id)">

@@ -24,7 +24,7 @@ El tamaño se mantiene al marcar y desmarcar; la adaptación existente a cada an
 
 ## Código exacto modificado
 
-El diff siguiente compara con el commit documental ya publicado y muestra los cambios completos de este bloque.
+El diff siguiente conserva la instantánea de este bloque antes del ajuste posterior del buscador y compara con el commit documental ya publicado. Los cambios posteriores están en [Buscador móvil](./buscador-movil-20261203.md).
 
 ```diff
 diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.html b/frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.html

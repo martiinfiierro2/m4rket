@@ -52,7 +52,7 @@ En la ficha de «Macarrones 500 g» se muestra **0,95 €/kg**, aunque `precio_k
 
 Usaría el campo correcto, un formato monetario coherente y una presentación explícita cuando no exista precio unitario. No cambiaría los precios guardados.
 
-Código: [ficha móvil: precio por kilo](../frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.html#L189).
+Código: [ficha móvil: precio por kilo](../frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.html#L190).
 
 ### 3. Comparativa anual y etiqueta de estadísticas — prioridad alta
 
@@ -100,7 +100,7 @@ Dos altas simultáneas del mismo producto para un usuario generan **dos filas**.
 
 Serializaría las acciones pendientes por producto y restauraría el estado si falla la petición. Después de confirmar la regla «una fila por usuario y producto», prepararía limpieza de duplicados, índice único y operación transaccional. Cambiar la estructura de la base y resolver duplicados existentes exige revisar y aprobar una migración.
 
-Código: [alta en la app](../frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.ts#L594), [esquema de listas](../database/m4rket_local.sql#L46).
+Código: [alta en la app](../frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.ts#L596), [esquema de listas](../database/m4rket_local.sql#L46).
 
 ### 9. Contratos de respuesta y conteos — prioridad media
 

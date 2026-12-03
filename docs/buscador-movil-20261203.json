@@ -1,0 +1,308 @@
+{
+  "date": "2026-12-03",
+  "status": "Cambios aprobados por el usuario para commit y push en la rama local. Se conserva la instantanea de validacion de este bloque.",
+  "baseCommit": "c38c5b68a52db3fb5d8528627d4c67e4efc1186b",
+  "scope": "Flujo del buscador existente del drawer; conserva el acabado y la agrupacion de comprados pendientes de commit.",
+  "diagnosis": [
+    "El campo no estaba enlazado a valueBusquedaInput.",
+    "El modo busqueda solo se activaba al recibir texto.",
+    "Una seleccion con entrada pendiente podia conservar el foco del campo."
+  ],
+  "files": [
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.html",
+      "sha256": "938da6a336d93a5057076423726fb0992bc3ebacaa964bd8bc22d21fc71630d3"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.ts",
+      "sha256": "d979a02595300fafdd5d26d36133fa23e4690c0b7d40ce2d94e9630dbcde6ccd"
+    }
+  ],
+  "verification": {
+    "productionBuild": {
+      "success": true,
+      "hash": "a2110002381e3baa",
+      "completedAt": "2026-12-03T11:52:43.382Z"
+    },
+    "lint": {
+      "exitCode": 0,
+      "file": "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.ts"
+    },
+    "browser": {
+      "checks": [
+        {
+          "name": "Lista inicial con pendientes y comprados",
+          "ok": true
+        },
+        {
+          "name": "Al enfocar oculta la lista antes de escribir",
+          "ok": true
+        },
+        {
+          "name": "Buscador vacio muestra ayuda y no falso sin resultados",
+          "ok": true
+        },
+        {
+          "name": "Espera de busqueda sin mostrar la compra",
+          "ok": true
+        },
+        {
+          "name": "Resultados y consulta normalizada",
+          "ok": true
+        },
+        {
+          "name": "Enter mantiene los resultados",
+          "ok": true
+        },
+        {
+          "name": "Borrar manualmente conserva modo buscador",
+          "ok": true
+        },
+        {
+          "name": "Espacios no consultan toda la base de datos",
+          "ok": true
+        },
+        {
+          "name": "Sin coincidencias se muestra solo tras consultar",
+          "ok": true
+        },
+        {
+          "name": "Error de busqueda no muestra la compra",
+          "ok": true
+        },
+        {
+          "name": "Borrar retira el error",
+          "ok": true
+        },
+        {
+          "name": "Seleccionar abre ficha y limpia texto",
+          "ok": true
+        },
+        {
+          "name": "Sin respuesta tardia que reabra resultados",
+          "ok": true
+        },
+        {
+          "name": "Cerrar ficha devuelve lista y conserva comprados",
+          "ok": true
+        },
+        {
+          "name": "Cancelar durante peticion limpia texto y mantiene lista",
+          "ok": true
+        },
+        {
+          "name": "Cancelar antes del debounce no reabre buscador",
+          "ok": true
+        },
+        {
+          "name": "Seleccionar con input pendiente no restaura el texto",
+          "ok": true
+        },
+        {
+          "name": "Buscar desde ficha la cierra y abre buscador vacio",
+          "ok": true
+        },
+        {
+          "name": "Buscador vacio utilizable en 320",
+          "ok": true,
+          "details": {
+            "app": 320,
+            "scroll": 320,
+            "searchWidth": 232,
+            "searchScroll": 230,
+            "searchClient": 230
+          }
+        },
+        {
+          "name": "Texto retirado al seleccionar en 320",
+          "ok": true
+        },
+        {
+          "name": "Buscador vacio utilizable en 390",
+          "ok": true,
+          "details": {
+            "app": 390,
+            "scroll": 390,
+            "searchWidth": 302,
+            "searchScroll": 300,
+            "searchClient": 300
+          }
+        },
+        {
+          "name": "Texto retirado al seleccionar en 390",
+          "ok": true
+        },
+        {
+          "name": "Buscador vacio utilizable en 430",
+          "ok": true,
+          "details": {
+            "app": 430,
+            "scroll": 430,
+            "searchWidth": 342,
+            "searchScroll": 340,
+            "searchClient": 340
+          }
+        },
+        {
+          "name": "Texto retirado al seleccionar en 430",
+          "ok": true
+        },
+        {
+          "name": "Buscador vacio utilizable en 1280",
+          "ok": true,
+          "details": {
+            "app": 430,
+            "scroll": 430,
+            "searchWidth": 342,
+            "searchScroll": 340,
+            "searchClient": 340
+          }
+        },
+        {
+          "name": "Texto retirado al seleccionar en 1280",
+          "ok": true
+        },
+        {
+          "name": "Sin errores JavaScript ni recursos fallidos",
+          "ok": true,
+          "details": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "sizes": [
+        {
+          "size": {
+            "width": 320,
+            "height": 640
+          },
+          "app": 320,
+          "scroll": 320,
+          "searchWidth": 232,
+          "searchScroll": 230,
+          "searchClient": 230
+        },
+        {
+          "size": {
+            "width": 390,
+            "height": 844
+          },
+          "app": 390,
+          "scroll": 390,
+          "searchWidth": 302,
+          "searchScroll": 300,
+          "searchClient": 300
+        },
+        {
+          "size": {
+            "width": 430,
+            "height": 932
+          },
+          "app": 430,
+          "scroll": 430,
+          "searchWidth": 342,
+          "searchScroll": 340,
+          "searchClient": 340
+        },
+        {
+          "size": {
+            "width": 1280,
+            "height": 900
+          },
+          "app": 430,
+          "scroll": 430,
+          "searchWidth": 342,
+          "searchScroll": 340,
+          "searchClient": 340
+        }
+      ],
+      "errors": [],
+      "failures": [],
+      "requests": [
+        "GET /api/token",
+        "GET /api/listacompra?id=1",
+        "GET /api/contadores?nombre=buscadousu&inicio=2026-11-04&fin=2026-12-03&idUsu=1",
+        "GET /api/productos?id=11",
+        "GET /api/productos?id=12",
+        "GET /api/productos?id=13",
+        "GET /api/productos?id=14",
+        "GET /api/productos?id=17",
+        "GET /api/uploads/fotoproducto/18905e4a-6c4a-45d0-9544-e639f7432724.png?token=lista-simulada",
+        "GET /api/uploads/fotoproducto/a9650c0e-2669-46a2-8e44-3135bc4d78d1.png?token=lista-simulada",
+        "GET /api/uploads/fotoproducto/a9650c0e-2669-46a2-8e44-3135bc4d78d1.png",
+        "GET /api/uploads/fotoproducto/18905e4a-6c4a-45d0-9544-e639f7432724.png",
+        "GET /api/productos/choc",
+        "GET /api/productos/vacio",
+        "GET /api/productos/error",
+        "GET /api/productos/lento"
+      ]
+    },
+    "designDetector": {
+      "runs": 1,
+      "findings": [
+        {
+          "antipattern": "broken-image",
+          "name": "Broken or placeholder image",
+          "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+          "severity": "warning",
+          "category": "quality",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\user-view\\VersionMovil\\src\\app\\features\\supermercado\\components\\drawer\\drawer.component.html",
+          "line": 0,
+          "snippet": "<img> with no src attribute"
+        },
+        {
+          "antipattern": "broken-image",
+          "name": "Broken or placeholder image",
+          "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+          "severity": "warning",
+          "category": "quality",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\user-view\\VersionMovil\\src\\app\\features\\supermercado\\components\\drawer\\drawer.component.html",
+          "line": 0,
+          "snippet": "<img> with no src attribute"
+        },
+        {
+          "antipattern": "broken-image",
+          "name": "Broken or placeholder image",
+          "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+          "severity": "warning",
+          "category": "quality",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\user-view\\VersionMovil\\src\\app\\features\\supermercado\\components\\drawer\\drawer.component.html",
+          "line": 0,
+          "snippet": "<img> with no src attribute"
+        },
+        {
+          "antipattern": "flat-type-hierarchy",
+          "name": "Flat type hierarchy",
+          "description": "Dominant heading and body roles are separated by less than 1.25× at every step, leaving the size hierarchy flat. Add at least one stronger size step.",
+          "severity": "warning",
+          "category": "slop",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\user-view\\VersionMovil\\src\\app\\features\\supermercado\\components\\drawer\\drawer.component.html",
+          "line": 0,
+          "snippet": "Role sizes: body 16px, h2 16px, h3 16px (largest adjacent step 1.00:1; target 1.25:1)"
+        }
+      ],
+      "manualDisposition": "Los tres avisos broken-image no reconocen los bindings [src] de Angular. Fotografias originales cargadas y revisadas. El aviso de jerarquia tipografica no resuelve el SCSS asociado. Se conserva la jerarquia existente y se inspeccionan las capturas reales. Sin desactivar reglas."
+    },
+    "sourceIntegrity": {
+      "onlyChangesSinceStart": [
+        "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.html",
+        "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.ts"
+      ],
+      "scssUnchanged": true,
+      "readmeLocalSha256": "a07692ada64b1e806cd8820747c24932dd70cf13a99393dda75ad8bbdb892600",
+      "indexEmpty": true
+    }
+  },
+  "testSetup": "Compilacion real de produccion en Chrome, previsualizacion temporal independiente y API simulada. Sin conectar a MariaDB ni iniciar los servicios del usuario.",
+  "limitations": [
+    "Teclado comprobado mediante liberacion del foco en navegador; pendiente de prueba en telefono fisico.",
+    "Se conserva el caso pendiente de fallo de consulta de ficha tras guardar una compra documentado en la guia de estructura."
+  ],
+  "publicationAuthorization": {
+    "branch": "local",
+    "date": "2026-12-03",
+    "authorizedBy": "El usuario solicita documentarlo todo y hacer push.",
+    "validationSnapshot": true
+  }
+}

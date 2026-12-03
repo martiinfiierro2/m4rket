@@ -451,3 +451,13 @@ Estado: aprobado por el usuario para commit y push en la rama `local`.
 - Al marcar se actualiza la agrupación tras confirmar el servidor; al desmarcar se recuperan posición y aspecto de pendiente. Búsqueda, favoritos, métodos restantes, motor y orientación permanecen intactos.
 - Correctos build móvil de producción, lint y 35 comprobaciones de navegador con API simulada. Revisados cuatro tamaños de 320 px a escritorio, igualdad de medidas antes y después de marcar/desmarcar (incluida la última fila), scroll, recarga y fallo de escritura sin estado visual falso. Sin errores de JavaScript o recursos, dependencias nuevas ni tests permanentes. Sin acceder a MariaDB; guiones y previsualización temporales retirados al terminar.
 - [Código exacto y motivos](./docs/lista-compra-comprados-20261203.md) · [Evidencia](./docs/lista-compra-comprados-20261203.json) · [Vista aplicada](./docs/bocetos-redisenio/20-lista-comprados.png) · [Vista de 320 px](./docs/bocetos-redisenio/21-lista-comprados-320.png). Prueba en teléfono físico pendiente.
+
+### Núcleo 31 — Entrada y selección del buscador móvil (03/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local`.
+
+- Al tocar el buscador se oculta inmediatamente la compra y aparece la búsqueda. Sin texto muestra una indicación para escribir; no se consulta una cadena vacía ni se anuncia un resultado vacío antes de buscar.
+- Enlazado el campo a la variable existente: seleccionar un producto limpia el texto, cancela la búsqueda y libera el foco para cerrar el teclado. «Cancelar» recupera la lista; borrar manualmente mantiene el buscador abierto.
+- Ignorados los eventos con debounce que llegan tras seleccionar o cancelar, para que no reaparezcan el texto o los resultados antiguos. Se conservan las operaciones de producto, los estilos y las medidas de las filas, los comprados al final, favoritos y el motor.
+- Cambiados solo el HTML y el TypeScript del drawer. Build móvil y lint correctos; 27 comprobaciones de navegador con API simulada en cuatro tamaños, sin errores JavaScript ni recursos fallidos. Sin acceder a MariaDB, dependencias nuevas ni tests permanentes. Prueba del teclado en teléfono físico pendiente.
+- [Código exacto y motivos](./docs/buscador-movil-20261203.md) · [Evidencia](./docs/buscador-movil-20261203.json) · [Buscador vacío](./docs/bocetos-redisenio/22-buscador-vacio.png) · [Selección con el campo limpio](./docs/bocetos-redisenio/24-buscador-seleccion.png).
