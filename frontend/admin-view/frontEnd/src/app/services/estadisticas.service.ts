@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { Observable } from 'rxjs';
+import { PanelEstadisticas } from '../models/estadisticas.model';
 import { environment } from "../../environments/environment";
 
 @Injectable({
@@ -19,6 +20,12 @@ export class EstadisticasService {
   });;
 
   
+  getPanel(inicio: string, fin: string): Observable<{ ok: boolean; panel: PanelEstadisticas }> {
+    const token = sessionStorage.getItem('tokenUsuario') || localStorage.getItem('tokenUsuario') || '';
+    const headers = new HttpHeaders({ 'x-token': token });
+    return this.http.get<{ ok: boolean; panel: PanelEstadisticas }>(environment.base_url + '/estadisticas', { headers, params: { inicio, fin } });
+  }
+
   //CRUD
   
   getUsuariosActivos(): Observable<any> {

@@ -5,9 +5,12 @@ const { validarCampos } = require('../middleware/validar-campos');
 const { validarJWT } = require('../middleware/validar-jwt');
 const { obtenerDatosContadores, crearDatosContadores, borrarDatosContadores } = require('../controllers/datosContadores');
 
+const { obtenerEstadisticas } = require('../controllers/estadisticas');
+
 const router = Router(); //Declaramos un router de tipo Router
 
 router.get('/contadores', validarJWT, obtenerDatosContadores);
+router.get('/estadisticas', validarJWT, obtenerEstadisticas);
 
 router.post('/contadores', [
     validarJWT,

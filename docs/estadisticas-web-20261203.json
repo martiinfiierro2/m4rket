@@ -1,0 +1,1179 @@
+{
+  "date": "2026-12-03",
+  "status": "Implementado y comprobado; aprobado para commit y push en la rama local",
+  "baseCommit": "110c6a0ba7262ed88942d34ca517fe6dd0a4f2d1",
+  "scope": "Estadisticas de la web y estilo del panel privado despues del acceso; web publica y app movil conservadas.",
+  "files": [
+    {
+      "path": "backend/routes/datosContadores.js",
+      "sha256": "380dea765c88e06eb04f872a37d3293a8e6902a151c4273dcf074456e36f7a90"
+    },
+    {
+      "path": "frontend/admin-view/frontEnd/src/app/pages/estadisticas/estadisticas.component.ts",
+      "sha256": "cccd7b2d6e09733319799b9436acbc3b940d0d7942c8c17fb04f62559b35d358"
+    },
+    {
+      "path": "frontend/admin-view/frontEnd/src/app/pages/estadisticas/estadisticas.component.html",
+      "sha256": "c0f94db7a7cdf2fdaa043ef4c1c5aca183456e1f2ba47c8b18032384fcf5b7b1"
+    },
+    {
+      "path": "frontend/admin-view/frontEnd/src/app/pages/estadisticas/estadisticas.component.css",
+      "sha256": "8b7fe1e885bccfbcf74bac999c9a9571379a1749032b71645419ba57c41e9023"
+    },
+    {
+      "path": "frontend/admin-view/frontEnd/src/app/services/estadisticas.service.ts",
+      "sha256": "f74892050cb825a0365daccabd4b1b839a286b95fbb78ea1b611321811bd2d10"
+    },
+    {
+      "path": "frontend/admin-view/frontEnd/src/app/layouts/admin-layout/admin-layout.component.ts",
+      "sha256": "7c4dc2d4a617592217de2c216defa33e0b089216f3180f5906d4194d203796f9"
+    },
+    {
+      "path": "frontend/admin-view/frontEnd/src/app/layouts/admin-layout/admin-layout.component.html",
+      "sha256": "576334a0a56f01229b18272c15e5eb2b951618811253e56bf2b0c19dc6b55c67"
+    },
+    {
+      "path": "frontend/admin-view/frontEnd/src/app/layouts/admin-layout/admin-layout.component.css",
+      "sha256": "208bcf01d6b6eb1ed7ec065cdf3f07ffd9b9dfaad6144f232a3d64fa6ab62f92"
+    },
+    {
+      "path": "frontend/admin-view/frontEnd/src/app/commons/sidebar/sidebar.component.ts",
+      "sha256": "510009db5b058dbdd4ab6a8134c79f34eb7df525bb86eb41b07184f973ef1ca4"
+    },
+    {
+      "path": "frontend/admin-view/frontEnd/src/app/commons/sidebar/sidebar.component.html",
+      "sha256": "d0ed18be4a053a596562881358d673fb248a59a2f1eb357781b1676ef69816bd"
+    },
+    {
+      "path": "frontend/admin-view/frontEnd/src/app/commons/sidebar/sidebar.component.css",
+      "sha256": "f14fbf7775e5d790739a20862d735a31df6c0fad123e5ac0f0d4d325d0afb595"
+    },
+    {
+      "path": "backend/services/estadisticas.js",
+      "sha256": "57a2f551cfee23bb221fb6fc1965b14604fafa1dae79137c885523d72fc03d56"
+    },
+    {
+      "path": "backend/controllers/estadisticas.js",
+      "sha256": "80f0e4a3cf319aa281cb0c634915bacd282e1571c0e176682f39e6668e32d0a1"
+    },
+    {
+      "path": "frontend/admin-view/frontEnd/src/app/models/estadisticas.model.ts",
+      "sha256": "282be12a92383c340ec0f4bbceced4ff49a5471a3f89c17570655c38c1d18bba"
+    },
+    {
+      "path": "frontend/admin-view/frontEnd/src/app/layouts/admin-layout/admin-forms.css",
+      "sha256": "2d19d09fe7b6ed5c16aba334e5c88a52243aa77a20ad3d0c3e81d698b077ebfa"
+    },
+    {
+      "path": "ESTADISTICAS_WEB.txt",
+      "sha256": "490c4c75df34ce427f206bcaae5a2fe189c3314c64acf8d4e7a1deb2f06d5cc8"
+    }
+  ],
+  "verification": {
+    "productionBuild": {
+      "success": true,
+      "initialBundle": "4.32 MB",
+      "entryFiles": [
+        "main-PNUJWNB4.js",
+        "styles-QF7THNX6.css"
+      ],
+      "warnings": [
+        "▲ [WARNING] bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 3.82 MB with a total of 4.31 MB.",
+        "▲ [WARNING] src/app/commons/sidebar/sidebar.component.css exceeded maximum budget. Budget 2.00 kB was not met by 403 ",
+        "▲ [WARNING] src/app/productos/edit-porducto/edit-porducto.component.css exceeded maximum budget. Budget 2.00 kB was ",
+        "▲ [WARNING] src/app/layouts/admin-layout/admin-layout.component.css exceeded maximum budget. Budget 2.00 kB was not ",
+        "▲ [WARNING] src/app/pages/productos/productos.component.css exceeded maximum budget. Budget 2.00 kB was not met by 52 ",
+        "▲ [WARNING] src/app/pages/landing/landing.component.css exceeded maximum budget. Budget 2.00 kB was not met by 983 ",
+        "▲ [WARNING] src/app/productos/new-producto/new-producto.component.css exceeded maximum budget. Budget 2.00 kB was not ",
+        "▲ [WARNING] src/app/pages/estadisticas/estadisticas.component.css exceeded maximum budget. Budget 2.00 kB was not met ",
+        "▲ [WARNING] Module 'sweetalert2' used by 'src/app/auth/login/login.component.ts' is not ESM",
+        "▲ [WARNING] Module 'papaparse' used by 'src/app/pages/dataset/dataset.component.ts' is not ESM",
+        "▲ [WARNING] Module 'pdfmake/build/pdfmake' used by 'src/app/pages/dataset/dataset.component.ts' is not ESM",
+        "▲ [WARNING] Module 'pdfmake/build/vfs_fonts' used by 'src/app/pages/dataset/dataset.component.ts' is not ESM"
+      ]
+    },
+    "api": {
+      "database": "MariaDB 10.4.32 aislada en carpeta temporal, distinta de XAMPP del usuario",
+      "checks": [
+        {
+          "name": "Endpoint devuelve agregado de MariaDB real",
+          "ok": true,
+          "details": 200
+        },
+        {
+          "name": "Periodo actual y anterior de siete dias sin solaparse",
+          "ok": true,
+          "details": {
+            "inicio": "2026-11-27",
+            "fin": "2026-12-03",
+            "dias": 7,
+            "anterior": {
+              "inicio": "2026-11-20",
+              "fin": "2026-11-26"
+            }
+          }
+        },
+        {
+          "name": "Total buscado",
+          "ok": true,
+          "details": {
+            "expected": 4,
+            "actual": 4
+          }
+        },
+        {
+          "name": "Total anadido",
+          "ok": true,
+          "details": {
+            "expected": 2,
+            "actual": 2
+          }
+        },
+        {
+          "name": "Total eliminado",
+          "ok": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "name": "Total comprado",
+          "ok": true,
+          "details": {
+            "expected": 4,
+            "actual": 4
+          }
+        },
+        {
+          "name": "Total activo",
+          "ok": true,
+          "details": {
+            "expected": 9,
+            "actual": 9
+          }
+        },
+        {
+          "name": "Total localizado",
+          "ok": true,
+          "details": {
+            "expected": 2,
+            "actual": 2
+          }
+        },
+        {
+          "name": "Total qr",
+          "ok": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "name": "Total secciones",
+          "ok": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "name": "Se incluyen el inicio y final del dia, excluyendo el siguiente",
+          "ok": true
+        },
+        {
+          "name": "Tendencia con base anterior distinta de cero",
+          "ok": true
+        },
+        {
+          "name": "Tendencia sin base no inventa cien por ciento",
+          "ok": true
+        },
+        {
+          "name": "Usuarios deduplicados y anonimos excluidos",
+          "ok": true,
+          "details": {
+            "actual": 3,
+            "anterior": 1,
+            "cambioPorcentaje": 200
+          }
+        },
+        {
+          "name": "Usuarios diarios no suman sesiones repetidas",
+          "ok": true
+        },
+        {
+          "name": "Tramos sin duracion y negativos se excluyen de la media",
+          "ok": true,
+          "details": {
+            "tramos": 9,
+            "tramosConDuracion": 7,
+            "segundosTotales": 900,
+            "usuarioDias": 4,
+            "mediaTramo": 128.57142857142858,
+            "mediaUsuarioDia": 165
+          }
+        },
+        {
+          "name": "Media usuario-dia ponderada por tiempo total y usuarios-dia",
+          "ok": true,
+          "details": {
+            "tramos": 9,
+            "tramosConDuracion": 7,
+            "segundosTotales": 900,
+            "usuarioDias": 4,
+            "mediaTramo": 128.57142857142858,
+            "mediaUsuarioDia": 165
+          }
+        },
+        {
+          "name": "Media del periodo anterior independiente",
+          "ok": true
+        },
+        {
+          "name": "Relacion de eventos permite mas de cien por ciento",
+          "ok": true
+        },
+        {
+          "name": "Zonas respetan ubicacion en fecha y deduplican posiciones de la misma zona",
+          "ok": true,
+          "details": {
+            "A": 3,
+            "B": 3
+          }
+        },
+        {
+          "name": "Eventos en varias zonas se explican con asociaciones",
+          "ok": true,
+          "details": {
+            "filas": [
+              {
+                "referencia": "A",
+                "consultas": 3,
+                "porcentaje": 50
+              },
+              {
+                "referencia": "B",
+                "consultas": 3,
+                "porcentaje": 50
+              }
+            ],
+            "asociaciones": 6,
+            "consultas": 6,
+            "consultasSinUbicacion": 2,
+            "consultasConUbicacion": 4
+          }
+        },
+        {
+          "name": "Proporciones de zonas suman cien",
+          "ok": true
+        },
+        {
+          "name": "Producto eliminado conserva recuento y nombre explicativo",
+          "ok": true
+        },
+        {
+          "name": "Producto ficticio del temporizador no aparece en ranking",
+          "ok": true
+        },
+        {
+          "name": "Diario buscado 2026-11-27",
+          "ok": true
+        },
+        {
+          "name": "Diario anadido 2026-11-27",
+          "ok": true
+        },
+        {
+          "name": "Diario eliminado 2026-11-27",
+          "ok": true
+        },
+        {
+          "name": "Diario comprado 2026-11-27",
+          "ok": true
+        },
+        {
+          "name": "Diario activo 2026-11-27",
+          "ok": true
+        },
+        {
+          "name": "Diario localizado 2026-11-27",
+          "ok": true
+        },
+        {
+          "name": "Diario qr 2026-11-27",
+          "ok": true
+        },
+        {
+          "name": "Diario secciones 2026-11-27",
+          "ok": true
+        },
+        {
+          "name": "Diario buscado 2026-11-28",
+          "ok": true
+        },
+        {
+          "name": "Diario anadido 2026-11-28",
+          "ok": true
+        },
+        {
+          "name": "Diario eliminado 2026-11-28",
+          "ok": true
+        },
+        {
+          "name": "Diario comprado 2026-11-28",
+          "ok": true
+        },
+        {
+          "name": "Diario activo 2026-11-28",
+          "ok": true
+        },
+        {
+          "name": "Diario localizado 2026-11-28",
+          "ok": true
+        },
+        {
+          "name": "Diario qr 2026-11-28",
+          "ok": true
+        },
+        {
+          "name": "Diario secciones 2026-11-28",
+          "ok": true
+        },
+        {
+          "name": "Diario buscado 2026-11-29",
+          "ok": true
+        },
+        {
+          "name": "Diario anadido 2026-11-29",
+          "ok": true
+        },
+        {
+          "name": "Diario eliminado 2026-11-29",
+          "ok": true
+        },
+        {
+          "name": "Diario comprado 2026-11-29",
+          "ok": true
+        },
+        {
+          "name": "Diario activo 2026-11-29",
+          "ok": true
+        },
+        {
+          "name": "Diario localizado 2026-11-29",
+          "ok": true
+        },
+        {
+          "name": "Diario qr 2026-11-29",
+          "ok": true
+        },
+        {
+          "name": "Diario secciones 2026-11-29",
+          "ok": true
+        },
+        {
+          "name": "Diario buscado 2026-11-30",
+          "ok": true
+        },
+        {
+          "name": "Diario anadido 2026-11-30",
+          "ok": true
+        },
+        {
+          "name": "Diario eliminado 2026-11-30",
+          "ok": true
+        },
+        {
+          "name": "Diario comprado 2026-11-30",
+          "ok": true
+        },
+        {
+          "name": "Diario activo 2026-11-30",
+          "ok": true
+        },
+        {
+          "name": "Diario localizado 2026-11-30",
+          "ok": true
+        },
+        {
+          "name": "Diario qr 2026-11-30",
+          "ok": true
+        },
+        {
+          "name": "Diario secciones 2026-11-30",
+          "ok": true
+        },
+        {
+          "name": "Diario buscado 2026-12-01",
+          "ok": true
+        },
+        {
+          "name": "Diario anadido 2026-12-01",
+          "ok": true
+        },
+        {
+          "name": "Diario eliminado 2026-12-01",
+          "ok": true
+        },
+        {
+          "name": "Diario comprado 2026-12-01",
+          "ok": true
+        },
+        {
+          "name": "Diario activo 2026-12-01",
+          "ok": true
+        },
+        {
+          "name": "Diario localizado 2026-12-01",
+          "ok": true
+        },
+        {
+          "name": "Diario qr 2026-12-01",
+          "ok": true
+        },
+        {
+          "name": "Diario secciones 2026-12-01",
+          "ok": true
+        },
+        {
+          "name": "Diario buscado 2026-12-02",
+          "ok": true
+        },
+        {
+          "name": "Diario anadido 2026-12-02",
+          "ok": true
+        },
+        {
+          "name": "Diario eliminado 2026-12-02",
+          "ok": true
+        },
+        {
+          "name": "Diario comprado 2026-12-02",
+          "ok": true
+        },
+        {
+          "name": "Diario activo 2026-12-02",
+          "ok": true
+        },
+        {
+          "name": "Diario localizado 2026-12-02",
+          "ok": true
+        },
+        {
+          "name": "Diario qr 2026-12-02",
+          "ok": true
+        },
+        {
+          "name": "Diario secciones 2026-12-02",
+          "ok": true
+        },
+        {
+          "name": "Diario buscado 2026-12-03",
+          "ok": true
+        },
+        {
+          "name": "Diario anadido 2026-12-03",
+          "ok": true
+        },
+        {
+          "name": "Diario eliminado 2026-12-03",
+          "ok": true
+        },
+        {
+          "name": "Diario comprado 2026-12-03",
+          "ok": true
+        },
+        {
+          "name": "Diario activo 2026-12-03",
+          "ok": true
+        },
+        {
+          "name": "Diario localizado 2026-12-03",
+          "ok": true
+        },
+        {
+          "name": "Diario qr 2026-12-03",
+          "ok": true
+        },
+        {
+          "name": "Diario secciones 2026-12-03",
+          "ok": true
+        },
+        {
+          "name": "Vacio conserva siete dias con ceros",
+          "ok": true
+        },
+        {
+          "name": "Sin tiempo o base muestra null en lugar de NaN",
+          "ok": true
+        },
+        {
+          "name": "Cero frente a cero no cambia",
+          "ok": true
+        },
+        {
+          "name": "Fechas invalidas rechazadas ",
+          "ok": true
+        },
+        {
+          "name": "Fechas invalidas rechazadas ?inicio=2026-12-03",
+          "ok": true
+        },
+        {
+          "name": "Fechas invalidas rechazadas ?inicio=2025-02-29&fin=2025-03-01",
+          "ok": true
+        },
+        {
+          "name": "Fechas invalidas rechazadas ?inicio=2026-12-04&fin=2026-12-03",
+          "ok": true
+        },
+        {
+          "name": "Fechas invalidas rechazadas ?inicio=2025-01-01&fin=2026-12-03",
+          "ok": true
+        },
+        {
+          "name": "Fechas invalidas rechazadas ?inicio[]=2026-12-01&fin=2026-12-03",
+          "ok": true
+        },
+        {
+          "name": "Fechas invalidas rechazadas ?inicio=2026-12-01%27%20OR%201=1&fin=2026-12-03",
+          "ok": true
+        },
+        {
+          "name": "Dia bisiesto valido",
+          "ok": true
+        },
+        {
+          "name": "Intervalo maximo de 366 dias admitido",
+          "ok": true
+        },
+        {
+          "name": "Se exige token sin cambiar convencion de la API",
+          "ok": true
+        },
+        {
+          "name": "Favoritos de la app mantienen el contrato original",
+          "ok": true
+        }
+      ],
+      "example": {
+        "periodo": {
+          "inicio": "2026-11-27",
+          "fin": "2026-12-03",
+          "dias": 7,
+          "anterior": {
+            "inicio": "2026-11-20",
+            "fin": "2026-11-26"
+          }
+        },
+        "indicadores": {
+          "buscado": {
+            "actual": 4,
+            "anterior": 1,
+            "cambioPorcentaje": 300
+          },
+          "anadido": {
+            "actual": 2,
+            "anterior": 1,
+            "cambioPorcentaje": 100
+          },
+          "eliminado": {
+            "actual": 1,
+            "anterior": 0,
+            "cambioPorcentaje": null
+          },
+          "comprado": {
+            "actual": 4,
+            "anterior": 1,
+            "cambioPorcentaje": 300
+          },
+          "activo": {
+            "actual": 9,
+            "anterior": 1,
+            "cambioPorcentaje": 800
+          },
+          "localizado": {
+            "actual": 2,
+            "anterior": 0,
+            "cambioPorcentaje": null
+          },
+          "qr": {
+            "actual": 1,
+            "anterior": 0,
+            "cambioPorcentaje": null
+          },
+          "secciones": {
+            "actual": 1,
+            "anterior": 0,
+            "cambioPorcentaje": null
+          }
+        },
+        "usuarios": {
+          "actual": 3,
+          "anterior": 1,
+          "cambioPorcentaje": 200
+        },
+        "uso": {
+          "actual": {
+            "tramos": 9,
+            "tramosConDuracion": 7,
+            "segundosTotales": 900,
+            "usuarioDias": 4,
+            "mediaTramo": 128.57142857142858,
+            "mediaUsuarioDia": 165
+          },
+          "anterior": {
+            "tramos": 1,
+            "tramosConDuracion": 1,
+            "segundosTotales": 90,
+            "usuarioDias": 1,
+            "mediaTramo": 90,
+            "mediaUsuarioDia": 90
+          }
+        },
+        "relacionComprasAltas": 200,
+        "diario": [
+          {
+            "fecha": "2026-11-27",
+            "usuarios": 1,
+            "buscado": 2,
+            "anadido": 0,
+            "eliminado": 0,
+            "comprado": 0,
+            "activo": 0,
+            "localizado": 0,
+            "qr": 0,
+            "secciones": 0
+          },
+          {
+            "fecha": "2026-11-28",
+            "usuarios": 1,
+            "buscado": 0,
+            "anadido": 2,
+            "eliminado": 0,
+            "comprado": 1,
+            "activo": 0,
+            "localizado": 0,
+            "qr": 0,
+            "secciones": 0
+          },
+          {
+            "fecha": "2026-11-29",
+            "usuarios": 1,
+            "buscado": 0,
+            "anadido": 0,
+            "eliminado": 0,
+            "comprado": 2,
+            "activo": 0,
+            "localizado": 0,
+            "qr": 0,
+            "secciones": 0
+          },
+          {
+            "fecha": "2026-11-30",
+            "usuarios": 1,
+            "buscado": 0,
+            "anadido": 0,
+            "eliminado": 1,
+            "comprado": 0,
+            "activo": 0,
+            "localizado": 0,
+            "qr": 0,
+            "secciones": 0
+          },
+          {
+            "fecha": "2026-12-01",
+            "usuarios": 2,
+            "buscado": 0,
+            "anadido": 0,
+            "eliminado": 0,
+            "comprado": 0,
+            "activo": 3,
+            "localizado": 0,
+            "qr": 0,
+            "secciones": 0
+          },
+          {
+            "fecha": "2026-12-02",
+            "usuarios": 2,
+            "buscado": 0,
+            "anadido": 0,
+            "eliminado": 0,
+            "comprado": 0,
+            "activo": 5,
+            "localizado": 0,
+            "qr": 0,
+            "secciones": 0
+          },
+          {
+            "fecha": "2026-12-03",
+            "usuarios": 2,
+            "buscado": 2,
+            "anadido": 0,
+            "eliminado": 0,
+            "comprado": 1,
+            "activo": 1,
+            "localizado": 2,
+            "qr": 1,
+            "secciones": 1
+          }
+        ],
+        "productos": [
+          {
+            "id": 10,
+            "nombre": "Cuchillas afeitar",
+            "foto": "02371085-2028-4f56-a97c-05771c5cc8b6.png",
+            "categoria": "Higiene personal",
+            "conteos": {
+              "buscado": 1,
+              "anadido": 2,
+              "eliminado": 0,
+              "comprado": 2,
+              "localizado": 1,
+              "qr": 0
+            }
+          },
+          {
+            "id": 11,
+            "nombre": "Chocolate puro 92%",
+            "foto": "a9650c0e-2669-46a2-8e44-3135bc4d78d1.png",
+            "categoria": "Chocolate",
+            "conteos": {
+              "buscado": 2,
+              "anadido": 0,
+              "eliminado": 1,
+              "comprado": 2,
+              "localizado": 0,
+              "qr": 1
+            }
+          },
+          {
+            "id": 12,
+            "nombre": "Patatas fritas normales",
+            "foto": "18905e4a-6c4a-45d0-9544-e639f7432724.png",
+            "categoria": "Fritos",
+            "conteos": {
+              "buscado": 0,
+              "anadido": 0,
+              "eliminado": 0,
+              "comprado": 0,
+              "localizado": 1,
+              "qr": 0
+            }
+          },
+          {
+            "id": 999999,
+            "nombre": "Producto eliminado (#999999)",
+            "foto": null,
+            "categoria": "Sin categoría",
+            "conteos": {
+              "buscado": 1,
+              "anadido": 0,
+              "eliminado": 0,
+              "comprado": 0,
+              "localizado": 0,
+              "qr": 0
+            }
+          }
+        ],
+        "zonas": {
+          "filas": [
+            {
+              "referencia": "A",
+              "consultas": 3,
+              "porcentaje": 50
+            },
+            {
+              "referencia": "B",
+              "consultas": 3,
+              "porcentaje": 50
+            }
+          ],
+          "asociaciones": 6,
+          "consultas": 6,
+          "consultasSinUbicacion": 2,
+          "consultasConUbicacion": 4
+        }
+      },
+      "fixturesRestored": true
+    },
+    "browser": {
+      "checks": [
+        {
+          "name": "Totales de la web coinciden con la API y MariaDB",
+          "ok": true
+        },
+        {
+          "name": "Fechas visibles no se desplazan un dia",
+          "ok": true,
+          "details": "27/11/2026 – 03/12/2026 · Comparación con 20/11/2026 – 26/11/2026"
+        },
+        {
+          "name": "Selectores con etiquetas accesibles",
+          "ok": true
+        },
+        {
+          "name": "Tabla diaria coincide con el grafico seleccionado",
+          "ok": true
+        },
+        {
+          "name": "Ranking ordenado por la accion elegida",
+          "ok": true,
+          "details": [
+            "Magdalenas caseras",
+            "Patatas fritas",
+            "Chocolate",
+            "Manzana roja 1 kg",
+            "Plátano 1 kg",
+            "Arroz redondo 1 kg",
+            "Patatas fritas campesinas",
+            "Macarrones 500 g"
+          ]
+        },
+        {
+          "name": "Ranking sin acciones muestra estado vacio",
+          "ok": true
+        },
+        {
+          "name": "Filtro de 30 dias y comparacion coherente",
+          "ok": true
+        },
+        {
+          "name": "Filtro de 365 dias y comparacion coherente",
+          "ok": true
+        },
+        {
+          "name": "Filtro de 7 dias y comparacion coherente",
+          "ok": true
+        },
+        {
+          "name": "Periodo sin actividad muestra ceros y aviso",
+          "ok": true
+        },
+        {
+          "name": "Sin tiempo registrado no inventa una media",
+          "ok": true
+        },
+        {
+          "name": "Intervalo invalido se rechaza sin consultar API",
+          "ok": true
+        },
+        {
+          "name": "Fallo de API muestra error sin cifras falsas",
+          "ok": true
+        },
+        {
+          "name": "Reintento recupera las estadisticas",
+          "ok": true
+        },
+        {
+          "name": "Respuesta anterior lenta no sustituye al periodo reciente",
+          "ok": true
+        },
+        {
+          "name": "Fotos del ranking cargadas desde la API",
+          "ok": true
+        },
+        {
+          "name": "Menu compacto conserva navegación",
+          "ok": true,
+          "details": {
+            "x": 0,
+            "y": 0,
+            "width": 76,
+            "height": 1100
+          }
+        },
+        {
+          "name": "Menu vuelve al ancho normal",
+          "ok": true
+        },
+        {
+          "name": "Estadisticas sin desbordamiento en 1024",
+          "ok": true,
+          "details": {
+            "viewport": 1024,
+            "document": 1024,
+            "shell": 1024,
+            "chart": 678
+          }
+        },
+        {
+          "name": "Estadisticas sin desbordamiento en 768",
+          "ok": true,
+          "details": {
+            "viewport": 768,
+            "document": 768,
+            "shell": 768,
+            "chart": 678
+          }
+        },
+        {
+          "name": "Estadisticas sin desbordamiento en 390",
+          "ok": true,
+          "details": {
+            "viewport": 390,
+            "document": 390,
+            "shell": 390,
+            "chart": 324
+          }
+        },
+        {
+          "name": "Estadisticas sin desbordamiento en 320",
+          "ok": true,
+          "details": {
+            "viewport": 320,
+            "document": 320,
+            "shell": 320,
+            "chart": 254
+          }
+        },
+        {
+          "name": "Navegacion privada conservada productos",
+          "ok": true
+        },
+        {
+          "name": "Paleta comun en productos",
+          "ok": true,
+          "details": {
+            "background": "rgb(247, 246, 240)",
+            "color": "rgb(33, 75, 66)"
+          }
+        },
+        {
+          "name": "Navegacion privada conservada promociones",
+          "ok": true
+        },
+        {
+          "name": "Paleta comun en promociones",
+          "ok": true,
+          "details": {
+            "background": "rgb(247, 246, 240)",
+            "color": "rgb(33, 75, 66)"
+          }
+        },
+        {
+          "name": "Navegacion privada conservada ubicaciones",
+          "ok": true
+        },
+        {
+          "name": "Paleta comun en ubicaciones",
+          "ok": true,
+          "details": {
+            "background": "rgb(247, 246, 240)",
+            "color": "rgb(33, 75, 66)"
+          }
+        },
+        {
+          "name": "Navegacion privada conservada usuarios",
+          "ok": true
+        },
+        {
+          "name": "Paleta comun en usuarios",
+          "ok": true,
+          "details": {
+            "background": "rgb(247, 246, 240)",
+            "color": "rgb(33, 75, 66)"
+          }
+        },
+        {
+          "name": "Formulario privado adaptable en 390",
+          "ok": true,
+          "details": {
+            "document": 390,
+            "form": 358,
+            "viewport": 390
+          }
+        },
+        {
+          "name": "Botones del formulario alcanzables en 390",
+          "ok": true,
+          "details": {
+            "x": 220.4375,
+            "y": 742.8125,
+            "width": 80.984375,
+            "height": 44
+          }
+        },
+        {
+          "name": "Formulario privado adaptable en 320",
+          "ok": true,
+          "details": {
+            "document": 320,
+            "form": 288,
+            "viewport": 320
+          }
+        },
+        {
+          "name": "Botones del formulario alcanzables en 320",
+          "ok": true,
+          "details": {
+            "x": 185.4375,
+            "y": 638.8125,
+            "width": 80.984375,
+            "height": 44
+          }
+        },
+        {
+          "name": "Web publica conserva aspecto y contenido",
+          "ok": true,
+          "details": {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "height": 80,
+            "title": "M4RKET la revolución de hacer la compra"
+          }
+        },
+        {
+          "name": "Panel privado conserva apariencia clara",
+          "ok": true
+        },
+        {
+          "name": "Salida del panel se conserva",
+          "ok": true
+        },
+        {
+          "name": "Sin errores JavaScript ni recursos fallidos",
+          "ok": true,
+          "details": {
+            "errors": [],
+            "failures": []
+          }
+        }
+      ],
+      "views": [
+        {
+          "size": {
+            "width": 1024,
+            "height": 900
+          },
+          "viewport": 1024,
+          "document": 1024,
+          "shell": 1024,
+          "chart": 678
+        },
+        {
+          "size": {
+            "width": 768,
+            "height": 1024
+          },
+          "viewport": 768,
+          "document": 768,
+          "shell": 768,
+          "chart": 678
+        },
+        {
+          "size": {
+            "width": 390,
+            "height": 844
+          },
+          "viewport": 390,
+          "document": 390,
+          "shell": 390,
+          "chart": 324
+        },
+        {
+          "size": {
+            "width": 320,
+            "height": 740
+          },
+          "viewport": 320,
+          "document": 320,
+          "shell": 320,
+          "chart": 254
+        }
+      ],
+      "publica": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)",
+        "height": 80,
+        "title": "M4RKET la revolución de hacer la compra"
+      },
+      "errors": [],
+      "failures": [],
+      "apiRequests": [
+        "/api/estadisticas?inicio=2026-11-27&fin=2026-12-03",
+        "/api/estadisticas?inicio=2026-11-04&fin=2026-12-03",
+        "/api/estadisticas?inicio=2025-12-04&fin=2026-12-03",
+        "/api/estadisticas?inicio=2026-11-27&fin=2026-12-03",
+        "/api/estadisticas?inicio=2020-01-01&fin=2020-01-07",
+        "/api/estadisticas?inicio=2026-11-27&fin=2026-12-03",
+        "/api/estadisticas?inicio=2026-11-27&fin=2026-12-03",
+        "/api/estadisticas?inicio=2026-11-27&fin=2026-12-03",
+        "/api/estadisticas?inicio=2026-11-04&fin=2026-12-03",
+        "/api/estadisticas?inicio=2026-11-27&fin=2026-12-03",
+        "/api/estadisticas?inicio=2026-11-27&fin=2026-12-03"
+      ]
+    },
+    "publicPageBefore": {
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 0)",
+      "height": 80,
+      "title": "M4RKET la revolución de hacer la compra"
+    },
+    "designDetector": {
+      "runs": 1,
+      "findings": [
+        {
+          "antipattern": "broken-image",
+          "name": "Broken or placeholder image",
+          "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+          "severity": "warning",
+          "category": "quality",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\admin-view\\frontEnd\\src\\app\\pages\\estadisticas\\estadisticas.component.html",
+          "line": 0,
+          "snippet": "<img> with no src attribute"
+        },
+        {
+          "antipattern": "overused-font",
+          "name": "Overused font",
+          "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+          "severity": "warning",
+          "category": "slop",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\admin-view\\frontEnd\\src\\app\\layouts\\admin-layout\\admin-layout.component.css",
+          "line": 1,
+          "snippet": "font-family:Roboto"
+        }
+      ],
+      "manualDisposition": "broken-image no reconoce [src] de Angular: fotografias reales cargadas desde la API y comprobadas. overused-font señala Roboto: tipografia conservada de Ionic y del panel existente para seguir la identidad solicitada, adecuada a interfaz de trabajo. Sin reglas desactivadas."
+    },
+    "integrity": {
+      "onlyExistingSourceChanges": [
+        "frontend/admin-view/frontEnd/src/app/commons/sidebar/sidebar.component.css",
+        "frontend/admin-view/frontEnd/src/app/commons/sidebar/sidebar.component.html",
+        "frontend/admin-view/frontEnd/src/app/commons/sidebar/sidebar.component.ts",
+        "frontend/admin-view/frontEnd/src/app/layouts/admin-layout/admin-layout.component.css",
+        "frontend/admin-view/frontEnd/src/app/layouts/admin-layout/admin-layout.component.html",
+        "frontend/admin-view/frontEnd/src/app/layouts/admin-layout/admin-layout.component.ts",
+        "frontend/admin-view/frontEnd/src/app/pages/estadisticas/estadisticas.component.css",
+        "frontend/admin-view/frontEnd/src/app/pages/estadisticas/estadisticas.component.html",
+        "frontend/admin-view/frontEnd/src/app/pages/estadisticas/estadisticas.component.ts",
+        "frontend/admin-view/frontEnd/src/app/services/estadisticas.service.ts",
+        "backend/routes/datosContadores.js"
+      ],
+      "addedSourceFiles": [
+        "backend/services/estadisticas.js",
+        "backend/controllers/estadisticas.js",
+        "frontend/admin-view/frontEnd/src/app/models/estadisticas.model.ts",
+        "frontend/admin-view/frontEnd/src/app/layouts/admin-layout/admin-forms.css"
+      ],
+      "mobileSourceUnchanged": true,
+      "publicLandingAndDatasetUnchanged": true,
+      "originalCountersControllerUnchanged": true,
+      "schemaUnchanged": true,
+      "readmeLocalSha256": "a07692ada64b1e806cd8820747c24932dd70cf13a99393dda75ad8bbdb892600",
+      "indexEmpty": true
+    },
+    "temporaryEnvironmentClosed": true,
+    "temporaryScriptsRemoved": true,
+    "realDatabaseUntouched": true
+  },
+  "limitations": [
+    "Compras declaradas y acciones registradas; sin datos de caja ni ventas confirmadas.",
+    "Zonas de interes asociadas a productos con ubicacion vigente en la fecha del evento; no afluencia fisica.",
+    "Los tipos localizado, qr y secciones necesitan registros existentes o importados; la app movil no se modifica en este bloque.",
+    "Las medias atribuyen el tramo completo al dia de su registro.",
+    "Los datos demo se agregan junto a los demas porque el modelo no identifica su procedencia."
+  ]
+}

@@ -484,3 +484,14 @@ Estado: aprobado por el usuario para commit y push en la rama `local`.
 - Añadido features/auth/styles/_auth-form.scss como parcial compartido. El drawer solo pierde la referencia y los estilos del antiguo botón; conserva sus métodos, superficie y estructura aprobadas. Motor, cámara, favoritos y lista intactos.
 - Build móvil y lint correctos; 55 comprobaciones de Chrome con API simulada, cinco tamaños incluido un viewport bajo, contraste, errores, registro, login y salida. Sin errores JavaScript ni recursos fallidos; sin crear cuentas reales ni acceder a MariaDB. Sin dependencias ni tests permanentes.
 - [Código exacto, archivos y motivos](./docs/acceso-registro-menu-20261203.md) · [Evidencia](./docs/acceso-registro-menu-20261203.json) · [Login](./docs/bocetos-redisenio/28-login-actualizado.png) · [Registro](./docs/bocetos-redisenio/29-registro-actualizado.png) · [Menú](./docs/bocetos-redisenio/30-menu-salida.png). Prueba en teléfono físico pendiente.
+
+### Núcleo 34 — Estadísticas completas del panel web (03/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local`.
+
+- Añadido GET /api/estadisticas con los contadores existentes, sin cambiar el contrato de /api/contadores. Totales, usuarios, tiempos, rankings y zonas usan la misma instantánea de MariaDB.
+- Corregidos periodos inclusivos y comparación anterior de igual duración, tendencias sin base, medias ponderadas, fechas visibles y series diarias con ceros. Filtros de 7/30/365 días y fechas personalizadas hasta 366 días.
+- Añadidos gráfico/tabla diaria, ranking por acción, lectura de todos los tipos de evento existentes y zonas de interés según ubicaciones vigentes. Las marcas de compra son declaraciones y las zonas no representan visitas físicas.
+- Canceladas peticiones anteriores y liberados gráfico y observador al salir. Estados de espera, error/reintento y vacío; fuentes y significado de datos explicados. Sin captura móvil nueva ni alteración de la base real.
+- Build web correcto, 94 comprobaciones de API sobre MariaDB aislada y 38 de navegador sobre el recorrido completo. Sin dependencias nuevas ni tests permanentes.
+- [TXT sencillo: indicadores y fórmulas](./ESTADISTICAS_WEB.txt) · [Archivos y explicación técnica](./docs/estadisticas-web-20261203.md) · [Evidencia](./docs/estadisticas-web-20261203.json) · [Panel](./docs/bocetos-redisenio/32-estadisticas-web.png).
