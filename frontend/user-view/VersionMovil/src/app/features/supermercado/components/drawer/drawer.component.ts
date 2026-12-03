@@ -123,7 +123,6 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   // @Output('openStateChanged') openState: EventEmitter<boolean> = new EventEmitter();
   @ViewChild('chatbot', { read: ElementRef }) chatbot!: ElementRef;
   @ViewChild('lista', { read: ElementRef }) lista!: ElementRef;
-  @ViewChild('profile', { read: ElementRef }) profile!: ElementRef;
 
   isOpen = false;
   openHeight = 0;

@@ -4,12 +4,13 @@
       [attr.inert]="mapa.escenaLista ? null : ''"
       [attr.aria-hidden]="mapa.escenaLista ? null : 'true'">
       <div class="boton-desplegar">
-        <input id="menu" type="checkbox" aria-label="Menú de lista" />
+        <input id="menu" type="checkbox" aria-label="Menú de la aplicación" aria-controls="acciones-menu" />
         <label for="menu"></label>
-        <div class="menu">
+        <div class="menu" id="acciones-menu">
           <ul>
-            <button (click)="borrarProductosCompradosEnServidorHome();">Quitar Compras</button>
-            <button (click)="BorrarListaCompraCompleta();">Borrar Lista Completa</button>
+            <li><button type="button" (click)="borrarProductosCompradosEnServidorHome();">Quitar Compras</button></li>
+            <li><button type="button" (click)="BorrarListaCompraCompleta();">Borrar Lista Completa</button></li>
+            <li><button type="button" class="cerrar-sesion" (click)="drawerComponent.logoutAndRedirectToLogin()">Cerrar sesión</button></li>
           </ul>
         </div>
       </div>

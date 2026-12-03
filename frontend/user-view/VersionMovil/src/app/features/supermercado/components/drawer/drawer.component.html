@@ -39,9 +39,6 @@
           <ion-searchbar [value]="valueBusquedaInput" (ionInput)="getBusquedaProducto($event.detail.value)" [debounce]="50" show-clear-button="never" show-cancel-button="focus" cancel-button-text="Cancelar"
             aria-label="Buscar un producto" placeholder="Buscar un producto" class="buscador" (ionFocus)="EliminarProductoSelect(); mostrarBusqueda = true; toggleDrawer2(1)" (ionCancel)="borrarBusqueda();">
           </ion-searchbar>
-
-
-          <button type="button" class="profile" #profile aria-label="Cerrar sesión" (click)="logoutAndRedirectToLogin();"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v16h5m5-12 4 4-4 4m-6-4h14"/></svg></button>
         </div>
 
 <div class="drawer" #drawer>

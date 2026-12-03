@@ -406,3 +406,10 @@ label:after {
 .boton-desplegar:focus-within { outline: 2px solid var(--m4-acento); outline-offset: 2px; border-radius: 8px; }
 .menu button:hover { background: var(--m4-control); }
 .menu button:focus-visible { outline: 2px solid var(--m4-acento); outline-offset: -2px; }
+
+// Cerrar sesión se separa de las operaciones de compra, al final del menú.
+.menu > ul { list-style: none; }
+.menu li:last-child { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--m4-linea); }
+.menu .cerrar-sesion { color: #963f3b; background: #f6eeea; }
+.menu .cerrar-sesion:hover, .menu .cerrar-sesion:active { background: #f0e2dd; }
+.menu .cerrar-sesion:focus-visible { outline-color: #963f3b; }

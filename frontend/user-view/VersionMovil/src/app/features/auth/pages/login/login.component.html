@@ -1,35 +1,42 @@
-<body>
-    <!--
-    <div class="encabezado">
-        <h1>
-            ¡Hola!
-        </h1>
-        <h2>
-           Bienvenido a 
-           M4RKET 
-        </h2>
-    </div>-->
-    <div class="tarjeta">
-        <form (ngSubmit)="login()" [formGroup]="loginForm" [attr.aria-busy]="esperando">
-            <h2>Iniciar sesión</h2>
-            <label for="email" class="formulario">
-                <input type="email" name="email" formControlName="email" id="email" autocomplete="username" placeholder="Correo electrónico">
-            </label>
-            <label for="pwd" class="formulario">
-                <input type="password" name="pwd" formControlName="pwd" id="pwd" autocomplete="current-password" placeholder="Contraseña">
-            </label>
-            <label for="recordarme">Recuérdame <input type="checkbox" formControlName="check" name="recordarme" id="recordarme" class="recuerdame"></label>
-            
-            <div id="avisos">
-                <p class="text-danger" *ngIf="!campoValido('email')">El usuario es obligatorio y debe ser un email</p>
-                <p class="text-danger" *ngIf="!campoValido('pwd')">El campo contraseña es obligatorio</p>
-                <p class="text-danger" *ngIf="avisoError" role="alert">{{ avisoError }}</p>
-            </div>
-            <button type="submit" [disabled]="esperando" ><i id="iconoCarga" class="fas fa-spinner fa-spin" *ngIf="esperando" ></i> Entrar</button>
-        </form>  
-        <div class="registro">
-            <p>¿No tienes una cuenta todavía?</p>
-            <p><a href="/registro">Regístrate aquí</a></p>
-        </div>
+<main class="auth-page">
+  <header class="auth-brand">
+    <img src="assets/images/logoM4RKET.webp" alt="" width="48" height="48" />
+    <span>M4RKET</span>
+  </header>
+  <div class="auth-visual" aria-hidden="true">
+    <img src="assets/images/fondo2.jpg" alt="" width="430" height="148" />
+  </div>
+  <section class="auth-panel" aria-labelledby="login-title">
+    <form (ngSubmit)="login()" [formGroup]="loginForm" [attr.aria-busy]="esperando">
+      <h1 id="login-title">Iniciar sesión</h1>
+      <div class="auth-fields">
+        <label for="email" class="formulario">
+          <span>Correo electrónico</span>
+          <input type="email" name="email" formControlName="email" id="email" autocomplete="username"
+            placeholder="Correo electrónico" [attr.aria-invalid]="!campoValido('email') ? 'true' : null"
+            [attr.aria-describedby]="!campoValido('email') ? 'error-email' : null" />
+        </label>
+        <label for="pwd" class="formulario">
+          <span>Contraseña</span>
+          <input type="password" name="pwd" formControlName="pwd" id="pwd" autocomplete="current-password"
+            placeholder="Contraseña" [attr.aria-invalid]="!campoValido('pwd') ? 'true' : null"
+            [attr.aria-describedby]="!campoValido('pwd') ? 'error-pwd' : null" />
+        </label>
+      </div>
+      <label for="recordarme" class="auth-remember">
+        <input type="checkbox" formControlName="check" name="recordarme" id="recordarme" />
+        <span>Recuérdame</span>
+      </label>
+      <div id="avisos" class="auth-errors">
+        <p id="error-email" *ngIf="!campoValido('email')">El usuario es obligatorio y debe ser un email</p>
+        <p id="error-pwd" *ngIf="!campoValido('pwd')">El campo contraseña es obligatorio</p>
+        <p *ngIf="avisoError" role="alert">{{ avisoError }}</p>
+      </div>
+      <button class="auth-submit" type="submit" [disabled]="esperando">{{ esperando ? 'Entrando…' : 'Entrar' }}</button>
+    </form>
+    <div class="auth-footer">
+      <p>¿No tienes una cuenta todavía?</p>
+      <a href="/registro">Regístrate aquí</a>
     </div>
-</body>
+  </section>
+</main>

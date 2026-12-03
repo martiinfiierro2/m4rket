@@ -16,10 +16,12 @@ src/
 │   │   ├── guards/             Acceso y comprobación de sesión.
 │   │   └── services/           Usuarios, productos, ubicaciones y estadísticas de la API.
 │   ├── features/
-│   │   ├── auth/pages/
-│   │   │   ├── login/
-│   │   │   ├── recovery/
-│   │   │   └── sign-up/
+│   │   ├── auth/
+│   │   │   ├── pages/
+│   │   │   │   ├── login/
+│   │   │   │   ├── recovery/
+│   │   │   │   └── sign-up/
+│   │   │   └── styles/_auth-form.scss  Estilos compartidos del acceso.
 │   │   └── supermercado/
 │   │       ├── pages/home/     Pantalla que reúne mapa y panel de productos.
 │   │       ├── components/
@@ -57,6 +59,7 @@ src/
 | `app/core/guards` | Los guards originales de autenticación. |
 | `app/core/services` | Servicios HTTP compartidos: usuarios, productos, ubicaciones y estadísticas. |
 | `app/features/auth/pages` | Login, registro y la recuperación original. El traslado no completa funcionalidades que estuvieran pendientes. |
+| `app/features/auth/styles` | Parcial común de presentación de login y registro, añadido en el [bloque de acceso del 03/12](./acceso-registro-menu-20261203.md). |
 | `app/features/supermercado/pages/home` | Composición de la pantalla y sus contadores, temporizador y acciones de lista existentes. |
 | `app/features/supermercado/components/drawer` | Panel arrastrable, búsqueda, lista y ficha de producto. |
 | `app/features/supermercado/components/motor` | Integración de Angular con el motor, carga de la escena y gestos. |

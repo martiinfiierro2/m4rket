@@ -261,7 +261,6 @@ opacity: 1;
 
 // Superficies y controles de la vista principal, con la paleta del boceto aprobado.
 
-.buscador-superior .profile { flex-shrink: 0; }
 
 .tarjeta {
   width: 100%; height: 100%; min-height: 0; box-sizing: border-box;
@@ -300,11 +299,6 @@ ion-searchbar.buscador {
   font-size: 16px;
 }
 
-.profile {
-  flex: 0 0 48px; display: flex; justify-content: center; align-items: center;
-  min-height: 48px; width: 48px; padding: 0; border: 1px solid var(--m4-linea);
-  border-radius: 14px; background: transparent; color: var(--m4-tinta); cursor: pointer;
-}
 
 .recientes.cabecera-panel {
   flex-shrink: 0; padding: 0 16px 8px;
@@ -448,7 +442,7 @@ ion-searchbar.buscador {
 .precio-anterior { margin-left: 8px; text-decoration: line-through; color: var(--m4-secundario); }
 .contenido-drawer { scrollbar-width: thin; scrollbar-color: var(--m4-linea) transparent; }
 .producto-container:last-child { border-bottom: 0; }
-.add2 button:hover, .add:hover, .profile:hover { filter: brightness(0.96); }
+.add2 button:hover, .add:hover { filter: brightness(0.96); }
 button:focus-visible { outline: 2px solid var(--m4-acento); outline-offset: -2px; }
 ::selection { color: var(--m4-sobre-acento); background: var(--m4-acento); }
 

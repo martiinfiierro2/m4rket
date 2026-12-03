@@ -37,7 +37,9 @@ src/
 ├── app/
 │   ├── core/                      Guards y servicios de API.
 │   ├── features/
-│   │   ├── auth/pages/             Login, registro y recuperación.
+│   │   ├── auth/
+│   │   │   ├── pages/              Login, registro y recuperación.
+│   │   │   └── styles/             Estilos compartidos del acceso y registro.
 │   │   └── supermercado/
 │   │       ├── pages/home/         Pantalla principal.
 │   │       ├── components/         Drawer e integración del motor.
@@ -471,3 +473,14 @@ Estado: aprobado por el usuario para commit y push en la rama `local`.
 - Favoritos y resultados usan las mismas filas y acciones: ficha, foto, precio, añadir, cantidades y eliminar de la compra. El aviso sin historial se muestra en el buscador y deja de aparecer en la lista de compra.
 - Cambiada solo la plantilla HTML del drawer. TypeScript y estilos intactos respecto al bloque anterior. Build móvil y 29 comprobaciones de navegador correctos, con API simulada y cuatro tamaños, sin errores JavaScript ni recursos fallidos. Sin acceder a MariaDB, dependencias nuevas ni tests permanentes.
 - [Código exacto y motivos](./docs/favoritos-buscador-20261203.md) · [Evidencia](./docs/favoritos-buscador-20261203.json) · [Favoritos recuperados](./docs/bocetos-redisenio/25-favoritos-buscador.png).
+
+### Núcleo 33 — Acceso y registro coherentes; salida al final del menú (03/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local`.
+
+- Movido «Cerrar sesión» al final del menú hamburguesa, con separación y rojo sutil. Reutiliza el método existente: guarda el tiempo, limpia ambas sesiones y vuelve al acceso. El buscador ocupa el ancho liberado.
+- Login y registro usan marfil, pino y salvia, con logotipo y fotografía originales. Etiquetas visibles, foco, errores y estados de espera; formularios desplazables y controles de 50 px. Una única apariencia clara.
+- Conservados los TypeScript de autenticación, las validaciones, campos, opciones, rol usuario y peticiones. El registro distribuye nombre y apellido en dos columnas desde 360 px y los apila por debajo.
+- Añadido features/auth/styles/_auth-form.scss como parcial compartido. El drawer solo pierde la referencia y los estilos del antiguo botón; conserva sus métodos, superficie y estructura aprobadas. Motor, cámara, favoritos y lista intactos.
+- Build móvil y lint correctos; 55 comprobaciones de Chrome con API simulada, cinco tamaños incluido un viewport bajo, contraste, errores, registro, login y salida. Sin errores JavaScript ni recursos fallidos; sin crear cuentas reales ni acceder a MariaDB. Sin dependencias ni tests permanentes.
+- [Código exacto, archivos y motivos](./docs/acceso-registro-menu-20261203.md) · [Evidencia](./docs/acceso-registro-menu-20261203.json) · [Login](./docs/bocetos-redisenio/28-login-actualizado.png) · [Registro](./docs/bocetos-redisenio/29-registro-actualizado.png) · [Menú](./docs/bocetos-redisenio/30-menu-salida.png). Prueba en teléfono físico pendiente.
