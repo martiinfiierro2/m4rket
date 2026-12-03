@@ -97,7 +97,8 @@
         <p class="estado-vacio" *ngIf="!favoritos.length">Tus búsquedas frecuentes aparecerán aquí.</p>
 
         <ng-container *ngIf="productosLista.length > 0; else listaVacia">
-          <div *ngFor="let producto of productosLista" class="producto-container">
+          <div *ngFor="let producto of productosLista" class="producto-container producto-lista"
+            [class.producto-comprado]="producto.comprado">
             <button type="button" class="navegador-producto" (click)="getProducto(producto.id)">
                 <img [src]="urlFotoProducto + producto.foto + '?token=' +tokenUsuario" [alt]="producto.nombre" />
               <div class="product-text">
@@ -110,8 +111,14 @@
                 <ion-icon class="add-button" name="add-outline"></ion-icon>
               </button>
               <div>
-                <button *ngIf="!producto.comprado" class="marcarcompradoF" (click)="marcarComprado(producto)">Pendiente</button>
-                <button *ngIf="producto.comprado" class="marcarcomprado" (click)="eliminarComprado(producto)">Comprado</button>
+                <button type="button" *ngIf="!producto.comprado" class="marcarcompradoF"
+                  [attr.aria-label]="'Marcar ' + producto.nombre + ' como comprado'" aria-pressed="false"
+                  (click)="marcarComprado(producto)">Pendiente</button>
+                <button type="button" *ngIf="producto.comprado" class="marcarcomprado"
+                  [attr.aria-label]="'Marcar ' + producto.nombre + ' como pendiente'" aria-pressed="true"
+                  (click)="eliminarComprado(producto)">
+                  Comprado
+                </button>
               </div>
               <div *ngIf="producto.enListaCompra" class="add2">
                 <button type="button" aria-label="Reducir cantidad" (click)="decrementar(producto)">

@@ -1,0 +1,774 @@
+{
+  "date": "2026-12-03",
+  "publishedDocumentationCommit": "c38c5b68a52db3fb5d8528627d4c67e4efc1186b",
+  "status": "Cambios aprobados por el usuario para commit y push en la rama local. Se conserva la instantanea de validacion de este bloque.",
+  "scope": "Solo lista del drawer. Orden visual por estado, fondo verde y nombre tachado, sin tick y con identicas medidas al marcar/desmarcar; controles y datos conservados.",
+  "files": [
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.ts",
+      "sha256": "1f0b57368ccc17e8fb5bfb1653f7028d73781e7ed777d3ab1380ffcebab57548"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.html",
+      "sha256": "e8f30a8cef2bebf4c5064bc31f8b5c16f3565a3c39efb3721c8cc8e3be37956c"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.scss",
+      "sha256": "04636fe710b0979151e7c5cd100d594462eb27572c302a31f266bbe0bcea9ca4"
+    }
+  ],
+  "verification": {
+    "productionBuild": {
+      "success": true,
+      "hash": "56319823952df034",
+      "completedAt": "2026-12-03T11:37:51.492Z"
+    },
+    "lint": {
+      "exitCode": 0,
+      "file": "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.ts"
+    },
+    "browser": {
+      "checks": [
+        {
+          "name": "Pendientes antes que comprados y orden de API estable",
+          "ok": true
+        },
+        {
+          "name": "Solo productos de la compra",
+          "ok": true
+        },
+        {
+          "name": "Comprados con fondo verde y nombre tachado",
+          "ok": true,
+          "details": {
+            "background": "rgb(229, 233, 221)",
+            "titleDecoration": "line-through",
+            "priceDecoration": "none"
+          }
+        },
+        {
+          "name": "Precio sigue legible sin tachado",
+          "ok": true,
+          "details": {
+            "background": "rgb(229, 233, 221)",
+            "titleDecoration": "line-through",
+            "priceDecoration": "none"
+          }
+        },
+        {
+          "name": "Comprado sin tick y estado accesible",
+          "ok": true
+        },
+        {
+          "name": "Marcar mueve la fila al grupo comprado",
+          "ok": true
+        },
+        {
+          "name": "Contador actualizado tras marcar",
+          "ok": true
+        },
+        {
+          "name": "Desmarcar devuelve la fila a pendientes",
+          "ok": true
+        },
+        {
+          "name": "Verificacion retirada al desmarcar",
+          "ok": true
+        },
+        {
+          "name": "Cantidades conservan el orden y estado",
+          "ok": true
+        },
+        {
+          "name": "Ficha del comprado sigue disponible",
+          "ok": true
+        },
+        {
+          "name": "Fallo al guardar no cambia orden ni aspecto",
+          "ok": true
+        },
+        {
+          "name": "Busqueda conserva su orden propio",
+          "ok": true
+        },
+        {
+          "name": "Volver a la lista conserva la agrupacion",
+          "ok": true
+        },
+        {
+          "name": "Misma caja pendiente y comprado en 320",
+          "ok": true,
+          "details": {
+            "before": {
+              "row": {
+                "width": 288,
+                "height": 197,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            },
+            "after": {
+              "row": {
+                "width": 288,
+                "height": 197,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            }
+          }
+        },
+        {
+          "name": "Misma caja tras desmarcar en 320",
+          "ok": true,
+          "details": {
+            "before": {
+              "row": {
+                "width": 288,
+                "height": 197,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            },
+            "restored": {
+              "row": {
+                "width": 288,
+                "height": 197,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            }
+          }
+        },
+        {
+          "name": "Sin desbordamiento en 320",
+          "ok": true,
+          "details": {
+            "frame": 320,
+            "rows": [
+              {
+                "client": 288,
+                "scroll": 288
+              },
+              {
+                "client": 288,
+                "scroll": 288
+              },
+              {
+                "client": 288,
+                "scroll": 288
+              },
+              {
+                "client": 288,
+                "scroll": 288
+              }
+            ]
+          }
+        },
+        {
+          "name": "Ultima fila alcanzable en 320",
+          "ok": true,
+          "details": {
+            "x": 16,
+            "y": 431,
+            "width": 288,
+            "height": 197
+          }
+        },
+        {
+          "name": "Misma caja pendiente y comprado en 390",
+          "ok": true,
+          "details": {
+            "before": {
+              "row": {
+                "width": 358,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            },
+            "after": {
+              "row": {
+                "width": 358,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            }
+          }
+        },
+        {
+          "name": "Misma caja tras desmarcar en 390",
+          "ok": true,
+          "details": {
+            "before": {
+              "row": {
+                "width": 358,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            },
+            "restored": {
+              "row": {
+                "width": 358,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            }
+          }
+        },
+        {
+          "name": "Sin desbordamiento en 390",
+          "ok": true,
+          "details": {
+            "frame": 390,
+            "rows": [
+              {
+                "client": 358,
+                "scroll": 358
+              },
+              {
+                "client": 358,
+                "scroll": 358
+              },
+              {
+                "client": 358,
+                "scroll": 358
+              },
+              {
+                "client": 358,
+                "scroll": 358
+              }
+            ]
+          }
+        },
+        {
+          "name": "Ultima fila alcanzable en 390",
+          "ok": true,
+          "details": {
+            "x": 16,
+            "y": 572,
+            "width": 358,
+            "height": 121
+          }
+        },
+        {
+          "name": "Misma caja pendiente y comprado en 430",
+          "ok": true,
+          "details": {
+            "before": {
+              "row": {
+                "width": 398,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            },
+            "after": {
+              "row": {
+                "width": 398,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            }
+          }
+        },
+        {
+          "name": "Misma caja tras desmarcar en 430",
+          "ok": true,
+          "details": {
+            "before": {
+              "row": {
+                "width": 398,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            },
+            "restored": {
+              "row": {
+                "width": 398,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            }
+          }
+        },
+        {
+          "name": "Sin desbordamiento en 430",
+          "ok": true,
+          "details": {
+            "frame": 430,
+            "rows": [
+              {
+                "client": 398,
+                "scroll": 398
+              },
+              {
+                "client": 398,
+                "scroll": 398
+              },
+              {
+                "client": 398,
+                "scroll": 398
+              },
+              {
+                "client": 398,
+                "scroll": 398
+              }
+            ]
+          }
+        },
+        {
+          "name": "Ultima fila alcanzable en 430",
+          "ok": true,
+          "details": {
+            "x": 16,
+            "y": 572,
+            "width": 398,
+            "height": 121
+          }
+        },
+        {
+          "name": "Misma caja pendiente y comprado en 1280",
+          "ok": true,
+          "details": {
+            "before": {
+              "row": {
+                "width": 398,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            },
+            "after": {
+              "row": {
+                "width": 398,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            }
+          }
+        },
+        {
+          "name": "Misma caja tras desmarcar en 1280",
+          "ok": true,
+          "details": {
+            "before": {
+              "row": {
+                "width": 398,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            },
+            "restored": {
+              "row": {
+                "width": 398,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            }
+          }
+        },
+        {
+          "name": "Sin desbordamiento en 1280",
+          "ok": true,
+          "details": {
+            "frame": 430,
+            "rows": [
+              {
+                "client": 398,
+                "scroll": 398
+              },
+              {
+                "client": 398,
+                "scroll": 398
+              },
+              {
+                "client": 398,
+                "scroll": 398
+              },
+              {
+                "client": 398,
+                "scroll": 398
+              }
+            ]
+          }
+        },
+        {
+          "name": "Ultima fila alcanzable en 1280",
+          "ok": true,
+          "details": {
+            "x": 441,
+            "y": 572,
+            "width": 398,
+            "height": 121
+          }
+        },
+        {
+          "name": "Orden y comprados se recuperan al recargar",
+          "ok": true
+        },
+        {
+          "name": "Favoritos conservados en la logica",
+          "ok": true
+        },
+        {
+          "name": "Sin errores JavaScript ni recursos fallidos",
+          "ok": true,
+          "details": {
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "Mismas medidas al cambiar la ultima fila con todos pendientes",
+          "ok": true,
+          "details": {
+            "before": {
+              "row": {
+                "width": 358,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            },
+            "after": {
+              "row": {
+                "width": 358,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            }
+          }
+        },
+        {
+          "name": "Mismas medidas al cambiar la ultima fila con todos comprados",
+          "ok": true,
+          "details": {
+            "before": {
+              "row": {
+                "width": 358,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            },
+            "after": {
+              "row": {
+                "width": 358,
+                "height": 121,
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "button": {
+                "width": 156,
+                "height": 44
+              }
+            }
+          }
+        }
+      ],
+      "style": {
+        "background": "rgb(229, 233, 221)",
+        "titleDecoration": "line-through",
+        "priceDecoration": "none"
+      },
+      "views": [
+        {
+          "size": {
+            "width": 320,
+            "height": 640
+          },
+          "frame": 320,
+          "rows": [
+            {
+              "client": 288,
+              "scroll": 288
+            },
+            {
+              "client": 288,
+              "scroll": 288
+            },
+            {
+              "client": 288,
+              "scroll": 288
+            },
+            {
+              "client": 288,
+              "scroll": 288
+            }
+          ]
+        },
+        {
+          "size": {
+            "width": 390,
+            "height": 844
+          },
+          "frame": 390,
+          "rows": [
+            {
+              "client": 358,
+              "scroll": 358
+            },
+            {
+              "client": 358,
+              "scroll": 358
+            },
+            {
+              "client": 358,
+              "scroll": 358
+            },
+            {
+              "client": 358,
+              "scroll": 358
+            }
+          ]
+        },
+        {
+          "size": {
+            "width": 430,
+            "height": 932
+          },
+          "frame": 430,
+          "rows": [
+            {
+              "client": 398,
+              "scroll": 398
+            },
+            {
+              "client": 398,
+              "scroll": 398
+            },
+            {
+              "client": 398,
+              "scroll": 398
+            },
+            {
+              "client": 398,
+              "scroll": 398
+            }
+          ]
+        },
+        {
+          "size": {
+            "width": 1280,
+            "height": 900
+          },
+          "frame": 430,
+          "rows": [
+            {
+              "client": 398,
+              "scroll": 398
+            },
+            {
+              "client": 398,
+              "scroll": 398
+            },
+            {
+              "client": 398,
+              "scroll": 398
+            },
+            {
+              "client": 398,
+              "scroll": 398
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "failures": [],
+      "requests": [
+        "GET /api/token",
+        "GET /api/listacompra?id=1",
+        "GET /api/contadores?nombre=buscadousu&inicio=2026-11-04&fin=2026-12-03&idUsu=1",
+        "GET /api/productos?id=11",
+        "GET /api/productos?id=12",
+        "GET /api/productos?id=13",
+        "GET /api/productos?id=14",
+        "GET /api/productos?id=17",
+        "GET /api/uploads/fotoproducto/18905e4a-6c4a-45d0-9544-e639f7432724.png?token=lista-simulada",
+        "GET /api/uploads/fotoproducto/a9650c0e-2669-46a2-8e44-3135bc4d78d1.png?token=lista-simulada",
+        "GET /api/uploads/fotoproducto/a9650c0e-2669-46a2-8e44-3135bc4d78d1.png",
+        "GET /api/uploads/fotoproducto/18905e4a-6c4a-45d0-9544-e639f7432724.png",
+        "PUT /api/listacompra/2",
+        "POST /api/contadores",
+        "PUT /api/listacompra/1",
+        "PUT /api/listacompra/4",
+        "GET /api/productos/producto"
+      ]
+    },
+    "designDetector": {
+      "runs": 1,
+      "scope": "Una ejecucion final tras esta correccion visual; conserva los cuatro avisos anteriores.",
+      "findings": [
+        {
+          "antipattern": "broken-image",
+          "name": "Broken or placeholder image",
+          "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+          "severity": "warning",
+          "category": "quality",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\user-view\\VersionMovil\\src\\app\\features\\supermercado\\components\\drawer\\drawer.component.html",
+          "line": 0,
+          "snippet": "<img> with no src attribute"
+        },
+        {
+          "antipattern": "broken-image",
+          "name": "Broken or placeholder image",
+          "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+          "severity": "warning",
+          "category": "quality",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\user-view\\VersionMovil\\src\\app\\features\\supermercado\\components\\drawer\\drawer.component.html",
+          "line": 0,
+          "snippet": "<img> with no src attribute"
+        },
+        {
+          "antipattern": "broken-image",
+          "name": "Broken or placeholder image",
+          "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+          "severity": "warning",
+          "category": "quality",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\user-view\\VersionMovil\\src\\app\\features\\supermercado\\components\\drawer\\drawer.component.html",
+          "line": 0,
+          "snippet": "<img> with no src attribute"
+        },
+        {
+          "antipattern": "flat-type-hierarchy",
+          "name": "Flat type hierarchy",
+          "description": "Dominant heading and body roles are separated by less than 1.25× at every step, leaving the size hierarchy flat. Add at least one stronger size step.",
+          "severity": "warning",
+          "category": "slop",
+          "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\user-view\\VersionMovil\\src\\app\\features\\supermercado\\components\\drawer\\drawer.component.html",
+          "line": 0,
+          "snippet": "Role sizes: body 16px, h2 16px, h3 16px (largest adjacent step 1.00:1; target 1.25:1)"
+        }
+      ],
+      "manualDisposition": "Los tres avisos broken-image no reconocen [src] de Angular: fotografias cargadas y comprobadas en navegador. El aviso de jerarquia no resuelve el SCSS asociado; la jerarquia existente se conserva y se inspecciona visualmente. Sin excepciones ni reglas desactivadas."
+    },
+    "integrity": {
+      "head": "c38c5b68a52db3fb5d8528627d4c67e4efc1186b",
+      "remoteLocal": "c38c5b68a52db3fb5d8528627d4c67e4efc1186b",
+      "indexEmpty": true,
+      "onlySourceChanges": [
+        "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.html",
+        "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.scss",
+        "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.ts"
+      ],
+      "readmeLocalSha256": "a07692ada64b1e806cd8820747c24932dd70cf13a99393dda75ad8bbdb892600"
+    }
+  },
+  "fixtures": "Productos simulados con fotografias originales; compilacion de produccion servida en una previsualizacion temporal independiente. Peticiones API interceptadas, sin acceder a MariaDB.",
+  "preserved": [
+    "Favoritos y metodos existentes",
+    "Busqueda y ficha de producto",
+    "Motor, camara, orientacion y recursos 3D",
+    "Peticiones y persistencia de la lista"
+  ],
+  "limitations": [
+    "Prueba en telefono fisico pendiente del usuario.",
+    "Se conserva el caso pendiente ya documentado de consulta de ficha fallida despues de guardar una compra."
+  ],
+  "correction": {
+    "reason": "Al marcar una compra, los margenes exclusivos y el formato del boton cambiaban la caja de la fila.",
+    "files": [
+      "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.html",
+      "frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer/drawer.component.scss"
+    ],
+    "changes": [
+      "Retirado el tick de la lista; se conserva el texto Comprado y su estado accesible.",
+      "Retirados los margenes adicionales del comprado.",
+      "Mismo display, borde, padding y altura de 44 px en ambos botones de estado, solo dentro de la lista.",
+      "Borde inferior transparente de 1 px reservado en la ultima fila para mantener su altura al ordenar."
+    ],
+    "typescriptUnchanged": true
+  },
+  "publicationAuthorization": {
+    "branch": "local",
+    "date": "2026-12-03",
+    "authorizedBy": "El usuario solicita documentarlo todo y hacer push.",
+    "validationSnapshot": true
+  }
+}

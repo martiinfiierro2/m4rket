@@ -460,3 +460,31 @@ ion-searchbar.buscador.searchbar-has-focus { border-color: var(--m4-acento); }
   .producto-container { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .product-buttons { justify-self: end; }
 }
+
+// Los productos comprados permanecen consultables y conservan sus acciones.
+.producto-comprado {
+  border-bottom-color: transparent;
+  border-radius: 12px;
+  background: var(--m4-control);
+}
+
+.producto-comprado .product-text h3 {
+  text-decoration: line-through;
+  text-decoration-color: var(--m4-secundario);
+}
+
+// Las dos variantes de estado ocupan exactamente el mismo espacio.
+.producto-lista .marcarcompradoF,
+.producto-lista .marcarcomprado {
+  display: block;
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--m4-acento);
+  line-height: 20px;
+}
+
+// Reservar el borde mantiene la altura también al pasar a ser la última fila.
+.producto-lista:last-child { border-bottom: 1px solid transparent; }
+.producto-comprado .add2 { background: var(--m4-superficie); }

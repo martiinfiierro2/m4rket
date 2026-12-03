@@ -421,6 +421,8 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
 
     this.productosLista = respuestas.map(res => res.productos).filter(Boolean);
     this.aplicarLista(this.productosLista);
+    // Orden visual: pendientes primero; se conserva el orden dentro de cada grupo.
+    this.productosLista.sort((a, b) => Number(a.comprado) - Number(b.comprado));
   }
 
   getProducto(idProd: string) {

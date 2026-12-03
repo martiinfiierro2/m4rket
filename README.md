@@ -432,7 +432,7 @@ Estado: marcado de comprados aprobado y publicado en origin/local, commit `4a6c5
 
 ### Núcleo 29 — Documentación de la estructura móvil y enlaces (03/12/2026)
 
-Estado: documentación revisada por el usuario; commit y push autorizados. La reorganización del código ya está incorporada en `fba87324`, junto con los cambios posteriores del usuario en la lista.
+Estado: documentación aprobada y publicada en origin/local, commit `c38c5b68`. La reorganización del código ya está incorporada en `fba87324`, junto con los cambios posteriores del usuario en la lista.
 
 - Documentadas las responsabilidades de `core`, `features/auth`, `features/supermercado`, su motor separado en escena/entidades/renderizado/recursos y los layouts de `shared`. Añadidos el árbol resumido al README y el mapa completo de los 54 archivos reubicados a la guía.
 - Documentada la unificación de los entornos duplicados y la conservación de los estilos estándar de Ionic y las rutas de imágenes, modelos, texturas y shaders.
@@ -440,3 +440,14 @@ Estado: documentación revisada por el usuario; commit y push autorizados. La re
 - Registrados los cambios posteriores del usuario: vista de la lista de compra y estado «Pendiente/Comprado» desde cada fila. Se conservan favoritos, métodos existentes, orientación y comportamiento actual; este bloque no modifica código ni datos.
 - Comprobadas las rutas de los enlaces y la conservación de `src` y `README_LOCAL.md`. La guía distingue las pruebas del 02/12, la revisión del código actual del 03/12 y las cuestiones que siguen pendientes, incluida la configuración antigua del motor y el caso de error de ficha tras guardar una compra.
 - [Estructura y mapa de archivos](./docs/estructura-src-movil-20261203.md) · [Verificación documental](./docs/estructura-src-movil-20261203.json).
+
+### Núcleo 30 — Pendientes primero y comprados identificados en la lista (03/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local`.
+
+- La lista del drawer muestra primero los pendientes y al final los comprados, conservando el orden de la API dentro de cada grupo. Se ordena solo productosLista después de aplicar los estados; no cambia el orden persistido ni se añaden peticiones.
+- Los comprados llevan fondo verde suave y nombre tachado, sin tick junto a «Comprado». Foto y precio se mantienen legibles; conservan ficha, cantidades, eliminación y desmarcado. Las etiquetas accesibles indican la acción y el estado del botón.
+- Corregido el cambio de tamaño al marcar: retirados los márgenes extra y el icono, igualadas las dimensiones de ambos botones de estado y reservado el borde de la última fila. Cada producto mantiene su anchura y altura al marcar/desmarcar.
+- Al marcar se actualiza la agrupación tras confirmar el servidor; al desmarcar se recuperan posición y aspecto de pendiente. Búsqueda, favoritos, métodos restantes, motor y orientación permanecen intactos.
+- Correctos build móvil de producción, lint y 35 comprobaciones de navegador con API simulada. Revisados cuatro tamaños de 320 px a escritorio, igualdad de medidas antes y después de marcar/desmarcar (incluida la última fila), scroll, recarga y fallo de escritura sin estado visual falso. Sin errores de JavaScript o recursos, dependencias nuevas ni tests permanentes. Sin acceder a MariaDB; guiones y previsualización temporales retirados al terminar.
+- [Código exacto y motivos](./docs/lista-compra-comprados-20261203.md) · [Evidencia](./docs/lista-compra-comprados-20261203.json) · [Vista aplicada](./docs/bocetos-redisenio/20-lista-comprados.png) · [Vista de 320 px](./docs/bocetos-redisenio/21-lista-comprados-320.png). Prueba en teléfono físico pendiente.
