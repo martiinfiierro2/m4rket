@@ -879,8 +879,8 @@ export class MotorComponent implements OnDestroy {
     }
     contexto.prepararVista(reservaPines);
     // Vista inicial más cercana para el mapa protagonista; mismos controles de zoom y giro.
-    this.zoomFactor = 0.62;
-    contexto.setRotacion(0, 45 * Math.PI / 180);
+    this.zoomFactor = 0.58;
+    contexto.setRotacion(0, 25 * Math.PI / 180);
     contexto.setZoom(this.zoomFactor);
     if (contexto.destruido) throw new Error('La escena se cerró durante la carga.');
 
@@ -931,9 +931,16 @@ export class MotorComponent implements OnDestroy {
 
     registrar('wheel', ((event: WheelEvent) => {
       event.preventDefault();
-      const factor = this.zoomFactor + (event.deltaY > 0 ? 0.01 : event.deltaY < 0 ? -0.01 : 0);
-      if (factor >= 0.2 && factor <= 1.5) this.zoomFactor = factor;
-      contexto.setZoom(this.zoomFactor);
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height || !this.escenaLista) return;
+      const factor = Math.max(0.2, Math.min(1.5,
+        this.zoomFactor + (event.deltaY > 0 ? 0.01 : event.deltaY < 0 ? -0.01 : 0)));
+      if (factor === this.zoomFactor) return;
+      this.zoomFactor = factor;
+      contexto.setZoom(factor, {
+        x: (event.clientX - rect.left) * 2 / rect.width - 1,
+        y: 1 - (event.clientY - rect.top) * 2 / rect.height
+      });
     }) as EventListener);
 
     const punteros = new Map<number, { x: number; y: number }>();

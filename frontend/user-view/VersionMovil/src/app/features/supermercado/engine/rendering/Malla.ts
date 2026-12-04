@@ -158,6 +158,10 @@ export class Malla {
             this.projectionMatrix[9] = this.contexto.vistaSupermercado.desplazamientoY;
         }
 
+        // El desplazamiento es común al dibujo visible y a la selección por color.
+        this.projectionMatrix[8] += this.contexto.desplazamientoZoomX ?? 0;
+        this.projectionMatrix[9] += this.contexto.desplazamientoZoomY ?? 0;
+
         // Aplica el zoom a la matriz de proyección
         mat4.scale(this.projectionMatrix, this.projectionMatrix, [1, 1, this.contexto.zoomFactor]);
     

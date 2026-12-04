@@ -534,3 +534,13 @@ Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/202
 - Regenerado el relleno con sus nuevas dimensiones y orientación, manteniendo 1851 figuras y 26168 triángulos. No se añaden mallas, materiales o dependencias. Se conservan cámara, zoom, límites de giro, texturas y operaciones.
 - Build móvil, lint y 41 comprobaciones correctos: fotos reales y transformaciones de las 41 ubicaciones, selección al tocar, giros, drawer y cuatro tamaños. Escrituras de API bloqueadas; sin cambios de datos o tests permanentes. Prueba en teléfono físico pendiente.
 - [Código y explicación](./docs/proporciones-motor-20261204.md) · [Evidencia](./docs/proporciones-motor-20261204.json) · [Principal](./docs/bocetos-redisenio/39-muebles-fotos-ampliados.png) · [Vista opuesta](./docs/bocetos-redisenio/40-frigorificos-interior-detras.png) · [Detalle](./docs/bocetos-redisenio/41-muebles-fotos-detalle.png).
+
+### Núcleo 39 — Vista inicial frontal y zoom hacia el ratón (04/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/2026).
+
+- Vista inicial según la referencia: giro 0°, inclinación 25° y zoom 0.58. Se conservan el encuadre adaptable, los muebles y las fotos ampliados, el relleno y los frigoríficos hacia el interior.
+- La rueda ancla el punto bajo el cursor compensando el centro de proyección. Coordenadas relativas al canvas real; mismo cálculo para dibujo y selección por color. Se mantienen paso, límites y comportamiento del pellizco. Sin mallas, polígonos, texturas o dependencias adicionales.
+- Estado de desplazamiento propio de cada escena: salir y entrar recupera la vista inicial. Conservados la transformación de las fotos y el cargador de texturas de los bloques anteriores.
+- Build móvil, lint y 22 comprobaciones correctos: distintas alturas, giros, tamaños, rueda real, límites, pellizco, reentrada y selección después del zoom. Deriva máxima observada 0.017 píxeles CSS en este ordenador. Prueba física en teléfono/trackpad pendiente; escrituras de API bloqueadas y sin tests permanentes.
+- [Código y explicación](./docs/vista-zoom-cursor-20261204.md) · [Evidencia](./docs/vista-zoom-cursor-20261204.json) · [Vista inicial](./docs/bocetos-redisenio/42-vista-inicial-frontal.png) · [Zoom](./docs/bocetos-redisenio/43-zoom-hacia-cursor.png).

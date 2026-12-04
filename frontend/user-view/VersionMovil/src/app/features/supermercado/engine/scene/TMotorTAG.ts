@@ -39,6 +39,8 @@ export class TMotorTAG {
     public rotacion: number = 0;
     public inclinacion: number = INCLINACION;
     public zoomFactor: number = 1;
+    public desplazamientoZoomX = 0;
+    public desplazamientoZoomY = 0;
     public cambiarPrograma: boolean = false;
     public vistaSupermercado: VistaSupermercado | null = null;
     private puntosVista: vec3[] = [];
@@ -62,7 +64,16 @@ export class TMotorTAG {
         this.limpiarVista();
     }
 
-    async setZoom(zoom: number){
+    async setZoom(zoom: number, ancla?: { x: number; y: number }){
+        if (!Number.isFinite(zoom) || zoom <= 0) return;
+        if (ancla && Number.isFinite(ancla.x) && Number.isFinite(ancla.y)) {
+            // Coordenadas NDC. Compensa el cambio de escala alrededor del punto señalado.
+            const cambio = this.zoomFactor / zoom - 1;
+            const centroX = this.vistaSupermercado?.desplazamientoX || 0;
+            const centroY = this.vistaSupermercado?.desplazamientoY || 0;
+            this.desplazamientoZoomX += cambio * (ancla.x + centroX + this.desplazamientoZoomX);
+            this.desplazamientoZoomY += cambio * (ancla.y + centroY + this.desplazamientoZoomY);
+        }
         this.zoomFactor = zoom;
         this.limpiarVista();
     }
