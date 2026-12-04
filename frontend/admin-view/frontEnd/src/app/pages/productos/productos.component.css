@@ -220,3 +220,4 @@ h2{
     border: none;
     height: 25px;
   }
+.ubicacion-resumen{display:inline-flex;align-items:center;justify-content:center;min-width:32px;margin:2px 3px 4px 0;padding:4px 8px;border-radius:7px;background:#e9ede3;font-size:14px;font-weight:500}.gestionar-ubicaciones-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:2px auto 0;padding:7px 8px;border:0;border-radius:8px;background:transparent;color:#214b42;font:inherit;font-size:14px}.gestionar-ubicaciones-btn svg{width:17px;height:17px;flex-shrink:0}.gestionar-ubicaciones-btn:hover{background:#e5e9dd}

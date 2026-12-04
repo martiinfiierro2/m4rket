@@ -32,9 +32,9 @@
                     <div>{{producto.Promocions[0].en_promocion.precio}}€</div>
                 </td>
                 <td>
-                    <div *ngFor="let ubicacion of producto.Ubicacions">{{ ubicacion.referencia }}{{ ubicacion.posicion }}</div>
+                    <div class="ubicacion-resumen" *ngFor="let ubicacion of producto.Ubicacions">{{ ubicacion.referencia }}{{ ubicacion.posicion }}</div>
                     <span *ngIf="!producto.Ubicacions.length">Sin ubicación</span>
-                    <button type="button" class="btnSecundario" (click)="ubicarProducto(producto.id)" [attr.aria-label]="'Gestionar ubicaciones de ' + producto.nombre">Gestionar</button>
+                    <button type="button" class="gestionar-ubicaciones-btn" (click)="ubicarProducto(producto.id)" [attr.aria-label]="'Gestionar ubicaciones de ' + producto.nombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Gestionar</button>
                 </td>
                 <td *ngIf="producto.Promocions.length == 0">
                     <input list="promociones" placeholder="Selecciona promoción..." (change)="asignarPromocion(producto.id, producto.precio, $event, producto.id)">

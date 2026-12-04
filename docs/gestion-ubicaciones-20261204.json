@@ -549,6 +549,10 @@
   ],
   "commit": false,
   "push": false,
+  "subsequentVisualRevision": {
+    "document": "docs/estetica-ubicaciones-20261204.md",
+    "scope": "Aspecto posterior al núcleo 42; sus pruebas y hashes originales se conservan como evidencia histórica."
+  },
   "publicationApproval": {
     "date": "2026-12-04",
     "branch": "local",

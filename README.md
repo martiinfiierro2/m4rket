@@ -582,3 +582,13 @@ Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/202
 - Fechas opcionales coherentes con el modelo, periodo validado y sesión vigente en cada petición. Se conservan el esquema, los roles, el motor móvil, las dependencias y las ediciones previas del usuario.
 - Build web, lint dirigido y sintaxis correctos; 44 comprobaciones API y 36 de navegador con MariaDB temporal y cuatro tamaños. Servicios habituales reiniciados y selector real verificado mediante lectura. Sin cambios en la base de trabajo; pruebas temporales retiradas.
 - [Código y motivos](./docs/gestion-ubicaciones-20261204.md) · [Diff completo](./docs/gestion-ubicaciones-20261204.patch) · [Evidencia](./docs/gestion-ubicaciones-20261204.json) · [Editor](./docs/bocetos-redisenio/49-editor-ubicaciones-producto.png). El historial completo de traslados y la pila visual del motor quedan fuera de este bloque.
+
+### Núcleo 43 — Pulido visual de ubicaciones y asignaciones (04/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/2026).
+
+- Pulidos catálogo, editor compartido, alta y accesos desde productos/ficha/edición con la paleta clara existente. Mejorados jerarquía, alineación, referencias, controles y estados.
+- Editor con cabecera de cierre fija y contenido desplazable; columnas en escritorio y distribución vertical en móvil. Tabla adaptada a filas con etiquetas en pantallas estrechas.
+- Once archivos HTML/CSS; métodos, API, enlaces de formularios, datos y motor intactos. Sin dependencias nuevas ni modo oscuro.
+- Build correcto y 39 comprobaciones de navegador, hasta 320 px y ventana baja, con carga, error/reintento, nombre largo y varias asignaciones. Sin errores JavaScript o escrituras de datos. Estilos dentro de los límites existentes y archivos temporales retirados.
+- [Código y motivos](./docs/estetica-ubicaciones-20261204.md) · [Diff del pulido](./docs/estetica-ubicaciones-20261204.patch) · [Evidencia](./docs/estetica-ubicaciones-20261204.json) · [Editor](./docs/bocetos-redisenio/53-editor-ubicaciones-pulido.png) · [Catálogo](./docs/bocetos-redisenio/52-ubicaciones-pulidas.png).

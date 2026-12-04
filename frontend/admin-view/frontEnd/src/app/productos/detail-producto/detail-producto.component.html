@@ -15,11 +15,11 @@
             <span class="tituloDiv"> Stock </span>
             <span class="infoDiv" [ngStyle]="colorStock(productoMostrar.stock)"> {{ productoMostrar.stock }} </span>
         </div>
-        <div class="div5 tarjetas">
+        <div class="div5 tarjetas producto-ubicaciones">
             <span class="tituloDiv"> Ubicaciones </span>
             <button type="button" class="btnSecundario" (click)="ubicacionesAbiertas = true">Gestionar ubicaciones</button>
             <span *ngIf="productoMostrar.Ubicacions.length > 0">
-                <span *ngFor="let ubicaciones of productoMostrar.Ubicacions" class="infoDiv"> {{ ubicaciones.referencia }} - {{ ubicaciones.posicion }}</span> 
+                <span *ngFor="let ubicaciones of productoMostrar.Ubicacions" class="infoDiv ubicacion-chip"> {{ ubicaciones.referencia }} - {{ ubicaciones.posicion }}</span> 
             </span>
             <span *ngIf="productoMostrar.Ubicacions.length == 0" class="infoDiv"> --- </span>
         </div>

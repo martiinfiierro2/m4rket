@@ -66,3 +66,5 @@
             max-width: 250px;
             max-height: 250px;
         }
+
+.parent .producto-ubicaciones{padding:20px;align-items:flex-start;justify-content:flex-start;gap:12px}.producto-ubicaciones .tituloDiv{font-size:14px;color:#536659}.producto-ubicaciones .ubicacion-chip{display:inline-flex;padding:5px 9px;border-radius:7px;background:#e9ede3;font-size:16px;margin:0 5px 5px 0}.producto-ubicaciones button{order:2;font-size:14px}

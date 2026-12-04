@@ -4,6 +4,8 @@
 
 Corregidos los fallos del [diagnóstico previo en PDF](./GUIA_TARJETAS_AGRUPADAS_Y_UBICACIONES.pdf). El catálogo edita el hueco; el editor de producto gestiona su relación con ese hueco. Los cambios se han activado en los servicios locales.
 
+El aspecto se ha pulido después en el [núcleo 43](./estetica-ubicaciones-20261204.md). Este informe conserva la verificación funcional y las capturas previas.
+
 ## Comportamiento final
 
 - Productos → columna Ubicaciones → **Gestionar**: añadir, cambiar o retirar asignaciones. El mismo editor está disponible desde la ficha y desde la edición del producto.
