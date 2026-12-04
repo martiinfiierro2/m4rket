@@ -12,6 +12,9 @@ import { TRecursoMalla } from '../../engine/resources/TRecursoMalla';
 
 export let motor: TMotorTAG;
 
+// Prueba visual: false recupera los lineales vacíos sin cargar estos recursos.
+const MOSTRAR_PRODUCTOS_LINEALES = true;
+
 interface pin{
   idProd: number,
   nodo: TNodo,
@@ -831,6 +834,26 @@ export class MotorComponent implements OnDestroy {
       -1,
       null
     );
+
+    // Un lote estático para todo el relleno; no altera las 41 ubicaciones ni sus IDs.
+    if (MOSTRAR_PRODUCTOS_LINEALES) {
+      try {
+        await contexto.crearModelo(
+          this.suelo,
+          glMatrix.vec3.fromValues(0, 0, 0),
+          glMatrix.vec3.fromValues(0, 0, 0),
+          glMatrix.vec3.fromValues(1, 1, 1),
+          'productos-lineales.obj',
+          'malla',
+          'productos-atlas.svg',
+          -1,
+          null
+        );
+      } catch (error) {
+        if (contexto.destruido) throw error;
+        console.warn('El supermercado se mostrará sin relleno de productos:', error);
+      }
+    }
 
     const idUsu: string = await this.getUsuarioLog();
     //Para cada producto en lista compra

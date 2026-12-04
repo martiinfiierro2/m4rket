@@ -421,7 +421,7 @@ export class Malla {
     
 
     async loadTexture(nomTextura: string): Promise<WebGLTexture> {
-        const esAtlas = nomTextura === 'mobiliario-atlas.png';
+        const esAtlas = nomTextura === 'mobiliario-atlas.png' || nomTextura === 'productos-atlas.svg';
         const texturaNueva = esAtlas || nomTextura === 'suelo-baldosa.png';
         const texturaLocal = texturaNueva || ['gris.jpg', 'grisclaro.jpeg', 'blanco.jpeg'].includes(nomTextura);
         const recurso = (texturaLocal

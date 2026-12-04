@@ -514,3 +514,13 @@ Estado: aprobado por el usuario para commit y push en la rama `local`.
 - Siete tablas de permisos pasan CHECK TABLE EXTENDED y FLUSH PRIVILEGES. Las diez tablas de la aplicación conservan sus datos completos, comprobados por huella y recuento: 8 usuarios, 16 productos y 441 contadores, entre otros. Conservadas las seis cuentas del servidor, sus credenciales y la configuración privada. Sin cambios en el código de login ni reinicio de los servicios.
 - Verificados los tres roles por API 3030 y ambos proxies 4200/4201, todos con HTTP 200; token, perfil y estadísticas también responden 200. Una contraseña incorrecta sigue siendo rechazada con 400. Formulario real de superadmin comprobado con Playwright CLI: entra en productos, accede a estadísticas y ve la gestión de cuentas. Sin tests permanentes ni dependencias nuevas.
 - Incidencia recurrente: la causa de la corrupción física de Aria no se ha determinado. [Evidencia sin credenciales](./docs/verificacion-login-20261203.json).
+
+### Núcleo 37 — Prueba visual de productos en los lineales (04/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/2026).
+
+- Rellenados los 41 muebles con 1851 figuras de cajas, latas, botellas, bricks y fruta. Envases genéricos: no representan inventario ni sustituyen las fotos/pines de la lista.
+- Un solo OBJ agrupado y un atlas local de 512 × 512: una malla y una llamada de dibujo adicionales. 26168 triángulos añadidos; 53692 vértices, dentro del límite de 16 bits. Generador reproducible desde las transformaciones actuales de los muebles, sin dependencias nuevas.
+- Conservados cámara, muebles, iluminación, selección y operaciones. Se puede desactivar con MOSTRAR_PRODUCTOS_LINEALES = false. Un fallo del OBJ opcional deja el supermercado operativo sin relleno. Recursos liberados al salir y recreados sin duplicados al volver.
+- Build móvil, lint dirigido y 24 comprobaciones de navegador correctos; cámara y matrices de los muebles idénticas antes/después. Giro medido con relleno visible/oculto: medianas de unos 6,9–7 ms en este ordenador, sin caída apreciable. Teléfono físico pendiente; más geometría y unos 3.10 MiB adicionales estimados para buffers/textura.
+- Todas las escrituras de API bloqueadas durante las pruebas. Sin cambios en la base de datos, tests permanentes o publicación. [Código y explicación](./docs/relleno-lineales-20261204.md) · [Evidencia](./docs/relleno-lineales-20261204.json) · [Principal](./docs/bocetos-redisenio/36-lineales-rellenos.png) · [Opuesta](./docs/bocetos-redisenio/37-lineales-rellenos-detras.png) · [Detalle](./docs/bocetos-redisenio/38-lineales-rellenos-detalle.png).

@@ -1,0 +1,1058 @@
+{
+  "date": "2026-12-04",
+  "status": "Aprobado por el usuario para commit y push en la rama local (04/12/2026)",
+  "baseCommit": "391632a6019ccab5ac6810ea272e4fef85a9826a",
+  "geometry": {
+    "fixtures": 41,
+    "products": 1851,
+    "counts": {
+      "fruta": 125,
+      "caja": 1090,
+      "lata": 324,
+      "botella": 248,
+      "brick": 64
+    },
+    "triangles": 26168,
+    "gpuVertices": 53692,
+    "indices": 78504,
+    "objBytes": 1398741,
+    "objGzipBytes": 283537,
+    "atlasBytes": 7701,
+    "gpuBufferBytes": 1875152,
+    "fixturesDetail": [
+      {
+        "name": "mueblefrutas",
+        "position": [
+          -8,
+          0,
+          18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "products": 25
+      },
+      {
+        "name": "mueblefrutas",
+        "position": [
+          -1,
+          0,
+          18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "products": 25
+      },
+      {
+        "name": "mueblefrutas",
+        "position": [
+          6,
+          0,
+          18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "products": 25
+      },
+      {
+        "name": "mueblefrutas",
+        "position": [
+          13,
+          0,
+          18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "products": 25
+      },
+      {
+        "name": "mueblefrutas",
+        "position": [
+          20,
+          0,
+          18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "products": 25
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -14,
+          0,
+          7
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -8,
+          0,
+          7
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -2,
+          0,
+          7
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -14,
+          0,
+          4
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -8,
+          0,
+          4
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -2,
+          0,
+          4
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -14,
+          0,
+          -3
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -8,
+          0,
+          -3
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -2,
+          0,
+          -3
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -14,
+          0,
+          -6
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -8,
+          0,
+          -6
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -2,
+          0,
+          -6
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -14,
+          0,
+          -13
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -8,
+          0,
+          -13
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -2,
+          0,
+          -13
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -14,
+          0,
+          -16
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -8,
+          0,
+          -16
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -2,
+          0,
+          -16
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          12,
+          0,
+          -10
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          12,
+          0,
+          -7
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          18,
+          0,
+          -10
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          18,
+          0,
+          -7
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          12,
+          0,
+          -2
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          12,
+          0,
+          1
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          18,
+          0,
+          -2
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          18,
+          0,
+          1
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "armario",
+        "position": [
+          7,
+          0,
+          -25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2,
+          2
+        ],
+        "products": 56
+      },
+      {
+        "name": "armario",
+        "position": [
+          14,
+          0,
+          -25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2,
+          2
+        ],
+        "products": 56
+      },
+      {
+        "name": "armario",
+        "position": [
+          21,
+          0,
+          -25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2,
+          2
+        ],
+        "products": 56
+      },
+      {
+        "name": "frigo",
+        "position": [
+          28,
+          0,
+          -8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2,
+          2
+        ],
+        "products": 16
+      },
+      {
+        "name": "frigo",
+        "position": [
+          28,
+          0,
+          -5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2,
+          2
+        ],
+        "products": 16
+      },
+      {
+        "name": "frigo",
+        "position": [
+          28,
+          0,
+          -2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2,
+          2
+        ],
+        "products": 16
+      },
+      {
+        "name": "frigo",
+        "position": [
+          28,
+          0,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2,
+          2
+        ],
+        "products": 16
+      },
+      {
+        "name": "muebledoble",
+        "position": [
+          -1,
+          0,
+          -25
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": [
+          3.3,
+          3.3,
+          3.3
+        ],
+        "products": 30
+      },
+      {
+        "name": "muebledoble",
+        "position": [
+          -8,
+          0,
+          -25
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": [
+          3.3,
+          3.3,
+          3.3
+        ],
+        "products": 30
+      },
+      {
+        "name": "muebledoble",
+        "position": [
+          -15,
+          0,
+          -25
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": [
+          3.3,
+          3.3,
+          3.3
+        ],
+        "products": 30
+      }
+    ]
+  },
+  "performance": {
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport": [
+      430,
+      900
+    ],
+    "before": {
+      "meshes": 51,
+      "triangles": 30908,
+      "batches": [
+        {
+          "medianMs": 7,
+          "p95Ms": 7.30000000000291,
+          "meanMs": 6.945000000000073
+        },
+        {
+          "medianMs": 7,
+          "p95Ms": 7.399999999994179,
+          "meanMs": 6.941666666666666
+        },
+        {
+          "medianMs": 6.900000000008731,
+          "p95Ms": 7.30000000000291,
+          "meanMs": 6.946666666666715
+        }
+      ]
+    },
+    "after": {
+      "meshes": 52,
+      "triangles": 57076,
+      "batches": [
+        {
+          "medianMs": 7,
+          "p95Ms": 7.199999999998909,
+          "meanMs": 7.059999999999991
+        },
+        {
+          "medianMs": 6.900000000001455,
+          "p95Ms": 7.200000000000728,
+          "meanMs": 6.944166666666676
+        },
+        {
+          "medianMs": 7,
+          "p95Ms": 7.200000000000728,
+          "meanMs": 6.945833333333334
+        }
+      ]
+    },
+    "rotation": {
+      "method": "Escena idéntica, relleno visible/oculto, 240 frames de giro por tanda",
+      "results": [
+        {
+          "drawStock": false,
+          "medianMs": 6.900000000001455,
+          "p95Ms": 7.299999999999272,
+          "meanMs": 6.945416666666665
+        },
+        {
+          "drawStock": true,
+          "medianMs": 7,
+          "p95Ms": 7.299999999999272,
+          "meanMs": 6.9429166666666715
+        },
+        {
+          "drawStock": false,
+          "medianMs": 6.900000000001455,
+          "p95Ms": 7.299999999999272,
+          "meanMs": 6.943333333333332
+        },
+        {
+          "drawStock": true,
+          "medianMs": 6.900000000001455,
+          "p95Ms": 7.200000000000728,
+          "meanMs": 6.9425000000000034
+        }
+      ]
+    },
+    "additionalTextureBytesEstimate": 1376256,
+    "additionalGpuBytesEstimate": 3251408,
+    "resourceTimings": [
+      {
+        "name": "objetos/productos-lineales.obj",
+        "duration": 37,
+        "bytes": 1398741
+      },
+      {
+        "name": "texturas/productos-atlas.svg",
+        "duration": 14.399999976158142,
+        "bytes": 7701
+      },
+      {
+        "name": "objetos/productos-lineales.obj",
+        "duration": 25,
+        "bytes": 1398741
+      },
+      {
+        "name": "texturas/productos-atlas.svg",
+        "duration": 14.699999928474426,
+        "bytes": 7701
+      }
+    ],
+    "limitations": [
+      "Prueba en ordenador con GPU AMD; no mide el rendimiento de un teléfono físico.",
+      "Los intervalos RAF están limitados por la sincronización de pantalla; no son medidas de tiempo GPU.",
+      "El tamaño gzip es calculado sobre el archivo, no una garantía de compresión del servidor.",
+      "La estimación GPU suma buffers y tres niveles de textura; excluye memoria del controlador y copias JavaScript."
+    ]
+  },
+  "verification": {
+    "productionBuild": {
+      "success": true,
+      "hash": "dda1630611dbe923"
+    },
+    "targetedLint": true,
+    "checks": [
+      {
+        "name": "Producto de prueba existe en el catálogo local",
+        "ok": true
+      },
+      {
+        "name": "41 ubicaciones originales conservadas",
+        "ok": true
+      },
+      {
+        "name": "Giro frente sin errores WebGL ni lotes duplicados",
+        "ok": true
+      },
+      {
+        "name": "Giro derecha sin errores WebGL ni lotes duplicados",
+        "ok": true
+      },
+      {
+        "name": "Giro detras sin errores WebGL ni lotes duplicados",
+        "ok": true
+      },
+      {
+        "name": "Giro izquierda sin errores WebGL ni lotes duplicados",
+        "ok": true
+      },
+      {
+        "name": "Giro cenital sin errores WebGL ni lotes duplicados",
+        "ok": true
+      },
+      {
+        "name": "Girar conserva todas las matrices de los muebles",
+        "ok": true
+      },
+      {
+        "name": "Zoom 0.2 con relleno válido",
+        "ok": true
+      },
+      {
+        "name": "Zoom 0.62 con relleno válido",
+        "ok": true
+      },
+      {
+        "name": "Zoom 1.5 con relleno válido",
+        "ok": true
+      },
+      {
+        "name": "Pin con foto real sigue disponible",
+        "ok": true
+      },
+      {
+        "name": "Máscara de comprado se conserva",
+        "ok": true
+      },
+      {
+        "name": "Eliminar el pin conserva el lote decorativo",
+        "ok": true
+      },
+      {
+        "name": "Salir libera buffers, textura y RAF del relleno",
+        "ok": true
+      },
+      {
+        "name": "Volver a entrar recrea un solo lote",
+        "ok": true
+      },
+      {
+        "name": "Recrear conserva las posiciones originales",
+        "ok": true
+      },
+      {
+        "name": "Escena lista en 390x844",
+        "ok": true
+      },
+      {
+        "name": "Escena lista en 768x1024",
+        "ok": true
+      },
+      {
+        "name": "Escena lista en 1440x1000",
+        "ok": true
+      },
+      {
+        "name": "Sin errores JavaScript",
+        "ok": true
+      },
+      {
+        "name": "Arrastre real conserva el giro del mapa",
+        "ok": true
+      },
+      {
+        "name": "Fallo del OBJ opcional deja el supermercado operativo",
+        "ok": true
+      },
+      {
+        "name": "Recargar recupera el relleno sin duplicarlo",
+        "ok": true
+      }
+    ],
+    "normalPageErrors": [],
+    "fallback": {
+      "ready": true,
+      "error": null,
+      "locations": 41,
+      "meshes": 51
+    },
+    "sameCamera": true,
+    "sameFurniture": true,
+    "apiWritesBlocked": true,
+    "dependenciesAdded": false,
+    "permanentTestFilesAdded": false,
+    "temporaryTestFilesRemoved": true
+  },
+  "files": [
+    {
+      "path": "scripts/generar-productos-lineales.cjs",
+      "bytes": 10383,
+      "sha256": "1156907435e4dc582cb7f6a07103a33333e4f9bf2e91e1dfee1c5c4460020020"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/assets/motor/objetos/productos-lineales.obj",
+      "bytes": 1398741,
+      "sha256": "7d150b40deb65b3f6c9be4a34d322511d76c99ca773601d0d20f2390a5576047"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/assets/motor/texturas/productos-atlas.svg",
+      "bytes": 7701,
+      "sha256": "d9279f49d1379d059bf5b15fe03b89156ff8d5c50d05849e78623cb842db070a"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts",
+      "bytes": 39137,
+      "sha256": "f52150c50b57c6ac08b0bba52fedccb5f776b15f06765f38b6c831c55968687e"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/features/supermercado/engine/rendering/Malla.ts",
+      "bytes": 22072,
+      "sha256": "17ee83bb0994bc9a4e40d5b5754e58868cab1768e219b80e60499d7512da7aef"
+    }
+  ],
+  "subsequentRevision": "proporciones-motor-20261204.json"
+}
