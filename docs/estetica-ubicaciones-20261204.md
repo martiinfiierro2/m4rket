@@ -1,5 +1,7 @@
 # Pulido visual de ubicaciones
 
+Actualización posterior: el [núcleo 44](./ajustes-ubicaciones-promociones-20261204.md) establece una ubicación por producto y ajusta estas pantallas. Este informe conserva el estado y las comprobaciones de su bloque.
+
 04/12/2026 · Núcleo 43 · rama `local` · **Aprobado para commit y push**.
 
 Refinamiento del [núcleo funcional 42](./gestion-ubicaciones-20261204.md). Se mantiene la identidad clara marfil, pino y salvia y se trabaja la jerarquía, los controles y la adaptación al espacio.

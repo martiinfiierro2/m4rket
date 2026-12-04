@@ -1,28 +1,25 @@
 <section class="gestor" role="dialog" aria-modal="true" aria-labelledby="gestor-ubicaciones-titulo" cdkTrapFocus [cdkTrapFocusAutoCapture]="true" [attr.aria-busy]="cargando || guardando">
-  <header class="gestor-cabecera"><div class="gestor-identidad"><span class="gestor-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><h2 id="gestor-ubicaciones-titulo">Gestionar ubicaciones</h2><p class="gestor-producto" [title]="nombre">{{ nombre }}</p></div></div><button type="button" class="gestor-cerrar" aria-label="Cerrar" title="Cerrar" (click)="salir()" [disabled]="guardando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header>
+  <header class="gestor-cabecera">
+    <div><h2 id="gestor-ubicaciones-titulo">Ubicación del producto</h2><p class="gestor-producto" [title]="nombre">{{ nombre }}</p></div>
+    <button type="button" class="gestor-cerrar" aria-label="Cerrar" (click)="salir()" [disabled]="guardando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </header>
   <div class="gestor-contenido">
-    <p class="explicacion gestor-intro">Asigna este producto a uno o varios huecos existentes. Otros productos pueden compartir el mismo hueco.</p>
-    <p *ngIf="cargando" class="gestor-carga" role="status">Cargando ubicaciones…</p>
+    <p *ngIf="cargando" role="status">Cargando ubicación…</p>
     <div *ngIf="error" class="error" role="alert">{{ error }} <button *ngIf="errorCarga && !cargando" type="button" class="btnSecundario" (click)="cargar()">Reintentar</button></div>
-    <div class="gestor-columnas" *ngIf="!cargando && !errorCarga">
-      <section class="gestor-actuales" aria-label="Ubicaciones asignadas">
-        <h3>Ubicaciones asignadas <span class="gestor-contador">{{ asignaciones.length }}</span></h3>
-        <p *ngIf="!asignaciones.length" class="gestor-vacio">Este producto todavía no tiene ubicación.</p>
-        <ul class="asignaciones">
-          <li *ngFor="let asignacion of asignaciones">
-            <div class="asignacion-datos"><strong class="ubicacion-codigo">{{ asignacion.referencia }}{{ asignacion.posicion }}</strong><div class="asignacion-fechas"><span>Inicio: {{ (asignacion.en_ubicacion.fecha_ini | date:'dd/MM/yyyy') || 'Sin fecha' }}</span><span>Fin: {{ (asignacion.en_ubicacion.fecha_fin | date:'dd/MM/yyyy') || 'Sin fecha' }}</span></div></div>
-            <div class="acciones asignacion-acciones" *ngIf="pendienteRetirada !== asignacion.en_ubicacion.id"><button type="button" class="accion-cambiar" (click)="editar(asignacion)" [disabled]="guardando">Cambiar</button><button type="button" class="accion-retirar" (click)="pendienteRetirada = asignacion.en_ubicacion.id" [disabled]="guardando">Retirar</button></div>
-            <div class="confirmacion" *ngIf="pendienteRetirada === asignacion.en_ubicacion.id"><p>¿Retirar este producto de {{ asignacion.referencia }}{{ asignacion.posicion }}?</p><div class="acciones"><button type="button" class="accion-retirar" (click)="retirar(asignacion.en_ubicacion.id)" [disabled]="guardando">Confirmar retirada</button><button type="button" class="btnSecundario" (click)="pendienteRetirada = null" [disabled]="guardando">Cancelar</button></div></div>
-          </li>
-        </ul>
-      </section>
-      <form class="gestor-formulario" (ngSubmit)="guardar()">
-        <h3>{{ editando === null ? 'Añadir ubicación' : 'Cambiar asignación' }}</h3>
-        <label for="hueco-producto">Hueco<select id="hueco-producto" name="hueco" [(ngModel)]="seleccion" [disabled]="guardando || !ubicaciones.length" required><option [ngValue]="null">Selecciona un hueco</option><option *ngFor="let hueco of ubicaciones" [ngValue]="hueco.id" [disabled]="ocupada(hueco.id)">{{ hueco.referencia }}{{ hueco.posicion }}</option></select></label>
+    <ng-container *ngIf="!cargando && !errorCarga">
+      <p class="explicacion">Cada producto tiene un único hueco. Varios productos pueden compartirlo.</p>
+      <div *ngIf="asignaciones.length > 1" class="error" role="alert">Este producto conserva varias ubicaciones anteriores. Retira las sobrantes antes de cambiar la ubicación.</div>
+      <div class="actual" *ngFor="let asignacion of asignaciones">
+        <div class="actual-datos"><span>Ubicación actual</span><strong class="ubicacion-codigo">{{ asignacion.referencia }}{{ asignacion.posicion }}</strong></div>
+        <button type="button" class="accion-retirar" *ngIf="pendienteRetirada !== asignacion.en_ubicacion.id" (click)="pendienteRetirada = asignacion.en_ubicacion.id" [disabled]="guardando">Retirar</button>
+        <div class="confirmacion" *ngIf="pendienteRetirada === asignacion.en_ubicacion.id"><p>¿Retirar este producto de {{ asignacion.referencia }}{{ asignacion.posicion }}?</p><div class="acciones"><button type="button" class="accion-retirar" (click)="retirar(asignacion.en_ubicacion.id)" [disabled]="guardando">Confirmar retirada</button><button type="button" class="btnSecundario" (click)="pendienteRetirada = null" [disabled]="guardando">Cancelar</button></div></div>
+      </div>
+      <form (ngSubmit)="guardar()" *ngIf="asignaciones.length <= 1">
+        <label for="hueco-producto">{{ asignaciones.length ? 'Cambiar a' : 'Ubicación' }}<select id="hueco-producto" name="hueco" [(ngModel)]="seleccion" [disabled]="guardando || !ubicaciones.length" required><option [ngValue]="null">Selecciona un hueco</option><option *ngFor="let hueco of ubicaciones" [ngValue]="hueco.id">{{ hueco.referencia }}{{ hueco.posicion }}</option></select></label>
         <div class="fechas"><label for="inicio-asignacion">Inicio (opcional)<input type="date" id="inicio-asignacion" name="inicio" [(ngModel)]="fechaInicio" [disabled]="guardando"></label><label for="fin-asignacion">Fin (opcional)<input type="date" id="fin-asignacion" name="fin" [(ngModel)]="fechaFin" [min]="fechaInicio" [disabled]="guardando"></label></div>
-        <p class="explicacion">Sin fecha de fin, la asignación no tiene vencimiento. Cambiar modifica esta asignación; retirar no elimina el hueco.</p>
-        <div class="acciones gestor-guardar"><button type="submit" class="btnPrimario" [disabled]="guardando || !seleccion || !ubicaciones.length">{{ guardando ? 'Guardando…' : editando === null ? 'Añadir ubicación' : 'Guardar cambio' }}</button><button *ngIf="editando !== null" type="button" class="btnSecundario" (click)="cancelarEdicion()" [disabled]="guardando">Cancelar cambio</button></div>
+        <p class="explicacion">Sin fecha de fin, la asignación no tiene vencimiento.</p>
+        <div class="acciones guardar"><button type="button" class="btnSecundario" (click)="salir()" [disabled]="guardando">Cancelar</button><button type="submit" class="btnPrimario" [disabled]="guardando || !seleccion || !ubicaciones.length">{{ guardando ? 'Guardando…' : 'Guardar ubicación' }}</button></div>
       </form>
-    </div>
+    </ng-container>
   </div>
 </section>

@@ -102,28 +102,32 @@ async function obtenerProductoUbicacion(req, res) {
 
 const fecha = value => value === undefined || value === null || value === '' ? null : value;
 const datosRelacion = body => ({ idProd: Number(body.idProd), idUbi: Number(body.idUbi), fecha_ini: fecha(body.fecha_ini), fecha_fin: fecha(body.fecha_fin) });
-const errorRelacion = (res, e) => res.status(e.name === 'SequelizeUniqueConstraintError' ? 400 : 500).json({ ok: false, msg: e.name === 'SequelizeUniqueConstraintError' ? 'El producto ya está asignado a esa ubicación.' : 'No se pudo guardar la asignación.' });
+const sequelize = Enubicacion.sequelize;
+const errorRelacion = (res, e) => res.status(e.name === 'SequelizeUniqueConstraintError' ? 400 : 500).json({ ok: false, msg: e.name === 'SequelizeUniqueConstraintError' ? 'El producto ya tiene una ubicación asignada. Modifica la existente.' : 'No se pudo guardar la asignación.' });
 
-async function validarRelacion(value, res, id) {
+async function validarRelacion(value, res, id, transaction) {
     if (!Number.isInteger(value.idProd) || value.idProd < 1 || !Number.isInteger(value.idUbi) || value.idUbi < 1) {
         res.status(400).json({ ok: false, msg: 'Selecciona un producto y una ubicación válidos.' }); return false;
     }
     if (value.fecha_ini && value.fecha_fin && new Date(value.fecha_fin) < new Date(value.fecha_ini)) {
         res.status(400).json({ ok: false, msg: 'La fecha de fin no puede ser anterior a la de inicio.' }); return false;
     }
-    if (!await Producto.findByPk(value.idProd)) { res.status(400).json({ ok: false, msg: 'El producto no existe.' }); return false; }
-    if (!await Ubicacion.findByPk(value.idUbi)) { res.status(400).json({ ok: false, msg: 'La ubicación no existe.' }); return false; }
-    const where = { idProd: value.idProd, idUbi: value.idUbi };
+    if (!await Producto.findByPk(value.idProd, { transaction, lock: transaction.LOCK.UPDATE })) { res.status(400).json({ ok: false, msg: 'El producto no existe.' }); return false; }
+    if (!await Ubicacion.findByPk(value.idUbi, { transaction })) { res.status(400).json({ ok: false, msg: 'La ubicación no existe.' }); return false; }
+    const where = { idProd: value.idProd };
     if (id) where.id = { [Op.ne]: id };
-    if (await Enubicacion.findOne({ where })) { res.status(400).json({ ok: false, msg: 'El producto ya está asignado a esa ubicación.' }); return false; }
+    if (await Enubicacion.findOne({ where, transaction, lock: transaction.LOCK.UPDATE })) { res.status(400).json({ ok: false, msg: 'El producto ya tiene una ubicación asignada. Modifica la existente.' }); return false; }
     return true;
 }
 
 const crearProductoUbicacion = async (req, res) => {
     try {
         const value = datosRelacion(req.body);
-        if (!await validarRelacion(value, res)) return;
-        const enubicacion = await Enubicacion.create(value);
+        const enubicacion = await sequelize.transaction(async transaction => {
+            if (!await validarRelacion(value, res, null, transaction)) return null;
+            return Enubicacion.create(value, { transaction });
+        });
+        if (!enubicacion) return;
         return res.json({ ok: true, msg: 'crearRelacionProdUbi', enubicacion });
     } catch (e) { return errorRelacion(res, e); }
 };
@@ -133,8 +137,13 @@ const actualizarProductoUbicacion = async (req, res) => {
         const enubiModificar = await Enubicacion.findByPk(req.params.id);
         if (!enubiModificar) return res.status(404).json({ ok: false, msg: 'La asignación no existe.' });
         const value = datosRelacion(req.body);
-        if (!await validarRelacion(value, res, req.params.id)) return;
-        await enubiModificar.update(value);
+        if (value.idProd !== Number(enubiModificar.idProd)) return res.status(400).json({ ok: false, msg: 'La asignación no pertenece a ese producto.' });
+        const guardada = await sequelize.transaction(async transaction => {
+            if (!await validarRelacion(value, res, req.params.id, transaction)) return false;
+            await enubiModificar.update(value, { transaction });
+            return true;
+        });
+        if (!guardada) return;
         return res.json({ ok: true, msg: 'actualizarProdUbi', nuevaEnubicacion: enubiModificar });
     } catch (e) { return errorRelacion(res, e); }
 };

@@ -1,5 +1,7 @@
 # Gestión de ubicaciones y asignaciones de productos
 
+Actualización posterior: el [núcleo 44](./ajustes-ubicaciones-promociones-20261204.md) establece una ubicación por producto y ajusta estas pantallas. Este informe conserva el estado y las comprobaciones de su bloque.
+
 04/12/2026 · Núcleo 42 · rama `local` · **Aprobado para commit y push**.
 
 Corregidos los fallos del [diagnóstico previo en PDF](./GUIA_TARJETAS_AGRUPADAS_Y_UBICACIONES.pdf). El catálogo edita el hueco; el editor de producto gestiona su relación con ese hueco. Los cambios se han activado en los servicios locales.

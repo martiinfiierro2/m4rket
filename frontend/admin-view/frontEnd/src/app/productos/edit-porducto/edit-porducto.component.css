@@ -195,4 +195,4 @@
                 border-color:#e7e7e7 ;
                 cursor: not-allowed;
             }
-.producto-ubicaciones{width:100%;margin-top:24px;padding-top:24px;border-top:1px solid #d6dacd;text-align:left}.producto-ubicaciones h3{font-size:18px;margin:0 0 12px}.producto-ubicaciones-lista{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}.producto-ubicaciones-lista span{padding:5px 9px;border-radius:7px;background:#e9ede3;font-size:14px}.producto-ubicaciones-ayuda{color:#536659;font-size:14px;line-height:1.55;max-width:65ch;margin:12px 0 0}
+.producto-ubicaciones{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;margin-top:16px;border-top:1px solid #d6dacd;text-align:left}.producto-ubicaciones>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}.ubicacion-etiqueta,.ubicacion-vacia{font-size:14px;color:#536659}.ubicacion-valor{padding:5px 9px;border-radius:7px;background:#e9ede3;font-size:14px}.producto-ubicaciones button{flex-shrink:0}@media(max-width:420px){.producto-ubicaciones{align-items:flex-start;flex-direction:column}}

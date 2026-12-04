@@ -104,6 +104,10 @@
                             <input type="text" name="categoria" id="categoria" required formControlName="categoria">
                         </div>
                     </div>
+                    <div class="producto-ubicaciones" aria-label="Ubicación del producto">
+                        <div><span class="ubicacion-etiqueta">Ubicación</span><span class="ubicacion-valor" *ngFor="let ubicacion of productoEditar.Ubicacions">{{ ubicacion.referencia }}{{ ubicacion.posicion }}</span><span class="ubicacion-vacia" *ngIf="!productoEditar.Ubicacions.length">Sin ubicación</span></div>
+                        <button type="button" class="btnSecundario" (click)="ubicacionesAbiertas = true">{{ productoEditar.Ubicacions.length ? 'Cambiar ubicación' : 'Asignar ubicación' }}</button>
+                    </div>
                 </div>
     
                 <!-- Imagen del producto -->
@@ -173,12 +177,6 @@
                     <input type="button" value="Cancelar" (click)="atras()" class="btnSecundario">
                 </div>
             </form>
-            <section class="producto-ubicaciones" *ngIf="productoEditar" aria-label="Ubicaciones del producto">
-                <h3>Ubicaciones del producto</h3>
-                <p class="producto-ubicaciones-lista"><span *ngFor="let ubicacion of productoEditar.Ubicacions">{{ ubicacion.referencia }}{{ ubicacion.posicion }} </span><span *ngIf="!productoEditar.Ubicacions.length">Sin ubicación</span></p>
-                <button type="button" class="btnSecundario" (click)="ubicacionesAbiertas = true">Gestionar ubicaciones</button>
-                <p class="producto-ubicaciones-ayuda">Las asignaciones se guardan desde su editor, independientemente de los demás datos del producto.</p>
-            </section>
             <app-gestor-ubicaciones-producto *ngIf="ubicacionesAbiertas && productoEditar" [productoId]="productoEditar.id" (cerrar)="ubicacionesAbiertas = false" (actualizado)="recargarUbicaciones()"></app-gestor-ubicaciones-producto>
         </div>
     </div>

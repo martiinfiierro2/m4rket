@@ -1,9 +1,5 @@
-<header class="cabecera">
-  <div class="titulo"><h2>Ubicaciones</h2><span class="total" *ngIf="!cargando">{{ totalregistros }} {{ totalregistros === 1 ? 'ubicación' : 'ubicaciones' }}</span></div>
-  <p>Administra los huecos del catálogo. Para colocar un producto, abre «Gestionar ubicaciones» desde Productos.</p>
-</header>
-<div class="herramientas">
-  <div class="campo-busqueda"><label for="search">Buscar referencia o hueco</label><div class="busqueda-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" class="barraBusqueda" placeholder="Por ejemplo, A o A0" [(ngModel)]="busqueda" (ngModelChange)="buscar()" [disabled]="guardando"></div></div>
+<div id="header" class="herramientas">
+  <div class="campo-busqueda"><input id="search" type="search" class="barraBusqueda" aria-label="Buscar ubicación" placeholder="Buscar ubicación" [(ngModel)]="busqueda" (ngModelChange)="buscar()" [disabled]="guardando"></div>
   <button type="button" class="btnPrimario anadir" (click)="newUbicacion()" [disabled]="guardando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Añadir ubicación</button>
 </div>
 <div *ngIf="error" class="aviso-error" role="alert">{{ error }} <button *ngIf="!guardando && editando === null" type="button" class="btnSecundario" (click)="getUbicaciones()">Reintentar</button></div>

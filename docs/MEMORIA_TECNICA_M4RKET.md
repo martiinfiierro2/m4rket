@@ -252,3 +252,7 @@ Hay compilaciones y verificaciones documentadas por bloques; esta memoria no sup
 > m4rket es un proyecto académico desarrollado en equipo para localizar productos mediante un supermercado 3D y organizar una lista de compra. Participé de forma transversal en la app Ionic/Angular, la web de gestión, la API y la integración de datos. En su recuperación posterior reconstruí el entorno local con MariaDB y trabajé en la estabilidad del motor WebGL, la navegación, la sincronización de la lista, el aspecto visual y las estadísticas de interacción del panel web. La demostración utiliza datos de ejemplo y conserva el historial del proyecto original.
 
 Esta memoria y el [esquema en texto plano](./ESQUEMA_M4RKET.txt) son documentación nueva. Su creación no modifica la lógica de la aplicación ni implica un nuevo commit o push.
+
+## Regla de ubicación actualizada (núcleo 44)
+
+Cada producto tiene como máximo una ubicación; una ubicación puede agrupar varios productos. Se valida en la API con transacción por producto, sin cambiar el esquema ni los arrays del JSON consumidos por el motor. El esquema relacional anterior describe las tablas; esta regla de negocio restringe sus escrituras. [Detalle y comprobaciones](./ajustes-ubicaciones-promociones-20261204.md).

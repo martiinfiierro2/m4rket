@@ -50,6 +50,8 @@ export class GestorUbicacionesProductoComponent implements OnInit, OnDestroy {
           this.nombre = producto.productos.nombre;
           this.asignaciones = producto.productos.Ubicacions || [];
           this.ubicaciones = huecos.ubicaciones || [];
+          this.cancelarEdicion();
+          if (this.asignaciones.length === 1) this.editar(this.asignaciones[0]);
         },
         error: () => { this.cargando = false; this.errorCarga = true; this.error = 'No se pudieron cargar las ubicaciones. Vuelve a intentarlo.'; }
       });
@@ -66,7 +68,8 @@ export class GestorUbicacionesProductoComponent implements OnInit, OnDestroy {
   cancelarEdicion(): void { this.editando = null; this.seleccion = null; this.fechaInicio = hoy(); this.fechaFin = ''; this.pendienteRetirada = null; }
   guardar(): void {
     if (this.guardando) return;
-    if (!this.seleccion || this.ocupada(this.seleccion)) { this.error = 'Elige una ubicación que el producto no tenga ya asignada.'; return; }
+    if (this.asignaciones.length > 1) { this.error = 'Retira las ubicaciones sobrantes antes de guardar.'; return; }
+    if (!this.seleccion) { this.error = 'Selecciona una ubicación.'; return; }
     if (this.fechaInicio && this.fechaFin && this.fechaFin < this.fechaInicio) { this.error = 'La fecha de fin no puede ser anterior a la de inicio.'; return; }
     const body = { idProd: Number(this.productoId), idUbi: Number(this.seleccion), fecha_ini: this.fechaInicio || null, fecha_fin: this.fechaFin || null };
     this.ejecutar(this.editando === null ? this.servicio.postUbicacionProducto(body) : this.servicio.putUbicacionProducto(this.editando, body));
@@ -78,7 +81,7 @@ export class GestorUbicacionesProductoComponent implements OnInit, OnDestroy {
       next: res => {
         this.guardando = false;
         if (!res.ok) { this.error = res.msg || 'No se pudo guardar la asignación.'; return; }
-        this.cancelarEdicion(); this.actualizado.emit(); this.cargar();
+        this.actualizado.emit(); this.cerrar.emit();
       },
       error: err => { this.guardando = false; this.error = err.error?.msg || 'No se pudo guardar. Comprueba la conexión y vuelve a intentarlo.'; }
     });

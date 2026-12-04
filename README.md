@@ -592,3 +592,13 @@ Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/202
 - Once archivos HTML/CSS; métodos, API, enlaces de formularios, datos y motor intactos. Sin dependencias nuevas ni modo oscuro.
 - Build correcto y 39 comprobaciones de navegador, hasta 320 px y ventana baja, con carga, error/reintento, nombre largo y varias asignaciones. Sin errores JavaScript o escrituras de datos. Estilos dentro de los límites existentes y archivos temporales retirados.
 - [Código y motivos](./docs/estetica-ubicaciones-20261204.md) · [Diff del pulido](./docs/estetica-ubicaciones-20261204.patch) · [Evidencia](./docs/estetica-ubicaciones-20261204.json) · [Editor](./docs/bocetos-redisenio/53-editor-ubicaciones-pulido.png) · [Catálogo](./docs/bocetos-redisenio/52-ubicaciones-pulidas.png).
+
+### Núcleo 44 — Ubicación única y ajustes del panel (04/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/2026).
+
+- Cada producto puede tener una sola ubicación; varios productos pueden compartirla. API con validación por producto y transacción para altas simultáneas. Cambio sobre la asignación existente; esquema y datos conservados.
+- Ubicación compacta solo en el primer paso de Editar producto. Editor de una columna; al guardar correctamente cierra y actualiza la vista. Los errores conservan el borrador.
+- Ubicaciones muestra buscador, alta y listado sin título introductorio. Selector de Promociones / Tipos de promoción con modo activo visible y acceso por teclado.
+- Compilación correcta, 13 comprobaciones de API y 35 de navegador. Pruebas sobre MariaDB temporal, sin escrituras en la base del usuario; servicios locales recargados y scripts temporales retirados.
+- [Archivos, código y motivos](./docs/ajustes-ubicaciones-promociones-20261204.md) · [Diff del bloque](./docs/ajustes-ubicaciones-promociones-20261204.patch) · [Evidencia](./docs/ajustes-ubicaciones-promociones-20261204.json) · [Editor](./docs/bocetos-redisenio/58-ubicacion-unica-producto.png) · [Selector](./docs/bocetos-redisenio/60-selector-promociones.png).

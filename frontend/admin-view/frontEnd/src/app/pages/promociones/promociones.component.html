@@ -11,16 +11,10 @@
     <button *ngIf="opcionMostrar == 'tipo'" (click)="irNuevoTipoPromo()" class="btnSecundario"><i class="fa-solid fa-plus"></i>Añadir tipo promoción</button>
     </div>
   
-  <div class="filtro">
-    <label class="radio">
-      <input type="radio" name="radio" checked="" (click)="cambioOpcion('promo')">
-      <span class="name">Promociones</span>
-    </label>
-    <label class="radio">
-      <input type="radio" name="radio" (click)="cambioOpcion('tipo')">
-      <span class="name">Tipos de promoción</span>
-    </label>  
-    </div>
+  <div class="selector-vista" role="group" aria-label="Mostrar promociones o tipos de promoción">
+    <button type="button" [class.activo]="opcionMostrar === 'promo'" [attr.aria-pressed]="opcionMostrar === 'promo'" (click)="cambioOpcion('promo')">Promociones</button>
+    <button type="button" [class.activo]="opcionMostrar === 'tipo'" [attr.aria-pressed]="opcionMostrar === 'tipo'" (click)="cambioOpcion('tipo')">Tipos de promoción</button>
+  </div>
     
   </div>
   

@@ -1,0 +1,309 @@
+{
+  "date": "2026-12-04",
+  "branch": "local",
+  "baseCommit": "ed89de90",
+  "status": "Aplicado y comprobado; pendiente de autorizacion de commit/push",
+  "files": [
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component.html",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component.css",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component.ts",
+    "frontend/admin-view/frontEnd/src/app/productos/edit-porducto/edit-porducto.component.html",
+    "frontend/admin-view/frontEnd/src/app/productos/edit-porducto/edit-porducto.component.css",
+    "frontend/admin-view/frontEnd/src/app/pages/ubicaciones/ubicaciones.component.html",
+    "frontend/admin-view/frontEnd/src/app/pages/ubicaciones/ubicaciones.component.css",
+    "frontend/admin-view/frontEnd/src/app/pages/promociones/promociones.component.html",
+    "frontend/admin-view/frontEnd/src/app/pages/promociones/promociones.component.css",
+    "backend/controllers/Enubicacion.js"
+  ],
+  "sourceHashes": {
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component.html": "20ea20987b564a74f14182f9b87408c040591d25dd2c16b449cbfd9a68a4e882",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component.css": "bfca7c969dbcdb8adb451c962821217c356cb66dc80f5f877c6f182615adbefd",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component.ts": "22d62d54e0c6bcc25c2d6f3c3dc3be9ff18fc9a58080b88a0263e51146e9971d",
+    "frontend/admin-view/frontEnd/src/app/productos/edit-porducto/edit-porducto.component.html": "351ea2d8f6a2e8a5239668b121395a8ac355ee38f607a912eeaeaf7ab68e6486",
+    "frontend/admin-view/frontEnd/src/app/productos/edit-porducto/edit-porducto.component.css": "c7d7781c78091cf4121bbe74e91b53e3d94e241d6b441ed22110661e877d0fb5",
+    "frontend/admin-view/frontEnd/src/app/pages/ubicaciones/ubicaciones.component.html": "79b03de3df586e10ebe4c8f20feb8aef762aa855ad656fe8f6525b769efb3576",
+    "frontend/admin-view/frontEnd/src/app/pages/ubicaciones/ubicaciones.component.css": "86dee32ca7fd2f34a4d0ebbc901d4d32e6a907b679b4442d447b3171a140c798",
+    "frontend/admin-view/frontEnd/src/app/pages/promociones/promociones.component.html": "2268ae8fab9f18d17cfb046001cf36295f1c30a58be209e8bfc6544b36c8043b",
+    "frontend/admin-view/frontEnd/src/app/pages/promociones/promociones.component.css": "1f43df14fa4b7e1c562d3d39bfd56152905afdb6160f7528b62534bc4db3591c",
+    "backend/controllers/Enubicacion.js": "1f8ba4a170ff46f126823338dece5cf9796caebe2e02a7d702424f8cdb3cd30c"
+  },
+  "api": {
+    "checks": [
+      {
+        "name": "Login de prueba",
+        "ok": true
+      },
+      {
+        "name": "Producto disponible",
+        "ok": true
+      },
+      {
+        "name": "Rechaza segunda ubicacion en otro hueco",
+        "ok": true
+      },
+      {
+        "name": "Rechaza asignacion duplicada",
+        "ok": true
+      },
+      {
+        "name": "Permite cambiar a hueco con otro producto",
+        "ok": true
+      },
+      {
+        "name": "Conserva una sola asignacion y su id",
+        "ok": true
+      },
+      {
+        "name": "Una ubicacion contiene varios productos",
+        "ok": true
+      },
+      {
+        "name": "No cambia el producto de una asignacion ajena",
+        "ok": true
+      },
+      {
+        "name": "Rechaza fechas invertidas",
+        "ok": true
+      },
+      {
+        "name": "Rechaza hueco inexistente",
+        "ok": true
+      },
+      {
+        "name": "Retira la asignacion",
+        "ok": true
+      },
+      {
+        "name": "Dos altas simultaneas: una aceptada y otra rechazada",
+        "ok": true
+      },
+      {
+        "name": "Tras concurrencia persiste solo una ubicacion",
+        "ok": true
+      }
+    ]
+  },
+  "browser": {
+    "checks": [
+      {
+        "name": "Ubicaciones sin titulo ni texto de cabecera",
+        "ok": true
+      },
+      {
+        "name": "Buscador accesible y boton de alta",
+        "ok": true
+      },
+      {
+        "name": "Busqueda de hueco conservada",
+        "ok": true
+      },
+      {
+        "name": "Un unico formulario de ubicacion",
+        "ok": true
+      },
+      {
+        "name": "La asignacion existente se edita sin alta adicional",
+        "ok": true
+      },
+      {
+        "name": "Cambio desde Productos cierra el modal tras guardar",
+        "ok": true
+      },
+      {
+        "name": "La tabla refleja la ubicacion guardada",
+        "ok": true
+      },
+      {
+        "name": "Cancelar no guarda cambios",
+        "ok": true
+      },
+      {
+        "name": "Error de guardado mantiene el modal y el borrador",
+        "ok": true
+      },
+      {
+        "name": "Reintento guarda y cierra",
+        "ok": true
+      },
+      {
+        "name": "Producto sin ubicacion permite asignar una",
+        "ok": true
+      },
+      {
+        "name": "Alta en hueco compartido guarda y cierra",
+        "ok": true
+      },
+      {
+        "name": "Ubicacion compacta dentro del primer paso",
+        "ok": true
+      },
+      {
+        "name": "Segundo paso sin ubicacion repetida",
+        "ok": true
+      },
+      {
+        "name": "Ancho de edicion estable en el segundo paso",
+        "ok": true
+      },
+      {
+        "name": "Tercer paso sin ubicacion repetida",
+        "ok": true
+      },
+      {
+        "name": "Editor compacto sin desbordamiento 1440x1000",
+        "ok": true
+      },
+      {
+        "name": "Cierre visible 1440x1000",
+        "ok": true
+      },
+      {
+        "name": "Editor compacto sin desbordamiento 768x1024",
+        "ok": true
+      },
+      {
+        "name": "Cierre visible 768x1024",
+        "ok": true
+      },
+      {
+        "name": "Editor compacto sin desbordamiento 390x844",
+        "ok": true
+      },
+      {
+        "name": "Cierre visible 390x844",
+        "ok": true
+      },
+      {
+        "name": "Editor compacto sin desbordamiento 320x640",
+        "ok": true
+      },
+      {
+        "name": "Cierre visible 320x640",
+        "ok": true
+      },
+      {
+        "name": "Editor compacto sin desbordamiento 1440x500",
+        "ok": true
+      },
+      {
+        "name": "Cierre visible 1440x500",
+        "ok": true
+      },
+      {
+        "name": "Guardar desde edicion cierra y refresca",
+        "ok": true
+      },
+      {
+        "name": "Guardar desde ficha cierra y refresca",
+        "ok": true
+      },
+      {
+        "name": "Selector con modo activo identificable",
+        "ok": true
+      },
+      {
+        "name": "Cambia a tipos y actualiza la accion de alta",
+        "ok": true
+      },
+      {
+        "name": "Cambio de modo con teclado",
+        "ok": true
+      },
+      {
+        "name": "Selector visible y sin desbordamiento 768",
+        "ok": true
+      },
+      {
+        "name": "Selector visible y sin desbordamiento 390",
+        "ok": true
+      },
+      {
+        "name": "Selector visible y sin desbordamiento 320",
+        "ok": true
+      },
+      {
+        "name": "Sin errores JavaScript",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "writes": [
+      {
+        "method": "PUT",
+        "url": "/api/enubicacion/20"
+      },
+      {
+        "method": "PUT",
+        "url": "/api/enubicacion/20"
+      },
+      {
+        "method": "PUT",
+        "url": "/api/enubicacion/20"
+      },
+      {
+        "method": "DELETE",
+        "url": "/api/enubicacion/20"
+      },
+      {
+        "method": "POST",
+        "url": "/api/enubicacion"
+      },
+      {
+        "method": "PUT",
+        "url": "/api/enubicacion/17"
+      },
+      {
+        "method": "PUT",
+        "url": "/api/enubicacion/17"
+      }
+    ],
+    "productName": "Cuchillas afeitar"
+  },
+  "localSmoke": {
+    "api": true,
+    "web": 200,
+    "mobile": 200,
+    "productsWithMultipleLocations": 0,
+    "workingDatabaseChanged": false
+  },
+  "build": {
+    "command": "node scripts/local.cjs build:web",
+    "exitCode": 0
+  },
+  "designDetector": {
+    "findings": [
+      {
+        "antipattern": "broken-image",
+        "name": "Broken or placeholder image",
+        "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\admin-view\\frontEnd\\src\\app\\productos\\edit-porducto\\edit-porducto.component.html",
+        "line": 0,
+        "snippet": "<img> with no src attribute"
+      }
+    ],
+    "review": "Aviso existente de imagen: el detector no interpreta [src] de Angular. Imagen real comprobada en navegador."
+  },
+  "temporaryDatabase": "m4rket_test_ajustes_20261204",
+  "temporaryServicePort": 3047,
+  "temporaryArtifactsRemoved": true,
+  "workingDatabaseChanged": false,
+  "schemaChanged": false,
+  "dependenciesAdded": [],
+  "commit": false,
+  "push": false,
+  "screenshots": [
+    "docs/bocetos-redisenio/57-ubicaciones-cabecera-simple.png",
+    "docs/bocetos-redisenio/58-ubicacion-unica-producto.png",
+    "docs/bocetos-redisenio/59-ubicacion-primer-paso.png",
+    "docs/bocetos-redisenio/60-selector-promociones.png",
+    "docs/bocetos-redisenio/61-ubicacion-unica-movil.png"
+  ],
+  "publicationApproval": {
+    "date": "2026-12-04",
+    "branch": "local",
+    "authorized": true,
+    "note": "Los campos commit/push y status anteriores conservan el estado al verificar el bloque; publicacion autorizada posteriormente por el usuario."
+  }
+}
