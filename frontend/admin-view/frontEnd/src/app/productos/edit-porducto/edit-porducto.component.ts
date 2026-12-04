@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { GestorUbicacionesProductoComponent } from '../../ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -13,14 +14,20 @@ import Swal from 'sweetalert2'
 @Component({
   selector: 'app-edit-porducto',
   standalone: true,
-  imports: [ReactiveFormsModule, HttpClientModule, CommonModule],
+  imports: [ReactiveFormsModule, HttpClientModule, CommonModule, GestorUbicacionesProductoComponent],
   templateUrl: './edit-porducto.component.html',
   styleUrl: './edit-porducto.component.css'
 })
-export class EditPorductoComponent {
+export class EditPorductoComponent implements OnInit {
 
   productoForm: FormGroup; 
 
+  ubicacionesAbiertas = false;
+  recargarUbicaciones(): void {
+    this.productoService.getProductoId(this.idProd).subscribe(res => {
+      if (res.ok && this.productoEditar) this.productoEditar.Ubicacions = res.productos.Ubicacions || [];
+    });
+  }
   currentStep: number = 1; 
 
   tokenUsuario = sessionStorage.getItem('tokenUsuario') || localStorage.getItem('tokenUsuario');

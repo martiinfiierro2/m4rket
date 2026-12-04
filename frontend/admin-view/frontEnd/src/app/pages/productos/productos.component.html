@@ -28,13 +28,14 @@
                 <td (click)="irMostrarProducto(producto.id)" class="enlace" (mouseenter)="destacarFondo(true, producto.id)" (mouseleave)="destacarFondo(false, producto.id)"><div id="divStock" [ngStyle]="colorStock(producto.stock)"> {{ producto.stock }} </div></td>
                 <td *ngIf="producto.Promocions.length == 0 || producto.Promocions[0].en_promocion.precio == producto.precio" (click)="irMostrarProducto(producto.id)" class="enlace" (mouseenter)="destacarFondo(true, producto.id)" (mouseleave)="destacarFondo(false, producto.id)"> {{ producto.precio }} €</td>
                 <td *ngIf="producto.Promocions.length > 0 && producto.Promocions[0].en_promocion.precio != producto.precio" (click)="irMostrarProducto(producto.id)" class="enlace" (mouseenter)="destacarFondo(true, producto.id)" (mouseleave)="destacarFondo(false, producto.id)">
-                    <div style="text-decoration: line-through; color: gray;">{{ producto.precio}}€</div>
+                    <div style="text-decoration: line-through; color: var(--m4-secundario);">{{ producto.precio}}€</div>
                     <div>{{producto.Promocions[0].en_promocion.precio}}€</div>
                 </td>
-                <td *ngIf="producto.Ubicacions.length > 0" id="listadoUbicaciones">
-                    <span *ngFor="let ubicaciones of producto.Ubicacions"> {{ ubicaciones.referencia }}-{{ ubicaciones.posicion }} <i class="fa-solid fa-x" (click)="eliminarUbicacionProducto(ubicaciones.en_ubicacion.id)"></i><br></span>
+                <td>
+                    <div *ngFor="let ubicacion of producto.Ubicacions">{{ ubicacion.referencia }}{{ ubicacion.posicion }}</div>
+                    <span *ngIf="!producto.Ubicacions.length">Sin ubicación</span>
+                    <button type="button" class="btnSecundario" (click)="ubicarProducto(producto.id)" [attr.aria-label]="'Gestionar ubicaciones de ' + producto.nombre">Gestionar</button>
                 </td>
-                <td *ngIf="producto.Ubicacions.length == 0" (click)="irMostrarProducto(producto.id)" class="enlace" (mouseenter)="destacarFondo(true, producto.id)" (mouseleave)="destacarFondo(false, producto.id)"> --- </td>
                 <td *ngIf="producto.Promocions.length == 0">
                     <input list="promociones" placeholder="Selecciona promoción..." (change)="asignarPromocion(producto.id, producto.precio, $event, producto.id)">
                     <datalist id="promociones">
@@ -52,7 +53,6 @@
                 <td>
                     <button (click)="borrarProd(producto.id)" class="btnIcon" id="btnBorrar"><span class="iconoAccion fa-solid fa-trash"></span></button>
                     <button (click)="irEditarProducto(producto.id)" class="btnIcon" id="btnEdit"><span class="iconoAccion fa-solid fa-pen"></span></button>
-                    <button (click)="ubicarProducto(producto.id)" class="btnIcon" id="btnUbicar"><span class="iconoAccion fa-solid fa-location-dot"></span></button>
                 </td>
             </tr>
         </tbody>
@@ -70,26 +70,4 @@
 
 
 
-<!-- Modal Ubicación -->
-<div class="modal" id="mensajeModal" *ngIf="producto_ubicacion" [style]="visualizacionModalUbicacion">
-    <div class="modal-content modal-content2">
-      <span class="close" (click)="cerrarModal('ubciacion')">&times;</span>
-      <div class="center-text">
-        <p>Añade la ubicación al producto</p>
-        <div id="datos-producto">
-            <img [src]="urlFotoProducto + producto_ubicacion.foto + '?token=' +tokenUsuario" alt="Imagen del producto">
-            <p>{{ producto_ubicacion.nombre }}</p>
-            <p>{{ producto_ubicacion.marca }}</p> 
-            <div id="select-scroll">
-                <select name="selectPromociones" id="selectPromociones" placeholder="ubicación" [(ngModel)]="valorUbicacionProucto" size="3">
-                    <option *ngFor="let ubicacion of ubicaciones" value="{{ubicacion.id}}">{{ ubicacion.referencia }} - {{ ubicacion.posicion }}</option>
-                </select>
-            </div>
-            <div>
-                <input type="date" name="fecha_fin" id="fecha_fin" [(ngModel)]="fechaFinUbicacionProducto">
-            </div>
-        </div>
-        <button class="anadir_ubi" (click)="anyadirUbicacion()">Añadir ubicacion</button>    
-      </div>
-    </div>
-</div>
+<app-gestor-ubicaciones-producto *ngIf="idProductoUbicaciones !== null" [productoId]="idProductoUbicaciones" (cerrar)="idProductoUbicaciones = null" (actualizado)="getProductos()"></app-gestor-ubicaciones-producto>

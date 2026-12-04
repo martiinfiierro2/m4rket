@@ -173,6 +173,13 @@
                     <input type="button" value="Cancelar" (click)="atras()" class="btnSecundario">
                 </div>
             </form>
+            <section *ngIf="productoEditar" aria-label="Ubicaciones del producto">
+                <h3>Ubicaciones del producto</h3>
+                <p><span *ngFor="let ubicacion of productoEditar.Ubicacions">{{ ubicacion.referencia }}{{ ubicacion.posicion }} </span><span *ngIf="!productoEditar.Ubicacions.length">Sin ubicación</span></p>
+                <button type="button" class="btnSecundario" (click)="ubicacionesAbiertas = true">Gestionar ubicaciones</button>
+                <p>Las asignaciones se guardan desde su editor, independientemente de los demás datos del producto.</p>
+            </section>
+            <app-gestor-ubicaciones-producto *ngIf="ubicacionesAbiertas && productoEditar" [productoId]="productoEditar.id" (cerrar)="ubicacionesAbiertas = false" (actualizado)="recargarUbicaciones()"></app-gestor-ubicaciones-producto>
         </div>
     </div>
     

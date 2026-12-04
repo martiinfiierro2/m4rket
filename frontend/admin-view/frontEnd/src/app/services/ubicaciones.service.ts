@@ -1,70 +1,42 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from "@angular/common/http";
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from "../../environments/environment";
+import { environment } from '../../environments/environment';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class UbicacionesService {
+  private url = environment.base_url + '/ubicaciones';
+  constructor(private http: HttpClient) {}
 
-  constructor( private http: HttpClient) { }
-
-  private url: string = environment.base_url + '/ubicaciones';
-
-  private token = localStorage['tokenUsuario'];
-  private cabeceras = new HttpHeaders({
-    'x-token': this.token
-  });;
-
-
-
-  //CRUD
-  getAllUbicaciones( desde: number): Observable<any>{
-
-    let urlCompleta = this.url + '?desde=' + desde;
-
-    return this.http.get(urlCompleta, {headers: this.cabeceras});
+  private cabeceras(): HttpHeaders {
+    return new HttpHeaders({ 'x-token': localStorage.getItem('tokenUsuario') || sessionStorage.getItem('tokenUsuario') || '' });
   }
-
-  getUbicacionCompletas(): Observable<any>{
-    
-    return this.http.get( environment.base_url + '/todasUbicaciones', {headers: this.cabeceras});
+  getAllUbicaciones(desde: number, q = ''): Observable<any> {
+    const params = new HttpParams().set('desde', desde).set('q', q);
+    return this.http.get(this.url, { headers: this.cabeceras(), params });
   }
-
-
-  getUbicacionId(idUbi): Observable<any>{
-    let urlCompleta = this.url + '?id=' + idUbi;
-    return this.http.get(urlCompleta, {headers:this.cabeceras});
+  getUbicacionCompletas(): Observable<any> {
+    return this.http.get(environment.base_url + '/todasUbicaciones', { headers: this.cabeceras() });
   }
-
-  deleteUbicacion(idUbi: string){
-
-    let urlCompleta = this.url + '/' + idUbi;
-
-    return this.http.delete( urlCompleta, {headers: this.cabeceras});
+  getUbicacionId(id: string | number): Observable<any> {
+    return this.http.get(this.url, { headers: this.cabeceras(), params: { id: String(id) } });
   }
-
-  postUbicacion(dataForm: any){
-    console.log(dataForm);
-    return this.http.post(this.url, dataForm, {headers: this.cabeceras});
+  deleteUbicacion(id: string | number): Observable<any> {
+    return this.http.delete(this.url + '/' + id, { headers: this.cabeceras() });
   }
-
-  putUbicacion(idUbi: any, dataFrom: any){
-    let urlCompleta = this.url + '/' + idUbi;
-    return this.http.put(urlCompleta, dataFrom, {headers: this.cabeceras});
+  postUbicacion(body: unknown): Observable<any> {
+    return this.http.post(this.url, body, { headers: this.cabeceras() });
   }
-
-  postUbicacionProducto(datos: any){
-
-    let urlCompleta = environment.base_url + '/enubicacion';
-
-    return this.http.post(urlCompleta, datos, {headers: this.cabeceras});
+  putUbicacion(id: string | number, body: unknown): Observable<any> {
+    return this.http.put(this.url + '/' + id, body, { headers: this.cabeceras() });
   }
-
-  deleteEnUbicacion( idUbi: number){
-
-    return this.http.delete(environment.base_url + '/enubicacion/' + idUbi, {headers: this.cabeceras});
+  postUbicacionProducto(body: unknown): Observable<any> {
+    return this.http.post(environment.base_url + '/enubicacion', body, { headers: this.cabeceras() });
   }
-
+  putUbicacionProducto(id: number, body: unknown): Observable<any> {
+    return this.http.put(environment.base_url + '/enubicacion/' + id, body, { headers: this.cabeceras() });
+  }
+  deleteEnUbicacion(id: number): Observable<any> {
+    return this.http.delete(environment.base_url + '/enubicacion/' + id, { headers: this.cabeceras() });
+  }
 }

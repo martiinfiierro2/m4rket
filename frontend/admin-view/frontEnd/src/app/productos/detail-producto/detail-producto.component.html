@@ -1,5 +1,5 @@
 
-    <div class="parent">
+    <div class="parent" *ngIf="productoMostrar">
         <div class="div1 tarjetas">  
             <img [src]="urlFotoProducto + productoMostrar.foto + '?token=' +tokenUsuario" alt="Imagen del producto">
         </div>
@@ -17,6 +17,7 @@
         </div>
         <div class="div5 tarjetas">
             <span class="tituloDiv"> Ubicaciones </span>
+            <button type="button" class="btnSecundario" (click)="ubicacionesAbiertas = true">Gestionar ubicaciones</button>
             <span *ngIf="productoMostrar.Ubicacions.length > 0">
                 <span *ngFor="let ubicaciones of productoMostrar.Ubicacions" class="infoDiv"> {{ ubicaciones.referencia }} - {{ ubicaciones.posicion }}</span> 
             </span>
@@ -50,3 +51,5 @@
         </div>
     </div>
 
+
+<app-gestor-ubicaciones-producto *ngIf="ubicacionesAbiertas && productoMostrar" [productoId]="productoMostrar.id" (cerrar)="ubicacionesAbiertas = false" (actualizado)="recargarUbicaciones()"></app-gestor-ubicaciones-producto>

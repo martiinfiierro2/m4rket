@@ -1,3 +1,4 @@
+const { Op } = require('sequelize');
 const { Enubicacion } = require('../models/Enubicacion');
 const { Producto } = require('../models/productos');
 const { Ubicacion } = require('../models/ubicaciones');
@@ -99,114 +100,52 @@ async function obtenerProductoUbicacion(req, res) {
     }
 }
 
-const crearProductoUbicacion = async(req, res) => {
-    try{
-        const enubicacion = req.body;
+const fecha = value => value === undefined || value === null || value === '' ? null : value;
+const datosRelacion = body => ({ idProd: Number(body.idProd), idUbi: Number(body.idUbi), fecha_ini: fecha(body.fecha_ini), fecha_fin: fecha(body.fecha_fin) });
+const errorRelacion = (res, e) => res.status(e.name === 'SequelizeUniqueConstraintError' ? 400 : 500).json({ ok: false, msg: e.name === 'SequelizeUniqueConstraintError' ? 'El producto ya está asignado a esa ubicación.' : 'No se pudo guardar la asignación.' });
 
-        const producto = await Producto.findOne({ where: { id: enubicacion.idProd }});
-        if(!producto){
-            return res.json({
-                ok: false,
-                msg: 'El id del producto debe ser válido'
-            });
-        }
-
-        const ubicacion = await Ubicacion.findOne({ where: { id: enubicacion.idUbi }});
-        if(!ubicacion){
-            return res.json({
-                ok: false,
-                msg: 'La ubicación debe ser válida'
-            });
-        }
-        
-        const newEnubicacion = new Enubicacion({
-            idProd: enubicacion.idProd,
-            idUbi: enubicacion.idUbi,
-            fecha_ini: enubicacion.fecha_ini,
-            fecha_fin: enubicacion.fecha_fin
-        });
-
-        //Hacemos la request
-        await newEnubicacion.save();
-
-        res.json({
-            ok: true,
-            msg: 'crearRelacionProdUbi',
-            enubicacion: newEnubicacion
-        });
-    }catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error creando la relación producto-ubicación',
-            error: error
-        });
+async function validarRelacion(value, res, id) {
+    if (!Number.isInteger(value.idProd) || value.idProd < 1 || !Number.isInteger(value.idUbi) || value.idUbi < 1) {
+        res.status(400).json({ ok: false, msg: 'Selecciona un producto y una ubicación válidos.' }); return false;
     }
+    if (value.fecha_ini && value.fecha_fin && new Date(value.fecha_fin) < new Date(value.fecha_ini)) {
+        res.status(400).json({ ok: false, msg: 'La fecha de fin no puede ser anterior a la de inicio.' }); return false;
+    }
+    if (!await Producto.findByPk(value.idProd)) { res.status(400).json({ ok: false, msg: 'El producto no existe.' }); return false; }
+    if (!await Ubicacion.findByPk(value.idUbi)) { res.status(400).json({ ok: false, msg: 'La ubicación no existe.' }); return false; }
+    const where = { idProd: value.idProd, idUbi: value.idUbi };
+    if (id) where.id = { [Op.ne]: id };
+    if (await Enubicacion.findOne({ where })) { res.status(400).json({ ok: false, msg: 'El producto ya está asignado a esa ubicación.' }); return false; }
+    return true;
 }
 
-const actualizarProductoUbicacion = async(req, res) => {
-    try{
-        const nuevaEnubicacion = req.body;
+const crearProductoUbicacion = async (req, res) => {
+    try {
+        const value = datosRelacion(req.body);
+        if (!await validarRelacion(value, res)) return;
+        const enubicacion = await Enubicacion.create(value);
+        return res.json({ ok: true, msg: 'crearRelacionProdUbi', enubicacion });
+    } catch (e) { return errorRelacion(res, e); }
+};
 
-        //Comprobamos que el producto existe
+const actualizarProductoUbicacion = async (req, res) => {
+    try {
+        const enubiModificar = await Enubicacion.findByPk(req.params.id);
+        if (!enubiModificar) return res.status(404).json({ ok: false, msg: 'La asignación no existe.' });
+        const value = datosRelacion(req.body);
+        if (!await validarRelacion(value, res, req.params.id)) return;
+        await enubiModificar.update(value);
+        return res.json({ ok: true, msg: 'actualizarProdUbi', nuevaEnubicacion: enubiModificar });
+    } catch (e) { return errorRelacion(res, e); }
+};
 
-        const nuevoProducto = await Producto.findOne({ where: {id: nuevaEnubicacion.idProd}});
-        if(!nuevoProducto){
-            return res.status(400).json({
-                ok: false,
-                msg: 'No existe este producto'
-            });
-        }
-
-        //Comprobamos que la ubicación exista
-        const nuevaUbicacion = await Ubicacion.findOne({ where: {id: nuevaEnubicacion.idUbi}});
-        if(!nuevaUbicacion){
-            return res.status(400).json({
-                ok: false,
-                msg: 'No existe esta ubicación'
-            });
-        }
-
-        const id = req.params.id;
-        const enubiModificar = await Enubicacion.findOne({ where: {id: id}});
-
-        await enubiModificar.update({
-            idProd: nuevaEnubicacion.idProd,
-            idUbi: nuevaEnubicacion.idUbi,
-            fecha_ini: nuevaEnubicacion.fecha_ini,
-            fecha_fin: nuevaEnubicacion.fecha_fin
-        });
-
-        res.json({
-            ok: true,
-            msg: 'actualizarProdUbi',
-            nuevaEnubicacion: enubiModificar
-        });
-    }catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error actualizando la relación producto-ubicación',
-            error: error
-        });
-    }
-}
-
-const borrarProductoUbicacion = async(req, res) => {
-    try{
-        const id = req.params.id;
-        const enubicacion = await Enubicacion.findOne({ where: { id: id } });
+const borrarProductoUbicacion = async (req, res) => {
+    try {
+        const enubicacion = await Enubicacion.findByPk(req.params.id);
+        if (!enubicacion) return res.status(404).json({ ok: false, msg: 'La asignación no existe.' });
         await enubicacion.destroy();
-
-        res.json({
-            ok: true,
-            msg: 'borrarProdUbi',
-            enubicacion: enubicacion
-        });
-    }catch (error){
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error borrando la relación entre producto y ubicación'
-        });
-    }
-}
+        return res.json({ ok: true, msg: 'borrarProdUbi', enubicacion });
+    } catch { return res.status(500).json({ ok: false, msg: 'No se pudo retirar la asignación.' }); }
+};
 
 module.exports = { obtenerProductoUbicacion, crearProductoUbicacion, actualizarProductoUbicacion, borrarProductoUbicacion };

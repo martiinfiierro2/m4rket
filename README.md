@@ -80,6 +80,14 @@ npm start
 
 `npm start` ejecuta la API (3030), el panel de trabajadores (4200) e Ionic (4201). Para una copia ya preparada, basta arrancar MariaDB y ejecutar `npm start`. Detén los procesos con Ctrl+C. La guía completa, los usuarios demo y los límites conocidos están en [README_LOCAL.md](./README_LOCAL.md).
 
+## Memoria técnica y esquemas
+
+La [memoria de cambios, arquitectura y datos](./docs/MEMORIA_TECNICA_M4RKET.md) resume el estado del código publicado hasta `ed89de90` (04/12/2026). Incluye tecnologías, modelo de datos, estadísticas y el flujo de diagnóstico, revisión y publicación.
+
+También está disponible el [esquema sencillo en texto plano](./docs/ESQUEMA_M4RKET.txt). Los informes del registro siguiente conservan el detalle y la evidencia de cada etapa.
+
+La [guía PDF de tarjetas agrupadas y revisión de ubicaciones](./docs/GUIA_TARJETAS_AGRUPADAS_Y_UBICACIONES.pdf) incluye los quince pasos propuestos para implementar las pilas de productos y el diagnóstico comprobado del panel 4200. El anexo conserva el diagnóstico previo; su corrección posterior está en el [núcleo 42](./docs/gestion-ubicaciones-20261204.md). La agrupación visual del motor sigue siendo una propuesta.
+
 ## Registro de recuperación
 
 La recuperación se realiza por núcleos y con un commit y un push por bloque en la rama `local`. Se conservan las funcionalidades y el diseño existentes; los cambios de mayor alcance se consultan antes de aplicarlos.
@@ -564,3 +572,13 @@ Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/202
 - Nombre al pasar el ratón mediante el título nativo; tocar sigue abriendo la ficha existente. Conservados el filtro de comprado, los recursos, el encuadre y los controles. Sin dependencias nuevas.
 - Build, lint y 30 comprobaciones de navegador correctos, con giros de 360°, cuatro tamaños y salida/reentrada. Cámara y proyección idénticas antes/después en tres poses; prueba adicional con siete productos. Sin errores JavaScript/WebGL, escrituras de API o tests permanentes. Teléfono físico pendiente.
 - [Código exacto y motivos](./docs/pines-obj-frente-camara-20261204.md) · [Evidencia](./docs/pines-obj-frente-camara-20261204.json) · [Principal](./docs/bocetos-redisenio/47-pines-obj-frontales.png) · [Opuesta](./docs/bocetos-redisenio/48-pines-obj-vista-opuesta.png).
+
+### Núcleo 42 — Gestión de ubicaciones desde productos y catálogo (04/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/2026).
+
+- Recuperado GET /todasUbicaciones y el selector completo; editor compartido para añadir, cambiar y retirar asignaciones desde lista, ficha y edición del producto. Admite productos distintos en el mismo hueco y rechaza duplicados del mismo producto.
+- Catálogo con búsqueda por referencia/hueco, paginación de diez registros, borrador separado, guardado real mediante PUT, cancelación correcta y productos asociados visibles. Alta y eliminación confirmadas; errores y reintento.
+- Fechas opcionales coherentes con el modelo, periodo validado y sesión vigente en cada petición. Se conservan el esquema, los roles, el motor móvil, las dependencias y las ediciones previas del usuario.
+- Build web, lint dirigido y sintaxis correctos; 44 comprobaciones API y 36 de navegador con MariaDB temporal y cuatro tamaños. Servicios habituales reiniciados y selector real verificado mediante lectura. Sin cambios en la base de trabajo; pruebas temporales retiradas.
+- [Código y motivos](./docs/gestion-ubicaciones-20261204.md) · [Diff completo](./docs/gestion-ubicaciones-20261204.patch) · [Evidencia](./docs/gestion-ubicaciones-20261204.json) · [Editor](./docs/bocetos-redisenio/49-editor-ubicaciones-producto.png). El historial completo de traslados y la pila visual del motor quedan fuera de este bloque.

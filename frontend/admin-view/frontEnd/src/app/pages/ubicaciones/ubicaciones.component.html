@@ -1,82 +1,20 @@
-<div id="header">
-    <div id="divSearch">
-        <input type="text" name="search" id="search" class="barraBusqueda" placeholder="Buscar referencia">
-    </div>
-    <div id="botonesHeader">
-        <button (click)="newUbicacion()" class="btnPrimario"><i class="fa-solid fa-plus"></i>Añadir ubicación</button>
-    </div>
+<h2>Ubicaciones</h2>
+<p>Administra los huecos del catálogo. Para colocar un producto, abre «Gestionar ubicaciones» desde Productos. Crear un hueco no añade muebles al mapa 3D.</p>
+<div id="header"><div id="divSearch"><label for="search">Buscar referencia o hueco</label><input id="search" type="search" class="barraBusqueda" placeholder="Por ejemplo, A o A0" [(ngModel)]="busqueda" (ngModelChange)="buscar()" [disabled]="guardando"></div><div id="botonesHeader"><button type="button" class="btnPrimario" (click)="newUbicacion()" [disabled]="guardando">Añadir ubicación</button></div></div>
+<div *ngIf="error" class="aviso-error" role="alert">{{ error }} <button *ngIf="!guardando && editando === null" type="button" class="btnSecundario" (click)="getUbicaciones()">Reintentar</button></div>
+<p *ngIf="cargando" role="status">Cargando ubicaciones…</p>
+<div id="listadoUbicaciones" [attr.aria-busy]="cargando || guardando">
+  <table class="table"><thead><tr><th>Referencia</th><th>Posición</th><th>Productos asignados</th><th>Acciones</th></tr></thead><tbody>
+    <tr *ngFor="let ubicacion of ubicaciones">
+      <td><span *ngIf="editando !== ubicacion.id">{{ ubicacion.referencia }}</span><input *ngIf="editando === ubicacion.id" type="text" [attr.aria-label]="'Referencia de ' + ubicacion.referencia + ubicacion.posicion" [(ngModel)]="borrador.referencia" [disabled]="guardando" maxlength="255"></td>
+      <td><span *ngIf="editando !== ubicacion.id">{{ ubicacion.posicion }}</span><input *ngIf="editando === ubicacion.id" type="number" min="0" step="1" aria-label="Posición del hueco" [(ngModel)]="borrador.posicion" [disabled]="guardando"></td>
+      <td><details *ngIf="ubicacion.Productos?.length; else sinProductos"><summary>{{ ubicacion.Productos.length }} {{ ubicacion.Productos.length === 1 ? 'producto' : 'productos' }}</summary><ul><li *ngFor="let producto of ubicacion.Productos"><a [routerLink]="['/productos/detailProducto']" [queryParams]="{id: producto.id}">{{ producto.nombre }}</a></li></ul></details><ng-template #sinProductos>Sin productos</ng-template></td>
+      <td><div class="acciones" *ngIf="editando !== ubicacion.id && borradoPendiente !== ubicacion.id"><button type="button" class="btnSecundario" id="btnEdit" (click)="editUbi(ubicacion)" [disabled]="guardando">Editar hueco</button><button type="button" class="btnSecundario retirar" (click)="borradoPendiente = ubicacion.id" [disabled]="guardando">Eliminar</button></div>
+        <div *ngIf="editando === ubicacion.id"><p class="explicacion">El cambio afectará a las referencias de sus productos.</p><div class="acciones"><button type="button" class="btnPrimario" id="btnSave" (click)="saveUbi(ubicacion)" [disabled]="guardando">{{ guardando ? 'Guardando…' : 'Guardar' }}</button><button type="button" class="btnSecundario" id="btnCancel" (click)="cancelarEdit()" [disabled]="guardando">Cancelar</button></div></div>
+        <div *ngIf="borradoPendiente === ubicacion.id"><p>¿Eliminar {{ ubicacion.referencia }}{{ ubicacion.posicion }}? Se retirarán también sus {{ ubicacion.Productos?.length || 0 }} asignaciones.</p><div class="acciones"><button type="button" class="btnSecundario retirar" (click)="borrarUbicacion(ubicacion)" [disabled]="guardando">Confirmar eliminación</button><button type="button" class="btnSecundario" (click)="borradoPendiente = null" [disabled]="guardando">Cancelar</button></div></div>
+      </td>
+    </tr><tr *ngIf="!cargando && !ubicaciones.length"><td colspan="4">No hay ubicaciones que coincidan con la búsqueda.</td></tr>
+  </tbody></table>
+  <app-pagination *ngIf="totalregistros > 0" (cambiarPagina)="cambiarPagina($event)" [texto]="true" [totalRegistros]="totalregistros" [registroActual]="posicionactual + 1" [registrosPorPagina]="registrosporpagina"></app-pagination>
 </div>
-
-<div id="listadoUbicaciones">
-    <table class="table">
-        <thead>
-          <tr>
-            <th>Referencia</th>
-            <th>Posición</th>
-            <th>Acción</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let ubicacion of ubicaciones">
-            <td>
-              <ng-container *ngIf="!ubicacion.isEdit; else editReferencia">
-                {{ ubicacion.referencia }}
-              </ng-container>
-              <ng-template #editReferencia>
-                <input type="text" [(ngModel)]="ubicacion.referencia" />
-              </ng-template>
-            </td>
-            <td>
-              <ng-container *ngIf="!ubicacion.isEdit; else editPosicion">
-                {{ ubicacion.posicion }}
-              </ng-container>
-              <ng-template #editPosicion>
-                <input type="text" [(ngModel)]="ubicacion.posicion" />
-              </ng-template>
-            </td>
-            <td>
-              <ng-container *ngIf="!ubicacion.isEdit; else editActions">
-                <button (click)="borrarUbicacion(ubicacion.id)" class="btnIcon" id="btnBorrar">
-                  <span class="iconoAccion fa-solid fa-trash"></span>
-                </button>
-                <button (click)="editUbi(ubicacion)" class="btnIcon" id="btnEdit">
-                  <span class="iconoAccion fa-solid fa-pen"></span>
-                </button>
-              </ng-container>
-              <ng-template #editActions>
-                <button (click)="saveUbi(ubicacion)" class="btnIcon" id="btnSave">
-                  <span class="iconoAccion fa-solid fa-check"></span>
-                </button>
-                <button (click)="cancelarEdit(ubicacion)" class="btnIcon" id="btnCancel">
-                  <span class="iconoAccion fa-solid fa-times"></span>
-                </button>
-              </ng-template>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      
-
-    <!-- Paginación -->
-    <div class="d-flex justify-content-center">
-        <app-pagination (cambiarPagina)="cambiarPagina( $event )" [texto]="true" [totalRegistros]="totalregistros" [registroActual]="posicionactual+1" [registrosPorPagina]="registrosporpagina">
-        </app-pagination>
-    </div>
-
-</div>
-<div class="anadir_ubi"  [style]="visualizacionModalUbi"> 
-    <app-new-ubicacion></app-new-ubicacion>
-</div>
-
-
-
-<!-- Modal
-<div class="modal" id="mensajeModal">
-    <div class="modal-content">
-      <span class="close" (click)="cerrarModal()">&times;</span>
-      <div class="center-text">
-        <p>¿Realmente deseas borrar este producto?</p>
-        <button (click)="confirmarBorrado()">Confirmar</button>
-      </div>
-    </div>
-</div> -->
+<div *ngIf="mostrarCreacion" class="ubicacion-creacion" role="dialog" aria-modal="true" aria-label="Añadir ubicación" cdkTrapFocus [cdkTrapFocusAutoCapture]="true"><app-new-ubicacion [enModal]="true" (cancelado)="cerrarModal()" (creado)="creada()"></app-new-ubicacion></div>

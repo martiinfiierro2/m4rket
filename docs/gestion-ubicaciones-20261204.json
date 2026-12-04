@@ -1,0 +1,558 @@
+{
+  "date": "2026-12-04",
+  "branch": "local",
+  "baseCommit": "ed89de90",
+  "status": "Aplicado y comprobado; pendiente de revisión del usuario, sin commit ni push",
+  "files": [
+    "backend/controllers/ubicaciones.js",
+    "backend/controllers/Enubicacion.js",
+    "backend/routes/ubicaciones.js",
+    "backend/routes/Enubicacion.js",
+    "frontend/admin-view/frontEnd/src/app/services/ubicaciones.service.ts",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component.ts",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component.html",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component.css",
+    "frontend/admin-view/frontEnd/src/app/pages/ubicaciones/ubicaciones.component.ts",
+    "frontend/admin-view/frontEnd/src/app/pages/ubicaciones/ubicaciones.component.html",
+    "frontend/admin-view/frontEnd/src/app/pages/ubicaciones/ubicaciones.component.css",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/new-ubicacion/new-ubicacion.component.ts",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/new-ubicacion/new-ubicacion.component.html",
+    "frontend/admin-view/frontEnd/src/app/pages/productos/productos.component.ts",
+    "frontend/admin-view/frontEnd/src/app/pages/productos/productos.component.html",
+    "frontend/admin-view/frontEnd/src/app/productos/edit-porducto/edit-porducto.component.ts",
+    "frontend/admin-view/frontEnd/src/app/productos/edit-porducto/edit-porducto.component.html",
+    "frontend/admin-view/frontEnd/src/app/productos/detail-producto/detail-producto.component.ts",
+    "frontend/admin-view/frontEnd/src/app/productos/detail-producto/detail-producto.component.html"
+  ],
+  "sourceHashes": {
+    "backend/controllers/ubicaciones.js": "2175420308bae94befc5ad76e4e4b7f408e0b7af7459b980a3ac4b9830fea91c",
+    "backend/controllers/Enubicacion.js": "116a2783e4775693b69fef6de92f0b013e4a6f5b7b38b2c989aa0095b81fe86a",
+    "backend/routes/ubicaciones.js": "363639b4b55ceb1801ba7a2459a811536ee91d258e2a0d60a1513b2f0bd4e783",
+    "backend/routes/Enubicacion.js": "40e15a47cc6a59d92c4f9d2da61f22daa9b7ce313dfe4cf95492f0acd5b18002",
+    "frontend/admin-view/frontEnd/src/app/services/ubicaciones.service.ts": "e516d55dd64dd1a050c6d57a89718567ba88e69a59e2a63dcf0d7f3b0c5051b1",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component.ts": "fd1f01fbb9f2f2c581be6fa4494a425e19707f3a301ea011ae8a98701cd9cb3f",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component.html": "27b5e7ddc0a25a7e9a2fad5f7147b42ff94245fdfa4b2beb915d11dc6dd3ef9f",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component.css": "9d85c2686849f0254d1f1a74ae6e238e381721a7a61ca498a134a853f2109d31",
+    "frontend/admin-view/frontEnd/src/app/pages/ubicaciones/ubicaciones.component.ts": "681701fc433abc1769021c57b1c96365afbe108e9bf0a0d813a043f9d8beeda4",
+    "frontend/admin-view/frontEnd/src/app/pages/ubicaciones/ubicaciones.component.html": "1cb3eaaae661f122d4c6dc8c6a94537032aa0d60c49f958f8c4ebe26a58c9203",
+    "frontend/admin-view/frontEnd/src/app/pages/ubicaciones/ubicaciones.component.css": "4324adbde0158ede6b88b54e586f61ec63b8ad9eb58e3c38be781ee0ff87b41e",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/new-ubicacion/new-ubicacion.component.ts": "650e104451f2ddb1b45468c2304d104cdab362a88f0f1ad68bb82fedadb98341",
+    "frontend/admin-view/frontEnd/src/app/ubicaciones/new-ubicacion/new-ubicacion.component.html": "ec18fa3abf4cf23bfab43100360b7b3f15fbb1642759cb5a53ff8c058577af69",
+    "frontend/admin-view/frontEnd/src/app/pages/productos/productos.component.ts": "246ef8d38f9983611644e32c313ed46e5597701797c2f41232281bd046543692",
+    "frontend/admin-view/frontEnd/src/app/pages/productos/productos.component.html": "450f610bc3296831c8b1e2c231f69f0d652cb1aa733596a0c82d5d5f9ad5ab98",
+    "frontend/admin-view/frontEnd/src/app/productos/edit-porducto/edit-porducto.component.ts": "ad90c42ef4af791ab3c070849c80c6d044520731e6ba8764ce2a27881f916dec",
+    "frontend/admin-view/frontEnd/src/app/productos/edit-porducto/edit-porducto.component.html": "58614885436635dc3f3802388d70a7f482eb26ddeb6fed945f6a3d6bb6187627",
+    "frontend/admin-view/frontEnd/src/app/productos/detail-producto/detail-producto.component.ts": "281a05e2a5d18d2a9b6a490dd6073d833b339f178205d3f57e1977588f58271b",
+    "frontend/admin-view/frontEnd/src/app/productos/detail-producto/detail-producto.component.html": "bc0a0d151174ccfe644eed53fe9e12b857fef42a84ec44d0296c3e51c4dca761"
+  },
+  "api": {
+    "checks": [
+      {
+        "name": "El selector requiere sesión",
+        "ok": true
+      },
+      {
+        "name": "Acceso demo de la base temporal",
+        "ok": true
+      },
+      {
+        "name": "Selector completo de 41 ubicaciones",
+        "ok": true
+      },
+      {
+        "name": "Página 0 con tamaño 10",
+        "ok": true
+      },
+      {
+        "name": "Página 10 con tamaño 10",
+        "ok": true
+      },
+      {
+        "name": "Página 20 con tamaño 10",
+        "ok": true
+      },
+      {
+        "name": "Página 30 con tamaño 10",
+        "ok": true
+      },
+      {
+        "name": "Página 40 con tamaño 10",
+        "ok": true
+      },
+      {
+        "name": "Paginación sin saltos ni duplicados",
+        "ok": true
+      },
+      {
+        "name": "Búsqueda por referencia",
+        "ok": true
+      },
+      {
+        "name": "Búsqueda por hueco A0",
+        "ok": true
+      },
+      {
+        "name": "Búsqueda con separador y minúsculas",
+        "ok": true
+      },
+      {
+        "name": "Búsqueda sin coincidencias",
+        "ok": true
+      },
+      {
+        "name": "Consulta exacta admite posición cero",
+        "ok": true
+      },
+      {
+        "name": "Ubicación ausente devuelve 404",
+        "ok": true
+      },
+      {
+        "name": "Crear rechaza datos inválidos {\"referencia\":\"\",\"posicion\":0}",
+        "ok": true
+      },
+      {
+        "name": "Crear rechaza datos inválidos {\"referencia\":\"ZZ\",\"posicion\":-1}",
+        "ok": true
+      },
+      {
+        "name": "Crear rechaza datos inválidos {\"referencia\":\"ZZ\",\"posicion\":1.5}",
+        "ok": true
+      },
+      {
+        "name": "Posición booleana rechazada",
+        "ok": true
+      },
+      {
+        "name": "Alta normaliza referencia y persiste cero",
+        "ok": true
+      },
+      {
+        "name": "Alta duplicada rechazada",
+        "ok": true
+      },
+      {
+        "name": "Editar la misma ubicación no se rechaza como duplicada",
+        "ok": true
+      },
+      {
+        "name": "Edición realmente persistida",
+        "ok": true
+      },
+      {
+        "name": "Edición a hueco duplicado rechazada",
+        "ok": true
+      },
+      {
+        "name": "Edición inexistente devuelve 404",
+        "ok": true
+      },
+      {
+        "name": "Asignación sin vencimiento admitida",
+        "ok": true
+      },
+      {
+        "name": "Otro producto comparte la ubicación",
+        "ok": true
+      },
+      {
+        "name": "La ubicación identifica sus productos",
+        "ok": true
+      },
+      {
+        "name": "Mismo producto y hueco no se duplican",
+        "ok": true
+      },
+      {
+        "name": "Fecha inválida rechazada",
+        "ok": true
+      },
+      {
+        "name": "Periodo invertido rechazado",
+        "ok": true
+      },
+      {
+        "name": "Producto ausente rechazado",
+        "ok": true
+      },
+      {
+        "name": "Hueco ausente rechazado",
+        "ok": true
+      },
+      {
+        "name": "Cambiar asignación existente funciona",
+        "ok": true
+      },
+      {
+        "name": "Cambio de asignación persistido",
+        "ok": true
+      },
+      {
+        "name": "Guardar asignación sin cambiar hueco funciona",
+        "ok": true
+      },
+      {
+        "name": "Cambiar a asignación duplicada se rechaza",
+        "ok": true
+      },
+      {
+        "name": "Asignación ausente al cambiar devuelve 404",
+        "ok": true
+      },
+      {
+        "name": "Retirar asignación funciona",
+        "ok": true
+      },
+      {
+        "name": "Retirar asignación inexistente devuelve 404",
+        "ok": true
+      },
+      {
+        "name": "Retirar segundo producto conserva hueco",
+        "ok": true
+      },
+      {
+        "name": "Borrar hueco temporal funciona",
+        "ok": true
+      },
+      {
+        "name": "Borrar hueco inexistente devuelve 404",
+        "ok": true
+      },
+      {
+        "name": "Selector vuelve a 41 ubicaciones",
+        "ok": true
+      }
+    ],
+    "database": "m4rket_test_ubicaciones_20261204",
+    "realDatabaseWrites": false
+  },
+  "web": {
+    "checks": [
+      {
+        "name": "Gestión visible desde la lista de productos",
+        "ok": true
+      },
+      {
+        "name": "Selector completo: 41 huecos y opción inicial",
+        "ok": true
+      },
+      {
+        "name": "Foco contenido en el editor",
+        "ok": true
+      },
+      {
+        "name": "Escape cierra el editor",
+        "ok": true
+      },
+      {
+        "name": "Primera página contiene diez ubicaciones",
+        "ok": true
+      },
+      {
+        "name": "Página dos empieza en B0 sin saltos",
+        "ok": true
+      },
+      {
+        "name": "Última página contiene E0",
+        "ok": true
+      },
+      {
+        "name": "Búsqueda inexistente muestra vacío",
+        "ok": true
+      },
+      {
+        "name": "Búsqueda de referencia devuelve diez huecos",
+        "ok": true
+      },
+      {
+        "name": "Cancelar restaura el valor sin recargar",
+        "ok": true
+      },
+      {
+        "name": "Guardar envía PUT y persiste",
+        "ok": true
+      },
+      {
+        "name": "Error de duplicado mantiene el borrador",
+        "ok": true
+      },
+      {
+        "name": "Fallo al guardar conserva edición y dato del servidor",
+        "ok": true
+      },
+      {
+        "name": "Crear espera confirmación antes de cerrar",
+        "ok": true
+      },
+      {
+        "name": "Error al crear conserva el formulario",
+        "ok": true
+      },
+      {
+        "name": "Borrado confirmado del hueco temporal",
+        "ok": true
+      },
+      {
+        "name": "Doble clic crea una única asignación",
+        "ok": true
+      },
+      {
+        "name": "Añadir sin fecha de fin funciona",
+        "ok": true
+      },
+      {
+        "name": "Ubicación ya asignada aparece deshabilitada",
+        "ok": true
+      },
+      {
+        "name": "Editar ubicaciones conserva el nombre sin guardar",
+        "ok": true
+      },
+      {
+        "name": "Dos productos distintos comparten hueco desde la interfaz",
+        "ok": true
+      },
+      {
+        "name": "Cambiar mueve la asignación del producto",
+        "ok": true
+      },
+      {
+        "name": "Cancelar cambio conserva la asignación",
+        "ok": true
+      },
+      {
+        "name": "Retirar producto conserva el hueco físico",
+        "ok": true
+      },
+      {
+        "name": "Recuperación tras fallar la recarga de una escritura ya confirmada",
+        "ok": true
+      },
+      {
+        "name": "Selector se recupera tras un fallo de carga",
+        "ok": true
+      },
+      {
+        "name": "Editor usable sin desbordamiento en 1440",
+        "ok": true
+      },
+      {
+        "name": "Teclado permanece en el editor en 1440",
+        "ok": true
+      },
+      {
+        "name": "Editor usable sin desbordamiento en 768",
+        "ok": true
+      },
+      {
+        "name": "Teclado permanece en el editor en 768",
+        "ok": true
+      },
+      {
+        "name": "Editor usable sin desbordamiento en 390",
+        "ok": true
+      },
+      {
+        "name": "Teclado permanece en el editor en 390",
+        "ok": true
+      },
+      {
+        "name": "Editor usable sin desbordamiento en 320",
+        "ok": true
+      },
+      {
+        "name": "Teclado permanece en el editor en 320",
+        "ok": true
+      },
+      {
+        "name": "Catálogo muestra productos que usan el hueco",
+        "ok": true
+      },
+      {
+        "name": "Sin errores JavaScript",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "writes": [
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "target": "3046"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/ubicaciones/41",
+        "target": "3046"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/ubicaciones/41",
+        "target": "3046"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/ubicaciones/41",
+        "target": "3046"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/ubicaciones/41",
+        "target": "3046"
+      },
+      {
+        "method": "POST",
+        "path": "/api/ubicaciones",
+        "target": "3046"
+      },
+      {
+        "method": "POST",
+        "path": "/api/ubicaciones",
+        "target": "3046"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/ubicaciones/43",
+        "target": "3046"
+      },
+      {
+        "method": "POST",
+        "path": "/api/enubicacion",
+        "target": "3046"
+      },
+      {
+        "method": "POST",
+        "path": "/api/enubicacion",
+        "target": "3046"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/enubicacion/20",
+        "target": "3046"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/enubicacion/20",
+        "target": "3046"
+      },
+      {
+        "method": "POST",
+        "path": "/api/enubicacion",
+        "target": "3046"
+      }
+    ],
+    "apiTarget": "http://127.0.0.1:3046",
+    "realDatabaseWrites": false
+  },
+  "build": {
+    "command": "node scripts/local.cjs build:web",
+    "exitCode": 0
+  },
+  "lint": {
+    "exitCode": 0,
+    "typescriptFiles": 7,
+    "backendFiles": 4
+  },
+  "realReadOnlySmoke": {
+    "options": 41,
+    "realWrites": 0,
+    "rows": 10,
+    "services": {
+      "selectorStatus": 200,
+      "locations": 40
+    },
+    "catalogueDifference": {
+      "current": 40,
+      "missingComparedToDemo": [
+        "A1"
+      ],
+      "workingDataPreserved": true
+    }
+  },
+  "designDetector": {
+    "findings": [
+      {
+        "antipattern": "low-contrast",
+        "name": "Low contrast text",
+        "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\admin-view\\frontEnd\\src\\app\\pages\\productos\\productos.component.html",
+        "line": 0,
+        "snippet": "3.9:1 (need 4.5:1) — text #808080 on #ffffff"
+      },
+      {
+        "antipattern": "broken-image",
+        "name": "Broken or placeholder image",
+        "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\admin-view\\frontEnd\\src\\app\\pages\\productos\\productos.component.html",
+        "line": 0,
+        "snippet": "<img> with no src attribute"
+      },
+      {
+        "antipattern": "broken-image",
+        "name": "Broken or placeholder image",
+        "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\admin-view\\frontEnd\\src\\app\\productos\\edit-porducto\\edit-porducto.component.html",
+        "line": 0,
+        "snippet": "<img> with no src attribute"
+      },
+      {
+        "antipattern": "broken-image",
+        "name": "Broken or placeholder image",
+        "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+        "severity": "warning",
+        "category": "quality",
+        "file": "C:\\Users\\Martin\\OneDrive\\Documentos\\Github\\m4rket\\frontend\\admin-view\\frontEnd\\src\\app\\productos\\detail-producto\\detail-producto.component.html",
+        "line": 0,
+        "snippet": "<img> with no src attribute"
+      }
+    ],
+    "review": "Corregido el gris de bajo contraste del precio anterior con el color secundario existente. Los tres avisos de imagen corresponden a bindings [src] de Angular; fotografías contrastadas en las capturas reales. Sin reglas desactivadas."
+  },
+  "database": {
+    "schemaChanged": false,
+    "workingDatabaseWrites": false,
+    "temporaryName": "m4rket_test_ubicaciones_20261204",
+    "temporaryRemoved": true
+  },
+  "tests": {
+    "temporaryFilesRemoved": true
+  },
+  "dependenciesAdded": [],
+  "services": {
+    "api": 3030,
+    "web": 4200,
+    "mobile": 4201,
+    "restarted": true
+  },
+  "screenshots": [
+    "docs/bocetos-redisenio/49-editor-ubicaciones-producto.png",
+    "docs/bocetos-redisenio/50-catalogo-ubicaciones.png",
+    "docs/bocetos-redisenio/51-editor-ubicaciones-320.png"
+  ],
+  "preservedUserEdits": [
+    "backend/models/Enubicacion.js",
+    "Espacios previos del inicio de router.post en backend/routes/Enubicacion.js",
+    "Documentación pendiente de las entregas anteriores"
+  ],
+  "limits": [
+    "Motor móvil sin modificar: el agrupamiento visual de varios productos por hueco corresponde al siguiente trabajo del usuario.",
+    "Se conserva el esquema y el CRUD de asignaciones actual; cambiar modifica la fila existente. No se ha añadido un historial completo de traslados.",
+    "Crear una ubicación no crea geometría ni muebles en el mapa.",
+    "La build conserva avisos anteriores de tamaño y CommonJS."
+  ],
+  "commit": false,
+  "push": false,
+  "publicationApproval": {
+    "date": "2026-12-04",
+    "branch": "local",
+    "authorized": true,
+    "note": "Los campos commit/push y status anteriores conservan el estado al verificar el bloque; publicacion autorizada posteriormente por el usuario."
+  }
+}
