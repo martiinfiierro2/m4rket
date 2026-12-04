@@ -1,0 +1,5678 @@
+{
+  "date": "2026-12-04",
+  "status": "Aprobado por el usuario para commit y push en la rama local (04/12/2026)",
+  "baseCommit": "391632a6019ccab5ac6810ea272e4fef85a9826a",
+  "changes": {
+    "fixtures": 41,
+    "heightFactor": 1.15,
+    "depthFactor": 1.15,
+    "lengthFactor": 1,
+    "photoFactor": 1.25,
+    "fridges": 4,
+    "fridgeYawDegrees": -90,
+    "photoAspectAndOrientationPreserved": true,
+    "photoHeight": "Conserva el hueco original sobre la balda con mínimo de 0,12 unidades locales",
+    "cameraCodeChanged": false,
+    "layoutPositionsChanged": false
+  },
+  "geometry": {
+    "fixtures": 41,
+    "products": 1851,
+    "counts": {
+      "fruta": 125,
+      "caja": 1090,
+      "lata": 324,
+      "botella": 248,
+      "brick": 64
+    },
+    "triangles": 26168,
+    "gpuVertices": 53692,
+    "indices": 78504,
+    "objBytes": 1442637,
+    "objGzipBytes": 283572,
+    "atlasBytes": 7701,
+    "gpuBufferBytes": 1875152,
+    "fixturesDetail": [
+      {
+        "name": "mueblefrutas",
+        "position": [
+          -8,
+          0,
+          18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2.5,
+          2.875,
+          2.875
+        ],
+        "products": 25
+      },
+      {
+        "name": "mueblefrutas",
+        "position": [
+          -1,
+          0,
+          18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2.5,
+          2.875,
+          2.875
+        ],
+        "products": 25
+      },
+      {
+        "name": "mueblefrutas",
+        "position": [
+          6,
+          0,
+          18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2.5,
+          2.875,
+          2.875
+        ],
+        "products": 25
+      },
+      {
+        "name": "mueblefrutas",
+        "position": [
+          13,
+          0,
+          18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2.5,
+          2.875,
+          2.875
+        ],
+        "products": 25
+      },
+      {
+        "name": "mueblefrutas",
+        "position": [
+          20,
+          0,
+          18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2.5,
+          2.875,
+          2.875
+        ],
+        "products": 25
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -14,
+          0,
+          7
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -8,
+          0,
+          7
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -2,
+          0,
+          7
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -14,
+          0,
+          4
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -8,
+          0,
+          4
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -2,
+          0,
+          4
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -14,
+          0,
+          -3
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -8,
+          0,
+          -3
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -2,
+          0,
+          -3
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -14,
+          0,
+          -6
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -8,
+          0,
+          -6
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -2,
+          0,
+          -6
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -14,
+          0,
+          -13
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -8,
+          0,
+          -13
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -2,
+          0,
+          -13
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -14,
+          0,
+          -16
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -8,
+          0,
+          -16
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          -2,
+          0,
+          -16
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          12,
+          0,
+          -10
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          12,
+          0,
+          -7
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          18,
+          0,
+          -10
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          18,
+          0,
+          -7
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          12,
+          0,
+          -2
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          12,
+          0,
+          1
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          18,
+          0,
+          -2
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "estanteria",
+        "position": [
+          18,
+          0,
+          1
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1
+        ],
+        "products": 54
+      },
+      {
+        "name": "armario",
+        "position": [
+          7,
+          0,
+          -25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.3,
+          2.3
+        ],
+        "products": 56
+      },
+      {
+        "name": "armario",
+        "position": [
+          14,
+          0,
+          -25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.3,
+          2.3
+        ],
+        "products": 56
+      },
+      {
+        "name": "armario",
+        "position": [
+          21,
+          0,
+          -25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.3,
+          2.3
+        ],
+        "products": 56
+      },
+      {
+        "name": "frigo",
+        "position": [
+          28,
+          0,
+          -8
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": [
+          2,
+          2.3,
+          2.3
+        ],
+        "products": 16
+      },
+      {
+        "name": "frigo",
+        "position": [
+          28,
+          0,
+          -5
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": [
+          2,
+          2.3,
+          2.3
+        ],
+        "products": 16
+      },
+      {
+        "name": "frigo",
+        "position": [
+          28,
+          0,
+          -2
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": [
+          2,
+          2.3,
+          2.3
+        ],
+        "products": 16
+      },
+      {
+        "name": "frigo",
+        "position": [
+          28,
+          0,
+          1
+        ],
+        "rotation": [
+          0,
+          -1.5707963267948966,
+          0
+        ],
+        "scale": [
+          2,
+          2.3,
+          2.3
+        ],
+        "products": 16
+      },
+      {
+        "name": "muebledoble",
+        "position": [
+          -1,
+          0,
+          -25
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": [
+          3.3,
+          3.795,
+          3.795
+        ],
+        "products": 30
+      },
+      {
+        "name": "muebledoble",
+        "position": [
+          -8,
+          0,
+          -25
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": [
+          3.3,
+          3.795,
+          3.795
+        ],
+        "products": 30
+      },
+      {
+        "name": "muebledoble",
+        "position": [
+          -15,
+          0,
+          -25
+        ],
+        "rotation": [
+          0,
+          3.141592653589793,
+          0
+        ],
+        "scale": [
+          3.3,
+          3.795,
+          3.795
+        ],
+        "products": 30
+      }
+    ]
+  },
+  "verification": {
+    "productionBuild": {
+      "success": true,
+      "hash": "575aa6dd4014b634"
+    },
+    "targetedLint": true,
+    "checks": [
+      {
+        "name": "Se conservan las 41 ubicaciones",
+        "ok": true
+      },
+      {
+        "name": "Se conservan los centros de todos los muebles",
+        "ok": true
+      },
+      {
+        "name": "Altura de todos los muebles aumenta 15 %",
+        "ok": true
+      },
+      {
+        "name": "Longitud de los muebles conservada",
+        "ok": true
+      },
+      {
+        "name": "Profundidad de los muebles aumenta 15 %",
+        "ok": true
+      },
+      {
+        "name": "Los cuatro frigoríficos miran hacia el interior",
+        "ok": true
+      },
+      {
+        "name": "Se conservan las demás rotaciones",
+        "ok": true
+      },
+      {
+        "name": "Se conservan las fotos reales disponibles en el catálogo de prueba",
+        "ok": true
+      },
+      {
+        "name": "Foto 12 mantiene su ubicación horizontal",
+        "ok": true
+      },
+      {
+        "name": "Foto 12 aumenta 25 % sin deformarse ni girar",
+        "ok": true
+      },
+      {
+        "name": "Foto 12 se eleva para dejar libre la balda",
+        "ok": true
+      },
+      {
+        "name": "Foto 11 mantiene su ubicación horizontal",
+        "ok": true
+      },
+      {
+        "name": "Foto 11 aumenta 25 % sin deformarse ni girar",
+        "ok": true
+      },
+      {
+        "name": "Foto 11 se eleva para dejar libre la balda",
+        "ok": true
+      },
+      {
+        "name": "Foto 10 mantiene su ubicación horizontal",
+        "ok": true
+      },
+      {
+        "name": "Foto 10 aumenta 25 % sin deformarse ni girar",
+        "ok": true
+      },
+      {
+        "name": "Foto 10 se eleva para dejar libre la balda",
+        "ok": true
+      },
+      {
+        "name": "Foto 13 mantiene su ubicación horizontal",
+        "ok": true
+      },
+      {
+        "name": "Foto 13 aumenta 25 % sin deformarse ni girar",
+        "ok": true
+      },
+      {
+        "name": "Foto 13 se eleva para dejar libre la balda",
+        "ok": true
+      },
+      {
+        "name": "Las 41 ubicaciones conservan X/Z de sus fotos",
+        "ok": true
+      },
+      {
+        "name": "Las 41 fotos posibles aumentan 25 % sin deformación o giro",
+        "ok": true
+      },
+      {
+        "name": "Las 41 fotos posibles se elevan sobre los muebles",
+        "ok": true
+      },
+      {
+        "name": "El ajuste no añade mallas o triángulos",
+        "ok": true
+      },
+      {
+        "name": "Mismos zoom y ángulos iniciales",
+        "ok": true
+      },
+      {
+        "name": "Escena lista y sin errores WebGL",
+        "ok": true
+      },
+      {
+        "name": "Los muebles ampliados no se solapan en planta",
+        "ok": true
+      },
+      {
+        "name": "Las fotos de las 41 ubicaciones quedan por encima del mueble",
+        "ok": true
+      },
+      {
+        "name": "Foto visible disponible para selección",
+        "ok": true
+      },
+      {
+        "name": "La foto ampliada abre su ficha al tocarla",
+        "ok": true
+      },
+      {
+        "name": "El drawer conserva zoom y tamaño del canvas",
+        "ok": true
+      },
+      {
+        "name": "Giro 0 sin error WebGL",
+        "ok": true
+      },
+      {
+        "name": "Giro 90 sin error WebGL",
+        "ok": true
+      },
+      {
+        "name": "Giro 180 sin error WebGL",
+        "ok": true
+      },
+      {
+        "name": "Giro 270 sin error WebGL",
+        "ok": true
+      },
+      {
+        "name": "Giro 360 sin error WebGL",
+        "ok": true
+      },
+      {
+        "name": "Escena ampliada operativa a 390 px",
+        "ok": true
+      },
+      {
+        "name": "Escena ampliada operativa a 768 px",
+        "ok": true
+      },
+      {
+        "name": "Escena ampliada operativa a 1440 px",
+        "ok": true
+      },
+      {
+        "name": "Escena ampliada operativa a 430 px",
+        "ok": true
+      },
+      {
+        "name": "Sin errores JavaScript",
+        "ok": true
+      }
+    ],
+    "browser": {
+      "checks": [
+        {
+          "name": "Las fotos de las 41 ubicaciones quedan por encima del mueble",
+          "ok": true
+        },
+        {
+          "name": "Foto visible disponible para selección",
+          "ok": true
+        },
+        {
+          "name": "La foto ampliada abre su ficha al tocarla",
+          "ok": true
+        },
+        {
+          "name": "El drawer conserva zoom y tamaño del canvas",
+          "ok": true
+        },
+        {
+          "name": "Giro 0 sin error WebGL",
+          "ok": true
+        },
+        {
+          "name": "Giro 90 sin error WebGL",
+          "ok": true
+        },
+        {
+          "name": "Giro 180 sin error WebGL",
+          "ok": true
+        },
+        {
+          "name": "Giro 270 sin error WebGL",
+          "ok": true
+        },
+        {
+          "name": "Giro 360 sin error WebGL",
+          "ok": true
+        },
+        {
+          "name": "Escena ampliada operativa a 390 px",
+          "ok": true
+        },
+        {
+          "name": "Escena ampliada operativa a 768 px",
+          "ok": true
+        },
+        {
+          "name": "Escena ampliada operativa a 1440 px",
+          "ok": true
+        },
+        {
+          "name": "Escena ampliada operativa a 430 px",
+          "ok": true
+        },
+        {
+          "name": "Sin errores JavaScript",
+          "ok": true
+        }
+      ],
+      "clearances": [
+        {
+          "index": 0,
+          "gap": 0.16513073444366455
+        },
+        {
+          "index": 1,
+          "gap": 0.16513073444366455
+        },
+        {
+          "index": 2,
+          "gap": 0.16513073444366455
+        },
+        {
+          "index": 3,
+          "gap": 0.16513073444366455
+        },
+        {
+          "index": 4,
+          "gap": 0.16513073444366455
+        },
+        {
+          "index": 5,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 6,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 7,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 8,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 9,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 10,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 11,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 12,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 13,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 14,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 15,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 16,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 17,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 18,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 19,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 20,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 21,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 22,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 23,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 24,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 25,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 26,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 27,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 28,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 29,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 30,
+          "gap": 0.08854079246520996
+        },
+        {
+          "index": 31,
+          "gap": 0.48943090438842773
+        },
+        {
+          "index": 32,
+          "gap": 0.48943090438842773
+        },
+        {
+          "index": 33,
+          "gap": 0.48943090438842773
+        },
+        {
+          "index": 34,
+          "gap": 0.2982780933380127
+        },
+        {
+          "index": 35,
+          "gap": 0.2982780933380127
+        },
+        {
+          "index": 36,
+          "gap": 0.2982780933380127
+        },
+        {
+          "index": 37,
+          "gap": 0.2982780933380127
+        },
+        {
+          "index": 38,
+          "gap": 0.16829919815063477
+        },
+        {
+          "index": 39,
+          "gap": 0.16829919815063477
+        },
+        {
+          "index": 40,
+          "gap": 0.16829919815063477
+        }
+      ],
+      "selectedProduct": 12,
+      "errors": []
+    },
+    "comparison": {
+      "before": {
+        "fixtures": [
+          {
+            "position": [
+              -8,
+              0,
+              18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2.5,
+              2.5,
+              2.5
+            ],
+            "matrix": [
+              -0.870349109172821,
+              0,
+              0.6094249486923218,
+              0,
+              0,
+              1.0625,
+              0,
+              0,
+              -0.6094249486923218,
+              0,
+              -0.870349109172821,
+              0,
+              -1.6027424335479736,
+              0,
+              -8.216672897338867,
+              1
+            ]
+          },
+          {
+            "position": [
+              -1,
+              0,
+              18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2.5,
+              2.5,
+              2.5
+            ],
+            "matrix": [
+              -0.870349109172821,
+              0,
+              0.6094249486923218,
+              0,
+              0,
+              1.0625,
+              0,
+              0,
+              -0.6094249486923218,
+              0,
+              -0.870349109172821,
+              0,
+              -4.039720058441162,
+              0,
+              -6.510283470153809,
+              1
+            ]
+          },
+          {
+            "position": [
+              6,
+              0,
+              18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2.5,
+              2.5,
+              2.5
+            ],
+            "matrix": [
+              -0.870349109172821,
+              0,
+              0.6094249486923218,
+              0,
+              0,
+              1.0625,
+              0,
+              0,
+              -0.6094249486923218,
+              0,
+              -0.870349109172821,
+              0,
+              -6.4766974449157715,
+              0,
+              -4.803893566131592,
+              1
+            ]
+          },
+          {
+            "position": [
+              13,
+              0,
+              18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2.5,
+              2.5,
+              2.5
+            ],
+            "matrix": [
+              -0.870349109172821,
+              0,
+              0.6094249486923218,
+              0,
+              0,
+              1.0625,
+              0,
+              0,
+              -0.6094249486923218,
+              0,
+              -0.870349109172821,
+              0,
+              -8.913675308227539,
+              0,
+              -3.097503900527954,
+              1
+            ]
+          },
+          {
+            "position": [
+              20,
+              0,
+              18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2.5,
+              2.5,
+              2.5
+            ],
+            "matrix": [
+              -0.870349109172821,
+              0,
+              0.6094249486923218,
+              0,
+              0,
+              1.0625,
+              0,
+              0,
+              -0.6094249486923218,
+              0,
+              -0.870349109172821,
+              0,
+              -11.350652694702148,
+              0,
+              -1.3911141157150269,
+              1
+            ]
+          },
+          {
+            "position": [
+              -14,
+              0,
+              7
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              3.167565107345581,
+              0,
+              -5.849757194519043,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              7
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              1.0787273645401,
+              0,
+              -4.387137413024902,
+              1
+            ]
+          },
+          {
+            "position": [
+              -2,
+              0,
+              7
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -1.0101104974746704,
+              0,
+              -2.9245173931121826,
+              1
+            ]
+          },
+          {
+            "position": [
+              -14,
+              0,
+              4
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              3.8988752365112305,
+              0,
+              -4.805338382720947,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              4
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              1.8100372552871704,
+              0,
+              -3.3427183628082275,
+              1
+            ]
+          },
+          {
+            "position": [
+              -2,
+              0,
+              4
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -0.2788006067276001,
+              0,
+              -1.880098581314087,
+              1
+            ]
+          },
+          {
+            "position": [
+              -14,
+              0,
+              -3
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              5.605265140533447,
+              0,
+              -2.368360757827759,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              -3
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              3.5164270401000977,
+              0,
+              -0.9057408571243286,
+              1
+            ]
+          },
+          {
+            "position": [
+              -2,
+              0,
+              -3
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              1.4275891780853271,
+              0,
+              0.5568789839744568,
+              1
+            ]
+          },
+          {
+            "position": [
+              -14,
+              0,
+              -6
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              6.336575031280518,
+              0,
+              -1.323941707611084,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              -6
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              4.247736930847168,
+              0,
+              0.13867807388305664,
+              1
+            ]
+          },
+          {
+            "position": [
+              -2,
+              0,
+              -6
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              2.1588990688323975,
+              0,
+              1.6012978553771973,
+              1
+            ]
+          },
+          {
+            "position": [
+              -14,
+              0,
+              -13
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              8.042964935302734,
+              0,
+              1.1130356788635254,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              -13
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              5.954126834869385,
+              0,
+              2.575655460357666,
+              1
+            ]
+          },
+          {
+            "position": [
+              -2,
+              0,
+              -13
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              3.8652889728546143,
+              0,
+              4.038275241851807,
+              1
+            ]
+          },
+          {
+            "position": [
+              -14,
+              0,
+              -16
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              8.774274826049805,
+              0,
+              2.1574547290802,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              -16
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              6.685436725616455,
+              0,
+              3.620074510574341,
+              1
+            ]
+          },
+          {
+            "position": [
+              -2,
+              0,
+              -16
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              4.5965986251831055,
+              0,
+              5.0826945304870605,
+              1
+            ]
+          },
+          {
+            "position": [
+              12,
+              0,
+              -10
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -1.739975929260254,
+              0,
+              6.4066362380981445,
+              1
+            ]
+          },
+          {
+            "position": [
+              12,
+              0,
+              -7
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -2.471285820007324,
+              0,
+              5.362216949462891,
+              1
+            ]
+          },
+          {
+            "position": [
+              18,
+              0,
+              -10
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -3.8288137912750244,
+              0,
+              7.869256019592285,
+              1
+            ]
+          },
+          {
+            "position": [
+              18,
+              0,
+              -7
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -4.560123920440674,
+              0,
+              6.8248372077941895,
+              1
+            ]
+          },
+          {
+            "position": [
+              12,
+              0,
+              -2
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -3.6901357173919678,
+              0,
+              3.621519088745117,
+              1
+            ]
+          },
+          {
+            "position": [
+              12,
+              0,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -4.421445846557617,
+              0,
+              2.5771000385284424,
+              1
+            ]
+          },
+          {
+            "position": [
+              18,
+              0,
+              -2
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -5.778973579406738,
+              0,
+              5.084138870239258,
+              1
+            ]
+          },
+          {
+            "position": [
+              18,
+              0,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "matrix": [
+              0.24376998841762543,
+              0,
+              0.3481396436691284,
+              0,
+              0,
+              0.42500001192092896,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -6.510283470153809,
+              0,
+              4.039720058441162,
+              1
+            ]
+          },
+          {
+            "position": [
+              7,
+              0,
+              -25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              2,
+              2
+            ],
+            "matrix": [
+              -0.6962792873382568,
+              0,
+              0.48753994703292847,
+              0,
+              0,
+              0.8500000238418579,
+              0,
+              0,
+              -0.48753994703292847,
+              0,
+              -0.6962792873382568,
+              0,
+              3.6572718620300293,
+              0,
+              10.409880638122559,
+              1
+            ]
+          },
+          {
+            "position": [
+              14,
+              0,
+              -25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              2,
+              2
+            ],
+            "matrix": [
+              -0.6962792873382568,
+              0,
+              0.48753994703292847,
+              0,
+              0,
+              0.8500000238418579,
+              0,
+              0,
+              -0.48753994703292847,
+              0,
+              -0.6962792873382568,
+              0,
+              1.2202943563461304,
+              0,
+              12.116271018981934,
+              1
+            ]
+          },
+          {
+            "position": [
+              21,
+              0,
+              -25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              2,
+              2
+            ],
+            "matrix": [
+              -0.6962792873382568,
+              0,
+              0.48753994703292847,
+              0,
+              0,
+              0.8500000238418579,
+              0,
+              0,
+              -0.48753994703292847,
+              0,
+              -0.6962792873382568,
+              0,
+              -1.2166831493377686,
+              0,
+              13.822660446166992,
+              1
+            ]
+          },
+          {
+            "position": [
+              28,
+              0,
+              -8
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              2,
+              2
+            ],
+            "matrix": [
+              -0.6962792873382568,
+              0,
+              0.48753994703292847,
+              0,
+              0,
+              0.8500000238418579,
+              0,
+              0,
+              -0.48753994703292847,
+              0,
+              -0.6962792873382568,
+              0,
+              -7.797750473022461,
+              0,
+              9.610676765441895,
+              1
+            ]
+          },
+          {
+            "position": [
+              28,
+              0,
+              -5
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              2,
+              2
+            ],
+            "matrix": [
+              -0.6962792873382568,
+              0,
+              0.48753994703292847,
+              0,
+              0,
+              0.8500000238418579,
+              0,
+              0,
+              -0.48753994703292847,
+              0,
+              -0.6962792873382568,
+              0,
+              -8.529060363769531,
+              0,
+              8.56625747680664,
+              1
+            ]
+          },
+          {
+            "position": [
+              28,
+              0,
+              -2
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              2,
+              2
+            ],
+            "matrix": [
+              -0.6962792873382568,
+              0,
+              0.48753994703292847,
+              0,
+              0,
+              0.8500000238418579,
+              0,
+              0,
+              -0.48753994703292847,
+              0,
+              -0.6962792873382568,
+              0,
+              -9.260370254516602,
+              0,
+              7.521838665008545,
+              1
+            ]
+          },
+          {
+            "position": [
+              28,
+              0,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              2,
+              2
+            ],
+            "matrix": [
+              -0.6962792873382568,
+              0,
+              0.48753994703292847,
+              0,
+              0,
+              0.8500000238418579,
+              0,
+              0,
+              -0.48753994703292847,
+              0,
+              -0.6962792873382568,
+              0,
+              -9.991680145263672,
+              0,
+              6.477419853210449,
+              1
+            ]
+          },
+          {
+            "position": [
+              -1,
+              0,
+              -25
+            ],
+            "rotation": [
+              0,
+              3.1415927410125732,
+              0
+            ],
+            "scale": [
+              3.299999952316284,
+              3.299999952316284,
+              3.299999952316284
+            ],
+            "matrix": [
+              1.1488606929779053,
+              0,
+              -0.804440975189209,
+              0,
+              0,
+              1.402500033378601,
+              0,
+              0,
+              0.804440975189209,
+              0,
+              1.1488606929779053,
+              0,
+              6.442389011383057,
+              0,
+              8.459721565246582,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              -25
+            ],
+            "rotation": [
+              0,
+              3.1415927410125732,
+              0
+            ],
+            "scale": [
+              3.299999952316284,
+              3.299999952316284,
+              3.299999952316284
+            ],
+            "matrix": [
+              1.1488606929779053,
+              0,
+              -0.804440975189209,
+              0,
+              0,
+              1.402500033378601,
+              0,
+              0,
+              0.804440975189209,
+              0,
+              1.1488606929779053,
+              0,
+              8.879366874694824,
+              0,
+              6.753331184387207,
+              1
+            ]
+          },
+          {
+            "position": [
+              -15,
+              0,
+              -25
+            ],
+            "rotation": [
+              0,
+              3.1415927410125732,
+              0
+            ],
+            "scale": [
+              3.299999952316284,
+              3.299999952316284,
+              3.299999952316284
+            ],
+            "matrix": [
+              1.1488606929779053,
+              0,
+              -0.804440975189209,
+              0,
+              0,
+              1.402500033378601,
+              0,
+              0,
+              0.804440975189209,
+              0,
+              1.1488606929779053,
+              0,
+              11.316344261169434,
+              0,
+              5.04694128036499,
+              1
+            ]
+          }
+        ],
+        "pins": [
+          {
+            "id": 12,
+            "matrix": [
+              1.0463582277297974,
+              -3.2840411279266846e-8,
+              0.18450123071670532,
+              0,
+              0.18450123071670532,
+              -3.2840411279266846e-8,
+              -1.0463582277297974,
+              0,
+              3.8044170480588946e-8,
+              1.0625,
+              -2.6638812045121085e-8,
+              0,
+              3.167565107345581,
+              2.125,
+              -5.849757194519043,
+              1
+            ],
+            "position": [
+              3.167565107345581,
+              2.125,
+              -5.849757194519043
+            ],
+            "axes": [
+              [
+                1.0463582277297974,
+                -3.2840411279266846e-8,
+                0.18450123071670532
+              ],
+              [
+                0.18450123071670532,
+                -3.2840411279266846e-8,
+                -1.0463582277297974
+              ],
+              [
+                3.8044170480588946e-8,
+                1.0625,
+                -2.6638812045121085e-8
+              ]
+            ],
+            "vertices": [
+              [
+                2.644386053085327,
+                2.125,
+                -5.942008018493652
+              ],
+              [
+                3.690744161605835,
+                2.125,
+                -5.757506370544434
+              ],
+              [
+                3.690744161605835,
+                1.0625,
+                -5.757506370544434
+              ],
+              [
+                2.644386053085327,
+                1.0625,
+                -5.942008018493652
+              ]
+            ]
+          },
+          {
+            "id": 11,
+            "matrix": [
+              1.0463582277297974,
+              -3.2840411279266846e-8,
+              0.18450123071670532,
+              0,
+              0.18450123071670532,
+              -3.2840411279266846e-8,
+              -1.0463582277297974,
+              0,
+              3.8044170480588946e-8,
+              1.0625,
+              -2.6638812045121085e-8,
+              0,
+              6.336575031280518,
+              2.125,
+              -1.323941707611084,
+              1
+            ],
+            "position": [
+              6.336575031280518,
+              2.125,
+              -1.323941707611084
+            ],
+            "axes": [
+              [
+                1.0463582277297974,
+                -3.2840411279266846e-8,
+                0.18450123071670532
+              ],
+              [
+                0.18450123071670532,
+                -3.2840411279266846e-8,
+                -1.0463582277297974
+              ],
+              [
+                3.8044170480588946e-8,
+                1.0625,
+                -2.6638812045121085e-8
+              ]
+            ],
+            "vertices": [
+              [
+                5.813395977020264,
+                2.125,
+                -1.4161922931671143
+              ],
+              [
+                6.8597540855407715,
+                2.125,
+                -1.2316911220550537
+              ],
+              [
+                6.8597540855407715,
+                1.0625,
+                -1.2316911220550537
+              ],
+              [
+                5.813395977020264,
+                1.0625,
+                -1.4161922931671143
+              ]
+            ]
+          },
+          {
+            "id": 10,
+            "matrix": [
+              1.0463582277297974,
+              -3.2840411279266846e-8,
+              0.18450123071670532,
+              0,
+              0.18450123071670532,
+              -3.2840411279266846e-8,
+              -1.0463582277297974,
+              0,
+              3.8044170480588946e-8,
+              1.0625,
+              -2.6638812045121085e-8,
+              0,
+              8.774274826049805,
+              2.125,
+              2.1574547290802,
+              1
+            ],
+            "position": [
+              8.774274826049805,
+              2.125,
+              2.1574547290802
+            ],
+            "axes": [
+              [
+                1.0463582277297974,
+                -3.2840411279266846e-8,
+                0.18450123071670532
+              ],
+              [
+                0.18450123071670532,
+                -3.2840411279266846e-8,
+                -1.0463582277297974
+              ],
+              [
+                3.8044170480588946e-8,
+                1.0625,
+                -2.6638812045121085e-8
+              ]
+            ],
+            "vertices": [
+              [
+                8.25109577178955,
+                2.125,
+                2.06520414352417
+              ],
+              [
+                9.297453880310059,
+                2.125,
+                2.2497053146362305
+              ],
+              [
+                9.297453880310059,
+                1.0625,
+                2.2497053146362305
+              ],
+              [
+                8.25109577178955,
+                1.0625,
+                2.06520414352417
+              ]
+            ]
+          },
+          {
+            "id": 13,
+            "matrix": [
+              -1.2556298971176147,
+              3.940849069294927e-8,
+              -0.22140149772167206,
+              0,
+              -0.22140149772167206,
+              -3.940849069294927e-8,
+              1.2556298971176147,
+              0,
+              3.196657161197436e-8,
+              1.2750000953674316,
+              4.5652999602907585e-8,
+              0,
+              3.6572718620300293,
+              5.100000381469727,
+              10.409880638122559,
+              1
+            ],
+            "position": [
+              3.6572718620300293,
+              5.100000381469727,
+              10.409880638122559
+            ],
+            "axes": [
+              [
+                -1.2556298971176147,
+                3.940849069294927e-8,
+                -0.22140149772167206
+              ],
+              [
+                -0.22140149772167206,
+                -3.940849069294927e-8,
+                1.2556298971176147
+              ],
+              [
+                3.196657161197436e-8,
+                1.2750000953674316,
+                4.5652999602907585e-8
+              ]
+            ],
+            "vertices": [
+              [
+                4.285086631774902,
+                5.100000381469727,
+                10.520581245422363
+              ],
+              [
+                3.029456853866577,
+                5.100000381469727,
+                10.299180030822754
+              ],
+              [
+                3.029456853866577,
+                3.825000286102295,
+                10.299180030822754
+              ],
+              [
+                4.285086631774902,
+                3.825000286102295,
+                10.520581245422363
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "centro": {
+            "0": 0.3034334182739258,
+            "1": 1.6141844987869263,
+            "2": 2.507091999053955
+          },
+          "distancia": 67.86726078469496,
+          "posicion": {
+            "0": 0.3034334182739258,
+            "1": 40.54124450683594,
+            "2": -53.08651351928711
+          },
+          "desplazamientoX": 0.024720723700927982,
+          "desplazamientoY": -0.10618493881169105,
+          "lejano": 150
+        },
+        "rotation": 0,
+        "inclination": 0.7853981633974483,
+        "zoom": 0.62,
+        "meshes": 56,
+        "triangles": 57084,
+        "glError": 0,
+        "ready": true,
+        "error": null
+      },
+      "after": {
+        "fixtures": [
+          {
+            "position": [
+              -8,
+              0,
+              18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2.5,
+              2.875,
+              2.875
+            ],
+            "matrix": [
+              -0.870349109172821,
+              0,
+              0.6094249486923218,
+              0,
+              0,
+              1.2218750715255737,
+              0,
+              0,
+              -0.7008386850357056,
+              0,
+              -1.000901460647583,
+              0,
+              -1.6027424335479736,
+              0,
+              -8.216672897338867,
+              1
+            ]
+          },
+          {
+            "position": [
+              -1,
+              0,
+              18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2.5,
+              2.875,
+              2.875
+            ],
+            "matrix": [
+              -0.870349109172821,
+              0,
+              0.6094249486923218,
+              0,
+              0,
+              1.2218750715255737,
+              0,
+              0,
+              -0.7008386850357056,
+              0,
+              -1.000901460647583,
+              0,
+              -4.039720058441162,
+              0,
+              -6.510283470153809,
+              1
+            ]
+          },
+          {
+            "position": [
+              6,
+              0,
+              18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2.5,
+              2.875,
+              2.875
+            ],
+            "matrix": [
+              -0.870349109172821,
+              0,
+              0.6094249486923218,
+              0,
+              0,
+              1.2218750715255737,
+              0,
+              0,
+              -0.7008386850357056,
+              0,
+              -1.000901460647583,
+              0,
+              -6.4766974449157715,
+              0,
+              -4.803893566131592,
+              1
+            ]
+          },
+          {
+            "position": [
+              13,
+              0,
+              18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2.5,
+              2.875,
+              2.875
+            ],
+            "matrix": [
+              -0.870349109172821,
+              0,
+              0.6094249486923218,
+              0,
+              0,
+              1.2218750715255737,
+              0,
+              0,
+              -0.7008386850357056,
+              0,
+              -1.000901460647583,
+              0,
+              -8.913675308227539,
+              0,
+              -3.097503900527954,
+              1
+            ]
+          },
+          {
+            "position": [
+              20,
+              0,
+              18
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2.5,
+              2.875,
+              2.875
+            ],
+            "matrix": [
+              -0.870349109172821,
+              0,
+              0.6094249486923218,
+              0,
+              0,
+              1.2218750715255737,
+              0,
+              0,
+              -0.7008386850357056,
+              0,
+              -1.000901460647583,
+              0,
+              -11.350652694702148,
+              0,
+              -1.3911141157150269,
+              1
+            ]
+          },
+          {
+            "position": [
+              -14,
+              0,
+              7
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              3.167565107345581,
+              0,
+              -5.849757194519043,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              7
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              1.0787273645401,
+              0,
+              -4.387137413024902,
+              1
+            ]
+          },
+          {
+            "position": [
+              -2,
+              0,
+              7
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -1.0101104974746704,
+              0,
+              -2.9245173931121826,
+              1
+            ]
+          },
+          {
+            "position": [
+              -14,
+              0,
+              4
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              3.8988752365112305,
+              0,
+              -4.805338382720947,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              4
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              1.8100372552871704,
+              0,
+              -3.3427183628082275,
+              1
+            ]
+          },
+          {
+            "position": [
+              -2,
+              0,
+              4
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -0.2788006067276001,
+              0,
+              -1.880098581314087,
+              1
+            ]
+          },
+          {
+            "position": [
+              -14,
+              0,
+              -3
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              5.605265140533447,
+              0,
+              -2.368360757827759,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              -3
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              3.5164270401000977,
+              0,
+              -0.9057408571243286,
+              1
+            ]
+          },
+          {
+            "position": [
+              -2,
+              0,
+              -3
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              1.4275891780853271,
+              0,
+              0.5568789839744568,
+              1
+            ]
+          },
+          {
+            "position": [
+              -14,
+              0,
+              -6
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              6.336575031280518,
+              0,
+              -1.323941707611084,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              -6
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              4.247736930847168,
+              0,
+              0.13867807388305664,
+              1
+            ]
+          },
+          {
+            "position": [
+              -2,
+              0,
+              -6
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              2.1588990688323975,
+              0,
+              1.6012978553771973,
+              1
+            ]
+          },
+          {
+            "position": [
+              -14,
+              0,
+              -13
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              8.042964935302734,
+              0,
+              1.1130356788635254,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              -13
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              5.954126834869385,
+              0,
+              2.575655460357666,
+              1
+            ]
+          },
+          {
+            "position": [
+              -2,
+              0,
+              -13
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              3.8652889728546143,
+              0,
+              4.038275241851807,
+              1
+            ]
+          },
+          {
+            "position": [
+              -14,
+              0,
+              -16
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              8.774274826049805,
+              0,
+              2.1574547290802,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              -16
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              6.685436725616455,
+              0,
+              3.620074510574341,
+              1
+            ]
+          },
+          {
+            "position": [
+              -2,
+              0,
+              -16
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              4.5965986251831055,
+              0,
+              5.0826945304870605,
+              1
+            ]
+          },
+          {
+            "position": [
+              12,
+              0,
+              -10
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -1.739975929260254,
+              0,
+              6.4066362380981445,
+              1
+            ]
+          },
+          {
+            "position": [
+              12,
+              0,
+              -7
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -2.471285820007324,
+              0,
+              5.362216949462891,
+              1
+            ]
+          },
+          {
+            "position": [
+              18,
+              0,
+              -10
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -3.8288137912750244,
+              0,
+              7.869256019592285,
+              1
+            ]
+          },
+          {
+            "position": [
+              18,
+              0,
+              -7
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -4.560123920440674,
+              0,
+              6.8248372077941895,
+              1
+            ]
+          },
+          {
+            "position": [
+              12,
+              0,
+              -2
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -3.6901357173919678,
+              0,
+              3.621519088745117,
+              1
+            ]
+          },
+          {
+            "position": [
+              12,
+              0,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -4.421445846557617,
+              0,
+              2.5771000385284424,
+              1
+            ]
+          },
+          {
+            "position": [
+              18,
+              0,
+              -2
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -5.778973579406738,
+              0,
+              5.084138870239258,
+              1
+            ]
+          },
+          {
+            "position": [
+              18,
+              0,
+              1
+            ],
+            "rotation": [
+              0,
+              1.5707963705062866,
+              0
+            ],
+            "scale": [
+              1.149999976158142,
+              1.149999976158142,
+              1
+            ],
+            "matrix": [
+              0.2803354859352112,
+              0,
+              0.4003605842590332,
+              0,
+              0,
+              0.48875001072883606,
+              0,
+              0,
+              -0.3481396436691284,
+              0,
+              0.24376998841762543,
+              0,
+              -6.510283470153809,
+              0,
+              4.039720058441162,
+              1
+            ]
+          },
+          {
+            "position": [
+              7,
+              0,
+              -25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              2.299999952316284,
+              2.299999952316284
+            ],
+            "matrix": [
+              -0.6962792873382568,
+              0,
+              0.48753994703292847,
+              0,
+              0,
+              0.9775000214576721,
+              0,
+              0,
+              -0.5606709122657776,
+              0,
+              -0.8007211685180664,
+              0,
+              3.6572718620300293,
+              0,
+              10.409880638122559,
+              1
+            ]
+          },
+          {
+            "position": [
+              14,
+              0,
+              -25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              2.299999952316284,
+              2.299999952316284
+            ],
+            "matrix": [
+              -0.6962792873382568,
+              0,
+              0.48753994703292847,
+              0,
+              0,
+              0.9775000214576721,
+              0,
+              0,
+              -0.5606709122657776,
+              0,
+              -0.8007211685180664,
+              0,
+              1.2202943563461304,
+              0,
+              12.116271018981934,
+              1
+            ]
+          },
+          {
+            "position": [
+              21,
+              0,
+              -25
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              2,
+              2.299999952316284,
+              2.299999952316284
+            ],
+            "matrix": [
+              -0.6962792873382568,
+              0,
+              0.48753994703292847,
+              0,
+              0,
+              0.9775000214576721,
+              0,
+              0,
+              -0.5606709122657776,
+              0,
+              -0.8007211685180664,
+              0,
+              -1.2166831493377686,
+              0,
+              13.822660446166992,
+              1
+            ]
+          },
+          {
+            "position": [
+              28,
+              0,
+              -8
+            ],
+            "rotation": [
+              0,
+              -1.5707963705062866,
+              0
+            ],
+            "scale": [
+              2,
+              2.299999952316284,
+              2.299999952316284
+            ],
+            "matrix": [
+              -0.4875399172306061,
+              0,
+              -0.6962792873382568,
+              0,
+              0,
+              0.9775000214576721,
+              0,
+              0,
+              0.8007211685180664,
+              0,
+              -0.5606709122657776,
+              0,
+              -7.797750473022461,
+              0,
+              9.610676765441895,
+              1
+            ]
+          },
+          {
+            "position": [
+              28,
+              0,
+              -5
+            ],
+            "rotation": [
+              0,
+              -1.5707963705062866,
+              0
+            ],
+            "scale": [
+              2,
+              2.299999952316284,
+              2.299999952316284
+            ],
+            "matrix": [
+              -0.4875399172306061,
+              0,
+              -0.6962792873382568,
+              0,
+              0,
+              0.9775000214576721,
+              0,
+              0,
+              0.8007211685180664,
+              0,
+              -0.5606709122657776,
+              0,
+              -8.529060363769531,
+              0,
+              8.56625747680664,
+              1
+            ]
+          },
+          {
+            "position": [
+              28,
+              0,
+              -2
+            ],
+            "rotation": [
+              0,
+              -1.5707963705062866,
+              0
+            ],
+            "scale": [
+              2,
+              2.299999952316284,
+              2.299999952316284
+            ],
+            "matrix": [
+              -0.4875399172306061,
+              0,
+              -0.6962792873382568,
+              0,
+              0,
+              0.9775000214576721,
+              0,
+              0,
+              0.8007211685180664,
+              0,
+              -0.5606709122657776,
+              0,
+              -9.260370254516602,
+              0,
+              7.521838665008545,
+              1
+            ]
+          },
+          {
+            "position": [
+              28,
+              0,
+              1
+            ],
+            "rotation": [
+              0,
+              -1.5707963705062866,
+              0
+            ],
+            "scale": [
+              2,
+              2.299999952316284,
+              2.299999952316284
+            ],
+            "matrix": [
+              -0.4875399172306061,
+              0,
+              -0.6962792873382568,
+              0,
+              0,
+              0.9775000214576721,
+              0,
+              0,
+              0.8007211685180664,
+              0,
+              -0.5606709122657776,
+              0,
+              -9.991680145263672,
+              0,
+              6.477419853210449,
+              1
+            ]
+          },
+          {
+            "position": [
+              -1,
+              0,
+              -25
+            ],
+            "rotation": [
+              0,
+              3.1415927410125732,
+              0
+            ],
+            "scale": [
+              3.299999952316284,
+              3.7950000762939453,
+              3.7950000762939453
+            ],
+            "matrix": [
+              1.1488606929779053,
+              0,
+              -0.804440975189209,
+              0,
+              0,
+              1.6128751039505005,
+              0,
+              0,
+              0.9251071810722351,
+              0,
+              1.3211898803710938,
+              0,
+              6.442389011383057,
+              0,
+              8.459721565246582,
+              1
+            ]
+          },
+          {
+            "position": [
+              -8,
+              0,
+              -25
+            ],
+            "rotation": [
+              0,
+              3.1415927410125732,
+              0
+            ],
+            "scale": [
+              3.299999952316284,
+              3.7950000762939453,
+              3.7950000762939453
+            ],
+            "matrix": [
+              1.1488606929779053,
+              0,
+              -0.804440975189209,
+              0,
+              0,
+              1.6128751039505005,
+              0,
+              0,
+              0.9251071810722351,
+              0,
+              1.3211898803710938,
+              0,
+              8.879366874694824,
+              0,
+              6.753331184387207,
+              1
+            ]
+          },
+          {
+            "position": [
+              -15,
+              0,
+              -25
+            ],
+            "rotation": [
+              0,
+              3.1415927410125732,
+              0
+            ],
+            "scale": [
+              3.299999952316284,
+              3.7950000762939453,
+              3.7950000762939453
+            ],
+            "matrix": [
+              1.1488606929779053,
+              0,
+              -0.804440975189209,
+              0,
+              0,
+              1.6128751039505005,
+              0,
+              0,
+              0.9251071810722351,
+              0,
+              1.3211898803710938,
+              0,
+              11.316344261169434,
+              0,
+              5.04694128036499,
+              1
+            ]
+          }
+        ],
+        "pinTransforms": [
+          [
+            0.8838834762573242,
+            -4.7062828071731184e-17,
+            0.7685943245887756,
+            0,
+            0.8838834762573242,
+            4.7062828071731184e-17,
+            -0.7685943245887756,
+            0,
+            0,
+            1.08695650100708,
+            6.655689761481733e-17,
+            0,
+            0,
+            2.0666847229003906,
+            1.7881393432617188e-7,
+            1
+          ],
+          [
+            0.8838834762573242,
+            -4.7062828071731184e-17,
+            0.7685943245887756,
+            0,
+            0.8838834762573242,
+            4.7062828071731184e-17,
+            -0.7685943245887756,
+            0,
+            0,
+            1.08695650100708,
+            6.655689761481733e-17,
+            0,
+            0,
+            2.0666847229003906,
+            1.7881393432617188e-7,
+            1
+          ],
+          [
+            0.8838834762573242,
+            -4.7062828071731184e-17,
+            0.7685943245887756,
+            0,
+            0.8838834762573242,
+            4.7062828071731184e-17,
+            -0.7685943245887756,
+            0,
+            0,
+            1.08695650100708,
+            6.655689761481733e-17,
+            0,
+            -5.960464477539063e-8,
+            2.0666847229003906,
+            1.7881393432617188e-7,
+            1
+          ],
+          [
+            0.8838834762573242,
+            -4.7062828071731184e-17,
+            0.7685943245887756,
+            0,
+            0.8838834762573242,
+            4.7062828071731184e-17,
+            -0.7685943245887756,
+            0,
+            0,
+            1.08695650100708,
+            6.655689761481733e-17,
+            0,
+            2.682209014892578e-7,
+            2.0666847229003906,
+            1.7881393432617188e-7,
+            1
+          ],
+          [
+            0.8838834762573242,
+            -4.7062828071731184e-17,
+            0.7685943245887756,
+            0,
+            0.8838834762573242,
+            4.7062828071731184e-17,
+            -0.7685943245887756,
+            0,
+            0,
+            1.08695650100708,
+            6.655689761481733e-17,
+            0,
+            1.1920928955078125e-7,
+            2.0666847229003906,
+            1.7881393432617188e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            -1.8311706639906333e-7,
+            5.190217971801758,
+            -3.0597971090173814e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            6.566065735569282e-8,
+            5.190217971801758,
+            -3.0597971090173814e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            -1.6239877709267603e-7,
+            5.190217971801758,
+            -6.7561138905603e-8,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            5.530150559707181e-8,
+            5.190217971801758,
+            -1.7484555314695172e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            6.566065735569282e-8,
+            5.190217971801758,
+            -1.7484555314695172e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            -1.6239877709267603e-7,
+            5.190217971801758,
+            6.357302595461078e-8,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            5.530150559707181e-8,
+            5.190217971801758,
+            1.3113415775478643e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            6.566065735569282e-8,
+            5.190217971801758,
+            1.3113415775478643e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            7.601980911431383e-8,
+            5.190217971801758,
+            1.1924875309432537e-8,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            5.530150559707181e-8,
+            5.190217971801758,
+            2.6226831550957286e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            3.040792364572553e-7,
+            5.190217971801758,
+            -2.1456882848269743e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            7.601980911431383e-8,
+            5.190217971801758,
+            2.3849750618865073e-8,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            -1.8311706639906333e-7,
+            5.190217971801758,
+            -3.8542626157322957e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            5.424977871371084e-7,
+            5.190217971801758,
+            9.141088952446808e-8,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            3.1443838111044897e-7,
+            5.190217971801758,
+            -2.7798400026313175e-8,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            5.321386424839147e-7,
+            5.190217971801758,
+            -2.5429210381844314e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            3.040792364572553e-7,
+            5.190217971801758,
+            2.2254505438468186e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            7.601980911431383e-8,
+            5.190217971801758,
+            -1.5873524716880638e-8,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            2.071830351724202e-8,
+            5.190217971801758,
+            4.37113897078234e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            2.591368684079498e-7,
+            5.190217971801758,
+            3.0597971090173814e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            -2.073411167202721e-7,
+            5.190217971801758,
+            4.37113897078234e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            3.107745527586303e-8,
+            5.190217971801758,
+            3.0597971090173814e-7,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            2.071830351724202e-8,
+            5.190217971801758,
+            8.742277657347586e-8,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            -3.8886341258148605e-8,
+            5.190217971801758,
+            -4.371138828673793e-8,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            3.107745527586303e-8,
+            5.190217971801758,
+            8.742277657347586e-8,
+            1
+          ],
+          [
+            1.9214860200881958,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -1.9214857816696167,
+            1.1765708506857899e-16,
+            -2.2097086906433105,
+            0,
+            -7.273236014987122e-24,
+            2.7173914909362793,
+            1.9135106906207125e-16,
+            0,
+            -2.8527189499527594e-8,
+            5.190217971801758,
+            -4.371138828673793e-8,
+            1
+          ],
+          [
+            1.3258252143859863,
+            -7.059425368812535e-17,
+            1.1528915166854858,
+            0,
+            1.3258252143859863,
+            7.059425368812535e-17,
+            -1.1528915166854858,
+            0,
+            0,
+            1.6304348707199097,
+            9.9835346422226e-17,
+            0,
+            0,
+            6.055330276489258,
+            -5.960464477539062e-7,
+            1
+          ],
+          [
+            1.3258252143859863,
+            -7.059425368812535e-17,
+            1.1528915166854858,
+            0,
+            1.3258252143859863,
+            7.059425368812535e-17,
+            -1.1528915166854858,
+            0,
+            0,
+            1.6304348707199097,
+            9.9835346422226e-17,
+            0,
+            0,
+            6.055330276489258,
+            -5.960464477539062e-7,
+            1
+          ],
+          [
+            1.3258252143859863,
+            -7.059425368812535e-17,
+            1.1528915166854858,
+            0,
+            1.3258252143859863,
+            7.059425368812535e-17,
+            -1.1528915166854858,
+            0,
+            0,
+            1.6304348707199097,
+            9.9835346422226e-17,
+            0,
+            0,
+            6.055330276489258,
+            -5.960464477539062e-7,
+            1
+          ],
+          [
+            0.9374999403953552,
+            -4.9917673211113e-17,
+            -1.4119980335235596,
+            0,
+            -1.6237976551055908,
+            8.645994841380685e-17,
+            -0.8152173757553101,
+            0,
+            1.148106440842207e-16,
+            1.6304348707199097,
+            -4.363941451220092e-24,
+            0,
+            -1.35122277811206e-7,
+            5.084663391113281,
+            -3.2479755418535206e-7,
+            1
+          ],
+          [
+            0.9374999403953552,
+            -4.9917673211113e-17,
+            -1.4119980335235596,
+            0,
+            -1.6237976551055908,
+            8.645994841380685e-17,
+            -0.8152173757553101,
+            0,
+            1.148106440842207e-16,
+            1.6304348707199097,
+            -4.363941451220092e-24,
+            0,
+            1.032963012903565e-7,
+            5.084663391113281,
+            -3.8181238437573484e-7,
+            1
+          ],
+          [
+            0.9374999403953552,
+            -4.9917673211113e-17,
+            -1.4119980335235596,
+            0,
+            -1.6237976551055908,
+            8.645994841380685e-17,
+            -0.8152173757553101,
+            0,
+            1.148106440842207e-16,
+            1.6304348707199097,
+            -4.363941451220092e-24,
+            0,
+            -1.5912988260424754e-8,
+            5.084663391113281,
+            -4.3882724298782705e-7,
+            1
+          ],
+          [
+            0.9374999403953552,
+            -4.9917673211113e-17,
+            -1.4119980335235596,
+            0,
+            -1.6237976551055908,
+            8.645994841380685e-17,
+            -0.8152173757553101,
+            0,
+            1.148106440842207e-16,
+            1.6304348707199097,
+            -4.363941451220092e-24,
+            0,
+            1.3889334127270558e-8,
+            5.084663391113281,
+            -4.958421300216287e-7,
+            1
+          ],
+          [
+            1.0825316905975342,
+            -3.3278442189963765e-17,
+            0.5434783101081848,
+            0,
+            0.6250001192092896,
+            5.76399567859447e-17,
+            -0.9413318037986755,
+            0,
+            -6.69137615560063e-24,
+            1.08695650100708,
+            6.655688437992753e-17,
+            0,
+            -6.642682848223558e-9,
+            2.703341007232666,
+            -1.2597530485436437e-7,
+            1
+          ],
+          [
+            1.0825316905975342,
+            -3.3278442189963765e-17,
+            0.5434783101081848,
+            0,
+            0.6250001192092896,
+            5.76399567859447e-17,
+            -0.9413318037986755,
+            0,
+            -6.69137615560063e-24,
+            1.08695650100708,
+            6.655688437992753e-17,
+            0,
+            5.296196192716707e-8,
+            2.703341007232666,
+            -4.4155834189041343e-7,
+            1
+          ],
+          [
+            1.0825316905975342,
+            -3.3278442189963765e-17,
+            0.5434783101081848,
+            0,
+            0.6250001192092896,
+            5.76399567859447e-17,
+            -0.9413318037986755,
+            0,
+            -6.69137615560063e-24,
+            1.08695650100708,
+            6.655688437992753e-17,
+            0,
+            -6.642682848223558e-9,
+            2.703341007232666,
+            -2.803042207233375e-7,
+            1
+          ]
+        ],
+        "pins": [
+          {
+            "id": 12,
+            "matrix": [
+              1.3079478740692139,
+              5.750490135297194e-17,
+              0.23062659800052643,
+              0,
+              0.23062655329704285,
+              5.750490135297194e-17,
+              -1.3079478740692139,
+              0,
+              -6.661689798772948e-17,
+              1.3281251192092896,
+              4.664564449287374e-17,
+              0,
+              3.167565107345581,
+              2.5367190837860107,
+              -5.849757194519043,
+              1
+            ],
+            "position": [
+              3.167565107345581,
+              2.5367190837860107,
+              -5.849757194519043
+            ],
+            "axes": [
+              [
+                1.3079478740692139,
+                5.750490135297194e-17,
+                0.23062659800052643
+              ],
+              [
+                0.23062655329704285,
+                5.750490135297194e-17,
+                -1.3079478740692139
+              ],
+              [
+                -6.661689798772948e-17,
+                1.3281251192092896,
+                4.664564449287374e-17
+              ]
+            ],
+            "vertices": [
+              [
+                2.5135912895202637,
+                2.5367190837860107,
+                -5.965070724487305
+              ],
+              [
+                3.8215389251708984,
+                2.5367190837860107,
+                -5.734443664550781
+              ],
+              [
+                3.8215389251708984,
+                1.2085939645767212,
+                -5.734443664550781
+              ],
+              [
+                2.5135912895202637,
+                1.2085939645767212,
+                -5.965070724487305
+              ]
+            ]
+          },
+          {
+            "id": 11,
+            "matrix": [
+              1.3079478740692139,
+              5.750490135297194e-17,
+              0.23062659800052643,
+              0,
+              0.23062655329704285,
+              5.750490135297194e-17,
+              -1.3079478740692139,
+              0,
+              -6.661689798772948e-17,
+              1.3281251192092896,
+              4.664564449287374e-17,
+              0,
+              6.336575031280518,
+              2.5367190837860107,
+              -1.3239415884017944,
+              1
+            ],
+            "position": [
+              6.336575031280518,
+              2.5367190837860107,
+              -1.3239415884017944
+            ],
+            "axes": [
+              [
+                1.3079478740692139,
+                5.750490135297194e-17,
+                0.23062659800052643
+              ],
+              [
+                0.23062655329704285,
+                5.750490135297194e-17,
+                -1.3079478740692139
+              ],
+              [
+                -6.661689798772948e-17,
+                1.3281251192092896,
+                4.664564449287374e-17
+              ]
+            ],
+            "vertices": [
+              [
+                5.682600975036621,
+                2.5367190837860107,
+                -1.439254879951477
+              ],
+              [
+                6.990549087524414,
+                2.5367190837860107,
+                -1.2086282968521118
+              ],
+              [
+                6.990549087524414,
+                1.2085939645767212,
+                -1.2086282968521118
+              ],
+              [
+                5.682600975036621,
+                1.2085939645767212,
+                -1.439254879951477
+              ]
+            ]
+          },
+          {
+            "id": 10,
+            "matrix": [
+              1.3079478740692139,
+              5.750490135297194e-17,
+              0.23062659800052643,
+              0,
+              0.23062655329704285,
+              5.750490135297194e-17,
+              -1.3079478740692139,
+              0,
+              -6.661689798772948e-17,
+              1.3281251192092896,
+              4.664564449287374e-17,
+              0,
+              8.774274826049805,
+              2.5367190837860107,
+              2.1574549674987793,
+              1
+            ],
+            "position": [
+              8.774274826049805,
+              2.5367190837860107,
+              2.1574549674987793
+            ],
+            "axes": [
+              [
+                1.3079478740692139,
+                5.750490135297194e-17,
+                0.23062659800052643
+              ],
+              [
+                0.23062655329704285,
+                5.750490135297194e-17,
+                -1.3079478740692139
+              ],
+              [
+                -6.661689798772948e-17,
+                1.3281251192092896,
+                4.664564449287374e-17
+              ]
+            ],
+            "vertices": [
+              [
+                8.120301246643066,
+                2.5367190837860107,
+                2.0421416759490967
+              ],
+              [
+                9.428248405456543,
+                2.5367190837860107,
+                2.272768259048462
+              ],
+              [
+                9.428248405456543,
+                1.2085939645767212,
+                2.272768259048462
+              ],
+              [
+                8.120301246643066,
+                1.2085939645767212,
+                2.0421416759490967
+              ]
+            ]
+          },
+          {
+            "id": 13,
+            "matrix": [
+              -1.5695374011993408,
+              -6.900588162356633e-17,
+              -0.27675187587738037,
+              0,
+              -0.27675190567970276,
+              6.900588162356633e-17,
+              1.5695374011993408,
+              0,
+              -5.597477603842645e-17,
+              1.5937501192092896,
+              -7.994027626178639e-17,
+              0,
+              3.6572721004486084,
+              5.919085502624512,
+              10.409881591796875,
+              1
+            ],
+            "position": [
+              3.6572721004486084,
+              5.919085502624512,
+              10.409881591796875
+            ],
+            "axes": [
+              [
+                -1.5695374011993408,
+                -6.900588162356633e-17,
+                -0.27675187587738037
+              ],
+              [
+                -0.27675190567970276,
+                6.900588162356633e-17,
+                1.5695374011993408
+              ],
+              [
+                -5.597477603842645e-17,
+                1.5937501192092896,
+                -7.994027626178639e-17
+              ]
+            ],
+            "vertices": [
+              [
+                4.442040920257568,
+                5.919085502624512,
+                10.548257827758789
+              ],
+              [
+                2.8725032806396484,
+                5.919085502624512,
+                10.271505355834961
+              ],
+              [
+                2.8725032806396484,
+                4.325335502624512,
+                10.271505355834961
+              ],
+              [
+                4.442040920257568,
+                4.325335502624512,
+                10.548257827758789
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "centro": {
+            "0": 0.3034334182739258,
+            "1": 1.8643521070480347,
+            "2": 2.507091999053955
+          },
+          "distancia": 67.75966442670457,
+          "posicion": {
+            "0": 0.3034334182739258,
+            "1": 40.729698181152344,
+            "2": -52.998374938964844
+          },
+          "desplazamientoX": 0.024694465876230032,
+          "desplazamientoY": -0.1060990877803562,
+          "lejano": 150
+        },
+        "rotation": 0,
+        "inclination": 0.7853981633974483,
+        "zoom": 0.62,
+        "meshes": 56,
+        "triangles": 57084,
+        "glError": 0,
+        "ready": true,
+        "error": null
+      },
+      "virtual": [
+        {
+          "index": 0,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 1,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 2,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 3,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 4,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 5,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 6,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 7,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 8,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 9,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 10,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 11,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 12,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 13,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 14,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 15,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 16,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 17,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 18,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 19,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 20,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 21,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 22,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 23,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 24,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 25,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 26,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 27,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 28,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 29,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 30,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 31,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 32,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 33,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 34,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 35,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 36,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 37,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 38,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 39,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        },
+        {
+          "index": 40,
+          "sameXZ": true,
+          "sizeAndOrientation": true,
+          "higher": true
+        }
+      ]
+    },
+    "apiWritesBlocked": true,
+    "dependenciesAdded": false,
+    "temporaryTestFilesRemoved": true,
+    "previousGeneratorRendererAndAtlasUnchanged": true
+  },
+  "files": [
+    {
+      "path": "frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts",
+      "sha256": "715c40a473d2d4db4264e97758bde66403810da9d42245e71396a865d0033639"
+    },
+    {
+      "path": "frontend/user-view/VersionMovil/src/assets/motor/objetos/productos-lineales.obj",
+      "sha256": "86a221c34e5d4835a88cb0822166d092f4ba6c854937624cbbc645732da1ae12"
+    }
+  ],
+  "limitations": [
+    "Prueba en un ordenador; rendimiento en teléfono físico pendiente.",
+    "La ampliación conserva el número de mallas y triángulos, pero aumenta la superficie dibujada.",
+    "Las fotografías se probaron con cuatro productos reales disponibles y las transformaciones y separación de las 41 ubicaciones."
+  ],
+  "subsequentRevision": "vista-zoom-cursor-20261204.json"
+}

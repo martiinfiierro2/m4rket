@@ -524,3 +524,13 @@ Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/202
 - Conservados cámara, muebles, iluminación, selección y operaciones. Se puede desactivar con MOSTRAR_PRODUCTOS_LINEALES = false. Un fallo del OBJ opcional deja el supermercado operativo sin relleno. Recursos liberados al salir y recreados sin duplicados al volver.
 - Build móvil, lint dirigido y 24 comprobaciones de navegador correctos; cámara y matrices de los muebles idénticas antes/después. Giro medido con relleno visible/oculto: medianas de unos 6,9–7 ms en este ordenador, sin caída apreciable. Teléfono físico pendiente; más geometría y unos 3.10 MiB adicionales estimados para buffers/textura.
 - Todas las escrituras de API bloqueadas durante las pruebas. Sin cambios en la base de datos, tests permanentes o publicación. [Código y explicación](./docs/relleno-lineales-20261204.md) · [Evidencia](./docs/relleno-lineales-20261204.json) · [Principal](./docs/bocetos-redisenio/36-lineales-rellenos.png) · [Opuesta](./docs/bocetos-redisenio/37-lineales-rellenos-detras.png) · [Detalle](./docs/bocetos-redisenio/38-lineales-rellenos-detalle.png).
+
+### Núcleo 38 — Muebles y fotos mayores; frigoríficos hacia dentro (04/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/2026).
+
+- Aumentados altura y profundidad de los 41 muebles un 15 %, conservando longitud, centros y orden de las ubicaciones. Los cuatro frigoríficos giran -90° hacia el centro; sin solapes entre muebles.
+- Fotografías un 25 % mayores, conservando proporción, orientación y posición horizontal. Compensado el escalado no uniforme del padre y su giro con una matriz local; elevadas las fotos para dejar libre la balda. Reserva de encuadre y dibujo comparten esa misma transformación.
+- Regenerado el relleno con sus nuevas dimensiones y orientación, manteniendo 1851 figuras y 26168 triángulos. No se añaden mallas, materiales o dependencias. Se conservan cámara, zoom, límites de giro, texturas y operaciones.
+- Build móvil, lint y 41 comprobaciones correctos: fotos reales y transformaciones de las 41 ubicaciones, selección al tocar, giros, drawer y cuatro tamaños. Escrituras de API bloqueadas; sin cambios de datos o tests permanentes. Prueba en teléfono físico pendiente.
+- [Código y explicación](./docs/proporciones-motor-20261204.md) · [Evidencia](./docs/proporciones-motor-20261204.json) · [Principal](./docs/bocetos-redisenio/39-muebles-fotos-ampliados.png) · [Vista opuesta](./docs/bocetos-redisenio/40-frigorificos-interior-detras.png) · [Detalle](./docs/bocetos-redisenio/41-muebles-fotos-detalle.png).
