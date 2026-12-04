@@ -4,6 +4,7 @@ import { motor } from '../../components/motor/motor.component';
 import type { TMotorTAG } from '../scene/TMotorTAG';
 import type { TRecursoTextura } from '../resources/TRecursoTextura';
 import { CAMPO_VISION } from './encuadre-estable';
+import { orientarFotoHaciaCamara } from './foto-hacia-camara';
 export class Malla {
     public comprado = false;
     private mesh: any;
@@ -184,6 +185,10 @@ export class Malla {
             // Si el objeto no está dentro del frustum, no se renderiza
             return;
         }*/
+
+        if (this.nombre.startsWith('pin')) {
+            mat4.copy(modelMatrix, orientarFotoHaciaCamara(this.matTrans, this.viewMatrix));
+        }
 
         let modelViewMatrix = mat4.create();
         mat4.multiply(modelViewMatrix, this.viewMatrix, modelMatrix);

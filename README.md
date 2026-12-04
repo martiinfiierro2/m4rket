@@ -554,3 +554,13 @@ Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/202
 - La misma ampliación desplaza el objetivo unos 30.6 píxeles con zoom central y menos de 0.01 con zoom al cursor. El arrastre conserva su sensibilidad dependiente del zoom, medida y documentada.
 - Build móvil y 30 comprobaciones correctos, sin errores JavaScript/WebGL. Mediana de frame 6.9 / 6.9 ms antes/después en este ordenador. Sin escrituras de API, dependencias o tests permanentes. Teléfono físico pendiente.
 - [Código, recorrido y resultados](./docs/alimentos-navegacion-20261204.md) · [Evidencia](./docs/alimentos-navegacion-20261204.json) · [Vista general](./docs/bocetos-redisenio/44-alimentos-ampliados.png) · [Detalle](./docs/bocetos-redisenio/45-alimentos-ampliados-detalle.png).
+
+### Núcleo 41 — Fotos OBJ mayores y siempre de frente (04/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/2026).
+
+- Conservados los OBJ originales como hijos de los muebles. Fotos un 60 % mayores respecto al bloque anterior (factor 1.25 → 2), con la altura compensada para quedar sobre las baldas.
+- La matriz de dibujo gira la foto alrededor de su centro mundial para mirar a la cámara. El nodo y el anclaje permanecen fijos; sin tarjetas HTML, líneas o recolocación en pantalla. El mismo cálculo se aplica a la selección por color.
+- Nombre al pasar el ratón mediante el título nativo; tocar sigue abriendo la ficha existente. Conservados el filtro de comprado, los recursos, el encuadre y los controles. Sin dependencias nuevas.
+- Build, lint y 30 comprobaciones de navegador correctos, con giros de 360°, cuatro tamaños y salida/reentrada. Cámara y proyección idénticas antes/después en tres poses; prueba adicional con siete productos. Sin errores JavaScript/WebGL, escrituras de API o tests permanentes. Teléfono físico pendiente.
+- [Código exacto y motivos](./docs/pines-obj-frente-camara-20261204.md) · [Evidencia](./docs/pines-obj-frente-camara-20261204.json) · [Principal](./docs/bocetos-redisenio/47-pines-obj-frontales.png) · [Opuesta](./docs/bocetos-redisenio/48-pines-obj-vista-opuesta.png).

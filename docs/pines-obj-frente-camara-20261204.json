@@ -1,0 +1,535 @@
+{
+  "date": "2026-12-04",
+  "branch": "local",
+  "head": "391632a6019ccab5ac6810ea272e4fef85a9826a",
+  "status": "Aprobado por el usuario para commit y push en la rama local (04/12/2026)",
+  "implementation": {
+    "geometry": "pin.obj original, nodo hijo del mueble",
+    "sizeBefore": 1.25,
+    "sizeAfter": 2,
+    "linearIncreasePercent": 60,
+    "orientation": "Solo la matriz de dibujo; centro mundial y matriz del nodo conservados",
+    "htmlOverlay": false,
+    "connectorLines": false,
+    "screenSpaceRepositioning": false,
+    "hover": "title nativo, selección por color tras 150 ms sin movimiento",
+    "tap": "Ficha existente del drawer"
+  },
+  "sourceHashes": {
+    "frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts": "7d346693f6cb2c398ae1d241d1b77d435fb6d18c160575cd1dc195ed4a745495",
+    "frontend/user-view/VersionMovil/src/app/features/supermercado/engine/rendering/Malla.ts": "e335e9c449ad35fc5220b9452dd03a5e770a8f2551d9c5f99009ab13610db76f",
+    "frontend/user-view/VersionMovil/src/app/features/supermercado/engine/rendering/foto-hacia-camara.ts": "0ba84f91d80b1b47496f85b59f0c1653819a3eb20df5c8537e2146c0fdae5b86"
+  },
+  "checkpointHashes": {
+    "motor.component.ts": "4db6efa4bb854855dfb49c95208079d23feb8fc1e42e153662cd95206c31a34e",
+    "Malla.ts": "232187f496760f502b2d1badb9370b817b77123048ca6cec143436fe0f0968bf"
+  },
+  "build": {
+    "command": "node scripts/local.cjs build:mobile",
+    "exitCode": 0,
+    "hash": "93f71785c71df357"
+  },
+  "lint": {
+    "command": "eslint sobre MotorComponent, Malla y foto-hacia-camara",
+    "exitCode": 0
+  },
+  "designDetector": {
+    "targets": [
+      "frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts",
+      "frontend/user-view/VersionMovil/src/app/features/supermercado/engine/rendering/Malla.ts",
+      "frontend/user-view/VersionMovil/src/app/features/supermercado/engine/rendering/foto-hacia-camara.ts"
+    ],
+    "findings": [],
+    "scope": "Escaneo de los archivos TS modificados; no sustituye la comprobación visual del WebGL"
+  },
+  "browser": {
+    "tool": "playwright-cli",
+    "viewport": {
+      "width": 430,
+      "height": 680
+    },
+    "checks": [
+      {
+        "name": "Tres fotos como nodos OBJ hijos de su mueble",
+        "ok": true
+      },
+      {
+        "name": "Sin tarjetas HTML, líneas o recolocación 2D",
+        "ok": true
+      },
+      {
+        "name": "Centro 3D fijo en giro 0",
+        "ok": true
+      },
+      {
+        "name": "Foto siempre frontal en giro 0",
+        "ok": true
+      },
+      {
+        "name": "Matrices de los nodos intactas en giro 0",
+        "ok": true
+      },
+      {
+        "name": "Centro 3D fijo en giro 90",
+        "ok": true
+      },
+      {
+        "name": "Foto siempre frontal en giro 90",
+        "ok": true
+      },
+      {
+        "name": "Matrices de los nodos intactas en giro 90",
+        "ok": true
+      },
+      {
+        "name": "Centro 3D fijo en giro 180",
+        "ok": true
+      },
+      {
+        "name": "Foto siempre frontal en giro 180",
+        "ok": true
+      },
+      {
+        "name": "Matrices de los nodos intactas en giro 180",
+        "ok": true
+      },
+      {
+        "name": "Centro 3D fijo en giro 270",
+        "ok": true
+      },
+      {
+        "name": "Foto siempre frontal en giro 270",
+        "ok": true
+      },
+      {
+        "name": "Matrices de los nodos intactas en giro 270",
+        "ok": true
+      },
+      {
+        "name": "Centro 3D fijo en giro 360",
+        "ok": true
+      },
+      {
+        "name": "Foto siempre frontal en giro 360",
+        "ok": true
+      },
+      {
+        "name": "Matrices de los nodos intactas en giro 360",
+        "ok": true
+      },
+      {
+        "name": "Fotos ampliadas visibles en la vista inicial",
+        "ok": true
+      },
+      {
+        "name": "Nombre al pasar el ratón, sin rótulos permanentes",
+        "ok": true
+      },
+      {
+        "name": "Zoom al cursor sigue funcionando con OBJ frontal",
+        "ok": true
+      },
+      {
+        "name": "Tocar el OBJ abre su ficha correcta",
+        "ok": true
+      },
+      {
+        "name": "Máscara de comprado conservada en el shader",
+        "ok": true
+      },
+      {
+        "name": "Eliminar conserva la liberación de recursos OBJ",
+        "ok": true
+      },
+      {
+        "name": "OBJ frontal y fijo en 320 px",
+        "ok": true
+      },
+      {
+        "name": "OBJ frontal y fijo en 390 px",
+        "ok": true
+      },
+      {
+        "name": "OBJ frontal y fijo en 768 px",
+        "ok": true
+      },
+      {
+        "name": "OBJ frontal y fijo en 1440 px",
+        "ok": true
+      },
+      {
+        "name": "Salir y entrar recupera el supermercado sin nombres o pines antiguos",
+        "ok": true
+      },
+      {
+        "name": "Sin errores WebGL",
+        "ok": true
+      },
+      {
+        "name": "Sin errores JavaScript",
+        "ok": true
+      }
+    ],
+    "measurements": [
+      {
+        "yaw": 0,
+        "pitch": 25,
+        "maxCenterError": 4.0097264349545046e-7,
+        "maxFacingError": 9.100062925426755e-10
+      },
+      {
+        "yaw": 90,
+        "pitch": 25,
+        "maxCenterError": 0.0000015388859809388155,
+        "maxFacingError": 9.100062925426755e-10
+      },
+      {
+        "yaw": 180,
+        "pitch": 45,
+        "maxCenterError": 0.0000020634470196494206,
+        "maxFacingError": 7.001594917717887e-24
+      },
+      {
+        "yaw": 270,
+        "pitch": 70,
+        "maxCenterError": 0.0000013488330403746186,
+        "maxFacingError": 5.5083347660911386e-8
+      },
+      {
+        "yaw": 360,
+        "pitch": 25,
+        "maxCenterError": 4.0097264349545046e-7,
+        "maxFacingError": 9.100062925426755e-10
+      }
+    ],
+    "initialPhotos": [
+      {
+        "id": 12,
+        "matrix": [
+          2.0927164554595947,
+          9.20078421647551e-17,
+          0.3690025806427002,
+          0,
+          0.3690025508403778,
+          9.20078421647551e-17,
+          -2.092716693878174,
+          0,
+          -1.0658702619245532e-16,
+          2.125,
+          7.463303251208696e-17,
+          0,
+          3.167565107345581,
+          3.33359432220459,
+          -5.849757194519043,
+          1
+        ],
+        "centerError": 1.0281585649139459e-7,
+        "facingError": 9.100062925426755e-10,
+        "scale": [
+          2.125,
+          2.125
+        ],
+        "screen": {
+          "x": 157.60494181585565,
+          "y": 324.67476794050054,
+          "w": 37.77118457565611,
+          "h": 37.771185248547276
+        },
+        "inside": true
+      },
+      {
+        "id": 11,
+        "matrix": [
+          2.0927164554595947,
+          9.20078421647551e-17,
+          0.3690025806427002,
+          0,
+          0.3690025508403778,
+          9.20078421647551e-17,
+          -2.092716693878174,
+          0,
+          -1.0658702619245532e-16,
+          2.125,
+          7.463303251208696e-17,
+          0,
+          6.336575031280518,
+          3.33359432220459,
+          -1.3239415884017944,
+          1
+        ],
+        "centerError": 4.0097264349545046e-7,
+        "facingError": 9.100062925426755e-10,
+        "scale": [
+          2.125,
+          2.125
+        ],
+        "screen": {
+          "x": 111.08452134276196,
+          "y": 288.6445333061034,
+          "w": 34.31670487306988,
+          "h": 34.31670548420689
+        },
+        "inside": true
+      },
+      {
+        "id": 10,
+        "matrix": [
+          2.0927164554595947,
+          9.20078421647551e-17,
+          0.3690025806427002,
+          0,
+          0.3690025508403778,
+          9.20078421647551e-17,
+          -2.092716693878174,
+          0,
+          -1.0658702619245532e-16,
+          2.125,
+          7.463303251208696e-17,
+          0,
+          8.774274826049805,
+          3.33359432220459,
+          2.1574549674987793,
+          1
+        ],
+        "centerError": 1.6605707975961498e-7,
+        "facingError": 9.100062925426755e-10,
+        "scale": [
+          2.125,
+          2.125
+        ],
+        "screen": {
+          "x": 80.70937239110975,
+          "y": 265.1188661400754,
+          "w": 32.061128127435445,
+          "h": 32.06112869827363
+        },
+        "inside": true
+      }
+    ],
+    "finalPhotos": [
+      {
+        "id": 12,
+        "matrix": [
+          2.0927164554595947,
+          9.20078421647551e-17,
+          0.3690025806427002,
+          0,
+          0.3690025508403778,
+          9.20078421647551e-17,
+          -2.092716693878174,
+          0,
+          -1.0658702619245532e-16,
+          2.125,
+          7.463303251208696e-17,
+          0,
+          3.167565107345581,
+          3.33359432220459,
+          -5.849757194519043,
+          1
+        ],
+        "centerError": 1.0281585649139459e-7,
+        "facingError": 9.100062925426755e-10,
+        "scale": [
+          2.125,
+          2.125
+        ],
+        "screen": {
+          "x": 157.60494181585565,
+          "y": 324.67476794050054,
+          "w": 37.77118457565611,
+          "h": 37.771185248547276
+        },
+        "inside": true
+      },
+      {
+        "id": 11,
+        "matrix": [
+          2.0927164554595947,
+          9.20078421647551e-17,
+          0.3690025806427002,
+          0,
+          0.3690025508403778,
+          9.20078421647551e-17,
+          -2.092716693878174,
+          0,
+          -1.0658702619245532e-16,
+          2.125,
+          7.463303251208696e-17,
+          0,
+          6.336575031280518,
+          3.33359432220459,
+          -1.3239415884017944,
+          1
+        ],
+        "centerError": 4.0097264349545046e-7,
+        "facingError": 9.100062925426755e-10,
+        "scale": [
+          2.125,
+          2.125
+        ],
+        "screen": {
+          "x": 111.08452134276196,
+          "y": 288.6445333061034,
+          "w": 34.31670487306988,
+          "h": 34.31670548420689
+        },
+        "inside": true
+      },
+      {
+        "id": 10,
+        "matrix": [
+          2.0927164554595947,
+          9.20078421647551e-17,
+          0.3690025806427002,
+          0,
+          0.3690025508403778,
+          9.20078421647551e-17,
+          -2.092716693878174,
+          0,
+          -1.0658702619245532e-16,
+          2.125,
+          7.463303251208696e-17,
+          0,
+          8.774274826049805,
+          3.33359432220459,
+          2.1574549674987793,
+          1
+        ],
+        "centerError": 1.6605707975961498e-7,
+        "facingError": 9.100062925426755e-10,
+        "scale": [
+          2.125,
+          2.125
+        ],
+        "screen": {
+          "x": 80.70937239110975,
+          "y": 265.1188661400754,
+          "w": 32.061128127435445,
+          "h": 32.06112869827363
+        },
+        "inside": true
+      }
+    ],
+    "lifecycle": {
+      "released": true,
+      "ready": true,
+      "names": 0,
+      "zoom": 0.58
+    },
+    "errors": [],
+    "cameraUnchanged": [
+      {
+        "pose": {
+          "yaw": 0,
+          "pitch": 25,
+          "zoom": 0.58,
+          "pan": [
+            0,
+            0
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        "maxViewDifference": 0,
+        "maxProjectionDifference": 0
+      },
+      {
+        "pose": {
+          "yaw": 95,
+          "pitch": 50,
+          "zoom": 0.4,
+          "pan": [
+            -2,
+            1
+          ],
+          "offset": [
+            0.2,
+            -0.12
+          ]
+        },
+        "maxViewDifference": 0,
+        "maxProjectionDifference": 0
+      },
+      {
+        "pose": {
+          "yaw": -140,
+          "pitch": 70,
+          "zoom": 1.1,
+          "pan": [
+            1,
+            -1.2
+          ],
+          "offset": [
+            -0.3,
+            0.2
+          ]
+        },
+        "maxViewDifference": 0,
+        "maxProjectionDifference": 0
+      }
+    ],
+    "multipleProducts": {
+      "chosen": [
+        {
+          "id": 10,
+          "name": "Cuchillas afeitar",
+          "index": 20
+        },
+        {
+          "id": 11,
+          "name": "Chocolate puro 92%",
+          "index": 14
+        },
+        {
+          "id": 12,
+          "name": "Patatas fritas normales",
+          "index": 5
+        },
+        {
+          "id": 13,
+          "name": "Leche entera",
+          "index": 31
+        },
+        {
+          "id": 14,
+          "name": "Patatas fritas campesinas",
+          "index": 6
+        },
+        {
+          "id": 15,
+          "name": "Magdalenas caseras",
+          "index": 10
+        },
+        {
+          "id": 16,
+          "name": "Patatas fritas",
+          "index": 7
+        }
+      ],
+      "count": 7,
+      "overlay": 0
+    }
+  },
+  "databaseWrites": false,
+  "apiWriteRequests": "Interceptadas y respondidas sin modificar MariaDB; login y GET locales permitidos",
+  "dependenciesAdded": [],
+  "temporaryTestsRemoved": true,
+  "screenshots": [
+    {
+      "path": "docs/bocetos-redisenio/47-pines-obj-frontales.png",
+      "sha256": "ccf767ee750310887bf4f7218f004582ee18e1f5a44f29967151a54d84271f07"
+    },
+    {
+      "path": "docs/bocetos-redisenio/48-pines-obj-vista-opuesta.png",
+      "sha256": "ba0ea296315768102004e6ab4ad5fe3637c50d2049d317657fc6d8a72122ae24"
+    }
+  ],
+  "limitations": [
+    "Teléfono físico pendiente; los gestos previos no se modifican.",
+    "Los OBJ mantienen la profundidad real: pueden ocultarse tras un mueble u otro pin. No se agrupan ni se desplazan para evitar solapes.",
+    "Las fotos conservan las imágenes actuales del catálogo; el producto leche usa la imagen genérica ya existente.",
+    "Las capturas usan pines temporales de prueba y no alteran la lista guardada."
+  ]
+}

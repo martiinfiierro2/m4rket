@@ -38,6 +38,7 @@ export class MotorComponent implements OnDestroy {
   private ubicaciones: TNodo[] = [];
   private listaCompra: lista[] = [];
   private numero = 0;
+  private nombresProductos = new Map<number, string>();
 
   //Eventos
   private rotation: any = 0;
@@ -93,6 +94,7 @@ export class MotorComponent implements OnDestroy {
     this.ubicaciones = [];
     this.listaCompra = [];
     this.numero = 0;
+    this.nombresProductos.clear();
     this.translationX = this.translationY = 0;
     this.zoomFactor = 1;
     this.isPinching = this.isRightTouchDown = this.touchMoved = false;
@@ -891,15 +893,15 @@ export class MotorComponent implements OnDestroy {
       this.limpiarEventos.push(() => canvas.removeEventListener(tipo, handler));
     };
 
-    const seleccionar = (touch: { clientX: number; clientY: number }) => {
-      if (!this.escenaLista || contexto.destruido) return;
+    const leerProducto = (touch: { clientX: number; clientY: number }) => {
+      if (!this.escenaLista || contexto.destruido) return -1;
       const gl = contexto.gl;
       const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
+      if (!rect.width || !rect.height) return -1;
       const x = Math.floor((touch.clientX - rect.left) * gl.drawingBufferWidth / rect.width);
       const y = gl.drawingBufferHeight - 1 -
         Math.floor((touch.clientY - rect.top) * gl.drawingBufferHeight / rect.height);
-      if (x < 0 || y < 0 || x >= gl.drawingBufferWidth || y >= gl.drawingBufferHeight) return;
+      if (x < 0 || y < 0 || x >= gl.drawingBufferWidth || y >= gl.drawingBufferHeight) return -1;
 
       const dibujarModelos = () => {
         for (const nodo of contexto.nodos) {
@@ -924,10 +926,23 @@ export class MotorComponent implements OnDestroy {
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         dibujarModelos();
       }
+      return id;
+    };
+
+    const seleccionar = (punto: { clientX: number; clientY: number }) => {
+      const id = leerProducto(punto);
       if (id > 0 && contexto.nodos.some(nodo => nodo.getID() === id)) {
         this.motorServicio.getDrawer().getProducto(String(id));
       }
     };
+    let temporizadorNombre: ReturnType<typeof setTimeout> | null = null;
+    const ocultarNombre = () => {
+      if (temporizadorNombre !== null) clearTimeout(temporizadorNombre);
+      temporizadorNombre = null;
+      canvas.removeAttribute('title');
+    };
+    registrar('pointerleave', ocultarNombre);
+    this.limpiarEventos.push(ocultarNombre);
 
     registrar('wheel', ((event: WheelEvent) => {
       event.preventDefault();
@@ -956,6 +971,7 @@ export class MotorComponent implements OnDestroy {
     };
     registrar('contextmenu', (event => event.preventDefault()) as EventListener);
     registrar('pointerdown', ((event: PointerEvent) => {
+      ocultarNombre();
       if (event.pointerType === 'mouse' && event.button !== 0 && event.button !== 2) return;
       event.preventDefault();
       punteros.set(event.pointerId, { x: event.clientX, y: event.clientY });
@@ -969,7 +985,17 @@ export class MotorComponent implements OnDestroy {
       }
     }) as EventListener);
     registrar('pointermove', ((event: PointerEvent) => {
-      if (!punteros.has(event.pointerId)) return;
+      if (!punteros.has(event.pointerId)) {
+        if (event.pointerType === 'mouse' && event.buttons === 0) {
+          ocultarNombre();
+          const punto = { clientX: event.clientX, clientY: event.clientY };
+          temporizadorNombre = setTimeout(() => {
+            temporizadorNombre = null;
+            if (!contexto.destruido) canvas.title = this.nombresProductos.get(leerProducto(punto)) || '';
+          }, 150);
+        }
+        return;
+      }
       event.preventDefault();
       punteros.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (punteros.size >= 2) {
@@ -1062,6 +1088,7 @@ export class MotorComponent implements OnDestroy {
   }
 
   eliminarTodosPines(){
+    this.nombresProductos.clear();
     for(let i = this.contexto.nodos.length - 1; i >= 3; i--){
       const nodo = this.contexto.nodos[i];
       const entidad = nodo.getEntidad();
@@ -1077,6 +1104,7 @@ export class MotorComponent implements OnDestroy {
   }
 
   eliminarPin(idProd: number){
+    this.nombresProductos.delete(idProd);
     for(let i = 3; i < this.contexto.nodos.length; i++){
       const nodo = this.contexto.nodos[i];
       const entidad = nodo.getEntidad();
@@ -1114,6 +1142,7 @@ export class MotorComponent implements OnDestroy {
       const entidad = nodo.getEntidad();
       const recMalla = entidad.getRecursoMalla();
       if(nodo.getComprado() && recMalla.getNombre().startsWith('pin')){
+        this.nombresProductos.delete(nodo.getID());
         for(const malla of recMalla.mallas){ malla.deleteBuffers(); }
         this.contexto.gestorRecursos.borrarRecursos(recMalla, recMalla.mallas, entidad.recursoMalla.getNombre(), entidad.recursoTextura.getNombre());
         nodo.getPadre()!.eliminarHijo(nodo);
@@ -1133,11 +1162,11 @@ export class MotorComponent implements OnDestroy {
     mat4.scale(matriz, matriz, [grupo[3], grupo[3], grupo[3]]);
     // La foto cuelga desde su origen: conserva un hueco libre sobre el mueble más alto.
     const separacion = Math.max(grupo[0] - grupo[1] - grupo[5], 0.12);
-    const altura = grupo[5] * mueble.getEscalado()[1] / grupo[3] + separacion + grupo[1] * 1.25;
+    const altura = grupo[5] * mueble.getEscalado()[1] / grupo[3] + separacion + grupo[1] * 2;
     mat4.translate(matriz, matriz, [0, altura, 0]);
     mat4.rotateX(matriz, matriz, -Math.PI / 2);
     mat4.rotateZ(matriz, matriz, grupo[2] * Math.PI / 180);
-    const escalaFoto = grupo[1] * 1.25;
+    const escalaFoto = grupo[1] * 2;
     mat4.scale(matriz, matriz, [escalaFoto, escalaFoto, escalaFoto]);
 
     // Compensa el escalado no uniforme y el giro del frigorífico: la foto mantiene su proporción.
@@ -1163,6 +1192,7 @@ export class MotorComponent implements OnDestroy {
         });
 
       if (!Number.isInteger(valor) || !ubicaciones[valor]) { continue; }
+      this.nombresProductos.set(Number(producto.productos.id), producto.productos.nombre || 'Producto');
       const matriz = this.transformacionPin(valor);
       const pin = await contexto.crearModelo(
         ubicaciones[valor], glMatrix.vec3.create(), glMatrix.vec3.create(), glMatrix.vec3.fromValues(1, 1, 1),
