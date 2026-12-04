@@ -544,3 +544,13 @@ Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/202
 - Estado de desplazamiento propio de cada escena: salir y entrar recupera la vista inicial. Conservados la transformación de las fotos y el cargador de texturas de los bloques anteriores.
 - Build móvil, lint y 22 comprobaciones correctos: distintas alturas, giros, tamaños, rueda real, límites, pellizco, reentrada y selección después del zoom. Deriva máxima observada 0.017 píxeles CSS en este ordenador. Prueba física en teléfono/trackpad pendiente; escrituras de API bloqueadas y sin tests permanentes.
 - [Código y explicación](./docs/vista-zoom-cursor-20261204.md) · [Evidencia](./docs/vista-zoom-cursor-20261204.json) · [Vista inicial](./docs/bocetos-redisenio/42-vista-inicial-frontal.png) · [Zoom](./docs/bocetos-redisenio/43-zoom-hacia-cursor.png).
+
+### Núcleo 40 — Alimentos mayores y recorrido de navegación (04/12/2026)
+
+Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/2026).
+
+- Envases un 8 % mayores y fruta un 12 % mayor, con bases y centros conservados. Regenerado el OBJ con las mismas 1.851 figuras, 26.168 triángulos, malla y atlas; vértices dentro de las baldas y fotos por encima del relleno en las 41 ubicaciones.
+- El código de navegación, la vista inicial y los controles permanecen idénticos. Recorrido con rueda real, giro izquierdo, desplazamiento derecho, selección, drawer, gestos táctiles simulados, cancelación, cuatro tamaños y ciclo de salida/reentrada de Ionic.
+- La misma ampliación desplaza el objetivo unos 30.6 píxeles con zoom central y menos de 0.01 con zoom al cursor. El arrastre conserva su sensibilidad dependiente del zoom, medida y documentada.
+- Build móvil y 30 comprobaciones correctos, sin errores JavaScript/WebGL. Mediana de frame 6.9 / 6.9 ms antes/después en este ordenador. Sin escrituras de API, dependencias o tests permanentes. Teléfono físico pendiente.
+- [Código, recorrido y resultados](./docs/alimentos-navegacion-20261204.md) · [Evidencia](./docs/alimentos-navegacion-20261204.json) · [Vista general](./docs/bocetos-redisenio/44-alimentos-ampliados.png) · [Detalle](./docs/bocetos-redisenio/45-alimentos-ampliados-detalle.png).

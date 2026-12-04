@@ -47,6 +47,8 @@ if (fixtures.length !== 41) throw new Error('La distribución ha cambiado: revis
 const vertices = [], normals = [], uvs = [], faces = [];
 const vertexMap = new Map(), normalMap = new Map(), uvMap = new Map();
 const counts = {};
+const ESCALA_ENVASES = 1.08;
+const ESCALA_FRUTA = 1.12;
 const byFixture = [];
 let current;
 const rounded = value => String(Math.round(value * 100000) / 100000);
@@ -95,6 +97,7 @@ function roundPack(x,y,z,r,h,tile,bottle=false) {
   for(let i=1;i<count-1;i++) face([cap[0],cap[i+1],cap[i]],tile,true);
 }
 function fruit(x,y,z,r,tile,wide=1) {
+  r *= ESCALA_FRUTA;
   const t=(1+Math.sqrt(5))/2;
   const unit=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
   const points=unit.map(p=>{const scale=r/Math.hypot(...p);return[x+p[0]*scale*wide,y+p[1]*scale*0.85,z+p[2]*scale];});
@@ -102,6 +105,9 @@ function fruit(x,y,z,r,tile,wide=1) {
   for(const triangle of triangles)face(triangle.map(i=>points[i]),tile);
 }
 function pack(x,y,z,w,h,d,tile,kind) {
+  w *= ESCALA_ENVASES;
+  h *= ESCALA_ENVASES;
+  d *= ESCALA_ENVASES;
   counts[kind]=(counts[kind]||0)+1;
   if(kind==='lata'||kind==='botella') roundPack(x,y,z,Math.min(w,d)*0.5,h,tile,kind==='botella');
   else box(x,y,z,w,h,d,tile);
@@ -154,4 +160,4 @@ const tiles=palette.map(([fill,ink,label],i)=>{const x=(i%4)*128,y=Math.floor(i/
 const svg='<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">'+tiles+'</svg>\n';
 fs.writeFileSync(path.join(assetPath,'objetos/productos-lineales.obj'),obj);
 fs.writeFileSync(path.join(assetPath,'texturas/productos-atlas.svg'),svg);
-console.log(JSON.stringify({fixtures:fixtures.length,products:Object.values(counts).reduce((a,b)=>a+b,0),counts,triangles:mesh.indices.length/3,gpuVertices:mesh.vertices.length/3,indices:mesh.indices.length,objBytes:Buffer.byteLength(obj),objGzipBytes:zlib.gzipSync(obj).length,atlasBytes:Buffer.byteLength(svg),gpuBufferBytes:mesh.vertices.length*4+mesh.vertexNormals.length*4+mesh.textures.length*4+mesh.indices.length*2,fixturesDetail:byFixture},null,2));
+console.log(JSON.stringify({scales:{envases:ESCALA_ENVASES,fruta:ESCALA_FRUTA},fixtures:fixtures.length,products:Object.values(counts).reduce((a,b)=>a+b,0),counts,triangles:mesh.indices.length/3,gpuVertices:mesh.vertices.length/3,indices:mesh.indices.length,objBytes:Buffer.byteLength(obj),objGzipBytes:zlib.gzipSync(obj).length,atlasBytes:Buffer.byteLength(svg),gpuBufferBytes:mesh.vertices.length*4+mesh.vertexNormals.length*4+mesh.textures.length*4+mesh.indices.length*2,fixturesDetail:byFixture},null,2));
