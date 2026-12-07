@@ -17,7 +17,7 @@ interface Viewport{
 }
 export class TMotorTAG {
 
-    constructor(){
+    constructor(public readonly fueraDeAngular?: (tarea: () => void) => void){
         this.gestorRecursos = new TGestorRecursos(this);
     }
     public destruido = false;

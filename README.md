@@ -4,6 +4,8 @@ Proyecto académico del equipo **4AM · ABP 2023/24**, recuperado para ejecutarl
 
 La rama de recuperación es **local**. main y las ramas históricas conservan la referencia del trabajo original. La aplicación utiliza datos de demostración sin marcas comerciales. En esta instalación hay 160 productos: cuatro en cada una de sus 40 ubicaciones. La instalación inicial incluye 164 para las 41 posiciones de la maqueta.
 
+La lista personal está vacía para añadir artículos manualmente; la demo conserva el catálogo completo para pruebas. Se ha corregido el renderizado que forzaba revisiones continuas de Angular y se han [pulido las imágenes de los productos](./docs/capturas/productos-genericos.png). Las medidas y el código cambiado están en el núcleo 53 del [registro de cambios](./docs/cambios.md).
+
 ![App con el supermercado 3D](./docs/capturas/app-mapa.png)
 
 ## Arrancar
@@ -56,7 +58,7 @@ Las dependencias, compilaciones, configuración privada y respaldos locales est�
 | --- | --- |
 | [Instalación y uso local](./README_LOCAL.md) | Preparar MariaDB y arrancar desde otra copia |
 | [Arquitectura y flujo de datos](./docs/arquitectura.md) | Tecnologías, relaciones y esquemas |
-| [Cambios realizados](./docs/cambios.md) | Qué se corrigió y por qué, incluidos los núcleos 1–52 |
+| [Cambios realizados](./docs/cambios.md) | Qué se corrigió y por qué, incluidos los núcleos 1–53 |
 | [Fórmulas estadísticas](./docs/estadisticas.txt) | Cómo se calcula cada indicador |
 | [Pruebas y alcance](./docs/pruebas.md) | Comprobaciones finales y límites |
 | [Diseño y capturas](./docs/diseno/README.md) | Ocho bocetos seleccionados y pantallas reales |

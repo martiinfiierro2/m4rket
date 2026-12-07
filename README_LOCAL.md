@@ -36,9 +36,11 @@ Conserva JWTSECRETA y los demás valores generados. El ejemplo de backend/.env.e
 
 4. El SQL inicial ya incluye **164 productos genéricos**, cuatro por cada una de las 41 ubicaciones de la maqueta, con sus imágenes SVG y la lista completa de la cuenta demo. No hace falta importar un lote adicional.
 
-En esta instalación se conservan las 40 ubicaciones existentes: el catálogo contiene **160 productos** sin marcas comerciales. La lista del usuario de trabajo y la demo contienen el conjunto completo, con cantidad uno y todos pendientes. La posición que habías eliminado no se recrea.
+En esta instalación se conservan las 40 ubicaciones existentes: el catálogo contiene **160 productos** sin marcas comerciales. La lista del usuario de trabajo está vacía para añadir artículos manualmente; la cuenta demo mantiene el conjunto completo para las pruebas de carga. La posición que habías eliminado no se recrea.
 
 Para sustituir el catálogo de otra instalación anterior existe [database/sustituir-catalogo.sql](./database/sustituir-catalogo.sql). **Este script borra los productos y sus filas dependientes de listas, asignaciones y promociones**; requiere un respaldo previo. Conserva usuarios, ubicaciones, campañas e historial estadístico. Los intervalos de tiempo conservan sus datos y pierden el enlace a una línea de lista retirada. Llena la lista demo y permite indicar otro usuario mediante SET @usuario_lista = ID; antes de importarlo. Aquí ya está aplicado; no necesitas repetirlo.
+
+El bucle de dibujo se inicia fuera de Angular para que el número de tarjetas no fuerce revisiones continuas de toda la interfaz. Se conservan las interacciones del mapa y del drawer. Consulta las medidas y las limitaciones en [pruebas](./docs/pruebas.md); todavía hay lecturas de detalle duplicadas entre ambos componentes.
 
 ## Arranque habitual
 

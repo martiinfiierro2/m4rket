@@ -1,3 +1,4 @@
+import { NgZone } from '@angular/core';
 import { mat4, vec3 } from 'gl-matrix';
 import { TNodo } from './TNodo';
 import { EModelo } from '../entities/EModelo';
@@ -187,7 +188,7 @@ describe('Motor: estructuras y cargas', () => {
     });
 
     it('comparte la inicialización del componente y muestra su error', async () => {
-        const component = new MotorComponent({} as any, {} as any, {} as any);
+        const component = new MotorComponent({} as any, {} as any, new NgZone({}), {} as any);
         const carga = pendiente<void>();
         const construir = spyOn<any>(component, 'construirEscena').and.returnValue(carga.promise);
         const primera = component.crearEscena();
@@ -202,7 +203,7 @@ describe('Motor: estructuras y cargas', () => {
     });
 
     it('una carga cancelada no cierra ni marca como fallida una escena posterior', async () => {
-        const component = new MotorComponent({} as any, {} as any, {} as any);
+        const component = new MotorComponent({} as any, {} as any, new NgZone({}), {} as any);
         const antigua = pendiente<void>(), nueva = pendiente<void>();
         spyOn<any>(component, 'construirEscena').and.returnValues(antigua.promise, nueva.promise);
         const primera = component.crearEscena();
@@ -218,7 +219,7 @@ describe('Motor: estructuras y cargas', () => {
     });
 
     it('retira los handlers y limpia los datos al liberar el componente', () => {
-        const component = new MotorComponent({} as any, {} as any, {} as any);
+        const component = new MotorComponent({} as any, {} as any, new NgZone({}), {} as any);
         const quitar = jasmine.createSpy('quitar'), liberar = jasmine.createSpy('liberar');
         (component as any).limpiarEventos = [quitar];
         (component as any).contexto = { liberar };

@@ -106,7 +106,11 @@ export class Malla {
             this.dibujarBucle();
             this.frameId = requestAnimationFrame(draw);
         };
-        this.frameId = requestAnimationFrame(draw);
+        // El renderizado no cambia bindings: evita revisar toda la UI en cada frame.
+        // Los siguientes RAF heredan la zona del primero, incluso tras mostrar una malla.
+        const iniciar = () => { this.frameId = requestAnimationFrame(draw); };
+        if (this.contexto.fueraDeAngular) this.contexto.fueraDeAngular(iniciar);
+        else iniciar();
     }
 
     setVisible(visible: boolean): void {

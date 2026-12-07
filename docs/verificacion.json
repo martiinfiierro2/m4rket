@@ -496,5 +496,259 @@
       "authorized": true,
       "branch": "local"
     }
+  },
+  "rendimientoListaImagenes": {
+    "date": "2026-12-07",
+    "personalList": {
+      "removed": 156,
+      "remaining": 0,
+      "productsPreserved": 160,
+      "otherListsPreserved": true,
+      "backupPrivate": true
+    },
+    "baseline": {
+      "results": [
+        {
+          "count": 0,
+          "loadMs": 2576,
+          "detailRequests": 0,
+          "uniqueDetailProducts": 0,
+          "meshes": 52,
+          "products": 0,
+          "rafRequests": 7540,
+          "rafInsideAngular": 7540,
+          "unstable": 7540,
+          "microtaskEmpty": 7540,
+          "zoneAvailable": true
+        },
+        {
+          "count": 7,
+          "loadMs": 2490,
+          "detailRequests": 14,
+          "uniqueDetailProducts": 7,
+          "meshes": 60,
+          "products": 7,
+          "rafRequests": 8760,
+          "rafInsideAngular": 8760,
+          "unstable": 8760,
+          "microtaskEmpty": 8760,
+          "zoneAvailable": true
+        },
+        {
+          "count": 160,
+          "loadMs": 44940,
+          "detailRequests": 320,
+          "uniqueDetailProducts": 160,
+          "meshes": 212,
+          "products": 160,
+          "rafRequests": 2544,
+          "rafInsideAngular": 2544,
+          "unstable": 2544,
+          "microtaskEmpty": 2544,
+          "zoneAvailable": true
+        }
+      ],
+      "errors": [],
+      "note": "GET list responses limited only in this test browser; no database mutations"
+    },
+    "temporaryBrowserExperiment": {
+      "results": [
+        {
+          "count": 0,
+          "loadMs": 2137,
+          "detailRequests": 0,
+          "uniqueDetailProducts": 0,
+          "meshes": 52,
+          "products": 0,
+          "rafRequests": 7540,
+          "rafInsideAngular": 0,
+          "unstable": 0,
+          "microtaskEmpty": 0,
+          "zoneAvailable": true
+        },
+        {
+          "count": 7,
+          "loadMs": 2471,
+          "detailRequests": 14,
+          "uniqueDetailProducts": 7,
+          "meshes": 60,
+          "products": 7,
+          "rafRequests": 8700,
+          "rafInsideAngular": 0,
+          "unstable": 0,
+          "microtaskEmpty": 0,
+          "zoneAvailable": true
+        },
+        {
+          "count": 160,
+          "loadMs": 9751,
+          "detailRequests": 320,
+          "uniqueDetailProducts": 160,
+          "meshes": 212,
+          "products": 160,
+          "rafRequests": 30740,
+          "rafInsideAngular": 0,
+          "unstable": 0,
+          "microtaskEmpty": 0,
+          "zoneAvailable": true
+        }
+      ],
+      "errors": [],
+      "note": "Aislamiento RAF simulado solo en el navegador; NO aplicado al codigo. Misma API, limites de lista y sin escrituras."
+    },
+    "engineCorrectionApplied": true,
+    "engineCorrectionApprovalPending": false,
+    "individualProductQueriesStillDuplicated": true,
+    "images": {
+      "validated": 164,
+      "errors": []
+    },
+    "designDetector": {
+      "runs": 1,
+      "findings": []
+    },
+    "correctedSourceMeasurement": {
+      "results": [
+        {
+          "count": 0,
+          "loadMs": 2236,
+          "detailRequests": 0,
+          "uniqueDetailProducts": 0,
+          "meshes": 52,
+          "products": 0,
+          "rafRequests": 7540,
+          "rafInsideAngular": 0,
+          "unstable": 0,
+          "microtaskEmpty": 0,
+          "zoneAvailable": true
+        },
+        {
+          "count": 7,
+          "loadMs": 2489,
+          "detailRequests": 14,
+          "uniqueDetailProducts": 7,
+          "meshes": 60,
+          "products": 7,
+          "rafRequests": 8700,
+          "rafInsideAngular": 0,
+          "unstable": 0,
+          "microtaskEmpty": 0,
+          "zoneAvailable": true
+        },
+        {
+          "count": 160,
+          "loadMs": 9831,
+          "detailRequests": 320,
+          "uniqueDetailProducts": 160,
+          "meshes": 212,
+          "products": 160,
+          "rafRequests": 30740,
+          "rafInsideAngular": 0,
+          "unstable": 0,
+          "microtaskEmpty": 0,
+          "zoneAvailable": true
+        }
+      ],
+      "errors": [],
+      "note": "GET list responses limited only in this test browser; no database mutations"
+    },
+    "browserInteractions": {
+      "checks": [
+        {
+          "name": "Escena y 160 productos cargados",
+          "ok": true
+        },
+        {
+          "name": "El contexto usa la corrección del código",
+          "ok": true
+        },
+        {
+          "name": "Abrir una pila mediante clic real en el canvas",
+          "ok": true
+        },
+        {
+          "name": "Zoom y giro bloqueados mientras la pila está abierta",
+          "ok": true
+        },
+        {
+          "name": "Control X visible en el canvas",
+          "ok": true
+        },
+        {
+          "name": "Cerrar la pila mediante su X",
+          "ok": true
+        },
+        {
+          "name": "Reabrir la pila después de ocultar y mostrar sus mallas",
+          "ok": true
+        },
+        {
+          "name": "Tarjeta individual visible al desplegar",
+          "ok": true
+        },
+        {
+          "name": "La selección del motor actualiza la ficha Angular",
+          "ok": true
+        },
+        {
+          "name": "La ficha tiene nombre y fotografía",
+          "ok": true
+        },
+        {
+          "name": "La pila se recoge al elegir producto",
+          "ok": true
+        },
+        {
+          "name": "Zoom vuelve a funcionar al cerrar la pila",
+          "ok": true
+        },
+        {
+          "name": "Giro vuelve a funcionar al cerrar la pila",
+          "ok": true
+        },
+        {
+          "name": "Desplazamiento continúa funcionando",
+          "ok": true
+        },
+        {
+          "name": "Los RAF siguen fuera de Angular después de reactivar tarjetas",
+          "ok": true
+        },
+        {
+          "name": "Sin errores JavaScript",
+          "ok": true
+        }
+      ],
+      "errors": [],
+      "rafAfterInteractions": {
+        "inside": 0,
+        "calls": 9540
+      },
+      "databaseWrites": false
+    },
+    "productionMobileBuild": {
+      "exitCode": 0
+    },
+    "unitTests": {
+      "passed": 36,
+      "existing": 35,
+      "temporaryRegression": 1,
+      "temporaryRegressionRemoved": true,
+      "existingSpecAdapted": true
+    },
+    "finalDatabaseCheck": {
+      "personalItems": 0,
+      "demoItems": 160,
+      "catalogProducts": 160
+    },
+    "profilingServicesRestoredToStopped": true,
+    "snapshotBeforePublication": {
+      "committed": false,
+      "pushed": false
+    },
+    "publication": {
+      "authorized": true,
+      "branch": "local"
+    }
   }
 }

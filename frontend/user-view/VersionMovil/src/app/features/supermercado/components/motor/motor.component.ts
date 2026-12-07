@@ -1,6 +1,6 @@
 import { GestorPinesAgrupados } from '../../engine/scene/gestor-pines';
 import type { AreaPines } from '../../engine/scene/grupos-pines';
-import { Component, Inject, OnDestroy } from '@angular/core';
+import { Component, Inject, NgZone, OnDestroy } from '@angular/core';
 import * as glMatrix from 'gl-matrix';
 import { TMotorTAG } from '../../engine/scene/TMotorTAG';
 import { TNodo } from '../../engine/scene/TNodo';
@@ -67,6 +67,7 @@ export class MotorComponent implements OnDestroy {
   constructor(
     private productosService: ProductosService,
     private ubicacionService: UbicacionesService,
+    private zona: NgZone,
     @Inject(MotorService) private motorServicio: MotorService
   ) {}
 
@@ -132,7 +133,7 @@ export class MotorComponent implements OnDestroy {
   }
 
   private async construirEscena(): Promise<void> {
-    const contexto = new TMotorTAG();
+    const contexto = new TMotorTAG(tarea => this.zona.runOutsideAngular(tarea));
     this.contexto = contexto;
     motor = contexto;
     const ubicaciones = this.ubicaciones;

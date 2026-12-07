@@ -88,3 +88,47 @@ Estado: aplicado en local y documentado; publicación autorizada por el usuario 
 - El historial anterior sigue asociado a los IDs retirados y el panel puede mostrar «Producto eliminado». No se atribuyen interacciones antiguas a productos nuevos ni se inventa actividad para ellos.
 - 25 comprobaciones SQL en una base aislada, incluidas importación/reimportación y rollback exacto de las diez tablas; 164 imágenes validadas como XML, imagen y textura WebGL; 54 comprobaciones de navegador, incluidas las 40 pilas. Sin cambios en métodos de la app/API ni dependencias nuevas.
 - Primera carga observada con los 160 artículos: 46.6 s. Mediana de intervalo de frame en esta prueba de Chrome: 16.7 ms. Son mediciones locales de esta sesión; no un ensayo en teléfono físico. Capturas actuales sustituidas conservando las carpetas organizadas.
+
+
+## Núcleo 53 — Rendimiento del motor, lista vacía e imágenes legibles (07/12/2026)
+
+Estado: corrección autorizada, aplicada y verificada; publicación autorizada por el usuario en la rama **local**.
+
+- Vaciada exclusivamente la lista del usuario de trabajo: 156 filas retiradas, cero restantes y respaldo privado en .local/respaldos-lista. Catálogo de 160 productos y listas de los otros usuarios conservados por comparación de hashes antes/después.
+- Diagnóstico: cada malla iniciaba su propio requestAnimationFrame (RAF) dentro de Angular. Cada callback activaba revisiones de la vista, incluida la lista completa, aunque solo cambiara el dibujo WebGL. Con 160 artículos se observaron 2544 emisiones de estabilidad por segundo en reposo.
+- Corrección en tres archivos del motor: MotorComponent inyecta NgZone y pasa una función a TMotorTAG; Malla la utiliza para programar el primer RAF fuera de Angular. Los siguientes frames heredan esa zona. Se mantienen los bucles, cancelación, pausa de mallas ocultas y eventos de interfaz existentes. No se modifican cámara, navegación, API ni dependencias. El parámetro del contexto es opcional, conservando su uso sin Angular.
+- Adaptadas las tres construcciones manuales de MotorComponent en el spec ya existente MotorEstructuras.spec.ts para proporcionar NgZone. No se añaden archivos de prueba permanentes. La regresión adicional del RAF fue temporal y se retiró después de pasar.
+
+| Artículos de la lista | Carga antes | Carga con el código corregido | Consultas de detalle |
+| --- | --- | --- | --- |
+| 0 | 2.58 s | 2.24 s | 0 |
+| 7 | 2.49 s | 2.49 s | 14 |
+| 160 | 44.94 s | 9.83 s | 320 |
+
+Mediciones locales en Chrome, viewport de 390×844, usando límites de respuesta de lista solo en el navegador; ninguna escritura de las pruebas llega a la base. No se evalúa un teléfono físico ni se promete un tiempo fijo. Las imágenes se pulieron entre el antes y el después, por lo que las cifras son orientativas. La corrección del mecanismo se verifica de forma independiente: cero RAF de mallas dentro de Angular y cero emisiones de estabilidad por renderizado en los tres tamaños, frente a miles antes. Una simulación previa exclusivamente de navegador había dado 9.75 s con 160 artículos; la medida final de 9.83 s usa el código del proyecto y un navegador nuevo, sin ese interceptor.
+
+Drawer y motor aún consultan por separado el detalle de cada producto: dos consultas por artículo. El cambio actual elimina las revisiones innecesarias de interfaz; reutilizar esas lecturas y unificar los RAF son posibles optimizaciones posteriores, no aplicadas en este bloque.
+
+Código de la corrección:
+
+```ts
+// MotorComponent: servicio inyectado y creación del contexto.
+private zona: NgZone,
+const contexto = new TMotorTAG(tarea => this.zona.runOutsideAngular(tarea));
+
+// TMotorTAG: permite ejecutar el inicio sin acoplar el motor a Angular.
+constructor(public readonly fueraDeAngular?: (tarea: () => void) => void) {
+    this.gestorRecursos = new TGestorRecursos(this);
+}
+
+// Malla.iniciarBucle(): los siguientes RAF conservan esta zona.
+const iniciar = () => { this.frameId = requestAnimationFrame(draw); };
+if (this.contexto.fueraDeAngular) this.contexto.fueraDeAngular(iniciar);
+else iniciar();
+```
+
+- Pulidos los SVG del catálogo: manzana de silueta más alta con tallo/hoja y corte de pulpa clara; tomate más ancho con cáliz estrellado y corte con semillas. Mejoradas las otras frutas y verduras, pan, galletas, bollería, chocolates y quesos; colores por familia, cajas/latas/tarrinas diferenciadas e ilustraciones mayores. Se conservan nombres, precios, nutrición, IDs, ubicaciones y ausencia de marcas.
+- El generador sigue siendo scripts/generar-catalogo-demo.cjs; solo se regeneran las imágenes. 164 SVG comprobados como XML, imagen de 256×256 y textura WebGL. Detector aplicado una vez, sin hallazgos.
+- Compilación de producción móvil correcta y 36/36 tests: los 35 existentes y una regresión temporal que comprueba el inicio, pausa, reanudación fuera de Angular y cancelación del RAF. 16 comprobaciones de navegador correctas, incluidas apertura/X de pila con clic real, selección que actualiza la ficha Angular, bloqueo del mapa al desplegar, zoom/giro/desplazamiento al cerrar y RAF fuera de Angular después de reactivar tarjetas. Sin errores JavaScript.
+
+[Muestra de los productos pulidos](./capturas/productos-genericos.png).

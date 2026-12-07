@@ -36,3 +36,7 @@ Tomadas el 07/12/2026 sobre la app local y las cuentas demo, sin alterar los dat
 | Promociones | [Promociones](../capturas/admin-promociones.png) |
 
 Las capturas muestran el catálogo genérico actual: 160 productos en las 40 ubicaciones conservadas, sin marcas comerciales. No acreditan una implantación en un supermercado físico.
+
+## Imágenes del catálogo pulidas
+
+La [muestra de productos genéricos](../capturas/productos-genericos.png) muestra las ilustraciones actuales, con manzana/tomate diferenciados por silueta, tallo/cáliz y pulpa/semillas. Son SVG de 256×256 creados en el generador del catálogo, sin marcas comerciales; las imágenes de las capturas anteriores pertenecen al estado inicial del núcleo 52.

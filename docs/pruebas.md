@@ -2,7 +2,18 @@
 
 Verificación final de organización · 07/12/2026 · rama local.
 
-## Estado actual — núcleo 52
+## Estado actual — núcleo 53
+
+- Lista del usuario de trabajo vacía: 156 filas retiradas y cero restantes. Comprobados por hash el catálogo y las listas de los otros usuarios antes/después. Respaldo privado preparado.
+- 164 imágenes pulidas validadas como XML, imagen de 256×256 y textura WebGL. Datos de producto conservados.
+- Corrección autorizada y aplicada: RAF de mallas iniciado fuera de Angular mediante NgZone, sin cambiar controles ni dependencias. Tres archivos de ejecución y adaptación del spec existente a la nueva inyección.
+- Perfilado con respuestas de lista limitadas a 0/7/160 artículos solo en el navegador: antes 2.58/2.49/44.94 s; después 2.24/2.49/9.83 s. Mediciones locales orientativas; las imágenes se pulieron entre las muestras. Ningún error JavaScript.
+- Después del cambio: cero RAF de mallas dentro de Angular y cero emisiones de estabilidad por renderizado en los tres casos. Antes, 2544 por segundo con 160 artículos. Siguen presentes 320 consultas individuales de detalle para ese caso; no se ha aplicado una caché compartida.
+- Compilación móvil de producción correcta. Tests 36/36: 35 existentes más una regresión temporal de inicio/pausa/reanudación/cancelación del RAF. La regresión se retiró al terminar; el spec existente de estructuras queda adaptado al constructor de MotorComponent.
+- Navegador 16/16: apertura y X de cierre con clic real en el canvas; zoom/giro bloqueados al abrir; selección actualiza nombre/foto de la ficha Angular y recoge la pila; cierre de ficha; zoom, giro y desplazamiento vuelven a funcionar; RAF sigue fuera de Angular al mostrar de nuevo las tarjetas. Escrituras de API simuladas solo en esta sesión de pruebas.
+- Detector de diseño sobre generador e imágenes: una ejecución, sin hallazgos. Helpers de prueba retirados al finalizar. Los servicios iniciados para las medidas se devuelven al estado detenido para evitar colisiones con npm start.
+
+## Estado inicial del catálogo genérico — núcleo 52
 
 - Base actual: 160 productos nuevos y cuatro por cada una de las 40 ubicaciones. Lista personal y demo completas. Usuarios, ubicaciones, campañas y 451 eventos históricos conservados.
 - SQL de instalación: 164 productos y 41 ubicaciones. 25 comprobaciones correctas con MariaDB aislada: cuatro por hueco, nombres únicos, relaciones, dos importaciones, sustitución y rollback exacto.
