@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from "@angular/common/http";
+import { HttpClient, HttpHeaders, HttpParams } from "@angular/common/http";
 import { Observable } from 'rxjs';
 import { environment } from "../../environments/environment";
 
@@ -19,11 +19,9 @@ export class PromocionesService {
 
 
   //CRUD
-  getAllPromociones( desde: number): Observable<any>{
-
-    let urlCompleta = this.url + '?desde=' + desde;
-    
-    return this.http.get(urlCompleta, {headers: this.cabeceras});
+  getAllPromociones(desde: number, q = ''): Observable<any> {
+    const params = new HttpParams().set('desde', desde).set('q', q);
+    return this.http.get(this.url, { headers: this.cabeceras, params });
   }
 
   getPromocionId(idProd: string): Observable<any>{
@@ -69,10 +67,9 @@ export class PromocionesService {
     return this.http.post(urlCompleta, datosFormulario, {headers: this.cabeceras})
   }
 
-  getAllTipoPromociones(): Observable<any>{
-    let urlCompleta = environment.base_url + '/tipopromo';
-
-    return this.http.get(urlCompleta, {headers: this.cabeceras})
+  getAllTipoPromociones(desde = 0, q = ''): Observable<any> {
+    const params = new HttpParams().set('desde', desde).set('q', q);
+    return this.http.get(environment.base_url + '/tipopromo', { headers: this.cabeceras, params });
   }
 
   postPromocionProducto(datos: any){

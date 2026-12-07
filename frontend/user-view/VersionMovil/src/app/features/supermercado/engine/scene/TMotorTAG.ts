@@ -318,7 +318,7 @@ export class TMotorTAG {
         if(nombreFichero != undefined){
             recursoMalla = await this.gestorRecursos.getRecurso(nombreFichero, tipo);
             // El descriptor conserva el nombre; Malla prepara la imagen y gestiona su fallo.
-            recursoTextura = new TRecursoTextura(textura);
+            recursoTextura = typeof textura === 'string' ? new TRecursoTextura(textura) : new TRecursoTextura(textura.clave, textura);
         }
         if (this.destruido) throw new Error('La escena se ha cerrado.');
         await padre.agregarHijo(nodoCreado);

@@ -4,9 +4,15 @@ import { motor } from '../../components/motor/motor.component';
 import type { TMotorTAG } from '../scene/TMotorTAG';
 import type { TRecursoTextura } from '../resources/TRecursoTextura';
 import { CAMPO_VISION } from './encuadre-estable';
-import { orientarFotoHaciaCamara } from './foto-hacia-camara';
+import type { AnclaFoto, AjusteFoto } from '../scene/grupos-pines';
+import { distribuirFoto, orientarFotoHaciaCamara } from './foto-hacia-camara';
 export class Malla {
     public comprado = false;
+    public pinEnPrimerPlano = false;
+    public capaPila = false;
+    public disposicionPin?: (ancla: AnclaFoto) => AjusteFoto;
+    private visible = true;
+    private generada = false;
     private mesh: any;
     private matTrans!: any;
     private gl!: WebGL2RenderingContext;
@@ -54,15 +60,18 @@ export class Malla {
         }
     }
 
-    async dibujar(id: number, textura: string, matTrans: mat4): Promise<void> {
+    async dibujar(id: number, textura: string | TRecursoTextura, matTrans: mat4): Promise<void> {
         if (!this.mesh) return;
         this.matTrans = matTrans;
         this.color = this.crearColor(id);
         this.id = id;
 
         if (!this.texture) this.texture = this.crearTexturaTemporal();
-        if (this.nombreTextura !== textura) {
-            this.nombreTextura = textura;
+        const nombre = typeof textura === 'string' ? textura : textura.getNombre();
+        const clave = typeof textura === 'string' || !textura.generada ? nombre : nombre + ':' + textura.generada.revision;
+        this.generada = typeof textura !== 'string' && !!textura.generada;
+        if (this.nombreTextura !== clave) {
+            this.nombreTextura = clave;
             const carga: Promise<void> = this.loadTexture(textura)
                 .then(texture => {
                     // Una eliminación o un cambio de imagen puede ocurrir mientras se decodifica.
@@ -85,16 +94,25 @@ export class Malla {
             this.cargaTextura = carga;
         }
         await this.cargaTextura;
-        if (!this.mesh || this.frameId !== null) return;
+        this.iniciarBucle();
+    }
 
+    private iniciarBucle(): void {
+        if (!this.mesh || !this.visible || !this.texture || !this.matTrans || this.cargaTextura || this.frameId !== null) return;
         // Cada malla conserva un único bucle aunque se recorra la escena varias veces.
         const draw = () => {
             this.frameId = null;
-            if (!this.mesh) return;
+            if (!this.mesh || !this.visible) return;
             this.dibujarBucle();
             this.frameId = requestAnimationFrame(draw);
         };
         this.frameId = requestAnimationFrame(draw);
+    }
+
+    setVisible(visible: boolean): void {
+        this.visible = visible;
+        if (!visible && this.frameId !== null) { cancelAnimationFrame(this.frameId); this.frameId = null; }
+        if (visible) this.iniciarBucle();
     }
 
     private crearTexturaTemporal(): WebGLTexture {
@@ -111,7 +129,7 @@ export class Malla {
     }
 
     dibujarBucle() {
-        if (!this.mesh || !this.matTrans || !this.texture || this.contexto.destruido) return;
+        if (!this.visible || !this.mesh || !this.matTrans || !this.texture || this.contexto.destruido) return;
         this.gl!.viewport(0, 0, this.gl!.canvas.width, this.gl!.canvas.height)
         const camara = this.contexto.camaraActiva.getEntidad();
     
@@ -187,7 +205,9 @@ export class Malla {
         }*/
 
         if (this.nombre.startsWith('pin')) {
-            mat4.copy(modelMatrix, orientarFotoHaciaCamara(this.matTrans, this.viewMatrix));
+            mat4.copy(modelMatrix, this.disposicionPin ? distribuirFoto(this.matTrans, this.viewMatrix, this.projectionMatrix,
+                (this.gl.canvas as HTMLCanvasElement).clientWidth || this.gl.canvas.width, (this.gl.canvas as HTMLCanvasElement).clientHeight || this.gl.canvas.height, this.disposicionPin) :
+                orientarFotoHaciaCamara(this.matTrans, this.viewMatrix));
         }
 
         let modelViewMatrix = mat4.create();
@@ -225,6 +245,8 @@ export class Malla {
             this.iniciarmesh();
             this.gl.uniformMatrix4fv(this.gl.getUniformLocation(infoPrgram, 'uNormalMatrix'), false, normalMatrix);
             this.gl.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uEsFotografia'), this.nombre.startsWith('pin') ? 1 : 0);
+            this.gl.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uEsPila'), this.capaPila ? 1 : 0);
+            this.gl.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uEsRotulo'), this.generada ? 1 : 0);
             this.gl.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uComprado'), this.comprado ? 1 : 0);
             this.gl.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uEsSuelo'), this.nombre === 'suelo.obj' ? 1 : 0);
             this.gl!.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uSampler'), 0);
@@ -238,12 +260,14 @@ export class Malla {
         }
     
         // Dibujar los elementos
-        this.gl!.drawElements(
+        if (this.pinEnPrimerPlano) this.gl.depthRange(0, 0.001);
+        try { this.gl!.drawElements(
             this.gl!.TRIANGLES,
             this.mesh.indexBuffer.numItems,
             this.gl!.UNSIGNED_SHORT,
             0
         );
+        } finally { if (this.pinEnPrimerPlano) this.gl.depthRange(0, 1); }
     }
 
     iniciarmeshColor(){
@@ -429,7 +453,16 @@ export class Malla {
     }
     
 
-    async loadTexture(nomTextura: string): Promise<WebGLTexture> {
+    async loadTexture(fuente: string | TRecursoTextura): Promise<WebGLTexture> {
+        if (typeof fuente !== 'string' && fuente.generada) {
+            const texture = this.gl.createTexture(); if (!texture) throw new Error('No se pudo crear el contador.');
+            this.gl.bindTexture(this.gl.TEXTURE_2D, texture);
+            this.gl.texImage2D(this.gl.TEXTURE_2D,0,this.gl.RGBA,this.gl.RGBA,this.gl.UNSIGNED_BYTE,fuente.generada.lienzo);
+            for (const filtro of [this.gl.TEXTURE_MIN_FILTER,this.gl.TEXTURE_MAG_FILTER]) this.gl.texParameteri(this.gl.TEXTURE_2D,filtro,this.gl.LINEAR);
+            for (const eje of [this.gl.TEXTURE_WRAP_S,this.gl.TEXTURE_WRAP_T]) this.gl.texParameteri(this.gl.TEXTURE_2D,eje,this.gl.CLAMP_TO_EDGE);
+            return texture;
+        }
+        const nomTextura = typeof fuente === 'string' ? fuente : fuente.getNombre();
         const esAtlas = nomTextura === 'mobiliario-atlas.png' || nomTextura === 'productos-atlas.svg';
         const texturaNueva = esAtlas || nomTextura === 'suelo-baldosa.png';
         const texturaLocal = texturaNueva || ['gris.jpg', 'grisclaro.jpeg', 'blanco.jpeg'].includes(nomTextura);

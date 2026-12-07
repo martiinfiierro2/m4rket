@@ -86,7 +86,7 @@ La [memoria de cambios, arquitectura y datos](./docs/MEMORIA_TECNICA_M4RKET.md) 
 
 También está disponible el [esquema sencillo en texto plano](./docs/ESQUEMA_M4RKET.txt). Los informes del registro siguiente conservan el detalle y la evidencia de cada etapa.
 
-La [guía PDF de tarjetas agrupadas y revisión de ubicaciones](./docs/GUIA_TARJETAS_AGRUPADAS_Y_UBICACIONES.pdf) incluye los quince pasos propuestos para implementar las pilas de productos y el diagnóstico comprobado del panel 4200. El anexo conserva el diagnóstico previo; su corrección posterior está en el [núcleo 42](./docs/gestion-ubicaciones-20261204.md). La agrupación visual del motor sigue siendo una propuesta.
+La [guía PDF de tarjetas agrupadas y revisión de ubicaciones](./docs/GUIA_TARJETAS_AGRUPADAS_Y_UBICACIONES.pdf) incluye los quince pasos propuestos para implementar las pilas de productos y el diagnóstico comprobado del panel 4200. El anexo conserva el diagnóstico previo; su corrección posterior está en el [núcleo 42](./docs/gestion-ubicaciones-20261204.md). La agrupación visual del motor se implementa en el [núcleo 46](./docs/grupos-pines-20261207.md); el PDF conserva el plan y el diagnóstico originales.
 
 ## Registro de recuperación
 
@@ -602,3 +602,62 @@ Estado: aprobado por el usuario para commit y push en la rama `local` (04/12/202
 - Ubicaciones muestra buscador, alta y listado sin título introductorio. Selector de Promociones / Tipos de promoción con modo activo visible y acceso por teclado.
 - Compilación correcta, 13 comprobaciones de API y 35 de navegador. Pruebas sobre MariaDB temporal, sin escrituras en la base del usuario; servicios locales recargados y scripts temporales retirados.
 - [Archivos, código y motivos](./docs/ajustes-ubicaciones-promociones-20261204.md) · [Diff del bloque](./docs/ajustes-ubicaciones-promociones-20261204.patch) · [Evidencia](./docs/ajustes-ubicaciones-promociones-20261204.json) · [Editor](./docs/bocetos-redisenio/58-ubicacion-unica-producto.png) · [Selector](./docs/bocetos-redisenio/60-selector-promociones.png).
+
+### Núcleo 45 — Testing general del estado publicado (05/12/2026)
+
+Estado: comprobaciones terminadas sobre `e1cb4d06`; **sin cambios funcionales, commit ni push**.
+
+- Compilaciones web/móvil correctas. API: 101 comprobaciones y 16 imágenes correctas. Tests existentes: móvil 35/35 y web 2/4.
+- Navegador: app móvil 53/53 y web 42/43. Probados motor, drawer, compra, registro/login, ubicaciones, estadísticas, roles y exportaciones; datos de CSV/XLSX verificados.
+- Pendientes encontrados: el buscador de promociones no filtra; un test web conserva el texto inicial de Angular y otro no proporciona HttpClient. No se han corregido durante la auditoría. Dataset conserva sus dos limitaciones ya conocidas.
+- Datos del usuario conservados, verificados en diez tablas. Base, API y scripts temporales retirados; servicios habituales arrancados. Prueba en teléfono físico y otros navegadores pendiente.
+- [Informe, reproducción de fallos y propuestas](./docs/TESTING_20261205.md) · [Evidencia](./docs/TESTING_20261205.json).
+
+### Núcleo 46 — Pilas de productos por ubicación en el motor (07/12/2026)
+
+Estado: aplicado y comprobado en `local`; **sin commit ni push**.
+
+- Implementada la guía: un producto conserva su tarjeta; varios en un hueco forman una pila OBJ con contador de productos distintos. Tocar despliega; elegir abre la ficha existente y recoge. Fondo, otra pila y Escape cierran.
+- Hasta tres capas cerradas, páginas de hasta cuatro fotos en móvil/seis en escritorio, controles 3D y distribución dentro del espacio visible. Nodos anclados al mueble; fotos siempre mirando a cámara. Picking separado del ID real de producto.
+- Compra, cantidades, bajas y máscaras sincronizadas con los métodos existentes. Reutilización de recursos, RAF pausado al ocultar y descarte de cargas tardías. API, esquema, cámara, iluminación y demás estilos conservados; sin dependencias nuevas.
+- Build y lint correctos, 48 tests y 130 comprobaciones de navegador correctos, incluidas veinte tarjetas y ubicación en el borde. Base y archivos de prueba retirados; diez tablas del usuario idénticas antes/después. Teléfono físico pendiente.
+- [Código, motivos y uso](./docs/grupos-pines-20261207.md) · [Diff](./docs/grupos-pines-20261207.patch) · [Evidencia](./docs/grupos-pines-20261207.json) · [Despliegue](./docs/grupos-pines-20261207/02-tres-productos.png) · [Veinte productos](./docs/grupos-pines-20261207/03-veinte-productos.png).
+
+### Núcleo 47 — Lote de ocho productos para probar las pilas (07/12/2026)
+
+Estado: imágenes y datos preparados en local; **sin commit ni push**.
+
+- Cuatro imágenes nuevas generadas con imagegen y cuatro fotos recuperadas. Ocho productos identificados como PRUEBA PILAS, todos en B5, en la cuenta habitual y en la demo. Dos comprados y arroz con cantidad dos para comprobar la diferencia entre productos y unidades.
+- Conservados los tres artículos anteriores de la cuenta habitual y los productos originales. Comprobadas las dos páginas y las cuatro imágenes nuevas: ocho verificaciones correctas, sin errores JavaScript/WebGL. Sin cambios de lógica.
+- SQL opcional e idempotente para repetir el lote en una base demo; IDs y retirada de esta instalación guardados en .local.
+- [Uso y datos añadidos](./docs/demo-pilas-20261207.md) · [Evidencia](./docs/demo-pilas-20261207.json) · [SQL opcional](./database/demo-pilas-20261207.sql) · [Captura](./docs/demo-pilas-20261207/02-pagina-1.png).
+
+### Núcleo 48 — Pilas visibles, sin páginas y mapa fijo al desplegar (07/12/2026)
+
+Estado: aplicado y comprobado en `local`; **sin commit ni push**. Sustituye la paginación descrita en los núcleos 46 y 47.
+
+- Capas cerradas más separadas, con leves giros y borde salvia. Al abrir aparecen todos los productos juntos en una cuadrícula adaptada al espacio, sin flechas ni páginas.
+- El contador se transforma en una X de 44 px para cerrar. Rueda, giro, desplazamiento y pellizco quedan bloqueados mientras la pila está abierta; vuelven a funcionar al cerrarla. Selección de producto, fondo y Escape conservan su comportamiento.
+- Datos B5, anclaje OBJ, cámara inicial, luces y máscaras de comprado conservados. Sin dependencias nuevas.
+- Build y lint correctos, 45 tests y 85 comprobaciones de navegador correctos en cinco tamaños. Pruebas temporales retiradas; teléfono físico pendiente.
+- [Código, motivos y uso](./docs/pilas-interaccion-20261207.md) · [Diff de este bloque](./docs/pilas-interaccion-20261207.patch) · [Evidencia](./docs/pilas-interaccion-20261207.json) · [Pila](./docs/pilas-interaccion-20261207/01-pila-cerrada.png) · [Ocho productos](./docs/pilas-interaccion-20261207/02-ocho-productos.png).
+
+### Núcleo 49 — Pila compacta y portada por orden de alta (07/12/2026)
+
+Estado: aplicado y comprobado en `local`; **sin commit ni push**. Ajusta la pila cerrada del núcleo 48.
+
+- Tarjetas rectas y alineadas, con 4 px de reborde por capa y como máximo 8 px de extensión. Contador más próximo a la pila.
+- La portada y el despliegue respetan el orden en que se añaden los productos; las respuestas de la API no lo alteran. Al recargar se reconstruye por el ID de la línea de compra. Eliminar y volver a añadir coloca el producto al final.
+- Conservados despliegue sin páginas, X, bloqueo de navegación, datos, cámara e iluminación. Sin dependencias nuevas.
+- Build y lint correctos, 43 tests y 23 comprobaciones de navegador correctos. Spec temporal retirado; teléfono físico pendiente.
+- [Código y motivos](./docs/pilas-compactas-orden-20261207.md) · [Diff](./docs/pilas-compactas-orden-20261207.patch) · [Evidencia](./docs/pilas-compactas-orden-20261207.json) · [Captura](./docs/pilas-compactas-orden-20261207/01-pila-compacta.png).
+
+### Núcleo 50 — Buscador de promociones y tests web (07/12/2026)
+
+Estado: aplicado y comprobado en `local`; **sin commit ni push**. Corregidos WEB-01, TEST-01 y TEST-02 de la auditoría del núcleo 45.
+
+- Búsqueda por nombre en Promociones y Tipos, aplicada en MariaDB antes de paginar. Total filtrado, regreso al inicio al buscar/cambiar de modo, caracteres literales y cancelación de consultas anteriores. Estados de carga, vacío y error/reintento con los estilos existentes.
+- Corregidos los dos specs existentes: RouterOutlet real en AppComponent y HTTP/router de pruebas en DatosComponent. Se conservan estos archivos; el spec adicional de regresión se retira.
+- Build web y sintaxis correctos; 4 tests existentes y 9 temporales correctos, 49 comprobaciones con MariaDB separada y 27 de navegador, incluidas 6 sobre los servicios habituales. Base temporal retirada y diez tablas de trabajo sin cambios. Servicios locales recargados y arrancados.
+- Por decisión del usuario, el cierre se limita a ejecución local y portfolio: la prueba en teléfono físico queda fuera del alcance. Sin cambios en la app móvil, dependencias o esquema.
+- [Código, motivos y uso](./docs/promociones-tests-web-20261207.md) · [Diff](./docs/promociones-tests-web-20261207.patch) · [Evidencia](./docs/promociones-tests-web-20261207.json) · [Captura](./docs/promociones-tests-web-20261207/01-buscador-promociones.png).

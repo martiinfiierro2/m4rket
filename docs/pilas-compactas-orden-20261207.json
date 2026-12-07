@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-07",
+  "nucleus": 49,
+  "branch": "local",
+  "commit": false,
+  "push": false,
+  "sourceFiles": [
+    "frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/grupos-pines.ts",
+    "frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/gestor-pines.ts",
+    "frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts"
+  ],
+  "sha256": {
+    "frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/grupos-pines.ts": "9320e21a05728cfd2dfd71d649d0b970dd37e302944d6b53612a53ef8ec55fb9",
+    "frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/gestor-pines.ts": "487954c166d001f78db2ecbd86d9e9f5d2b2d4208d3016abf6b92e080506d563",
+    "frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts": "490abffbc93b91fc9659b8591f9fcc7e6455209669b3871c95b7f5ff8bd37639"
+  },
+  "validation": {
+    "mobileProductionBuild": {
+      "exitCode": 0,
+      "hash": "bf63fea351aad1ed"
+    },
+    "targetedEslint": {
+      "exitCode": 0
+    },
+    "jasmine": {
+      "passed": 43,
+      "failed": 0,
+      "existing": 35,
+      "temporary": 8,
+      "temporaryFilesRemoved": true
+    },
+    "browser": {
+      "passed": 23,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "Recarga ordena por alta aunque la API entregue la lista invertida",
+          "ok": true
+        },
+        {
+          "name": "Solo tres capas cerradas",
+          "ok": true
+        },
+        {
+          "name": "Reborde maximo de 8 px",
+          "ok": true
+        },
+        {
+          "name": "Todas las capas rectas",
+          "ok": true
+        },
+        {
+          "name": "Control accesible grupo",
+          "ok": true
+        },
+        {
+          "name": "Ocho productos abiertos y una X",
+          "ok": true
+        },
+        {
+          "name": "Mapa sigue bloqueado al abrir",
+          "ok": true
+        },
+        {
+          "name": "Control accesible cerrar",
+          "ok": true
+        },
+        {
+          "name": "Cerrar recupera la misma portada",
+          "ok": true
+        },
+        {
+          "name": "Pila compacta a 320 px",
+          "ok": true
+        },
+        {
+          "name": "Control accesible grupo",
+          "ok": true
+        },
+        {
+          "name": "Todos siguen abiertos a 320 px",
+          "ok": true
+        },
+        {
+          "name": "Control accesible cerrar",
+          "ok": true
+        },
+        {
+          "name": "Pila compacta a 1440 px",
+          "ok": true
+        },
+        {
+          "name": "Control accesible grupo",
+          "ok": true
+        },
+        {
+          "name": "Todos siguen abiertos a 1440 px",
+          "ok": true
+        },
+        {
+          "name": "Control accesible cerrar",
+          "ok": true
+        },
+        {
+          "name": "Un producto de ID alto añadido primero es portada al recargar",
+          "ok": true
+        },
+        {
+          "name": "Los otros dos quedan detras",
+          "ok": true
+        },
+        {
+          "name": "Control accesible grupo",
+          "ok": true
+        },
+        {
+          "name": "Despliegue respeta orden de alta 76-69-70",
+          "ok": true
+        },
+        {
+          "name": "Control accesible cerrar",
+          "ok": true
+        },
+        {
+          "name": "Sin errores JavaScript",
+          "ok": true
+        }
+      ],
+      "errors": [],
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          1440,
+          900
+        ]
+      ],
+      "notes": "Login demo normal; respuestas GET de lista invertidas y escenario de orden 76-69-70 simulados solo en navegador. Otras escrituras de API interceptadas. Sin cambios en la base."
+    },
+    "designDetector": {
+      "runs": 1,
+      "findings": []
+    },
+    "physicalDeviceTested": false
+  },
+  "captures": [
+    "pilas-compactas-orden-20261207/01-pila-compacta.png",
+    "pilas-compactas-orden-20261207/02-primero-anadido.png"
+  ]
+}

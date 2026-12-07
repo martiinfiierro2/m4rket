@@ -1,3 +1,5 @@
+import { GestorPinesAgrupados } from '../../engine/scene/gestor-pines';
+import type { AreaPines } from '../../engine/scene/grupos-pines';
 import { Component, Inject, OnDestroy } from '@angular/core';
 import * as glMatrix from 'gl-matrix';
 import { TMotorTAG } from '../../engine/scene/TMotorTAG';
@@ -38,7 +40,8 @@ export class MotorComponent implements OnDestroy {
   private ubicaciones: TNodo[] = [];
   private listaCompra: lista[] = [];
   private numero = 0;
-  private nombresProductos = new Map<number, string>();
+  private pines?: GestorPinesAgrupados;
+  private areaPinesCache?: { tiempo: number; area: AreaPines };
 
   //Eventos
   private rotation: any = 0;
@@ -87,6 +90,7 @@ export class MotorComponent implements OnDestroy {
     this.versionEscena++;
     for (const limpiar of this.limpiarEventos) limpiar();
     this.limpiarEventos = [];
+    this.pines?.liberar(); this.pines = undefined; this.areaPinesCache = undefined;
     this.contexto?.liberar();
     this.cargaEscena = null;
     this.escenaLista = false;
@@ -94,7 +98,7 @@ export class MotorComponent implements OnDestroy {
     this.ubicaciones = [];
     this.listaCompra = [];
     this.numero = 0;
-    this.nombresProductos.clear();
+
     this.translationX = this.translationY = 0;
     this.zoomFactor = 1;
     this.isPinching = this.isRightTouchDown = this.touchMoved = false;
@@ -863,13 +867,14 @@ export class MotorComponent implements OnDestroy {
       .getListaCompra(idUsu)
       .toPromise();
     if (contexto.destruido) throw new Error('La escena se cerró durante la carga.');
-    for (let j = 0; j < res.listacompra.length; j++) {
-      this.listaCompra.push({
-        id: res.listacompra[j].idProd,
-        estado: res.listacompra[j].comprado,
-      });
+    // El ID de la línea conserva el orden de alta al volver a entrar en la app.
+    const listaPorAlta = [...res.listacompra].sort((a, b) => Number(a.id) - Number(b.id));
+    for (const item of listaPorAlta) {
+      this.listaCompra.push({ id: item.idProd, estado: item.comprado });
     }
 
+    this.pines = new GestorPinesAgrupados(contexto, ubicaciones, indice => this.transformacionPin(indice),
+      id => this.productosService.getProductoId(id).toPromise(), () => this.areaParaPines());
     await this.crearPines(this.listaCompra, 1, contexto);
     await this.mercado.recorrer(mat4.create());
     const pinEnvolvente = await contexto.gestorRecursos.getRecurso('pin-encuadre.obj', 'malla') as TRecursoMalla;
@@ -931,11 +936,14 @@ export class MotorComponent implements OnDestroy {
 
     const seleccionar = (punto: { clientX: number; clientY: number }) => {
       const id = leerProducto(punto);
-      if (id > 0 && contexto.nodos.some(nodo => nodo.getID() === id)) {
-        this.motorServicio.getDrawer().getProducto(String(id));
-      }
+      void this.pines?.interactuar(id).then(producto => {
+        if (producto !== null && !contexto.destruido) this.motorServicio.getDrawer().getProducto(String(producto));
+      }).catch(error => this.avisoPines(error));
     };
     let temporizadorNombre: ReturnType<typeof setTimeout> | null = null;
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') void this.pines?.cerrar().catch(error => this.avisoPines(error)); };
+    document.addEventListener('keydown', escape);
+    this.limpiarEventos.push(() => document.removeEventListener('keydown', escape));
     const ocultarNombre = () => {
       if (temporizadorNombre !== null) clearTimeout(temporizadorNombre);
       temporizadorNombre = null;
@@ -944,10 +952,12 @@ export class MotorComponent implements OnDestroy {
     registrar('pointerleave', ocultarNombre);
     this.limpiarEventos.push(ocultarNombre);
 
+    const navegacionBloqueada = () => this.pines?.grupoAbierto != null;
     registrar('wheel', ((event: WheelEvent) => {
       event.preventDefault();
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height || !this.escenaLista) return;
+      if (navegacionBloqueada()) return;
       const factor = Math.max(0.2, Math.min(1.5,
         this.zoomFactor + (event.deltaY > 0 ? 0.01 : event.deltaY < 0 ? -0.01 : 0)));
       if (factor === this.zoomFactor) return;
@@ -991,13 +1001,17 @@ export class MotorComponent implements OnDestroy {
           const punto = { clientX: event.clientX, clientY: event.clientY };
           temporizadorNombre = setTimeout(() => {
             temporizadorNombre = null;
-            if (!contexto.destruido) canvas.title = this.nombresProductos.get(leerProducto(punto)) || '';
+            if (!contexto.destruido) canvas.title = this.pines?.nombre(leerProducto(punto)) || '';
           }, 150);
         }
         return;
       }
       event.preventDefault();
       punteros.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (navegacionBloqueada()) {
+        if (punteros.size > 1 || Math.hypot(event.clientX - inicioX, event.clientY - inicioY) > 6) movido = true;
+        return;
+      }
       if (punteros.size >= 2) {
         const [a, b] = Array.from(punteros.values());
         const distancia = Math.hypot(a.x - b.x, a.y - b.y);
@@ -1064,6 +1078,8 @@ export class MotorComponent implements OnDestroy {
       canvas.width = ancho;
       canvas.height = alto;
       contexto.actualizarVista();
+      this.areaPinesCache = undefined;
+      void this.pines?.redimensionar().catch(error => this.avisoPines(error));
       contexto.gl.clear(contexto.gl.COLOR_BUFFER_BIT | contexto.gl.DEPTH_BUFFER_BIT);
     };
     const observador = new ResizeObserver(ajustar);
@@ -1087,70 +1103,29 @@ export class MotorComponent implements OnDestroy {
     return idUsu;
   }
 
-  eliminarTodosPines(){
-    this.nombresProductos.clear();
-    for(let i = this.contexto.nodos.length - 1; i >= 3; i--){
-      const nodo = this.contexto.nodos[i];
-      const entidad = nodo.getEntidad();
-      const recMalla = entidad.getRecursoMalla();
-      if(recMalla.getNombre().startsWith('pin')){
-        for(const malla of recMalla.mallas){ malla.deleteBuffers(); }
-        this.contexto.gestorRecursos.borrarRecursos(recMalla, recMalla.mallas, entidad.recursoMalla.getNombre(), entidad.recursoTextura.getNombre());
-        nodo.getPadre()!.eliminarHijo(nodo);
-        this.contexto.nodos.splice(i, 1);
-      }
-    }
-    this.mercado.recorrer(mat4.create());
+  private avisoPines(error: unknown): void {
+    if (this.contexto?.destruido) return;
+    console.warn('No se pudo actualizar la pila de productos:', error);
+    const drawer = this.motorServicio.getDrawer();
+    if (drawer) drawer.avisoError = 'No se pudieron actualizar las tarjetas del mapa. Vuelve a intentarlo.';
   }
 
-  eliminarPin(idProd: number){
-    this.nombresProductos.delete(idProd);
-    for(let i = 3; i < this.contexto.nodos.length; i++){
-      const nodo = this.contexto.nodos[i];
-      const entidad = nodo.getEntidad();
-      const recMalla = entidad.getRecursoMalla();
-      if(nodo.getID() == idProd && recMalla.getNombre().startsWith('pin')){
-        for(const malla of recMalla.mallas){ malla.deleteBuffers(); }
-        this.contexto.gestorRecursos.borrarRecursos(recMalla, recMalla.mallas, entidad.recursoMalla.getNombre(), entidad.recursoTextura.getNombre());
-        nodo.getPadre()!.eliminarHijo(nodo);
-        this.contexto.nodos.splice(i, 1);
-        break;
-      }
-    }
-    this.mercado.recorrer(mat4.create());
+  private areaParaPines(): AreaPines {
+    const tiempo = performance.now();
+    if (this.areaPinesCache && tiempo - this.areaPinesCache.tiempo < 16) return this.areaPinesCache.area;
+    const canvas = this.contexto.gl.canvas as HTMLCanvasElement, rect = canvas.getBoundingClientRect();
+    const buscador = document.querySelector('.buscador-superior')?.getBoundingClientRect();
+    const drawer = document.querySelector('.drawer')?.getBoundingClientRect();
+    const area = { izquierda: 10, derecha: rect.width - 10,
+      arriba: Math.max(10, (buscador?.bottom || rect.top) - rect.top + 8),
+      abajo: Math.min(rect.height - 10, (drawer?.top || rect.bottom) - rect.top - 10) };
+    this.areaPinesCache = { tiempo, area }; return area;
   }
 
-  crearPinObj(base: string, numero: number): string {
-    const [nombre, extension] = base.split('.');
-
-    const nuevoNombre = `${nombre}_${numero}.${extension}`;
-    return nuevoNombre;
-  }
-
-  marcarComoComprado(idProd: number, comprado = true){
-    for(let i = 0; i < this.contexto.nodos.length; i++){
-      if(this.contexto.nodos[i].getID() == idProd){
-        this.contexto.nodos[i].setComprado(comprado);
-        console.log(this.contexto.nodos[i], idProd)
-      }
-    }
-  }
-
-  eliminarPinesComprados(){
-    for(let i = this.contexto.nodos.length - 1; i >= 3; i--){
-      const nodo = this.contexto.nodos[i];
-      const entidad = nodo.getEntidad();
-      const recMalla = entidad.getRecursoMalla();
-      if(nodo.getComprado() && recMalla.getNombre().startsWith('pin')){
-        this.nombresProductos.delete(nodo.getID());
-        for(const malla of recMalla.mallas){ malla.deleteBuffers(); }
-        this.contexto.gestorRecursos.borrarRecursos(recMalla, recMalla.mallas, entidad.recursoMalla.getNombre(), entidad.recursoTextura.getNombre());
-        nodo.getPadre()!.eliminarHijo(nodo);
-        this.contexto.nodos.splice(i, 1);
-      }
-    }
-    this.mercado.recorrer(mat4.create());
-  }
+  eliminarTodosPines(): void { this.pines?.vaciar(); }
+  eliminarPin(id: number): void { void this.pines?.eliminar(id).catch(error => this.avisoPines(error)); }
+  marcarComoComprado(id: number, comprado = true): void { void this.pines?.comprado(id, comprado).catch(error => this.avisoPines(error)); }
+  eliminarPinesComprados(): void { void this.pines?.eliminarComprados().catch(error => this.avisoPines(error)); }
 
   private transformacionPin(indice: number): mat4 {
     // Altura/tamaño/giro del pin, escala/giro originales y altura local del OBJ del mueble.
@@ -1175,37 +1150,8 @@ export class MotorComponent implements OnDestroy {
     return mat4.multiply(mat4.create(), inversaMueble, matriz);
   }
 
-  async crearPines(lista: lista[], number: number, contexto: TMotorTAG = this.contexto) {
-    const ubicaciones = this.ubicaciones;
-    if (!contexto || contexto.destruido) return;
-
-    for (let i = 0; i < lista.length; i++) {
-        let valor = -1;
-        let nameMalla = this.crearPinObj('pin.obj', this.numero);
-        this.numero++;
-        const producto: any = await this.productosService.getProductoId(lista[i].id).toPromise();
-
-
-        if (contexto.destruido) return;
-        producto.productos.Ubicacions.forEach((ubicacion: any) => {
-            valor = this.letraANumero(ubicacion.referencia) + ubicacion.posicion;
-        });
-
-      if (!Number.isInteger(valor) || !ubicaciones[valor]) { continue; }
-      this.nombresProductos.set(Number(producto.productos.id), producto.productos.nombre || 'Producto');
-      const matriz = this.transformacionPin(valor);
-      const pin = await contexto.crearModelo(
-        ubicaciones[valor], glMatrix.vec3.create(), glMatrix.vec3.create(), glMatrix.vec3.fromValues(1, 1, 1),
-        nameMalla, 'malla', producto.productos.foto, producto.productos.id,
-        Boolean(lista[i].estado)
-      );
-      await pin.setMatrizTransf(matriz);
-      if(number == 0){
-        await ubicaciones[valor].recorrer(
-          ubicaciones[valor].getPadre()?.getMatrizTransf() || mat4.create());
-        break;
-      }
-    }
+  async crearPines(lista: lista[], _modo: number, contexto: TMotorTAG = this.contexto): Promise<void> {
+    if (contexto === this.contexto && !contexto.destruido) await this.pines?.crear(lista);
   }
 
   letraANumero(letra: string): number {

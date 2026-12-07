@@ -1,3 +1,4 @@
+import type { TexturaGenerada } from "../scene/grupos-pines";
 import { TRecurso } from "./TRecurso";
 
 export class TRecursoTextura extends TRecurso {
@@ -7,7 +8,7 @@ export class TRecursoTextura extends TRecurso {
     private height!: number;
     private imagenTextura!: Blob;
 
-    constructor(nombre: string) {
+    constructor(nombre: string, public readonly generada?: TexturaGenerada) {
         super(nombre);
     }
 

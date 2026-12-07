@@ -1,0 +1,595 @@
+{
+  "date": "2026-12-07",
+  "nucleus": 50,
+  "branch": "local",
+  "commit": false,
+  "push": false,
+  "sourceFiles": [
+    "backend/controllers/promociones.js",
+    "backend/controllers/tipoPromo.js",
+    "frontend/admin-view/frontEnd/src/app/services/promociones.service.ts",
+    "frontend/admin-view/frontEnd/src/app/pages/promociones/promociones.component.ts",
+    "frontend/admin-view/frontEnd/src/app/pages/promociones/promociones.component.html",
+    "frontend/admin-view/frontEnd/src/app/app.component.spec.ts",
+    "frontend/admin-view/frontEnd/src/app/pages/datos/datos.component.spec.ts"
+  ],
+  "sha256": {
+    "backend/controllers/promociones.js": "2f4bef1ec8040eb06fc14da416f226c20797ab222b7084c0a4a18d36237b1564",
+    "backend/controllers/tipoPromo.js": "cf00cc3f526c0d36157d633059b0cb5f51fc430f7fc58715283eff2c6f6ade77",
+    "frontend/admin-view/frontEnd/src/app/services/promociones.service.ts": "0b1a5e29d8371156069e3ce8bbbb7b436d4dcff1cab95022b075fe5e148f07bd",
+    "frontend/admin-view/frontEnd/src/app/pages/promociones/promociones.component.ts": "4cda81a66b06eb4c4bf11fa06cf8901b047e0dfad800154590bdc07f198d5c33",
+    "frontend/admin-view/frontEnd/src/app/pages/promociones/promociones.component.html": "8573ea624dfb6f4352660e9add738f6ea298bdd3961790e09a6bf5427bd52b98",
+    "frontend/admin-view/frontEnd/src/app/app.component.spec.ts": "d87b46d770ddeb9ddb30b7a2faeec326861e2a2b43d940708718b09aa082af60",
+    "frontend/admin-view/frontEnd/src/app/pages/datos/datos.component.spec.ts": "eac56b9b1437a277bd02e88df706e35a139f37f5ac23828b716ce68c65f7ba47"
+  },
+  "scope": {
+    "localAndPortfolio": true,
+    "physicalPhoneTestingExcludedByUser": true
+  },
+  "validation": {
+    "webProductionBuild": {
+      "exitCode": 0,
+      "existingBundleCssCommonJsWarnings": true
+    },
+    "backendSyntax": {
+      "files": [
+        "backend/controllers/promociones.js",
+        "backend/controllers/tipoPromo.js"
+      ],
+      "exitCode": 0
+    },
+    "existingWebTests": {
+      "passed": 4,
+      "failed": 0,
+      "previouslyPassed": 2
+    },
+    "temporaryRegression": {
+      "totalPassed": 13,
+      "existing": 4,
+      "temporary": 9,
+      "failed": 0,
+      "temporarySpecRemoved": true
+    },
+    "api": {
+      "passed": 49,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "promociones listado inicial",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "promociones filtro y segunda pagina",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "promociones ultima pagina parcial",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "promociones nombre parcial mayusculas y espacios",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "promociones caracter literal %",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "promociones caracter literal _",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "promociones caracter literal \\",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "promociones texto SQL literal",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "promociones sin resultados",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "promociones limpiar restaura lista",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "promociones pagina negativa vuelve al inicio",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "promociones contrato detalle conservado",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "tipos listado inicial",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "tipos filtro y segunda pagina",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "tipos ultima pagina parcial",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "tipos nombre parcial mayusculas y espacios",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "tipos caracter literal %",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "tipos caracter literal _",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "tipos caracter literal \\",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "tipos texto SQL literal",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "tipos sin resultados",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "tipos limpiar restaura lista",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "tipos pagina negativa vuelve al inicio",
+          "ok": true
+        },
+        {
+          "name": "Consulta responde 200",
+          "ok": true
+        },
+        {
+          "name": "tipos contrato detalle conservado",
+          "ok": true
+        },
+        {
+          "name": "Las diez tablas de trabajo no cambian",
+          "ok": true
+        }
+      ],
+      "databaseRemoved": true,
+      "workDatabaseBefore": {
+        "datos_contadores": {
+          "count": 451,
+          "sha256": "3e76bb855be3285b5b98e8c55ff2c1bedf151f8df26f905d4ab55aa252b8c860"
+        },
+        "datos_tiempo": {
+          "count": 10,
+          "sha256": "86974a5b44ce15d9fe469b9bb14af43fb73b8bb040ca6b24e2d235d9d100968f"
+        },
+        "en_promocion": {
+          "count": 6,
+          "sha256": "f5e2352f88941eb99f97a89926885715ebf8ff76a045a68c04577c9c75c97b23"
+        },
+        "en_ubicacion": {
+          "count": 23,
+          "sha256": "aefa031e250c416471b8fe764417679dbd88aa2329408f41bbf42be3d981c861"
+        },
+        "lista_compra": {
+          "count": 23,
+          "sha256": "588851d3fdd0c3d51c759c95417a74e53c2a4e2f2969f1bc7f4161ecb3cdb622"
+        },
+        "productos": {
+          "count": 24,
+          "sha256": "cd1bf8fdbdc21834f286f4d6355fb14b22071c6f658d2d3725ed0ce4f9c1ceb0"
+        },
+        "promociones": {
+          "count": 3,
+          "sha256": "dc2b2ae8afbe4f8c261b1b30216ec96d8b1b992dd162c96228f793cee2865404"
+        },
+        "tipo_promocion": {
+          "count": 3,
+          "sha256": "e326d51901125fd5428b3548bc0da7d1b31df20973db4e4e6a50198a824f4af1"
+        },
+        "ubicaciones": {
+          "count": 40,
+          "sha256": "c2d53fb0a016dc35d7759e0907e8037bbd262cdf14d4d48a23b21cd26641f6a4"
+        },
+        "usuarios": {
+          "count": 8,
+          "sha256": "3a80d3cb8d083cd58498bc08fbc5b5f422571a4170ad3cd1d9e9676cd9f4286d"
+        }
+      },
+      "workDatabaseAfter": {
+        "datos_contadores": {
+          "count": 451,
+          "sha256": "3e76bb855be3285b5b98e8c55ff2c1bedf151f8df26f905d4ab55aa252b8c860"
+        },
+        "datos_tiempo": {
+          "count": 10,
+          "sha256": "86974a5b44ce15d9fe469b9bb14af43fb73b8bb040ca6b24e2d235d9d100968f"
+        },
+        "en_promocion": {
+          "count": 6,
+          "sha256": "f5e2352f88941eb99f97a89926885715ebf8ff76a045a68c04577c9c75c97b23"
+        },
+        "en_ubicacion": {
+          "count": 23,
+          "sha256": "aefa031e250c416471b8fe764417679dbd88aa2329408f41bbf42be3d981c861"
+        },
+        "lista_compra": {
+          "count": 23,
+          "sha256": "588851d3fdd0c3d51c759c95417a74e53c2a4e2f2969f1bc7f4161ecb3cdb622"
+        },
+        "productos": {
+          "count": 24,
+          "sha256": "cd1bf8fdbdc21834f286f4d6355fb14b22071c6f658d2d3725ed0ce4f9c1ceb0"
+        },
+        "promociones": {
+          "count": 3,
+          "sha256": "dc2b2ae8afbe4f8c261b1b30216ec96d8b1b992dd162c96228f793cee2865404"
+        },
+        "tipo_promocion": {
+          "count": 3,
+          "sha256": "e326d51901125fd5428b3548bc0da7d1b31df20973db4e4e6a50198a824f4af1"
+        },
+        "ubicaciones": {
+          "count": 40,
+          "sha256": "c2d53fb0a016dc35d7759e0907e8037bbd262cdf14d4d48a23b21cd26641f6a4"
+        },
+        "usuarios": {
+          "count": 8,
+          "sha256": "3a80d3cb8d083cd58498bc08fbc5b5f422571a4170ad3cd1d9e9676cd9f4286d"
+        }
+      }
+    },
+    "browser": {
+      "passed": 21,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "Carga diez promociones de 26",
+          "ok": true
+        },
+        {
+          "name": "Segunda pagina muestra Oferta 11",
+          "ok": true
+        },
+        {
+          "name": "Buscar desde pagina 2 vuelve al inicio",
+          "ok": true
+        },
+        {
+          "name": "Estado sin coincidencias visible",
+          "ok": true
+        },
+        {
+          "name": "Oculta paginacion vacia",
+          "ok": true
+        },
+        {
+          "name": "Encuentra nombre con acento de otra pagina",
+          "ok": true
+        },
+        {
+          "name": "Porcentaje es literal",
+          "ok": true
+        },
+        {
+          "name": "Guion bajo es literal",
+          "ok": true
+        },
+        {
+          "name": "Espacios muestran el listado completo",
+          "ok": true
+        },
+        {
+          "name": "Filtro conservado en ultima pagina",
+          "ok": true
+        },
+        {
+          "name": "Limpiar vuelve a primera pagina",
+          "ok": true
+        },
+        {
+          "name": "Modo tipos y etiqueta correctos",
+          "ok": true
+        },
+        {
+          "name": "Tipos tiene paginacion propia",
+          "ok": true
+        },
+        {
+          "name": "Busqueda en tipos vuelve al inicio y filtra",
+          "ok": true
+        },
+        {
+          "name": "Estado vacio en tipos",
+          "ok": true
+        },
+        {
+          "name": "Cambiar de modo conserva texto y recalcula total",
+          "ok": true
+        },
+        {
+          "name": "Error recuperable visible",
+          "ok": true
+        },
+        {
+          "name": "Reintento recupera busqueda",
+          "ok": true
+        },
+        {
+          "name": "Buscador operativo en ventana menor",
+          "ok": true
+        },
+        {
+          "name": "Filtro operativo tras redimensionar",
+          "ok": true
+        },
+        {
+          "name": "Sin errores JavaScript",
+          "ok": true
+        }
+      ],
+      "errors": [],
+      "requests": [
+        {
+          "path": "/api/promociones",
+          "q": "",
+          "desde": "0"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "",
+          "desde": "0"
+        },
+        {
+          "path": "/api/tipopromo",
+          "q": "",
+          "desde": "0"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "",
+          "desde": "10"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "Oferta 24",
+          "desde": "0"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "CAFE",
+          "desde": "0"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "%",
+          "desde": "0"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "_",
+          "desde": "0"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "  ",
+          "desde": "0"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "Oferta",
+          "desde": "0"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "Oferta",
+          "desde": "20"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "",
+          "desde": "0"
+        },
+        {
+          "path": "/api/tipopromo",
+          "q": "",
+          "desde": "0"
+        },
+        {
+          "path": "/api/tipopromo",
+          "q": "",
+          "desde": "10"
+        },
+        {
+          "path": "/api/tipopromo",
+          "q": "CAFE",
+          "desde": "0"
+        },
+        {
+          "path": "/api/tipopromo",
+          "q": "inexistente",
+          "desde": "0"
+        },
+        {
+          "path": "/api/tipopromo",
+          "q": "CAFE",
+          "desde": "0"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "CAFE",
+          "desde": "0"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "Oferta 01",
+          "desde": "0"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "Oferta 01",
+          "desde": "0"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "",
+          "desde": "0"
+        },
+        {
+          "path": "/api/promociones",
+          "q": "Oferta 02",
+          "desde": "0"
+        }
+      ],
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1024,
+          768
+        ]
+      ],
+      "api": "Controladores reales y MariaDB separada; login normal en la API de trabajo. Escrituras de navegador interceptadas."
+    },
+    "realLocalBrowser": {
+      "passed": 6,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "API local recargada y lista real disponible",
+          "ok": true
+        },
+        {
+          "name": "Busqueda real de promociones devuelve cero",
+          "ok": true
+        },
+        {
+          "name": "Limpiar restaura las promociones reales",
+          "ok": true
+        },
+        {
+          "name": "Tipos reales disponibles",
+          "ok": true
+        },
+        {
+          "name": "Busqueda real de tipos devuelve cero",
+          "ok": true
+        },
+        {
+          "name": "Limpiar restaura tipos reales",
+          "ok": true
+        }
+      ]
+    },
+    "designDetector": {
+      "runs": 1,
+      "findings": []
+    },
+    "servicesRestartedAndRunning": [
+      3030,
+      4200,
+      4201
+    ],
+    "mariadbPort": 3306
+  }
+}

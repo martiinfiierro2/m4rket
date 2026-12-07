@@ -10,7 +10,7 @@ export class TNodo {
     private escalado: glMatrix.vec3 = glMatrix.vec3.fromValues(1, 1, 1);
     private matrizTransf: glMatrix.mat4 = glMatrix.mat4.create();
     private matrizLocal: glMatrix.mat4 = glMatrix.mat4.create();
-    private dibujar: Boolean = true;
+    private dibujar: boolean = true;
     private id!: number;
     private comprado!: boolean | null;
 
@@ -108,10 +108,12 @@ export class TNodo {
         this.entidad = entidadAnyadir;
         // El estado puede asignarse antes de preparar la entidad al recuperar la lista.
         await this.setComprado(this.comprado);
+        await this.setDibujar(this.dibujar);
     }
 
     async setDibujar(dibujar: boolean) {
         this.dibujar = dibujar;
+        for (const malla of this.entidad?.getRecursoMalla?.()?.mallas || []) malla.setVisible?.(dibujar === true);
     }
 
     getComprado(){

@@ -1,3 +1,4 @@
+const { Op } = require('sequelize');
 const { tipopromo } = require('../models/tipoPromo');
 
 const obtenerTipoPromocion = async(req, res) => {
@@ -6,8 +7,10 @@ const obtenerTipoPromocion = async(req, res) => {
     const id = req.query.id;
 
     //Paginación 
-    const desde = Number(req.query.desde) || 0; //Si no dan nada o no dan un numero es 0
+    const desde = Math.max(0, Number.parseInt(req.query.desde, 10) || 0); //Si no dan nada o no dan un numero es 0
     const registropp = 10;
+    const q = String(req.query.q || '').trim().slice(0, 100);
+    const where = q ? { nombre: { [Op.like]: '%' + q.replace(/[\\%_]/g, '\\$&') + '%' } } : {};
 
     try{
         let tipopromociones, total;
@@ -24,11 +27,13 @@ const obtenerTipoPromocion = async(req, res) => {
             //Promise.All ejecuta todas las peticiones a la vez
             [tipopromociones, total] = await Promise.all([
                 tipopromo.findAll({
+                    where,
+                    order: [['id', 'ASC']],
                     offset: desde,
                     limit: registropp
                 }),
                 //Total de usuarios que hay en la base de datos
-                tipopromo.count()
+                tipopromo.count({ where })
             ]);
         }
 

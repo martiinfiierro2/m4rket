@@ -1,3 +1,4 @@
+import type { TRecursoTextura } from "./TRecursoTextura";
 import { TRecurso } from "./TRecurso";
 import { Malla } from '../rendering/Malla';
 import type { TMotorTAG } from '../scene/TMotorTAG';
@@ -43,7 +44,7 @@ export class TRecursoMalla extends TRecurso {
         });
     }
      
-    async draw(id: number, matTrans: any, textura: string): Promise<void> {
+    async draw(id: number, matTrans: any, textura: string | TRecursoTextura): Promise<void> {
         await Promise.all(this.mallas.map(malla => malla.dibujar(id, textura, matTrans)));
     }
 

@@ -1,0 +1,94 @@
+diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/grupos-pines.ts b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/grupos-pines.ts
+index 880b82c..ba45f20 100644
+--- a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/grupos-pines.ts
++++ b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/grupos-pines.ts
+@@ -27,12 +27,10 @@ export function distribucion(total: number, area: AreaPines) {
+ 
+ export function colocarEnGrupo(total: number, abierto: boolean, rol: string, indice: number, ancla: AnclaFoto, area: AreaPines): AjusteFoto {
+   if (!abierto) {
+-    const paso = Math.max(10, Math.min(16, ancla.ancho * .24));
+-    if (rol === 'contador') return { x: ancla.ancho * .45 + paso * 2 + 4,
+-      y: -ancla.alto * .45 - paso * 1.5 - 8, tamano: 28, profundidad: .18 };
+-    return { x: indice * paso, y: -indice * paso * .75,
+-      giro: indice === 1 ? -6 * Math.PI / 180 : indice === 2 ? 8 * Math.PI / 180 : 0,
+-      profundidad: -.05 * indice };
++    const paso = 4, capasDetras = Math.min(2, total - 1);
++    if (rol === 'contador') return { x: ancla.ancho * .45 + paso * capasDetras + 4,
++      y: -ancla.alto * .45 - paso * capasDetras - 8, tamano: 28, profundidad: .18 };
++    return { x: indice * paso, y: -indice * paso, profundidad: -.05 * indice };
+   }
+   const d = distribucion(total, area);
+   const limitar = (n: number, min: number, max: number) => max < min ? (min + max) / 2 : Math.max(min, Math.min(max, n));
+diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/gestor-pines.ts b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/gestor-pines.ts
+index 7ebaef0..d41e126 100644
+--- a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/gestor-pines.ts
++++ b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/gestor-pines.ts
+@@ -16,6 +16,8 @@ export class GestorPinesAgrupados {
+   grupoAbierto: number | null = null;
+   private productoUbicacion = new Map<number, number>();
+   private versiones = new Map<number, number>();
++  private ordenProductos = new Map<number, number>();
++  private siguienteOrden = 0;
+   private siguientePicking = 1;
+   private secuencia = 0;
+   private trabajo: Promise<void> = Promise.resolve();
+@@ -34,6 +36,8 @@ export class GestorPinesAgrupados {
+     await Promise.all(lista.map(async item => {
+       const id = Number(item.id), version = (this.versiones.get(id) || 0) + 1;
+       this.versiones.set(id, version);
++      // Reservar el orden antes de esperar a la API, que puede responder desordenada.
++      if (!this.ordenProductos.has(id)) this.ordenProductos.set(id, this.siguienteOrden++);
+       const respuesta = await this.leerProducto(String(id));
+       if (!this.vigente() || this.versiones.get(id) !== version) return;
+       const producto = respuesta?.productos, ubicacion = producto?.Ubicacions?.[0];
+@@ -61,6 +65,7 @@ export class GestorPinesAgrupados {
+   eliminar(id: number): Promise<void> {
+     this.versiones.set(id, (this.versiones.get(id) || 0) + 1);
+     const ubicacion = this.quitarProducto(id);
++    this.ordenProductos.delete(id);
+     return this.encolar(async () => { if (ubicacion !== undefined) await this.actualizar(ubicacion); });
+   }
+   comprado(id: number, estado: boolean): Promise<void> {
+@@ -74,6 +79,7 @@ export class GestorPinesAgrupados {
+   vaciar(): void {
+     for (const id of this.versiones.keys()) this.versiones.set(id, this.versiones.get(id)! + 1);
+     for (const g of this.grupos.values()) for (const m of [...g.fotos.values(), ...g.rotulos.values()]) this.destruirModelo(m);
++    this.ordenProductos.clear(); this.siguienteOrden = 0;
+     this.grupos.clear(); this.objetivosPicking.clear(); this.nodosPorProducto.clear(); this.productoUbicacion.clear(); this.grupoAbierto = null; this.limpiarImagen();
+   }
+   liberar(): void { this.cerrado = true; this.vaciar(); }
+@@ -146,12 +152,12 @@ export class GestorPinesAgrupados {
+   private async actualizar(id: number): Promise<void> {
+     const g = this.grupos.get(id); if (!g || !this.vigente()) return;
+     for (const m of [...g.fotos.values(), ...g.rotulos.values()]) { void m.nodo.setDibujar(false); this.objetivosPicking.delete(m.picking); }
+-    const productos = [...g.productos.values()].sort((a,b) => a.idProducto - b.idProducto);
++    const productos = [...g.productos.values()].sort((a,b) => this.ordenProductos.get(a.idProducto)! - this.ordenProductos.get(b.idProducto)!);
+     if (!productos.length) { for (const m of g.rotulos.values()) this.destruirModelo(m); this.grupos.delete(id); if (this.grupoAbierto === id) this.grupoAbierto = null; return; }
+     if (productos.length === 1 && this.grupoAbierto === id) this.grupoAbierto = null;
+     const abierto = this.grupoAbierto === id;
+     const visibles = abierto ? productos : productos.slice(0, 3);
+-    // Closed piles draw rear layers first; the representative remains the lowest product ID.
++    // Dibujar del fondo hacia la portada; el primero añadido queda delante.
+     for (let i = visibles.length - 1; i >= 0; i--) {
+       const p = visibles[i], m = await this.modelo(g, p.idProducto, p.foto); if (!m) continue;
+       const objetivo: ObjetivoPicking = abierto || productos.length === 1 ? { tipo:'producto', idProducto:p.idProducto, idUbicacion:id } : { tipo:'grupo', idUbicacion:id };
+diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts b/frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts
+index 925a51c..d864193 100644
+--- a/frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts
++++ b/frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts
+@@ -867,11 +867,10 @@ export class MotorComponent implements OnDestroy {
+       .getListaCompra(idUsu)
+       .toPromise();
+     if (contexto.destruido) throw new Error('La escena se cerró durante la carga.');
+-    for (let j = 0; j < res.listacompra.length; j++) {
+-      this.listaCompra.push({
+-        id: res.listacompra[j].idProd,
+-        estado: res.listacompra[j].comprado,
+-      });
++    // El ID de la línea conserva el orden de alta al volver a entrar en la app.
++    const listaPorAlta = [...res.listacompra].sort((a, b) => Number(a.id) - Number(b.id));
++    for (const item of listaPorAlta) {
++      this.listaCompra.push({ id: item.idProd, estado: item.comprado });
+     }
+ 
+     this.pines = new GestorPinesAgrupados(contexto, ubicaciones, indice => this.transformacionPin(indice),

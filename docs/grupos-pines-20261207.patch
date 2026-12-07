@@ -1,0 +1,528 @@
+diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/grupos-pines.ts b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/grupos-pines.ts
+new file mode 100644
+--- /dev/null
++++ b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/grupos-pines.ts
+@@ -0,0 +1,54 @@
++export interface ProductoDelGrupo { idProducto: number; nombre: string; foto: string; comprado: boolean; }
++export type ObjetivoPicking = { tipo: 'producto'; idProducto: number; idUbicacion: number } |
++  { tipo: 'grupo' | 'anterior' | 'siguiente'; idUbicacion: number };
++export interface AreaPines { izquierda: number; derecha: number; arriba: number; abajo: number; }
++export interface AnclaFoto { x: number; y: number; ancho: number; alto: number; }
++export interface AjusteFoto { x: number; y: number; tamano?: number; profundidad?: number; }
++export interface TexturaGenerada { clave: string; lienzo: HTMLCanvasElement; revision: number; }
++
++export function distribucion(total: number, area: AreaPines) {
++  const ancho = Math.max(100, area.derecha - area.izquierda), alto = Math.max(80, area.abajo - area.arriba);
++  const columnas = total <= 3 ? Math.max(1, Math.min(total, Math.floor(ancho / 64))) : ancho < 480 ? 2 : 3;
++  const filas = total > columnas && alto >= 200 ? 2 : 1;
++  const capacidad = columnas * filas;
++  const lado = Math.max(36, Math.min(74, (ancho - 24 - (columnas - 1) * 10) / columnas,
++    (alto - 56 - (filas - 1) * 10) / filas));
++  return { columnas, filas, capacidad, lado, paginas: Math.max(1, Math.ceil(total / capacidad)),
++    ancho: columnas * lado + (columnas - 1) * 10, alto: filas * lado + (filas - 1) * 10 };
++}
++
++export function colocarEnGrupo(total: number, abierto: boolean, rol: string, indice: number, ancla: AnclaFoto, area: AreaPines): AjusteFoto {
++  if (!abierto) {
++    if (rol === 'contador') return { x: ancla.ancho * .42 + 7, y: -ancla.alto * .42 - 4, tamano: 26, profundidad: .16 };
++    return { x: indice * 5, y: -indice * 5, profundidad: -.05 * indice };
++  }
++  const d = distribucion(total, area);
++  const limitar = (n: number, min: number, max: number) => max < min ? (min + max) / 2 : Math.max(min, Math.min(max, n));
++  const centroX = limitar(ancla.x, area.izquierda + d.ancho / 2 + 6, area.derecha - d.ancho / 2 - 6);
++  const centroY = limitar(ancla.y, area.arriba + d.alto / 2 + 18, area.abajo - d.alto / 2 - 42);
++  const x = centroX - ancla.x, y = centroY - ancla.y;
++  if (rol === 'contador') return { x: x + d.ancho / 2 + 2, y: y - d.alto / 2 - 10, tamano: 26, profundidad: .18 };
++  if (rol === 'pagina') return { x, y: y + d.alto / 2 + 23, tamano: 34, profundidad: .18 };
++  if (rol === 'anterior' || rol === 'siguiente') return { x: x + (rol === 'anterior' ? -1 : 1) * 45, y: y + d.alto / 2 + 23, tamano: 32, profundidad: .18 };
++  const col = indice % d.columnas, fila = Math.floor(indice / d.columnas);
++  return { x: x + (col - (d.columnas - 1) / 2) * (d.lado + 10),
++    y: y + (fila - (d.filas - 1) / 2) * (d.lado + 10), tamano: d.lado, profundidad: .12 };
++}
++
++export function rotular(textura: TexturaGenerada, texto: string, flecha = 0): void {
++  const ctx = textura.lienzo.getContext('2d');
++  if (!ctx) throw new Error('No se pudo preparar el contador del supermercado.');
++  const lado = textura.lienzo.width;
++  ctx.clearRect(0, 0, lado, lado); ctx.fillStyle = '#214b42';
++  ctx.beginPath(); ctx.arc(lado / 2, lado / 2, lado / 2 - 3, 0, Math.PI * 2); ctx.fill();
++  ctx.strokeStyle = '#fcfbf7'; ctx.lineWidth = 6; ctx.stroke();
++  if (flecha) {
++    ctx.beginPath(); ctx.moveTo(lado * (.5 + flecha * .12), lado * .27);
++    ctx.lineTo(lado * (.5 - flecha * .12), lado * .5); ctx.lineTo(lado * (.5 + flecha * .12), lado * .73);
++    ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
++  } else {
++    ctx.fillStyle = '#fff'; ctx.font = '600 ' + (texto.length > 3 ? 36 : 52) + 'px Roboto, sans-serif';
++    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(texto, lado / 2, lado / 2 + 2);
++  }
++  textura.revision++;
++}
+diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/gestor-pines.ts b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/gestor-pines.ts
+new file mode 100644
+--- /dev/null
++++ b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/gestor-pines.ts
+@@ -0,0 +1,171 @@
++import { mat4, vec3 } from 'gl-matrix';
++import { TNodo } from './TNodo';
++import { TMotorTAG } from './TMotorTAG';
++import { AnclaFoto, AreaPines, colocarEnGrupo, distribucion, ObjetivoPicking, ProductoDelGrupo, rotular, TexturaGenerada } from './grupos-pines';
++
++interface ModeloPin { nodo: TNodo; picking: number; rotulo?: TexturaGenerada; texto?: string; }
++export interface GrupoPines {
++  idUbicacion: number; indiceMueble: number; productos: Map<number, ProductoDelGrupo>;
++  fotos: Map<number, ModeloPin>; rotulos: Map<string, ModeloPin>; pagina: number;
++}
++
++export class GestorPinesAgrupados {
++  readonly grupos = new Map<number, GrupoPines>();
++  readonly objetivosPicking = new Map<number, ObjetivoPicking>();
++  readonly nodosPorProducto = new Map<number, Set<TNodo>>();
++  grupoAbierto: number | null = null;
++  private productoUbicacion = new Map<number, number>();
++  private versiones = new Map<number, number>();
++  private siguientePicking = 1;
++  private secuencia = 0;
++  private trabajo: Promise<void> = Promise.resolve();
++  private cerrado = false;
++
++  constructor(private contexto: TMotorTAG, private muebles: TNodo[], private matriz: (indice: number) => mat4,
++    private leerProducto: (id: string) => Promise<any>, private area: () => AreaPines) {}
++
++  private vigente(): boolean { return !this.cerrado && !this.contexto.destruido; }
++  private encolar(tarea: () => Promise<void>): Promise<void> {
++    this.trabajo = this.trabajo.then(async () => { if (this.vigente()) await tarea(); }, async () => { if (this.vigente()) await tarea(); });
++    return this.trabajo;
++  }
++  async crear(lista: Array<{ id: string; estado: boolean }>): Promise<void> {
++    const afectados = new Set<number>();
++    await Promise.all(lista.map(async item => {
++      const id = Number(item.id), version = (this.versiones.get(id) || 0) + 1;
++      this.versiones.set(id, version);
++      const respuesta = await this.leerProducto(String(id));
++      if (!this.vigente() || this.versiones.get(id) !== version) return;
++      const producto = respuesta?.productos, ubicacion = producto?.Ubicacions?.[0];
++      const indice = ubicacion && /^[A-E]$/.test(ubicacion.referencia) && Number.isInteger(ubicacion.posicion) && ubicacion.posicion >= 0 && ubicacion.posicion <= 9 && (ubicacion.referencia !== 'E' || ubicacion.posicion === 0) ?
++        (ubicacion.referencia.charCodeAt(0) - 65) * 10 + ubicacion.posicion : -1;
++      const anterior = this.productoUbicacion.get(id);
++      if (anterior !== undefined && anterior !== ubicacion?.id) { this.quitarProducto(id); afectados.add(anterior); }
++      if (!producto || !ubicacion || !this.muebles[indice]) return;
++      let grupo = this.grupos.get(ubicacion.id);
++      if (!grupo) {
++        grupo = { idUbicacion: ubicacion.id, indiceMueble: indice, productos: new Map(), fotos: new Map(), rotulos: new Map(), pagina: 0 };
++        this.grupos.set(ubicacion.id, grupo);
++      }
++      grupo.productos.set(id, { idProducto: id, nombre: producto.nombre || 'Producto', foto: producto.foto || 'no-imagen.png', comprado: !!item.estado });
++      this.productoUbicacion.set(id, grupo.idUbicacion); afectados.add(grupo.idUbicacion);
++    }));
++    await this.encolar(async () => { for (const id of afectados) await this.actualizar(id); });
++  }
++  private quitarProducto(id: number): number | undefined {
++    const ubicacion = this.productoUbicacion.get(id), grupo = this.grupos.get(ubicacion!);
++    this.productoUbicacion.delete(id); this.nodosPorProducto.delete(id);
++    if (grupo) { grupo.productos.delete(id); const foto = grupo.fotos.get(id); if (foto) this.destruirModelo(foto); grupo.fotos.delete(id); }
++    return ubicacion;
++  }
++  eliminar(id: number): Promise<void> {
++    this.versiones.set(id, (this.versiones.get(id) || 0) + 1);
++    const ubicacion = this.quitarProducto(id);
++    return this.encolar(async () => { if (ubicacion !== undefined) await this.actualizar(ubicacion); });
++  }
++  comprado(id: number, estado: boolean): Promise<void> {
++    const grupo = this.grupos.get(this.productoUbicacion.get(id)!); const producto = grupo?.productos.get(id);
++    if (producto) producto.comprado = estado;
++    return this.encolar(async () => { if (grupo) await this.actualizar(grupo.idUbicacion); });
++  }
++  async eliminarComprados(): Promise<void> {
++    await Promise.all([...this.grupos.values()].flatMap(g => [...g.productos.values()].filter(p => p.comprado).map(p => this.eliminar(p.idProducto))));
++  }
++  vaciar(): void {
++    for (const id of this.versiones.keys()) this.versiones.set(id, this.versiones.get(id)! + 1);
++    for (const g of this.grupos.values()) for (const m of [...g.fotos.values(), ...g.rotulos.values()]) this.destruirModelo(m);
++    this.grupos.clear(); this.objetivosPicking.clear(); this.nodosPorProducto.clear(); this.productoUbicacion.clear(); this.grupoAbierto = null; this.limpiarImagen();
++  }
++  liberar(): void { this.cerrado = true; this.vaciar(); }
++  async cerrar(): Promise<void> {
++    const anterior = this.grupoAbierto; this.grupoAbierto = null;
++    await this.encolar(async () => { if (anterior !== null) await this.actualizar(anterior); });
++  }
++  async interactuar(id: number): Promise<number | null> {
++    const objetivo = this.objetivosPicking.get(id);
++    if (!objetivo) { await this.cerrar(); return null; }
++    if (objetivo.tipo === 'producto') { await this.cerrar(); return objetivo.idProducto; }
++    const anterior = this.grupoAbierto, grupo = this.grupos.get(objetivo.idUbicacion);
++    if (!grupo) return null;
++    if (objetivo.tipo === 'grupo') { this.grupoAbierto = anterior === grupo.idUbicacion ? null : grupo.idUbicacion; grupo.pagina = 0; }
++    else { grupo.pagina += objetivo.tipo === 'siguiente' ? 1 : -1; }
++    await this.encolar(async () => {
++      if (anterior !== null && anterior !== this.grupoAbierto) await this.actualizar(anterior);
++      await this.actualizar(grupo.idUbicacion);
++    });
++    return null;
++  }
++  nombre(id: number): string {
++    const o = this.objetivosPicking.get(id), g = o && this.grupos.get(o.idUbicacion);
++    if (!o || !g) return '';
++    return o.tipo === 'producto' ? g.productos.get(o.idProducto)?.nombre || '' :
++      o.tipo === 'anterior' ? 'Productos anteriores' : o.tipo === 'siguiente' ? 'Más productos' : g.productos.size + ' productos';
++  }
++  redimensionar(): Promise<void> { return this.encolar(async () => { if (this.grupoAbierto !== null) await this.actualizar(this.grupoAbierto); }); }
++
++  private limpiarImagen(): void {
++    const gl = this.contexto.gl; if (gl && !this.contexto.destruido) gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
++  }
++  private destruirModelo(modelo: ModeloPin): void {
++    this.objetivosPicking.delete(modelo.picking);
++    const recurso = modelo.nodo.getEntidad().getRecursoMalla(); recurso.liberar();
++    void this.contexto.gestorRecursos.borrarRecursos(recurso, null, recurso.getNombre(), '');
++    void modelo.nodo.getPadre()?.eliminarHijo(modelo.nodo);
++    this.limpiarImagen();
++    const indice = this.contexto.nodos.indexOf(modelo.nodo); if (indice >= 0) this.contexto.nodos.splice(indice, 1);
++  }
++  private async modelo(grupo: GrupoPines, clave: string | number, foto?: string): Promise<ModeloPin | null> {
++    const mapa = typeof clave === 'number' ? grupo.fotos : grupo.rotulos;
++    const existente = (mapa as Map<any, ModeloPin>).get(clave); if (existente) return existente;
++    const picking = this.siguientePicking++;
++    let rotulo: TexturaGenerada | undefined;
++    if (!foto) { const lienzo = document.createElement('canvas'); lienzo.width = lienzo.height = 128; rotulo = { clave: 'grupo-' + grupo.idUbicacion + '-' + clave, lienzo, revision: 0 }; }
++    const nodo = await this.contexto.crearModelo(this.muebles[grupo.indiceMueble], vec3.create(), vec3.create(), vec3.fromValues(1,1,1),
++      'pin-grupo-' + this.secuencia++ + '.obj', 'malla', rotulo || foto, picking, false);
++    const modelo = { nodo, picking, rotulo };
++    if (!this.vigente() || this.grupos.get(grupo.idUbicacion) !== grupo || typeof clave === 'number' && !grupo.productos.has(clave)) { this.destruirModelo(modelo); return null; }
++    await nodo.setMatrizTransf(this.matriz(grupo.indiceMueble));
++    (mapa as Map<any, ModeloPin>).set(clave, modelo);
++    if (typeof clave === 'number') this.nodosPorProducto.set(clave, new Set([nodo]));
++    return modelo;
++  }
++  private mostrar(modelo: ModeloPin, objetivo: ObjetivoPicking, grupo: GrupoPines, rol: string, indice: number, comprado = false): void {
++    this.objetivosPicking.set(modelo.picking, objetivo);
++    void modelo.nodo.setComprado(comprado); void modelo.nodo.setDibujar(true);
++    for (const malla of modelo.nodo.getEntidad().getRecursoMalla().mallas) {
++      malla.pinEnPrimerPlano = this.grupoAbierto === grupo.idUbicacion;
++      malla.disposicionPin = (ancla: AnclaFoto) => colocarEnGrupo(grupo.productos.size, this.grupoAbierto === grupo.idUbicacion, rol, indice, ancla, this.area());
++    }
++  }
++  private async rotulo(grupo: GrupoPines, rol: string, texto: string, tipo: 'grupo' | 'anterior' | 'siguiente' = 'grupo'): Promise<void> {
++    const m = await this.modelo(grupo, rol); if (!m) return;
++    if (m.texto !== texto) { rotular(m.rotulo!, texto, rol === 'anterior' ? 1 : rol === 'siguiente' ? -1 : 0); m.texto = texto; }
++    this.mostrar(m, { tipo, idUbicacion: grupo.idUbicacion }, grupo, rol, 0);
++  }
++  private async actualizar(id: number): Promise<void> {
++    const g = this.grupos.get(id); if (!g || !this.vigente()) return;
++    for (const m of [...g.fotos.values(), ...g.rotulos.values()]) { void m.nodo.setDibujar(false); this.objetivosPicking.delete(m.picking); }
++    const productos = [...g.productos.values()].sort((a,b) => a.idProducto - b.idProducto);
++    if (!productos.length) { for (const m of g.rotulos.values()) this.destruirModelo(m); this.grupos.delete(id); if (this.grupoAbierto === id) this.grupoAbierto = null; return; }
++    if (productos.length === 1 && this.grupoAbierto === id) this.grupoAbierto = null;
++    const abierto = this.grupoAbierto === id, d = distribucion(productos.length, this.area());
++    g.pagina = Math.max(0, Math.min(d.paginas - 1, g.pagina));
++    const visibles = abierto ? productos.slice(g.pagina * d.capacidad, (g.pagina + 1) * d.capacidad) : productos.slice(0, 3);
++    // Closed piles draw rear layers first; the representative remains the lowest product ID.
++    for (let i = visibles.length - 1; i >= 0; i--) {
++      const p = visibles[i], m = await this.modelo(g, p.idProducto, p.foto); if (!m) continue;
++      const objetivo: ObjetivoPicking = abierto || productos.length === 1 ? { tipo:'producto', idProducto:p.idProducto, idUbicacion:id } : { tipo:'grupo', idUbicacion:id };
++      this.mostrar(m, objetivo, g, abierto ? 'producto' : 'portada', i, abierto || productos.length === 1 ? p.comprado : productos.every(p => p.comprado));
++    }
++    if (productos.length > 1) await this.rotulo(g, 'contador', String(productos.length));
++    if (abierto && d.paginas > 1) {
++      await this.rotulo(g, 'pagina', (g.pagina + 1) + '/' + d.paginas);
++      if (g.pagina > 0) await this.rotulo(g, 'anterior', 'anterior', 'anterior');
++      if (g.pagina < d.paginas - 1) await this.rotulo(g, 'siguiente', 'siguiente', 'siguiente');
++    }
++    if (this.vigente() && this.grupos.get(id) === g) {
++      await this.muebles[g.indiceMueble].recorrer(this.muebles[g.indiceMueble].getPadre()?.getMatrizTransf() || mat4.create());
++      this.limpiarImagen();
++    }
++  }
++}
+diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/resources/TRecursoTextura.ts b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/resources/TRecursoTextura.ts
+--- a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/resources/TRecursoTextura.ts
++++ b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/resources/TRecursoTextura.ts
+@@ -0,0 +1 @@
++import type { TexturaGenerada } from "../scene/grupos-pines";
+@@ -10 +11 @@ export class TRecursoTextura extends TRecurso {
+-    constructor(nombre: string) {
++    constructor(nombre: string, public readonly generada?: TexturaGenerada) {
+diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/entities/EModelo.ts b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/entities/EModelo.ts
+--- a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/entities/EModelo.ts
++++ b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/entities/EModelo.ts
+@@ -29 +29 @@ export class EModelo {
+-        await this.recursoMalla.draw(id, matTrans, this.recursoTextura.getNombre());
++        await this.recursoMalla.draw(id, matTrans, this.recursoTextura);
+diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/resources/TRecursoMalla.ts b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/resources/TRecursoMalla.ts
+--- a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/resources/TRecursoMalla.ts
++++ b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/resources/TRecursoMalla.ts
+@@ -0,0 +1 @@
++import type { TRecursoTextura } from "./TRecursoTextura";
+@@ -46 +47 @@ export class TRecursoMalla extends TRecurso {
+-    async draw(id: number, matTrans: any, textura: string): Promise<void> {
++    async draw(id: number, matTrans: any, textura: string | TRecursoTextura): Promise<void> {
+diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/TMotorTAG.ts b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/TMotorTAG.ts
+--- a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/TMotorTAG.ts
++++ b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/TMotorTAG.ts
+@@ -321 +321 @@ export class TMotorTAG {
+-            recursoTextura = new TRecursoTextura(textura);
++            recursoTextura = typeof textura === 'string' ? new TRecursoTextura(textura) : new TRecursoTextura(textura.clave, textura);
+diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/TNodo.ts b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/TNodo.ts
+--- a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/TNodo.ts
++++ b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/scene/TNodo.ts
+@@ -13 +13 @@ export class TNodo {
+-    private dibujar: Boolean = true;
++    private dibujar: boolean = true;
+@@ -110,0 +111 @@ export class TNodo {
++        await this.setDibujar(this.dibujar);
+@@ -114,0 +116 @@ export class TNodo {
++        for (const malla of this.entidad?.getRecursoMalla?.()?.mallas || []) malla.setVisible?.(dibujar === true);
+diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/rendering/foto-hacia-camara.ts b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/rendering/foto-hacia-camara.ts
+--- a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/rendering/foto-hacia-camara.ts
++++ b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/rendering/foto-hacia-camara.ts
+@@ -20,0 +21,24 @@ export function orientarFotoHaciaCamara(mundo: mat4, vista: mat4): mat4 {
++
++// Los desplazamientos de la pila se aplican al plano de camara, conservando el anclaje mundial.
++export function distribuirFoto(mundo: mat4, vista: mat4, proyeccion: mat4, ancho: number, alto: number,
++  resolver: (ancla: import('../scene/grupos-pines').AnclaFoto) => import('../scene/grupos-pines').AjusteFoto): mat4 {
++  const orientada = orientarFotoHaciaCamara(mundo, vista);
++  const centro = vec3.transformMat4(vec3.create(), vec3.fromValues(0,0,-.5), orientada);
++  const enVista = vec3.transformMat4(vec3.create(), centro, vista);
++  const clipW = enVista[2] * proyeccion[11] + proyeccion[15];
++  if (!(clipW > 0) || ancho <= 0 || alto <= 0) return orientada;
++  const porPixelX = 2 * clipW / (proyeccion[0] * ancho), porPixelY = 2 * clipW / (proyeccion[5] * alto);
++  const pantalla = vec3.transformMat4(vec3.create(), enVista, proyeccion);
++  const anchoMundo = Math.hypot(orientada[0],orientada[1],orientada[2]), altoMundo = Math.hypot(orientada[8],orientada[9],orientada[10]);
++  const ajuste = resolver({x:(pantalla[0]+1)*ancho/2,y:(1-pantalla[1])*alto/2,ancho:anchoMundo/porPixelX,alto:altoMundo/porPixelY});
++  const camara = mat4.invert(mat4.create(),vista); if (!camara) return orientada;
++  const escala = ajuste.tamano === undefined ? 1 : ajuste.tamano * porPixelX / anchoMundo;
++  const desplazamiento = vec3.fromValues(0,0,0);
++  for(let i=0;i<3;i++)desplazamiento[i]=camara[i]*ajuste.x*porPixelX-camara[4+i]*ajuste.y*porPixelY+camara[8+i]*(ajuste.profundidad||0);
++  // Escalar alrededor del centro de la foto, nunca alrededor del origen del mueble.
++  for(let i=0;i<3;i++){
++    orientada[i]*=escala;orientada[4+i]*=escala;orientada[8+i]*=escala;
++    orientada[12+i]=centro[i]+desplazamiento[i]+orientada[8+i]/2;
++  }
++  return orientada;
++}
+diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/rendering/Malla.ts b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/rendering/Malla.ts
+--- a/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/rendering/Malla.ts
++++ b/frontend/user-view/VersionMovil/src/app/features/supermercado/engine/rendering/Malla.ts
+@@ -7 +7,2 @@ import { CAMPO_VISION } from './encuadre-estable';
+-import { orientarFotoHaciaCamara } from './foto-hacia-camara';
++import type { AnclaFoto, AjusteFoto } from '../scene/grupos-pines';
++import { distribuirFoto, orientarFotoHaciaCamara } from './foto-hacia-camara';
+@@ -9,0 +11,4 @@ export class Malla {
++    public pinEnPrimerPlano = false;
++    public disposicionPin?: (ancla: AnclaFoto) => AjusteFoto;
++    private visible = true;
++    private generada = false;
+@@ -57 +62 @@ export class Malla {
+-    async dibujar(id: number, textura: string, matTrans: mat4): Promise<void> {
++    async dibujar(id: number, textura: string | TRecursoTextura, matTrans: mat4): Promise<void> {
+@@ -64,2 +69,5 @@ export class Malla {
+-        if (this.nombreTextura !== textura) {
+-            this.nombreTextura = textura;
++        const nombre = typeof textura === 'string' ? textura : textura.getNombre();
++        const clave = typeof textura === 'string' || !textura.generada ? nombre : nombre + ':' + textura.generada.revision;
++        this.generada = typeof textura !== 'string' && !!textura.generada;
++        if (this.nombreTextura !== clave) {
++            this.nombreTextura = clave;
+@@ -88 +96,2 @@ export class Malla {
+-        if (!this.mesh || this.frameId !== null) return;
++        this.iniciarBucle();
++    }
+@@ -89,0 +99,2 @@ export class Malla {
++    private iniciarBucle(): void {
++        if (!this.mesh || !this.visible || !this.texture || !this.matTrans || this.cargaTextura || this.frameId !== null) return;
+@@ -93 +104 @@ export class Malla {
+-            if (!this.mesh) return;
++            if (!this.mesh || !this.visible) return;
+@@ -99,0 +111,6 @@ export class Malla {
++    setVisible(visible: boolean): void {
++        this.visible = visible;
++        if (!visible && this.frameId !== null) { cancelAnimationFrame(this.frameId); this.frameId = null; }
++        if (visible) this.iniciarBucle();
++    }
++
+@@ -114 +131 @@ export class Malla {
+-        if (!this.mesh || !this.matTrans || !this.texture || this.contexto.destruido) return;
++        if (!this.visible || !this.mesh || !this.matTrans || !this.texture || this.contexto.destruido) return;
+@@ -190 +207,3 @@ export class Malla {
+-            mat4.copy(modelMatrix, orientarFotoHaciaCamara(this.matTrans, this.viewMatrix));
++            mat4.copy(modelMatrix, this.disposicionPin ? distribuirFoto(this.matTrans, this.viewMatrix, this.projectionMatrix,
++                (this.gl.canvas as HTMLCanvasElement).clientWidth || this.gl.canvas.width, (this.gl.canvas as HTMLCanvasElement).clientHeight || this.gl.canvas.height, this.disposicionPin) :
++                orientarFotoHaciaCamara(this.matTrans, this.viewMatrix));
+@@ -227,0 +247 @@ export class Malla {
++            this.gl.uniform1i(this.gl.getUniformLocation(infoPrgram, 'uEsRotulo'), this.generada ? 1 : 0);
+@@ -241 +261,2 @@ export class Malla {
+-        this.gl!.drawElements(
++        if (this.pinEnPrimerPlano) this.gl.depthRange(0, 0.001);
++        try { this.gl!.drawElements(
+@@ -246,0 +268 @@ export class Malla {
++        } finally { if (this.pinEnPrimerPlano) this.gl.depthRange(0, 1); }
+@@ -432 +454,10 @@ export class Malla {
+-    async loadTexture(nomTextura: string): Promise<WebGLTexture> {
++    async loadTexture(fuente: string | TRecursoTextura): Promise<WebGLTexture> {
++        if (typeof fuente !== 'string' && fuente.generada) {
++            const texture = this.gl.createTexture(); if (!texture) throw new Error('No se pudo crear el contador.');
++            this.gl.bindTexture(this.gl.TEXTURE_2D, texture);
++            this.gl.texImage2D(this.gl.TEXTURE_2D,0,this.gl.RGBA,this.gl.RGBA,this.gl.UNSIGNED_BYTE,fuente.generada.lienzo);
++            for (const filtro of [this.gl.TEXTURE_MIN_FILTER,this.gl.TEXTURE_MAG_FILTER]) this.gl.texParameteri(this.gl.TEXTURE_2D,filtro,this.gl.LINEAR);
++            for (const eje of [this.gl.TEXTURE_WRAP_S,this.gl.TEXTURE_WRAP_T]) this.gl.texParameteri(this.gl.TEXTURE_2D,eje,this.gl.CLAMP_TO_EDGE);
++            return texture;
++        }
++        const nomTextura = typeof fuente === 'string' ? fuente : fuente.getNombre();
+diff --git a/frontend/user-view/VersionMovil/src/assets/motor/shaders/fragmentShader.glsl b/frontend/user-view/VersionMovil/src/assets/motor/shaders/fragmentShader.glsl
+--- a/frontend/user-view/VersionMovil/src/assets/motor/shaders/fragmentShader.glsl
++++ b/frontend/user-view/VersionMovil/src/assets/motor/shaders/fragmentShader.glsl
+@@ -45,0 +46,2 @@ float distanciaSegmento(vec2 p, vec2 a, vec2 b) {
++uniform bool uEsRotulo;
++
+@@ -47,0 +50 @@ void main() {
++    if (uEsRotulo) { if (texel.a < 0.5) discard; gl_FragColor = texel; return; }
+diff --git a/frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts b/frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts
+--- a/frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts
++++ b/frontend/user-view/VersionMovil/src/app/features/supermercado/components/motor/motor.component.ts
+@@ -0,0 +1,2 @@
++import { GestorPinesAgrupados } from '../../engine/scene/gestor-pines';
++import type { AreaPines } from '../../engine/scene/grupos-pines';
+@@ -41 +43,2 @@ export class MotorComponent implements OnDestroy {
+-  private nombresProductos = new Map<number, string>();
++  private pines?: GestorPinesAgrupados;
++  private areaPinesCache?: { tiempo: number; area: AreaPines };
+@@ -89,0 +93 @@ export class MotorComponent implements OnDestroy {
++    this.pines?.liberar(); this.pines = undefined; this.areaPinesCache = undefined;
+@@ -97 +101 @@ export class MotorComponent implements OnDestroy {
+-    this.nombresProductos.clear();
++
+@@ -872,0 +877,2 @@ export class MotorComponent implements OnDestroy {
++    this.pines = new GestorPinesAgrupados(contexto, ubicaciones, indice => this.transformacionPin(indice),
++      id => this.productosService.getProductoId(id).toPromise(), () => this.areaParaPines());
+@@ -934,3 +940,3 @@ export class MotorComponent implements OnDestroy {
+-      if (id > 0 && contexto.nodos.some(nodo => nodo.getID() === id)) {
+-        this.motorServicio.getDrawer().getProducto(String(id));
+-      }
++      void this.pines?.interactuar(id).then(producto => {
++        if (producto !== null && !contexto.destruido) this.motorServicio.getDrawer().getProducto(String(producto));
++      }).catch(error => this.avisoPines(error));
+@@ -938,0 +945,3 @@ export class MotorComponent implements OnDestroy {
++    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') void this.pines?.cerrar().catch(error => this.avisoPines(error)); };
++    document.addEventListener('keydown', escape);
++    this.limpiarEventos.push(() => document.removeEventListener('keydown', escape));
+@@ -994 +1003 @@ export class MotorComponent implements OnDestroy {
+-            if (!contexto.destruido) canvas.title = this.nombresProductos.get(leerProducto(punto)) || '';
++            if (!contexto.destruido) canvas.title = this.pines?.nombre(leerProducto(punto)) || '';
+@@ -1066,0 +1076,2 @@ export class MotorComponent implements OnDestroy {
++      this.areaPinesCache = undefined;
++      void this.pines?.redimensionar().catch(error => this.avisoPines(error));
+@@ -1090,31 +1101,5 @@ export class MotorComponent implements OnDestroy {
+-  eliminarTodosPines(){
+-    this.nombresProductos.clear();
+-    for(let i = this.contexto.nodos.length - 1; i >= 3; i--){
+-      const nodo = this.contexto.nodos[i];
+-      const entidad = nodo.getEntidad();
+-      const recMalla = entidad.getRecursoMalla();
+-      if(recMalla.getNombre().startsWith('pin')){
+-        for(const malla of recMalla.mallas){ malla.deleteBuffers(); }
+-        this.contexto.gestorRecursos.borrarRecursos(recMalla, recMalla.mallas, entidad.recursoMalla.getNombre(), entidad.recursoTextura.getNombre());
+-        nodo.getPadre()!.eliminarHijo(nodo);
+-        this.contexto.nodos.splice(i, 1);
+-      }
+-    }
+-    this.mercado.recorrer(mat4.create());
+-  }
+-
+-  eliminarPin(idProd: number){
+-    this.nombresProductos.delete(idProd);
+-    for(let i = 3; i < this.contexto.nodos.length; i++){
+-      const nodo = this.contexto.nodos[i];
+-      const entidad = nodo.getEntidad();
+-      const recMalla = entidad.getRecursoMalla();
+-      if(nodo.getID() == idProd && recMalla.getNombre().startsWith('pin')){
+-        for(const malla of recMalla.mallas){ malla.deleteBuffers(); }
+-        this.contexto.gestorRecursos.borrarRecursos(recMalla, recMalla.mallas, entidad.recursoMalla.getNombre(), entidad.recursoTextura.getNombre());
+-        nodo.getPadre()!.eliminarHijo(nodo);
+-        this.contexto.nodos.splice(i, 1);
+-        break;
+-      }
+-    }
+-    this.mercado.recorrer(mat4.create());
++  private avisoPines(error: unknown): void {
++    if (this.contexto?.destruido) return;
++    console.warn('No se pudo actualizar la pila de productos:', error);
++    const drawer = this.motorServicio.getDrawer();
++    if (drawer) drawer.avisoError = 'No se pudieron actualizar las tarjetas del mapa. Vuelve a intentarlo.';
+@@ -1123,5 +1108,10 @@ export class MotorComponent implements OnDestroy {
+-  crearPinObj(base: string, numero: number): string {
+-    const [nombre, extension] = base.split('.');
+-
+-    const nuevoNombre = `${nombre}_${numero}.${extension}`;
+-    return nuevoNombre;
++  private areaParaPines(): AreaPines {
++    const tiempo = performance.now();
++    if (this.areaPinesCache && tiempo - this.areaPinesCache.tiempo < 16) return this.areaPinesCache.area;
++    const canvas = this.contexto.gl.canvas as HTMLCanvasElement, rect = canvas.getBoundingClientRect();
++    const buscador = document.querySelector('.buscador-superior')?.getBoundingClientRect();
++    const drawer = document.querySelector('.drawer')?.getBoundingClientRect();
++    const area = { izquierda: 10, derecha: rect.width - 10,
++      arriba: Math.max(10, (buscador?.bottom || rect.top) - rect.top + 8),
++      abajo: Math.min(rect.height - 10, (drawer?.top || rect.bottom) - rect.top - 10) };
++    this.areaPinesCache = { tiempo, area }; return area;
+@@ -1130,24 +1120,4 @@ export class MotorComponent implements OnDestroy {
+-  marcarComoComprado(idProd: number, comprado = true){
+-    for(let i = 0; i < this.contexto.nodos.length; i++){
+-      if(this.contexto.nodos[i].getID() == idProd){
+-        this.contexto.nodos[i].setComprado(comprado);
+-        console.log(this.contexto.nodos[i], idProd)
+-      }
+-    }
+-  }
+-
+-  eliminarPinesComprados(){
+-    for(let i = this.contexto.nodos.length - 1; i >= 3; i--){
+-      const nodo = this.contexto.nodos[i];
+-      const entidad = nodo.getEntidad();
+-      const recMalla = entidad.getRecursoMalla();
+-      if(nodo.getComprado() && recMalla.getNombre().startsWith('pin')){
+-        this.nombresProductos.delete(nodo.getID());
+-        for(const malla of recMalla.mallas){ malla.deleteBuffers(); }
+-        this.contexto.gestorRecursos.borrarRecursos(recMalla, recMalla.mallas, entidad.recursoMalla.getNombre(), entidad.recursoTextura.getNombre());
+-        nodo.getPadre()!.eliminarHijo(nodo);
+-        this.contexto.nodos.splice(i, 1);
+-      }
+-    }
+-    this.mercado.recorrer(mat4.create());
+-  }
++  eliminarTodosPines(): void { this.pines?.vaciar(); }
++  eliminarPin(id: number): void { void this.pines?.eliminar(id).catch(error => this.avisoPines(error)); }
++  marcarComoComprado(id: number, comprado = true): void { void this.pines?.comprado(id, comprado).catch(error => this.avisoPines(error)); }
++  eliminarPinesComprados(): void { void this.pines?.eliminarComprados().catch(error => this.avisoPines(error)); }
+@@ -1178,31 +1148,2 @@ export class MotorComponent implements OnDestroy {
+-  async crearPines(lista: lista[], number: number, contexto: TMotorTAG = this.contexto) {
+-    const ubicaciones = this.ubicaciones;
+-    if (!contexto || contexto.destruido) return;
+-
+-    for (let i = 0; i < lista.length; i++) {
+-        let valor = -1;
+-        let nameMalla = this.crearPinObj('pin.obj', this.numero);
+-        this.numero++;
+-        const producto: any = await this.productosService.getProductoId(lista[i].id).toPromise();
+-
+-
+-        if (contexto.destruido) return;
+-        producto.productos.Ubicacions.forEach((ubicacion: any) => {
+-            valor = this.letraANumero(ubicacion.referencia) + ubicacion.posicion;
+-        });
+-
+-      if (!Number.isInteger(valor) || !ubicaciones[valor]) { continue; }
+-      this.nombresProductos.set(Number(producto.productos.id), producto.productos.nombre || 'Producto');
+-      const matriz = this.transformacionPin(valor);
+-      const pin = await contexto.crearModelo(
+-        ubicaciones[valor], glMatrix.vec3.create(), glMatrix.vec3.create(), glMatrix.vec3.fromValues(1, 1, 1),
+-        nameMalla, 'malla', producto.productos.foto, producto.productos.id,
+-        Boolean(lista[i].estado)
+-      );
+-      await pin.setMatrizTransf(matriz);
+-      if(number == 0){
+-        await ubicaciones[valor].recorrer(
+-          ubicaciones[valor].getPadre()?.getMatrizTransf() || mat4.create());
+-        break;
+-      }
+-    }
++  async crearPines(lista: lista[], _modo: number, contexto: TMotorTAG = this.contexto): Promise<void> {
++    if (contexto === this.contexto && !contexto.destruido) await this.pines?.crear(lista);

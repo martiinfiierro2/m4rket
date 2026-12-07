@@ -6,6 +6,7 @@ varying vec2 TextureCoord;
 uniform mat4 uViewMatrix;
 uniform sampler2D uSampler;
 uniform bool uEsFotografia;
+uniform bool uEsPila;
 uniform bool uComprado;
 uniform bool uEsSuelo;
 
@@ -43,10 +44,20 @@ float distanciaSegmento(vec2 p, vec2 a, vec2 b) {
     return length(p - (a + t * ab));
 }
 
+uniform bool uEsRotulo;
+
 void main() {
     vec4 texel = texture2D(uSampler, TextureCoord);
+    if (uEsRotulo) { if (texel.a < 0.5) discard; gl_FragColor = texel; return; }
     // Las fotos conservan su color sin iluminación; solo los comprados llevan una máscara verde.
     if (uEsFotografia) {
+        // El filo distingue las capas de una pila sin alterar las fotos individuales.
+        if (uEsPila) {
+            vec2 uvPila = clamp(TextureCoord, vec2(0.0), vec2(1.0));
+            float bordePila = min(min(uvPila.x, 1.0 - uvPila.x), min(uvPila.y, 1.0 - uvPila.y));
+            vec3 papel = mix(vec3(1.0), texel.rgb, texel.a);
+            texel = vec4(mix(vec3(0.56, 0.64, 0.57), papel, smoothstep(0.012, 0.035, bordePila)), 1.0);
+        }
         if (!uComprado) {
             gl_FragColor = texel;
             return;

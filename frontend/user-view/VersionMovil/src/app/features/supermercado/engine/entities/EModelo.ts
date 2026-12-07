@@ -26,6 +26,6 @@ export class EModelo {
         if (!this.recursoMalla || !this.recursoTextura) {
             throw new Error('El modelo no tiene sus recursos preparados.');
         }
-        await this.recursoMalla.draw(id, matTrans, this.recursoTextura.getNombre());
+        await this.recursoMalla.draw(id, matTrans, this.recursoTextura);
     }
 }

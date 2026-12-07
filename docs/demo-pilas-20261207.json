@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-07",
+  "type": "Datos de demostracion solicitados para probar las pilas",
+  "location": "B5",
+  "products": [
+    {
+      "id": 69,
+      "nombre": "PRUEBA PILAS · Café molido",
+      "foto": "prueba-pilas-20261207-cafe.png",
+      "cantidad": 1,
+      "comprado": false
+    },
+    {
+      "id": 70,
+      "nombre": "PRUEBA PILAS · Zumo de naranja",
+      "foto": "prueba-pilas-20261207-zumo.png",
+      "cantidad": 1,
+      "comprado": false
+    },
+    {
+      "id": 71,
+      "nombre": "PRUEBA PILAS · Arroz redondo",
+      "foto": "prueba-pilas-20261207-arroz.png",
+      "cantidad": 2,
+      "comprado": true
+    },
+    {
+      "id": 72,
+      "nombre": "PRUEBA PILAS · Cereales de avena",
+      "foto": "prueba-pilas-20261207-avena.png",
+      "cantidad": 1,
+      "comprado": false
+    },
+    {
+      "id": 73,
+      "nombre": "PRUEBA PILAS · Patatas clásicas",
+      "foto": "18905e4a-6c4a-45d0-9544-e639f7432724.png",
+      "cantidad": 1,
+      "comprado": false
+    },
+    {
+      "id": 74,
+      "nombre": "PRUEBA PILAS · Patatas campesinas",
+      "foto": "83425d3b-5935-4317-8104-955aa6351195.png",
+      "cantidad": 1,
+      "comprado": true
+    },
+    {
+      "id": 75,
+      "nombre": "PRUEBA PILAS · Chocolate negro",
+      "foto": "a9650c0e-2669-46a2-8e44-3135bc4d78d1.png",
+      "cantidad": 1,
+      "comprado": false
+    },
+    {
+      "id": 76,
+      "nombre": "PRUEBA PILAS · Magdalenas",
+      "foto": "bb28b4a1-9f26-4357-a955-b90e145f9336.png",
+      "cantidad": 1,
+      "comprado": false
+    }
+  ],
+  "newImages": [
+    "uploads/fotoproducto/prueba-pilas-20261207-cafe.png",
+    "uploads/fotoproducto/prueba-pilas-20261207-zumo.png",
+    "uploads/fotoproducto/prueba-pilas-20261207-arroz.png",
+    "uploads/fotoproducto/prueba-pilas-20261207-avena.png"
+  ],
+  "existingRowsPreserved": true,
+  "personalList": {
+    "previous": 3,
+    "added": 8,
+    "total": 11,
+    "groupSize": 8
+  },
+  "alsoAddedToDemoAccount": true,
+  "verification": {
+    "login": "Cuenta de demostracion, login normal",
+    "checks": [
+      {
+        "name": "Grupo B5 contiene ocho productos",
+        "ok": true
+      },
+      {
+        "name": "Pila local seleccionable",
+        "ok": true
+      },
+      {
+        "name": "Primera pagina muestra cuatro productos",
+        "ok": true
+      },
+      {
+        "name": "Boton siguiente disponible",
+        "ok": true
+      },
+      {
+        "name": "Segunda pagina muestra otros cuatro",
+        "ok": true
+      },
+      {
+        "name": "Cuatro imagenes nuevas servidas correctamente",
+        "ok": true
+      },
+      {
+        "name": "Sin errores JavaScript",
+        "ok": true
+      },
+      {
+        "name": "WebGL sin errores",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "photos": [
+      {
+        "file": "/api/uploads/fotoproducto/prueba-pilas-20261207-cafe.png",
+        "status": 200
+      },
+      {
+        "file": "/api/uploads/fotoproducto/prueba-pilas-20261207-zumo.png",
+        "status": 200
+      },
+      {
+        "file": "/api/uploads/fotoproducto/prueba-pilas-20261207-avena.png",
+        "status": 200
+      },
+      {
+        "file": "/api/uploads/fotoproducto/prueba-pilas-20261207-arroz.png",
+        "status": 200
+      },
+      {
+        "file": "/api/uploads/fotoproducto/prueba-pilas-20261207-arroz.png",
+        "status": 200
+      },
+      {
+        "file": "/api/uploads/fotoproducto/prueba-pilas-20261207-zumo.png",
+        "status": 200
+      },
+      {
+        "file": "/api/uploads/fotoproducto/prueba-pilas-20261207-cafe.png",
+        "status": 200
+      },
+      {
+        "file": "/api/uploads/fotoproducto/prueba-pilas-20261207-avena.png",
+        "status": 200
+      }
+    ],
+    "products": [
+      {
+        "id": 69,
+        "name": "PRUEBA PILAS · Café molido",
+        "bought": false
+      },
+      {
+        "id": 70,
+        "name": "PRUEBA PILAS · Zumo de naranja",
+        "bought": false
+      },
+      {
+        "id": 72,
+        "name": "PRUEBA PILAS · Cereales de avena",
+        "bought": false
+      },
+      {
+        "id": 71,
+        "name": "PRUEBA PILAS · Arroz redondo",
+        "bought": true
+      },
+      {
+        "id": 73,
+        "name": "PRUEBA PILAS · Patatas clásicas",
+        "bought": false
+      },
+      {
+        "id": 74,
+        "name": "PRUEBA PILAS · Patatas campesinas",
+        "bought": true
+      },
+      {
+        "id": 75,
+        "name": "PRUEBA PILAS · Chocolate negro",
+        "bought": false
+      },
+      {
+        "id": 76,
+        "name": "PRUEBA PILAS · Magdalenas",
+        "bought": false
+      }
+    ]
+  },
+  "applicationCodeChanged": false,
+  "temporaryHelpersRemoved": true,
+  "commit": false,
+  "push": false,
+  "sqlSeedIdempotenceVerified": true
+}

@@ -1,6 +1,6 @@
 <div id="header">
     <div id="divSearch">
-        <input type="text" name="search" id="search" class="barraBusqueda" placeholder="Buscar promoción">
+        <input type="text" name="search" id="search" class="barraBusqueda" [(ngModel)]="busqueda" (ngModelChange)="buscar()" [placeholder]="opcionMostrar === 'promo' ? 'Buscar promoción' : 'Buscar tipo de promoción'" [attr.aria-label]="opcionMostrar === 'promo' ? 'Buscar promoción' : 'Buscar tipo de promoción'">
     </div>
 </div>
 <div class="superior_tabla">
@@ -19,7 +19,9 @@
   </div>
   
 
-<div id="listadoPromociones" *ngIf="promociones">
+<div id="listadoPromociones" *ngIf="promociones" [attr.aria-busy]="cargando">
+    <p *ngIf="cargando" role="status">Buscando…</p>
+    <p *ngIf="error" role="alert">{{ error }} <button type="button" class="btnSecundario" (click)="buscar()">Reintentar</button></p>
     <div *ngIf="opcionMostrar == 'tipo'">
       <table class="table">
         <thead>
@@ -31,6 +33,7 @@
           </tr>
         </thead>
         <tbody>
+          <tr *ngIf="!cargando && !error && !tiposPromocion.length"><td colspan="4">No hay tipos de promoción que coincidan con la búsqueda.</td></tr>
           <tr *ngFor="let tipos of tiposPromocion">
             <td>
               <ng-container *ngIf="!tipos.isEdit; else editNombre">
@@ -92,6 +95,7 @@
           </tr>
         </thead>
         <tbody>
+          <tr *ngIf="!cargando && !error && !promociones.length"><td colspan="5">No hay promociones que coincidan con la búsqueda.</td></tr>
           <tr *ngFor="let promocion of promociones">
             <td>
               <ng-container *ngIf="!promocion.isEdit; else editNombre">
@@ -151,7 +155,7 @@
     </div>
 
     <!-- Paginación -->
-    <div class="d-flex justify-content-center">
+    <div class="d-flex justify-content-center" *ngIf="totalregistros > 0 && !error">
         <app-pagination (cambiarPagina)="cambiarPagina( $event )" [texto]="true" [totalRegistros]="totalregistros" [registroActual]="posicionactual+1" [registrosPorPagina]="registrosporpagina">
         </app-pagination>
     </div>
