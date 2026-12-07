@@ -2,7 +2,7 @@
 
 Registro consolidado de la recuperación · 07/12/2026 · rama local.
 
-El historial original se conserva en main y en sus ramas. La recuperación agrupa los núcleos 1–50 en el registro siguiente; el núcleo 51 organiza la entrega. Los informes detallados, diffs y capturas anteriores a la limpieza siguen recuperables desde el commit efff0c3e. Las cifras mencionadas en el registro corresponden a su etapa; el estado final está en [pruebas.md](./pruebas.md).
+El historial original se conserva en main y en sus ramas. La recuperación agrupa los núcleos 1–52 en el registro siguiente; el núcleo 51 organiza la entrega y el 52 sustituye su catálogo de demostración. Los informes detallados, diffs y capturas anteriores a la limpieza siguen recuperables desde el commit efff0c3e. Las cifras mencionadas en el registro corresponden a su etapa; el estado final está en [pruebas.md](./pruebas.md).
 
 ## Resultado por área
 
@@ -75,3 +75,16 @@ El historial original se conserva en main y en sus ramas. La recuperación agrup
 | 51 | Organización y cierre local (07/12/2026) | Documentación consolidada, ocho bocetos seleccionados, diez capturas actuales, eliminación de 3189 archivos redundantes y reglas de Git para salidas regenerables. Conservados el código activo, datos, fotos, plataformas nativas y licencias. Commit y push autorizados por el usuario. |
 
 La decisión final excluye pruebas en teléfono físico y nuevas builds nativas: el objetivo es una demostración local para el portfolio. Los nuevos tests de regresión fueron temporales y se retiraron tras ejecutarlos; se conservan corregidos los specs que ya existían.
+
+
+## Núcleo 52 — Catálogo genérico: cuatro productos por ubicación (07/12/2026)
+
+Estado: aplicado en local y documentado; publicación autorizada por el usuario en la rama **local**.
+
+- Sustituidos los 24 productos anteriores por 160 nuevos, cuatro en cada una de las 40 ubicaciones actuales. Se conserva la baja de A1. La lista personal y la demo contienen los 160 artículos nuevos, con cantidad uno y pendientes, por petición del usuario.
+- Nombres genéricos, campo obligatorio marca con «Sin marca» e ilustraciones SVG propias de 256×256 sin logotipos. Fruta/verdura delante, despensa en lineales, bebidas y refrigerados en los muebles del fondo.
+- Generador reproducible en scripts/generar-catalogo-demo.cjs. El SQL inicial y el manifiesto pasan a 164 productos para sus 41 posiciones; sustituir-catalogo.sql adapta el conjunto a las ubicaciones existentes al ejecutar la sustitución. Se retira el lote antiguo demo-pilas.sql.
+- Respaldo privado de las diez tablas antes de sustituir y archivo de las 21 fotos antiguas en .local/respaldos-catalogo. Conservados usuarios, ubicaciones, campañas e historial estadístico. Las relaciones de los productos retirados se eliminan por las claves foráneas; los intervalos de tiempo conservan sus datos y quedan sin la referencia a la línea retirada.
+- El historial anterior sigue asociado a los IDs retirados y el panel puede mostrar «Producto eliminado». No se atribuyen interacciones antiguas a productos nuevos ni se inventa actividad para ellos.
+- 25 comprobaciones SQL en una base aislada, incluidas importación/reimportación y rollback exacto de las diez tablas; 164 imágenes validadas como XML, imagen y textura WebGL; 54 comprobaciones de navegador, incluidas las 40 pilas. Sin cambios en métodos de la app/API ni dependencias nuevas.
+- Primera carga observada con los 160 artículos: 46.6 s. Mediana de intervalo de frame en esta prueba de Chrome: 16.7 ms. Son mediciones locales de esta sesión; no un ensayo en teléfono físico. Capturas actuales sustituidas conservando las carpetas organizadas.

@@ -156,7 +156,7 @@ La regla de negocio permite como máximo una ubicación por producto y varios pr
 
 El esquema SQL contiene diez tablas InnoDB y nueve claves foráneas. `datos_contadores` se relaciona lógicamente con productos y usuarios mediante sus identificadores, pero esas columnas no tienen claves foráneas en el SQL. Por eso se representa por separado y pueden conservarse eventos de productos eliminados.
 
-El SQL de instalación reconstruye la estructura a partir de modelos y peticiones; no es una copia de la antigua base universitaria. Su carga inicial incluye seis usuarios, dieciséis productos, cuarenta y una ubicaciones y datos demo de promociones, listas y actividad. Esos recuentos describen la importación inicial, no el estado actual de una base utilizada después. [Esquema SQL](../database/m4rket_local.sql) · [Manifiesto demo](../database/demo-manifest.json).
+El SQL de instalación reconstruye la estructura a partir de modelos y peticiones; no es una copia de la antigua base universitaria. Su carga inicial incluye seis usuarios, 164 productos genéricos, cuarenta y una ubicaciones y datos demo de promociones, listas y actividad. Esos recuentos describen la importación inicial, no el estado actual de una base utilizada después. [Esquema SQL](../database/m4rket_local.sql) · [Manifiesto demo](../database/demo-manifest.json).
 
 ## 6. Nuestro flujo de trabajo
 
@@ -190,9 +190,13 @@ La rama `main` conserva la referencia histórica revisada para publicación; `lo
 
 La API devuelve cada producto con su ubicación. El gestor agrupa los artículos de la lista por ID de ubicación y crea sus fotos como mallas OBJ ancladas al mueble. Los IDs de selección del motor son independientes de los IDs reales del catálogo.
 
+El catálogo actual tiene cuatro productos por ubicación. En la instalación de trabajo son 160, porque se conservan sus 40 huecos; el SQL inicial define 164 para las 41 posiciones. Los nombres, precios, nutrición e imágenes son ilustrativos. La marca obligatoria utiliza el valor «Sin marca», compatible con los formularios existentes.
+
 Con un producto se muestra su foto. Con varios hay hasta tres capas rectas, separadas cuatro píxeles por capa, y un contador de productos distintos. La portada es el primero añadido: el orden se reserva antes de esperar a la API y al recargar se reconstruye por el ID de la línea de compra.
 
 Abrir la pila muestra todos los productos juntos en una cuadrícula ajustada al espacio y convierte el contador en X. Mientras permanece abierta se bloquean rueda, giro, desplazamiento y pellizco. Cerrar recupera la navegación; elegir una foto abre la ficha existente. Las máscaras de comprado se aplican por producto al desplegar.
+
+Las ilustraciones del catálogo son SVG locales de 256×256, con alimentos/envases neutros y sin logotipos comerciales. Se generan desde scripts/generar-catalogo-demo.cjs y se sirven mediante las rutas de imágenes existentes. No se ha modificado la lógica de la app o de la API.
 
 Los recursos se reutilizan, las mallas ocultas pausan su RAF y las respuestas tardías se descartan al cerrar o eliminar. Se conserva el centro mundial del pin; las fotos miran a cámara mediante su matriz de dibujo. El relleno genérico contiene 1.851 figuras y 26.168 triángulos en un OBJ y un atlas de 512×512; no representa unidades reales del stock.
 

@@ -26,7 +26,7 @@ Tomadas el 07/12/2026 sobre la app local y las cuentas demo, sin alterar los dat
 | --- | --- |
 | Acceso Ionic | [Login](../capturas/app-login.png) |
 | Supermercado y pila compacta | [Mapa](../capturas/app-mapa.png) |
-| Ocho productos de la misma ubicación | [Pila abierta](../capturas/app-pila.png) |
+| Cuatro productos por ubicación | [Pila abierta](../capturas/app-pila.png) |
 | Lista de compra | [Lista](../capturas/app-lista.png) |
 | Ficha de producto | [Producto](../capturas/app-producto.png) |
 | Web pública conservada | [Inicio](../capturas/web-inicio.png) |
@@ -35,4 +35,4 @@ Tomadas el 07/12/2026 sobre la app local y las cuentas demo, sin alterar los dat
 | Catálogo de huecos | [Ubicaciones](../capturas/admin-ubicaciones.png) |
 | Promociones | [Promociones](../capturas/admin-promociones.png) |
 
-Las capturas muestran datos demo. No acreditan una implantación en un supermercado físico.
+Las capturas muestran el catálogo genérico actual: 160 productos en las 40 ubicaciones conservadas, sin marcas comerciales. No acreditan una implantación en un supermercado físico.

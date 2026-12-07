@@ -2,7 +2,7 @@
 
 Proyecto académico del equipo **4AM · ABP 2023/24**, recuperado para ejecutarlo en local y mostrarlo en el portfolio. Permite localizar productos dentro de un supermercado 3D, gestionar una lista de compra y administrar el catálogo y sus estadísticas de interacción.
 
-La rama de recuperación es **local**. main y las ramas históricas conservan la referencia del trabajo original. La aplicación utiliza datos de demostración.
+La rama de recuperación es **local**. main y las ramas históricas conservan la referencia del trabajo original. La aplicación utiliza datos de demostración sin marcas comerciales. En esta instalación hay 160 productos: cuatro en cada una de sus 40 ubicaciones. La instalación inicial incluye 164 para las 41 posiciones de la maqueta.
 
 ![App con el supermercado 3D](./docs/capturas/app-mapa.png)
 
@@ -42,7 +42,7 @@ La [guía local](./README_LOCAL.md) explica la importación, las cuentas demo y 
 m4rket/
 ├── backend/       API Express, modelos y consultas Sequelize.
 ├── frontend/      Web Angular y app Ionic con el motor activo.
-├── database/      Esquema y datos demo; lote opcional para las pilas.
+├── database/      Esquema, datos demo y sustitución del catálogo.
 ├── scripts/       Preparación, arranque, compilación y comprobación.
 ├── uploads/       Fotografías que utiliza el catálogo.
 └── docs/          Arquitectura, cambios, pruebas, bocetos y capturas.
@@ -56,7 +56,7 @@ Las dependencias, compilaciones, configuración privada y respaldos locales est�
 | --- | --- |
 | [Instalación y uso local](./README_LOCAL.md) | Preparar MariaDB y arrancar desde otra copia |
 | [Arquitectura y flujo de datos](./docs/arquitectura.md) | Tecnologías, relaciones y esquemas |
-| [Cambios realizados](./docs/cambios.md) | Qué se corrigió y por qué, incluidos los núcleos 1–51 |
+| [Cambios realizados](./docs/cambios.md) | Qué se corrigió y por qué, incluidos los núcleos 1–52 |
 | [Fórmulas estadísticas](./docs/estadisticas.txt) | Cómo se calcula cada indicador |
 | [Pruebas y alcance](./docs/pruebas.md) | Comprobaciones finales y límites |
 | [Diseño y capturas](./docs/diseno/README.md) | Ocho bocetos seleccionados y pantallas reales |

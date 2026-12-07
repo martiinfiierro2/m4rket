@@ -65,5 +65,436 @@
     "privateVersionedFiles": [],
     "possibleSecrets": []
   },
-  "database": "Sin importación, cambios de esquema ni escrituras sobre datos de trabajo; capturas con escrituras de sesión interceptadas"
+  "database": "Sin importación, cambios de esquema ni escrituras sobre datos de trabajo; capturas con escrituras de sesión interceptadas",
+  "catalogoGenerico": {
+    "date": "2026-12-07",
+    "products": 160,
+    "locations": 40,
+    "productsPerLocation": 4,
+    "personalList": 160,
+    "demoList": 160,
+    "removedProducts": 24,
+    "archivedImages": 21,
+    "preservedTables": [
+      "usuarios",
+      "ubicaciones",
+      "promociones",
+      "tipo_promocion",
+      "datos_contadores"
+    ],
+    "statisticsPreserved": 451,
+    "timeIntervalsPreserved": 10,
+    "oldPromotionLinksRemoved": 6,
+    "previousListsArchived": true,
+    "backupPrivate": true,
+    "checks": [
+      {
+        "id": 1,
+        "products": 4
+      },
+      {
+        "id": 3,
+        "products": 4
+      },
+      {
+        "id": 4,
+        "products": 4
+      },
+      {
+        "id": 5,
+        "products": 4
+      },
+      {
+        "id": 6,
+        "products": 4
+      },
+      {
+        "id": 7,
+        "products": 4
+      },
+      {
+        "id": 8,
+        "products": 4
+      },
+      {
+        "id": 9,
+        "products": 4
+      },
+      {
+        "id": 10,
+        "products": 4
+      },
+      {
+        "id": 11,
+        "products": 4
+      },
+      {
+        "id": 12,
+        "products": 4
+      },
+      {
+        "id": 13,
+        "products": 4
+      },
+      {
+        "id": 14,
+        "products": 4
+      },
+      {
+        "id": 15,
+        "products": 4
+      },
+      {
+        "id": 16,
+        "products": 4
+      },
+      {
+        "id": 17,
+        "products": 4
+      },
+      {
+        "id": 18,
+        "products": 4
+      },
+      {
+        "id": 19,
+        "products": 4
+      },
+      {
+        "id": 20,
+        "products": 4
+      },
+      {
+        "id": 21,
+        "products": 4
+      },
+      {
+        "id": 22,
+        "products": 4
+      },
+      {
+        "id": 23,
+        "products": 4
+      },
+      {
+        "id": 24,
+        "products": 4
+      },
+      {
+        "id": 25,
+        "products": 4
+      },
+      {
+        "id": 26,
+        "products": 4
+      },
+      {
+        "id": 27,
+        "products": 4
+      },
+      {
+        "id": 28,
+        "products": 4
+      },
+      {
+        "id": 29,
+        "products": 4
+      },
+      {
+        "id": 30,
+        "products": 4
+      },
+      {
+        "id": 31,
+        "products": 4
+      },
+      {
+        "id": 32,
+        "products": 4
+      },
+      {
+        "id": 33,
+        "products": 4
+      },
+      {
+        "id": 34,
+        "products": 4
+      },
+      {
+        "id": 35,
+        "products": 4
+      },
+      {
+        "id": 36,
+        "products": 4
+      },
+      {
+        "id": 37,
+        "products": 4
+      },
+      {
+        "id": 38,
+        "products": 4
+      },
+      {
+        "id": 39,
+        "products": 4
+      },
+      {
+        "id": 40,
+        "products": 4
+      },
+      {
+        "id": 41,
+        "products": 4
+      }
+    ],
+    "initialInstallation": {
+      "products": 164,
+      "locations": 41,
+      "productsPerLocation": 4
+    },
+    "sqlChecks": 25,
+    "imagesChecked": 164,
+    "browser": {
+      "passed": 54,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "Lista demo con 160 productos",
+          "ok": true
+        },
+        {
+          "name": "Cuarenta pilas con cuatro productos",
+          "ok": true
+        },
+        {
+          "name": "Favoritos antiguos no bloquean la carga",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 1",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 3",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 4",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 5",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 6",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 7",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 8",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 9",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 10",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 11",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 12",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 13",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 14",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 15",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 16",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 17",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 18",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 19",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 20",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 21",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 22",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 23",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 24",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 25",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 26",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 27",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 28",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 29",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 30",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 31",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 32",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 33",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 34",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 35",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 36",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 37",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 38",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 39",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 40",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 41",
+          "ok": true
+        },
+        {
+          "name": "Pila seleccionable con picking real",
+          "ok": true
+        },
+        {
+          "name": "Click real abre una pila",
+          "ok": true
+        },
+        {
+          "name": "Zoom bloqueado con pila abierta",
+          "ok": true
+        },
+        {
+          "name": "X cierra y recupera mapa",
+          "ok": true
+        },
+        {
+          "name": "Zoom disponible al cerrar",
+          "ok": true
+        },
+        {
+          "name": "Ficha generica con foto cargada",
+          "ok": true
+        },
+        {
+          "name": "API ofrece 160 productos sin marcas",
+          "ok": true
+        },
+        {
+          "name": "Una ubicacion por producto y cuatro por hueco",
+          "ok": true
+        },
+        {
+          "name": "Panel estadistico mantiene su historial",
+          "ok": true
+        },
+        {
+          "name": "Sin errores JavaScript",
+          "ok": true
+        },
+        {
+          "name": "Sin peticiones API fallidas",
+          "ok": true
+        }
+      ],
+      "errors": [],
+      "failures": [],
+      "loadMs": 46558,
+      "medianFrameMs": 16.69999999999709
+    },
+    "assetsSource": "scripts/generar-catalogo-demo.cjs",
+    "markdownLinksChecked": 55,
+    "brokenLinks": [],
+    "runtimeLogicChanges": [],
+    "generatorReproducible": true,
+    "imagesBytes": 148730,
+    "snapshotBeforePublication": {
+      "committed": false,
+      "pushed": false
+    },
+    "publication": {
+      "authorized": true,
+      "branch": "local"
+    }
+  }
 }

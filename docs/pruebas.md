@@ -2,7 +2,17 @@
 
 Verificación final de organización · 07/12/2026 · rama local.
 
-## Comprobación actual
+## Estado actual — núcleo 52
+
+- Base actual: 160 productos nuevos y cuatro por cada una de las 40 ubicaciones. Lista personal y demo completas. Usuarios, ubicaciones, campañas y 451 eventos históricos conservados.
+- SQL de instalación: 164 productos y 41 ubicaciones. 25 comprobaciones correctas con MariaDB aislada: cuatro por hueco, nombres únicos, relaciones, dos importaciones, sustitución y rollback exacto.
+- 164 SVG comprobados como XML, imagen de 256×256 y textura WebGL. El motor y la API utilizan sus métodos existentes; no hay cambios de código de interfaz/servidor ni dependencias.
+- Navegador: 54 comprobaciones correctas. Cuarenta pilas abiertas/cerradas con cuatro fotos y X, selección real, bloqueo/restauración del zoom, ficha con imagen, catálogo de administración y panel estadístico. Sin errores JavaScript ni peticiones API fallidas.
+- Carga inicial observada: 46.6 s con los 160 artículos. Mediana de frame: 16.7 ms en esta sesión de Chrome de escritorio. Los listados muestran todos los artículos por petición del usuario.
+- El historial estadístico anterior se conserva con sus IDs originales; los rankings pueden indicar «Producto eliminado». Las campañas se conservan y sus vínculos con los productos retirados desaparecen. Respaldo de datos/fotos en .local/respaldos-catalogo.
+- Los 39 tests y las dos compilaciones del bloque de organización siguen siendo la última verificación del código de la app/API. Este bloque modifica datos, imágenes y su generador; comprueba el SQL y el funcionamiento real sin repetir aquellas suites.
+
+## Comprobación de organización previa — núcleo 51
 
 | Área | Resultado |
 | --- | --- |

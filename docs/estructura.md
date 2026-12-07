@@ -43,8 +43,8 @@ frontend/user-view/VersionMovil/
   src/environments/ y src/theme/       Entorno y estilos de Ionic.
   android/, ios/ y resources/          Fuentes y recursos nativos originales.
 
-database/         Esquema, manifiesto demo y lote opcional de ocho productos.
-scripts/          Preparación, arranque, compilación y generador del relleno OBJ.
+database/         Esquema con catálogo genérico, manifiesto y SQL de sustitución.
+scripts/          Arranque, comprobación y generadores de relleno OBJ/catálogo.
 uploads/          Fotografías servidas por la API; sus nombres se guardan en la base.
 docs/             Arquitectura, cambios, fórmulas, pruebas, diseño y capturas.
 ```
@@ -57,6 +57,7 @@ docs/             Arquitectura, cambios, fórmulas, pruebas, diseño y capturas.
 - frontend/user-view/VersionMovil/src/app/app-routing.module.ts define las rutas Ionic.
 - engine/scene/gestor-pines.ts gestiona los productos por ubicación; grupos-pines.ts calcula su disposición.
 - scripts/generar-productos-lineales.cjs conserva la fuente reproducible del relleno genérico del mapa.
+- scripts/generar-catalogo-demo.cjs define 164 productos sin marcas y sus ilustraciones SVG; regenera SQL y manifiesto sin acceder a MariaDB.
 
 ## Material retirado de la rama
 

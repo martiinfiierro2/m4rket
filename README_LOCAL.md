@@ -34,7 +34,11 @@ PWDBD=tu_clave_mariadb
 
 Conserva JWTSECRETA y los demás valores generados. El ejemplo de backend/.env.example usa root sin contraseña; ajústalo a tu instalación. En esta copia ya está configurada la cuenta m4rket_app: conserva sus valores. Las cuentas MariaDB son distintas de las cuentas de la aplicación.
 
-4. Opcionalmente importa [database/demo-pilas.sql](./database/demo-pilas.sql) después del SQL principal. Añade ocho productos al hueco B5 y a la lista de usuario@m4rket.test; dos están comprados y el arroz tiene dos unidades. Es idempotente y no mueve productos anteriores. Las cuatro imágenes nuevas y las fotos recuperadas están incluidas en uploads. En esta instalación el lote ya está preparado; no necesitas reimportarlo.
+4. El SQL inicial ya incluye **164 productos genéricos**, cuatro por cada una de las 41 ubicaciones de la maqueta, con sus imágenes SVG y la lista completa de la cuenta demo. No hace falta importar un lote adicional.
+
+En esta instalación se conservan las 40 ubicaciones existentes: el catálogo contiene **160 productos** sin marcas comerciales. La lista del usuario de trabajo y la demo contienen el conjunto completo, con cantidad uno y todos pendientes. La posición que habías eliminado no se recrea.
+
+Para sustituir el catálogo de otra instalación anterior existe [database/sustituir-catalogo.sql](./database/sustituir-catalogo.sql). **Este script borra los productos y sus filas dependientes de listas, asignaciones y promociones**; requiere un respaldo previo. Conserva usuarios, ubicaciones, campañas e historial estadístico. Los intervalos de tiempo conservan sus datos y pierden el enlace a una línea de lista retirada. Llena la lista demo y permite indicar otro usuario mediante SET @usuario_lista = ID; antes de importarlo. Aquí ya está aplicado; no necesitas repetirlo.
 
 ## Arranque habitual
 
@@ -65,7 +69,7 @@ Contraseña compartida: **M4rketDemo!2026**.
 | superadmin@m4rket.test | superAdmin; panel y cuentas |
 | pablo@m4rket.test, sara@m4rket.test, diego@m4rket.test | usuario |
 
-El registro admite cuentas nuevas con su propia contraseña. Las cuentas universitarias y sus claves no se recuperan mediante los datos demo. El SQL inicial aporta seis usuarios, dieciséis productos, cuarenta y una ubicaciones y actividad ficticia; el [manifiesto](./database/demo-manifest.json) describe esa importación, no el estado posterior de una base utilizada.
+El registro admite cuentas nuevas con su propia contraseña. Las cuentas universitarias y sus claves no se recuperan mediante los datos demo. El SQL inicial aporta seis usuarios, 164 productos genéricos, cuarenta y una ubicaciones y actividad ficticia; el [manifiesto](./database/demo-manifest.json) describe esa importación, no el estado posterior de una base utilizada.
 
 ## Comprobar y compilar
 
