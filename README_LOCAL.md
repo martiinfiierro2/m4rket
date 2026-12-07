@@ -42,6 +42,8 @@ Para sustituir el catálogo de otra instalación anterior existe [database/susti
 
 El bucle de dibujo se inicia fuera de Angular para que el número de tarjetas no fuerce revisiones continuas de toda la interfaz. Se conservan las interacciones del mapa y del drawer. Consulta las medidas y las limitaciones en [pruebas](./docs/pruebas.md); todavía hay lecturas de detalle duplicadas entre ambos componentes.
 
+En la app puedes añadir varios productos desde una misma búsqueda: el texto y los resultados se mantienen, también al consultar y cerrar una ficha. Pulsa la X de «Cerrar búsqueda» para limpiar el campo y volver a Tu Lista. Las búsquedas favoritas siguen apareciendo al abrir el campo vacío.
+
 ## Arranque habitual
 
 Con MariaDB iniciada:

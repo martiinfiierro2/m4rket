@@ -132,3 +132,44 @@ else iniciar();
 - Compilación de producción móvil correcta y 36/36 tests: los 35 existentes y una regresión temporal que comprueba el inicio, pausa, reanudación fuera de Angular y cancelación del RAF. 16 comprobaciones de navegador correctas, incluidas apertura/X de pila con clic real, selección que actualiza la ficha Angular, bloqueo del mapa al desplegar, zoom/giro/desplazamiento al cerrar y RAF fuera de Angular después de reactivar tarjetas. Sin errores JavaScript.
 
 [Muestra de los productos pulidos](./capturas/productos-genericos.png).
+
+## Núcleo 54 — Búsqueda persistente con salida mediante X (07/12/2026)
+
+Estado: solicitado por el usuario, aplicado y verificado; publicación autorizada por el usuario en la rama **local**.
+
+- Antes, getProducto y anadirProducto borraban la búsqueda. Añadir varios artículos coincidentes obligaba a introducir la misma consulta cada vez.
+- Retiradas esas dos llamadas automáticas a borrarBusqueda. Se conservan consulta, resultados, favoritos y actualización de cantidades/estado mediante los métodos existentes.
+- EliminarProductoSelect elige la altura según el modo actual: si sigue activa la búsqueda, vuelve a sus resultados con el panel abierto; si la ficha procedía de Tu Lista, conserva el cierre habitual del panel.
+- X visible mientras mostrarBusqueda es verdadero, incluso después de perder el foco o con el campo vacío. Reutiliza el estilo del botón de cerrar ficha, mide 44×44 px y tiene nombre accesible «Cerrar búsqueda», foco visible y activación mediante teclado. Sustituye el «Cancelar» que solo aparecía con foco.
+- borrarBusqueda cancela la consulta pendiente, limpia texto/resultados/aviso y cierra cualquier ficha; al desactivar primero el modo de búsqueda, el panel vuelve a Tu Lista. El guard existente ignora los eventos con debounce posteriores al cierre.
+- Archivos de ejecución: drawer.component.ts, drawer.component.html y drawer.component.scss. No se modifican API, datos, motor, estadísticas ni dependencias. Se conservan los eventos estadísticos existentes.
+
+Fragmentos principales del cambio:
+
+```ts
+// Al cerrar una ficha, el modo decide a qué contenido volver.
+this.toggleDrawer2(this.mostrarBusqueda ? 1 : 3);
+
+// borrarBusqueda(): solo lo invoca ahora la X de salida.
+this.busquedaPendiente?.unsubscribe();
+this.valueBusquedaInput = '';
+this.mostrarBusqueda = false;
+this.buscando = false;
+this.productos = [];
+this.avisoError = '';
+this.EliminarProductoSelect();
+```
+
+```html
+<button *ngIf="mostrarBusqueda" type="button"
+  class="cerrar-tarjeta cerrar-busqueda"
+  aria-label="Cerrar búsqueda" title="Cerrar búsqueda"
+  (click)="borrarBusqueda()">
+  <!-- Icono X con el mismo trazado que Cerrar ficha. -->
+</button>
+```
+
+- Compilación móvil de producción correcta. 25/25 comprobaciones de navegador: tres altas con la misma consulta sin repetir la petición de búsqueda; cantidades, eliminación/reincorporación, ficha y alta desde ficha; X con ratón/teclado, favoritos, vacío y respuesta tardía; cierre de ficha desde Tu Lista sin alterar su modo; imágenes y tipografía renderizadas. Sin errores JavaScript.
+- Anchuras de 320, 390 y 1440 px: X de 44×44 y sin solapes/desbordamiento horizontal. Verificado el render con los estilos existentes.
+- Las escrituras de lista y estadísticas de las pruebas se interceptaron y simularon exclusivamente en el navegador. No se añadieron artículos a la cuenta real. Los servicios del usuario ya estaban activos, se reutilizaron y permanecen activos; solo se cierra el navegador de pruebas.
+- Detector estático ejecutado una vez: tres avisos de imagen por no interpretar los bindings [src] de Angular y un aviso de jerarquía al analizar el HTML sin su SCSS. Contraste con el navegador: todas las fotos cargadas y cabecera de resultados a 20 px frente a productos a 16 px. No se amplía el alcance para cambiar estilos ajenos a la X. Scripts de prueba temporales retirados; sin nuevos specs permanentes.

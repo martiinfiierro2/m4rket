@@ -2,7 +2,14 @@
 
 Verificación final de organización · 07/12/2026 · rama local.
 
-## Estado actual — núcleo 53
+## Estado actual — núcleo 54
+
+- Búsqueda persistente al añadir productos y consultar/cerrar fichas. Salida explícita mediante X, visible sin depender del foco.
+- Compilación móvil correcta y 25/25 comprobaciones de navegador. Tres altas con una sola consulta, cantidades, eliminación/reincorporación, alta desde ficha y vuelta a Tu Lista. Favoritos y ausencia de resultados conservados; respuesta tardía descartada tras cerrar. Ratón y teclado.
+- Anchuras de 320/390/1440 px: botón X de 44×44 sin desbordamientos ni solapes. Fotos cargadas y jerarquía real comprobadas para contrastar cuatro avisos del detector estático sobre bindings/estilos externos. Detector ejecutado una sola vez.
+- Ningún error JavaScript. Escrituras de las pruebas simuladas solo en navegador; lista real sin cambios. No hay nuevas dependencias ni tests permanentes. Servicios del usuario conservados activos.
+
+## Rendimiento e imágenes — núcleo 53
 
 - Lista del usuario de trabajo vacía: 156 filas retiradas y cero restantes. Comprobados por hash el catálogo y las listas de los otros usuarios antes/después. Respaldo privado preparado.
 - 164 imágenes pulidas validadas como XML, imagen de 256×256 y textura WebGL. Datos de producto conservados.

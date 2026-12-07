@@ -36,9 +36,13 @@
   </div>>
 </div>
         <div class="drawer-header buscador-superior" #buscadorSuperior>
-          <ion-searchbar [value]="valueBusquedaInput" (ionInput)="getBusquedaProducto($event.detail.value)" [debounce]="50" show-clear-button="never" show-cancel-button="focus" cancel-button-text="Cancelar"
-            aria-label="Buscar un producto" placeholder="Buscar un producto" class="buscador" (ionFocus)="EliminarProductoSelect(); mostrarBusqueda = true; toggleDrawer2(1)" (ionCancel)="borrarBusqueda();">
+          <ion-searchbar [value]="valueBusquedaInput" (ionInput)="getBusquedaProducto($event.detail.value)" [debounce]="50" show-clear-button="never" show-cancel-button="never"
+            aria-label="Buscar un producto" placeholder="Buscar un producto" class="buscador" (ionFocus)="EliminarProductoSelect(); mostrarBusqueda = true; toggleDrawer2(1)">
           </ion-searchbar>
+          <button *ngIf="mostrarBusqueda" type="button" class="cerrar-tarjeta cerrar-busqueda"
+            aria-label="Cerrar búsqueda" title="Cerrar búsqueda" (click)="borrarBusqueda()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
         </div>
 
 <div class="drawer" #drawer>

@@ -425,7 +425,6 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   getProducto(idProd: string) {
-    this.borrarBusqueda();
     this.buscadorSuperior.nativeElement.querySelector('input')?.blur();
     this.fichaPendiente?.unsubscribe();
     if (this.frameGrafico !== null) cancelAnimationFrame(this.frameGrafico);
@@ -517,7 +516,7 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     this.grafico = undefined;
     this.productoSelect = null;
     this.seleccionado = false;
-    this.toggleDrawer2(3);
+    this.toggleDrawer2(this.mostrarBusqueda ? 1 : 3);
   }
 
   //FUNCIONES BUSCADOR
@@ -607,12 +606,11 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
       await this.motorServicio.getMotor()?.crearPines([{ id: producto.id, estado: false }], 0);
       await this.getContadoresMasBuscados();
       this.EliminarProductoSelect();
-      this.borrarBusqueda();
     });
   }
 
   getBusquedaProducto(event: any) {
-    // Ignorar eventos con debounce que lleguen después de cancelar o seleccionar.
+    // Ignorar eventos con debounce que lleguen después de cerrar la búsqueda.
     if (!this.mostrarBusqueda) return;
     this.busquedaPendiente?.unsubscribe();
     this.valueBusquedaInput = String(event || '');
@@ -633,6 +631,8 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     this.mostrarBusqueda = false;
     this.buscando = false;
     this.productos = [];
+    this.avisoError = '';
+    this.EliminarProductoSelect();
   }
 
   async getListaCompraUsu() {

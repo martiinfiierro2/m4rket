@@ -750,5 +750,178 @@
       "authorized": true,
       "branch": "local"
     }
+  },
+  "busquedaPersistente": {
+    "date": "2026-12-07",
+    "branch": "local",
+    "productionMobileBuild": {
+      "exitCode": 0
+    },
+    "checks": [
+      {
+        "name": "Primera alta conserva leche, resultados y panel abierto",
+        "ok": true
+      },
+      {
+        "name": "La X sigue visible después de perder foco",
+        "ok": true
+      },
+      {
+        "name": "Alta 2 conserva la consulta y todos sus resultados",
+        "ok": true
+      },
+      {
+        "name": "Alta 3 conserva la consulta y todos sus resultados",
+        "ok": true
+      },
+      {
+        "name": "Añadir no repite la petición de búsqueda",
+        "ok": true
+      },
+      {
+        "name": "Cambiar cantidad mantiene los resultados",
+        "ok": true
+      },
+      {
+        "name": "Abrir la ficha conserva la búsqueda",
+        "ok": true
+      },
+      {
+        "name": "Cerrar ficha devuelve a los mismos resultados",
+        "ok": true
+      },
+      {
+        "name": "Eliminar desde resultados conserva la búsqueda",
+        "ok": true
+      },
+      {
+        "name": "Se puede volver a añadir sin buscar otra vez",
+        "ok": true
+      },
+      {
+        "name": "X accesible y buscador sin desbordamiento a 320 px",
+        "ok": true
+      },
+      {
+        "name": "X accesible y buscador sin desbordamiento a 390 px",
+        "ok": true
+      },
+      {
+        "name": "X accesible y buscador sin desbordamiento a 1440 px",
+        "ok": true
+      },
+      {
+        "name": "X vacía la consulta y devuelve Tu Lista",
+        "ok": true
+      },
+      {
+        "name": "X desaparece fuera del buscador",
+        "ok": true
+      },
+      {
+        "name": "Los tres productos siguen en la lista",
+        "ok": true
+      },
+      {
+        "name": "Búsqueda vacía abre favoritos y permite salir",
+        "ok": true
+      },
+      {
+        "name": "Búsqueda sin coincidencias conserva consulta y X",
+        "ok": true
+      },
+      {
+        "name": "La X funciona con teclado",
+        "ok": true
+      },
+      {
+        "name": "Una respuesta tardía no reabre la búsqueda",
+        "ok": true
+      },
+      {
+        "name": "Sin errores JavaScript",
+        "ok": true
+      },
+      {
+        "name": "Añadir desde una ficha devuelve a la búsqueda abierta",
+        "ok": true
+      },
+      {
+        "name": "Las imágenes enlazadas mediante Angular cargan correctamente",
+        "ok": true
+      },
+      {
+        "name": "La cabecera de resultados tiene jerarquía tipográfica real",
+        "ok": true
+      },
+      {
+        "name": "Cerrar una ficha abierta desde Tu Lista conserva el modo lista",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "responsive": [
+      {
+        "width": 320,
+        "closeWidth": 44,
+        "closeHeight": 44,
+        "ok": true
+      },
+      {
+        "width": 390,
+        "closeWidth": 44,
+        "closeHeight": 44,
+        "ok": true
+      },
+      {
+        "width": 1440,
+        "closeWidth": 44,
+        "closeHeight": 44,
+        "ok": true
+      }
+    ],
+    "renderedImages": [
+      {
+        "complete": true,
+        "width": 256
+      },
+      {
+        "complete": true,
+        "width": 256
+      },
+      {
+        "complete": true,
+        "width": 256
+      },
+      {
+        "complete": true,
+        "width": 256
+      },
+      {
+        "complete": true,
+        "width": 256
+      }
+    ],
+    "renderedTypography": {
+      "section": "20px",
+      "product": "16px",
+      "body": "16px"
+    },
+    "apiWritesKeptOnlyInBrowser": true,
+    "newDependencies": 0,
+    "permanentTests": 0,
+    "designDetector": {
+      "runs": 1,
+      "staticWarnings": 4,
+      "review": "Bindings de imagen y estilos externos contrastados con el navegador; sin cambios de estilo fuera del botón X."
+    },
+    "snapshotBeforePublication": {
+      "committed": false,
+      "pushed": false
+    },
+    "publication": {
+      "authorized": true,
+      "branch": "local"
+    }
   }
 }

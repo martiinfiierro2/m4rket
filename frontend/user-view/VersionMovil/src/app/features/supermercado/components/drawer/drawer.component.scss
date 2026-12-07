@@ -300,6 +300,14 @@ ion-searchbar.buscador {
 }
 
 
+.cerrar-busqueda {
+  display: grid; place-items: center; padding: 0;
+}
+
+.cerrar-busqueda:focus-visible {
+  outline: 2px solid var(--m4-acento); outline-offset: 3px;
+}
+
 .recientes.cabecera-panel {
   flex-shrink: 0; padding: 0 16px 8px;
 }

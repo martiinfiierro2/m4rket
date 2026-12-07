@@ -200,6 +200,8 @@ Las ilustraciones del catálogo son SVG locales de 256×256, con alimentos/envas
 
 Los recursos se reutilizan, las mallas ocultas pausan su RAF y las respuestas tardías se descartan al cerrar o eliminar. Se conserva el centro mundial del pin; las fotos miran a cámara mediante su matriz de dibujo. El relleno genérico contiene 1.851 figuras y 26.168 triángulos en un OBJ y un atlas de 512×512; no representa unidades reales del stock.
 
+La búsqueda del drawer mantiene su consulta y resultados al añadir o consultar productos. Cerrar una ficha vuelve al modo que ya estaba activo. La X de «Cerrar búsqueda» cancela la consulta, limpia el estado y devuelve a Tu Lista; los eventos de entrada tardíos se ignoran mientras el modo de búsqueda está desactivado.
+
 ## 8. Alcance y presentación
 
 La entrega es una demo local de navegador. La analítica mide los eventos guardados por la app; el interés de una zona se infiere de productos y ubicaciones. No se ha validado la maqueta contra un supermercado físico. Las cuentas y estadísticas del servidor universitario no se han recuperado; los datos son ilustrativos.

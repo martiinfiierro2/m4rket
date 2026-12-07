@@ -33,7 +33,7 @@ La [guía local](./README_LOCAL.md) explica la importación, las cuentas demo y 
 
 - Acceso y registro con contraseñas propias, sesión y roles existentes.
 - Supermercado WebGL2 con muebles OBJ, relleno, iluminación, giro y zoom hacia el cursor.
-- Lista, cantidades, comprado, búsqueda y favoritos. Drawer con tres alturas que se superpone al mapa.
+- Lista, cantidades, comprado, búsqueda y favoritos. La búsqueda conserva texto y resultados al añadir o consultar productos; la X devuelve a Tu Lista. Drawer con tres alturas que se superpone al mapa.
 - Productos de la misma ubicación agrupados en una pila compacta: portada por orden de alta, todas las fotos al abrir y X de cierre. El mapa se bloquea mientras la pila está desplegada.
 - Panel de productos, ubicaciones, promociones, tipos y cuentas según el rol. Un producto tiene como máximo una ubicación; una ubicación puede contener varios productos.
 - Estadísticas web calculadas a partir de los eventos guardados en MariaDB, con filtros, comparaciones, series y rankings.
@@ -58,7 +58,7 @@ Las dependencias, compilaciones, configuración privada y respaldos locales est�
 | --- | --- |
 | [Instalación y uso local](./README_LOCAL.md) | Preparar MariaDB y arrancar desde otra copia |
 | [Arquitectura y flujo de datos](./docs/arquitectura.md) | Tecnologías, relaciones y esquemas |
-| [Cambios realizados](./docs/cambios.md) | Qué se corrigió y por qué, incluidos los núcleos 1–53 |
+| [Cambios realizados](./docs/cambios.md) | Qué se corrigió y por qué, incluidos los núcleos 1–54 |
 | [Fórmulas estadísticas](./docs/estadisticas.txt) | Cómo se calcula cada indicador |
 | [Pruebas y alcance](./docs/pruebas.md) | Comprobaciones finales y límites |
 | [Diseño y capturas](./docs/diseno/README.md) | Ocho bocetos seleccionados y pantallas reales |
