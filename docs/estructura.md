@@ -1,0 +1,69 @@
+# Organización del repositorio
+
+Rama local · 07/12/2026. La carpeta m4rket contiene el proyecto; local es una rama de Git.
+
+```text
+backend/
+  controllers/   Peticiones de usuarios, productos, listas, promociones y estadísticas.
+  routes/        Rutas Express y validaciones.
+  models/        Diez modelos Sequelize y relaciones.
+  services/      Agregación de estadísticas.
+  middleware/   Sesión, roles y validación de campos.
+  helpers/      Funciones compartidas de autenticación y datos.
+  database/     Conexión MariaDB.
+  index.js      Arranque de la API.
+
+frontend/admin-view/frontEnd/
+  src/app/auth/                  Acceso del personal.
+  src/app/layouts/               Estructura privada y estilos compartidos.
+  src/app/pages/                 Catálogo, promociones, ubicaciones y estadísticas.
+  src/app/productos/             Formularios y ficha de producto.
+  src/app/promociones/           Formularios de promociones y tipos.
+  src/app/ubicaciones/           Formularios existentes de ubicaciones.
+  src/app/dataset/               Ficha pública heredada.
+  src/app/services/ y models/    Comunicación HTTP y contratos de datos.
+  src/app/commons/ y pagination/ Navegación y controles compartidos.
+  src/app/guards/                Acceso y roles de la interfaz.
+  src/assets/                   Imágenes, fuentes e iconos usados por la web.
+
+frontend/user-view/VersionMovil/
+  src/app/core/                        Guards y servicios de API.
+  src/app/features/auth/               Acceso, registro y estilos compartidos.
+  src/app/features/supermercado/
+    pages/home/                        Vista que reúne mapa y panel.
+    components/drawer/                 Lista, búsqueda y ficha.
+    components/motor/                  Integración Angular del supermercado.
+    engine/scene/                      Escena, nodos y agrupación de pines.
+    engine/entities/                   Cámara, luces y modelos.
+    engine/rendering/                  Mallas, matrices y fotos frente a cámara.
+    engine/resources/                  Carga y caché de OBJ, imágenes y shaders.
+    services/                          Comunicación interna de la vista.
+  src/app/shared/                      Layouts existentes.
+  src/assets/motor/                    Modelos, texturas y shaders activos.
+  src/environments/ y src/theme/       Entorno y estilos de Ionic.
+  android/, ios/ y resources/          Fuentes y recursos nativos originales.
+
+database/         Esquema, manifiesto demo y lote opcional de ocho productos.
+scripts/          Preparación, arranque, compilación y generador del relleno OBJ.
+uploads/          Fotografías servidas por la API; sus nombres se guardan en la base.
+docs/             Arquitectura, cambios, fórmulas, pruebas, diseño y capturas.
+```
+
+## Puntos de entrada
+
+- scripts/local.cjs coordina los comandos de la raíz.
+- backend/index.js inicia Express. backend/.env.example documenta su configuración; .env.local es privado.
+- frontend/admin-view/frontEnd/src/app/app.routes.ts define la web y el panel.
+- frontend/user-view/VersionMovil/src/app/app-routing.module.ts define las rutas Ionic.
+- engine/scene/gestor-pines.ts gestiona los productos por ubicación; grupos-pines.ts calcula su disposición.
+- scripts/generar-productos-lineales.cjs conserva la fuente reproducible del relleno genérico del mapa.
+
+## Material retirado de la rama
+
+Compilaciones heredadas dentro de los clientes y de ios/App/App/public, la copia antigua motor_grafico fuera de la app, archivos .DS_Store, carpetas de relleno documents/documentos, informes por etapa, patches y capturas intermedias. Las dependencias y compilaciones actuales se regeneran y están ignoradas. Los archivos TAR locales se conservan de forma privada en .local/archivos-heredados.
+
+Los cambios funcionales y toda la documentación anterior a la limpieza se guardaron en el commit efff0c3e. main y las ramas históricas permanecen intactas. Puedes consultar cualquier material retirado con git show efff0c3e:ruta/del/archivo.
+
+## Criterio para añadir archivos
+
+Código y recursos de ejecución en su proyecto, datos SQL en database, fotos de catálogo en uploads, documentación consolidada en docs, bocetos seleccionados en docs/diseno y capturas reales en docs/capturas. Los logs, pruebas temporales, respaldos privados, node_modules y salidas generadas quedan fuera del versionado.

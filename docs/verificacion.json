@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-07",
+  "branch": "local",
+  "functionalSnapshot": "efff0c3e",
+  "scope": "Demo local para portfolio; prueba física y nuevas builds nativas excluidas por el usuario",
+  "cleanup": {
+    "removedFiles": 3189,
+    "removedMegabytes": 77.58,
+    "designFiles": 8,
+    "currentCaptures": 10,
+    "retainedFiles": 541,
+    "activeRuntimeChanges": []
+  },
+  "validation": {
+    "webBuild": true,
+    "mobileBuild": true,
+    "webTests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "ionicTests": {
+      "passed": 35,
+      "failed": 0
+    },
+    "browser": {
+      "checks": [
+        {
+          "name": "Supermercado cargado",
+          "ok": true
+        },
+        {
+          "name": "Pila de ocho visible",
+          "ok": true
+        },
+        {
+          "name": "Estadisticas sin error",
+          "ok": true
+        },
+        {
+          "name": "Buscador filtra en API local",
+          "ok": true
+        },
+        {
+          "name": "Sin errores JavaScript",
+          "ok": true
+        }
+      ],
+      "statisticsWithoutError": true,
+      "javascriptErrors": [],
+      "captures": [
+        "app-login.png",
+        "app-mapa.png",
+        "app-pila.png",
+        "app-lista.png",
+        "app-producto.png",
+        "web-inicio.png",
+        "admin-productos.png",
+        "admin-estadisticas.png",
+        "admin-ubicaciones.png",
+        "admin-promociones.png"
+      ]
+    },
+    "markdownLinksChecked": 55,
+    "brokenLinks": [],
+    "privateVersionedFiles": [],
+    "possibleSecrets": []
+  },
+  "database": "Sin importación, cambios de esquema ni escrituras sobre datos de trabajo; capturas con escrituras de sesión interceptadas"
+}

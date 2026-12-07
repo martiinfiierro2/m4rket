@@ -20,3 +20,14 @@ backend/cert/
 *.tar
 *.tgz
 *.zip
+
+# Compilaciones regenerables y archivos del sistema
+/frontend/admin-view/frontEnd/dist/
+/frontend/user-view/VersionMovil/www/
+/frontend/user-view/VersionMovil/ios/App/App/public/
+/frontend/user-view/VersionMovil/android/app/src/main/assets/public/
+**/out-tsc/
+**/coverage/
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
