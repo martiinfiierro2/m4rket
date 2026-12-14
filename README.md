@@ -1,8 +1,8 @@
 # m4rket
 
-Proyecto académico del equipo **4AM · ABP 2023/24**, recuperado para ejecutarlo en local y mostrarlo en el portfolio. Permite localizar productos dentro de un supermercado 3D, gestionar una lista de compra y administrar el catálogo y sus estadísticas de interacción.
+Proyecto académico del equipo **4AM · ABP 2023/24**, recuperado y actualizado para mostrarlo en el portfolio. Permite localizar productos dentro de un supermercado 3D, gestionar una lista de compra y administrar el catálogo y sus estadísticas de interacción.
 
-La rama de recuperación es **local**. main y las ramas históricas conservan la referencia del trabajo original. La aplicación utiliza datos de demostración sin marcas comerciales. Hay 164 productos: cuatro en cada una de las 41 posiciones de la maqueta.
+La etiqueta **original-abp-2024** conserva el trabajo original del equipo; la recuperación y las mejoras posteriores parten de ella. La aplicación utiliza datos de demostración sin marcas comerciales. Hay 164 productos: cuatro en cada una de las 41 posiciones de la maqueta.
 
 Se ha corregido el renderizado que forzaba revisiones continuas de Angular y se han [pulido las imágenes de los productos](./docs/capturas/productos-genericos.png). Las medidas y el código cambiado están en el núcleo 53 del [registro de cambios](./docs/cambios.md).
 
@@ -43,6 +43,7 @@ La [guía local](./README_LOCAL.md) explica la importación, las cuentas demo y 
 
 ```text
 m4rket/
+├── api/           Función de Vercel que publica la API de la app.
 ├── backend/       API Express, modelos y consultas Sequelize.
 ├── frontend/      Web Angular y app Ionic con el motor activo.
 ├── database/      Migraciones y datos de demostración.
@@ -53,6 +54,22 @@ m4rket/
 
 Las dependencias, compilaciones, configuración privada y respaldos locales están ignorados por Git. Consulta el [mapa de carpetas](./docs/estructura.md).
 
+## Quiero cambiar…
+
+| Quiero cambiar… | Archivo |
+| --- | --- |
+| Qué puede hacer la app desde internet | [backend/routes/publicas](./backend/routes/publicas) |
+| Permisos, validaciones y otras partes de la API | Tabla de [backend/README.md](./backend/README.md) |
+| Compilación, región, rutas, caché y cabeceras de Vercel | [vercel.json](./vercel.json) |
+| Tablas de la base | Un archivo nuevo en [database/migraciones](./database/migraciones) |
+| Catálogo y datos de ejemplo | [scripts/generar-catalogo-demo.cjs](./scripts/generar-catalogo-demo.cjs), que escribe la semilla |
+| Variables de entorno | [backend/.env.example](./backend/.env.example) y tu backend/.env.local |
+| Puertos y comandos de la raíz | [scripts/local.cjs](./scripts/local.cjs) |
+| Lista, búsqueda y ficha de la app | [components/drawer](./frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer) |
+| Mapa 3D | [engine](./frontend/user-view/VersionMovil/src/app/features/supermercado/engine): `scene`, `entities` y `rendering` |
+| Colores y estilos generales de la app | [theme](./frontend/user-view/VersionMovil/src/theme) y [global.scss](./frontend/user-view/VersionMovil/src/global.scss) |
+| Pantallas del panel | [pages](./frontend/admin-view/frontEnd/src/app/pages) |
+
 ## Documentación esencial
 
 | Documento | Contenido |
@@ -60,7 +77,7 @@ Las dependencias, compilaciones, configuración privada y respaldos locales est�
 | [Instalación y uso local](./README_LOCAL.md) | Preparar la base y arrancar desde otra copia |
 | [Diario del despliegue](./docs/despliegue.md) | Qué se ha cambiado para publicarlo y por qué |
 | [Arquitectura y flujo de datos](./docs/arquitectura.md) | Tecnologías, relaciones y esquemas |
-| [Cambios realizados](./docs/cambios.md) | Qué se corrigió y por qué, incluidos los núcleos 1–56 |
+| [Cambios realizados](./docs/cambios.md) | Qué se corrigió y por qué, incluidos los núcleos 1–58 |
 | [Fórmulas estadísticas](./docs/estadisticas.txt) | Cómo se calcula cada indicador |
 | [Pruebas y alcance](./docs/pruebas.md) | Comprobaciones finales y límites |
 | [Diseño y capturas](./docs/diseno/README.md) | Ocho bocetos seleccionados y pantallas reales |

@@ -105,3 +105,11 @@ Con un servidor temporal que aplica las reglas de vercel.json y la función api/
 | npm run check:api | 15/15 |
 | Lint de la app | Los 3 avisos previos, en líneas no modificadas |
 | Limpieza | Retirados los dos usuarios de prueba y sus datos |
+
+## Núcleo 58 — configuración y documentación (14/12/2026)
+
+| Comprobación | Resultado |
+| --- | --- |
+| npm run check:api, sin leer backend/.env | 15/15 |
+| Arranque de la API completa con backend/.env.local | /api/dataset/productos responde 200 |
+| Enlaces entre documentos | Todos apuntan a archivos existentes |

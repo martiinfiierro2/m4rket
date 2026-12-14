@@ -1,6 +1,6 @@
 # Organización del repositorio
 
-Rama local · 07/12/2026. La carpeta m4rket contiene el proyecto; local es una rama de Git.
+Actualizado el 14/12/2026.
 
 ```text
 backend/
@@ -71,7 +71,7 @@ docs/             Arquitectura, cambios, fórmulas, pruebas, diseño y capturas.
 
 Compilaciones heredadas dentro de los clientes y de ios/App/App/public, la copia antigua motor_grafico fuera de la app, archivos .DS_Store, carpetas de relleno documents/documentos, informes por etapa, patches y capturas intermedias. Las dependencias y compilaciones actuales se regeneran y están ignoradas. Los archivos TAR locales se conservan de forma privada en .local/archivos-heredados.
 
-Los cambios funcionales y toda la documentación anterior a la limpieza se guardaron en el commit efff0c3e. main y las ramas históricas permanecen intactas. Puedes consultar cualquier material retirado con git show efff0c3e:ruta/del/archivo.
+Los cambios funcionales y toda la documentación anterior a la limpieza se guardaron en el commit efff0c3e. La etiqueta original-abp-2024 y las ramas históricas conservan el trabajo original. Puedes consultar cualquier material retirado con git show efff0c3e:ruta/del/archivo.
 
 ## Criterio para añadir archivos
 

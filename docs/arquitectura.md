@@ -1,6 +1,6 @@
 # Arquitectura, tecnologías y flujo de datos
 
-Estado consolidado de la rama local · 07/12/2026.
+Actualizado el 14/12/2026.
 
 ## 1. Qué es m4rket
 
@@ -21,14 +21,14 @@ Versiones principales declaradas en los manifiestos del código de referencia; s
 | Web y panel | Angular 17, TypeScript, Angular Material/CDK 17, Bootstrap 5 y estilos propios | Web pública y administración tras el login: productos, promociones, ubicaciones, cuentas y estadísticas. |
 | Gráficos | Apache ECharts 5 | Panel estadístico web y gráfico nutricional existente en la ficha móvil. |
 | Exportación web | Herramientas CSV, SheetJS/XLSX, pdfmake y file-saver | Exportaciones existentes del dataset. |
-| API | Node.js, Express 4 y JavaScript | Endpoints REST, JSON, validaciones y gestión de imágenes. La raíz declara Node ≥20; se han documentado comprobaciones con Node 20 y 24. |
+| API | Node.js, Express 4 y JavaScript | Endpoints REST, JSON, validaciones y gestión de imágenes. Node 24. Dos entradas: pública, para la app, y completa, para el uso local con el panel. |
 | Datos | Sequelize 6 con dialecto `postgres` y controlador pg 8 | Modelos y relaciones, consultas y agregaciones sobre Postgres. |
 | Persistencia | Postgres en Neon | Diez tablas, claves, relaciones y datos de demostración, creados mediante migraciones. |
-| Sesión y configuración | JWT, bcryptjs, express-validator y dotenv | Verificación de contraseñas, tokens, validaciones y configuración local. No implica una política nueva de permisos. |
+| Sesión y configuración | JWT, bcryptjs, express-validator y dotenv | Verificación de contraseñas, tokens, validaciones, permisos por rol en el servidor y configuración. |
 | Recursos | OBJ, PNG, SVG y archivos de fotografías | Mobiliario y relleno estáticos; fotos del catálogo servidas por la API desde `uploads`. |
 | Desarrollo y comprobación | Git/GitHub, npm, Angular CLI, TypeScript, ESLint y Playwright CLI | Historial, preparación, compilaciones, revisión y pruebas de navegador. |
 
-El motor mostrado utiliza WebGL2 directamente. Aunque hay dependencias de Three.js en el manifiesto móvil, no se presenta la escena actual como un motor construido con Three.js. Tampoco se utiliza SQLite como base de la recuperación, aunque figure entre las dependencias heredadas del backend. La API está escrita en Node.js, no en PHP.
+El motor mostrado utiliza WebGL2 directamente. Aunque hay dependencias de Three.js en el manifiesto móvil, no se presenta la escena actual como un motor construido con Three.js. La API está escrita en Node.js, no en PHP.
 
 ## 3. Esquema de arquitectura y tecnologías
 
@@ -47,7 +47,19 @@ flowchart TD
   fotos -->|"Foto usada como textura del pin"| motor
 ```
 
-El proxy corresponde al arranque de desarrollo documentado. Postgres guarda la referencia de la foto, mientras que el archivo se guarda en `uploads`. El navegador descarga los OBJ y shaders estáticos desde la app, y las fotos de producto mediante la API. El motor y Postgres no se comunican directamente.
+El proxy corresponde al arranque de desarrollo documentado. Preparado para publicarse, el reparto cambia:
+
+```mermaid
+flowchart TD
+  visita["Cualquier persona"] --> vercel["Vercel · vercel.json"]
+  vercel -->|"Pantallas, modelos y fotos"| ficheros["Ficheros de dist/mobile"]
+  vercel -->|"/api"| funcion["api/index.js · Frankfurt<br/>Solo la API pública"]
+  personal["Personal, en local"] --> completa["Panel y API completa"]
+  funcion --> neon[("Postgres · Neon · Frankfurt")]
+  completa --> neon
+```
+
+ Postgres guarda la referencia de la foto, mientras que el archivo se guarda en `uploads`. El navegador descarga los OBJ y shaders estáticos desde la app, y las fotos de producto mediante la API. El motor y Postgres no se comunican directamente.
 
 ## 4. Cómo circulan los datos
 
@@ -58,7 +70,7 @@ El proxy corresponde al arranque de desarrollo documentado. Postgres guarda la r
 3. Si coincide, devuelve un JWT y los datos de identidad necesarios para la sesión.
 4. Los servicios de frontend envían el token vigente mediante la cabecera `x-token` en las peticiones protegidas. La API dispone también de renovación del token.
 
-Las cuentas de aplicación (`usuario`, `admin`, `superAdmin`) son distintas de la cuenta de conexión de Postgres. Los roles y guards existentes se conservan; los controles de interfaz no equivalen a una política completa de autorización del servidor.
+Las cuentas de aplicación (`usuario`, `admin`, `superAdmin`) son distintas de la cuenta de conexión de Postgres. El servidor comprueba el rol en cada ruta de administración y cada persona solo accede a su lista; los guards de la interfaz son una comodidad, no la protección.
 
 ### Del catálogo al mapa
 
@@ -166,7 +178,7 @@ flowchart TD
   diagnostico --> propuesta["Explicar diagnóstico, alcance y solución"]
   propuesta --> decision{"Aprobación del usuario"}
   decision -->|"Revisar alcance"| propuesta
-  decision -->|"Aprobado"| implementar["Trabajar un núcleo en la rama local"]
+  decision -->|"Aprobado"| implementar["Trabajar un paso en una rama feature/"]
   implementar --> verificar["Tipos, lint, build y pruebas pertinentes"]
   verificar --> correcto{"Resultado correcto"}
   correcto -->|"Corregir"| implementar
@@ -174,8 +186,8 @@ flowchart TD
   documentar --> revision["Revisión y prueba del usuario"]
   revision --> permiso{"Autorización expresa de commit / push"}
   permiso -->|"Ajustar"| implementar
-  permiso -->|"Autorizado"| commit["Commit por núcleo en local"]
-  commit --> push["Push a origin/local"]
+  permiso -->|"Autorizado"| commit["Un commit por paso"]
+  commit --> push["Un push por fase"]
   push --> siguiente["Comprobar sincronización y pasar al siguiente bloque"]
 ```
 
@@ -183,14 +195,14 @@ Se conserva lo que ya funciona. Los cambios de alcance se consultan antes de apl
 
 Las pruebas nuevas se crean como archivos temporales y se eliminan después, por la preferencia acordada; sus resultados quedan en la documentación. Las pruebas sobre datos se aíslan en una base temporal o interceptan las escrituras cuando solo se necesita comprobar la interfaz. No se publica automáticamente tras implementar: el usuario autoriza guardar y subir, y puede autorizar ambas acciones en momentos distintos.
 
-La rama `main` conserva la referencia histórica revisada para publicación; `local` contiene la recuperación y evolución. La copia pública mantiene autores y relaciones históricas, con hashes distintos después de retirar credenciales. El espejo privado conserva el original exacto.
+La etiqueta `original-abp-2024` conserva la referencia histórica revisada para publicación. El desarrollo se hace en ramas `feature/` y termina en `main`; `local` es la rama donde se hizo la recuperación. La copia pública mantiene autores y relaciones históricas, con hashes distintos después de retirar credenciales. El espejo privado conserva el original exacto.
 
 
 ## 7. Pilas de productos en el motor
 
 La API devuelve cada producto con su ubicación. El gestor agrupa los artículos de la lista por ID de ubicación y crea sus fotos como mallas OBJ ancladas al mueble. Los IDs de selección del motor son independientes de los IDs reales del catálogo.
 
-El catálogo actual tiene cuatro productos por ubicación. En la instalación de trabajo son 160, porque se conservan sus 40 huecos; el SQL inicial define 164 para las 41 posiciones. Los nombres, precios, nutrición e imágenes son ilustrativos. La marca obligatoria utiliza el valor «Sin marca», compatible con los formularios existentes.
+El catálogo actual tiene cuatro productos por ubicación. Son 164 para las 41 posiciones. Los nombres, precios, nutrición e imágenes son ilustrativos. La marca obligatoria utiliza el valor «Sin marca», compatible con los formularios existentes.
 
 Con un producto se muestra su foto. Con varios hay hasta tres capas rectas, separadas cuatro píxeles por capa, y un contador de productos distintos. La portada es el primero añadido: el orden se reserva antes de esperar a la API y al recargar se reconstruye por el ID de la línea de compra.
 
@@ -206,7 +218,7 @@ La búsqueda del drawer mantiene su consulta y resultados al añadir o consultar
 
 La entrega es una demo local de navegador. La analítica mide los eventos guardados por la app; el interés de una zona se infiere de productos y ubicaciones. No se ha validado la maqueta contra un supermercado físico. Las cuentas y estadísticas del servidor universitario no se han recuperado; los datos son ilustrativos.
 
-Los proyectos nativos originales se conservan. Por decisión del usuario, pruebas en teléfono físico y nuevas builds nativas quedan fuera del cierre. OVH, Prometheus, chatbot y dominio también quedan fuera. El dataset público conserva su ficha y buscador incompletos; su listado y exportaciones sí funcionan. La política de permisos del servidor conserva el comportamiento acordado para la demostración local.
+Los proyectos nativos originales se conservan. Por decisión del usuario, pruebas en teléfono físico y nuevas builds nativas quedan fuera del cierre. OVH, Prometheus, chatbot y dominio también quedan fuera. El dataset público conserva su ficha y buscador incompletos; su listado y exportaciones sí funcionan. El servidor aplica los permisos desde el núcleo 55.
 
 Texto de referencia para el portfolio:
 

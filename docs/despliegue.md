@@ -9,7 +9,7 @@ Cómo pasa m4rket de funcionar en un ordenador a tener una dirección pública. 
 | Fase | Contenido | Estado |
 | --- | --- | --- |
 | 1 | Análisis de arquitectura y seguridad | Hecha |
-| 2 | Preparar el código: permisos, Postgres y Vercel | En curso: pasos 2.1 a 2.7 hechos |
+| 2 | Preparar el código: permisos, Postgres y Vercel | En curso: pasos 2.1 a 2.8 hechos |
 | 3 | Modo demo: cuenta de prueba, límites y reinicio diario | Pendiente |
 | 4 | Base de datos de producción en Neon | Pendiente |
 | 5 | Publicar en Vercel | Pendiente |
@@ -122,11 +122,31 @@ Vercel no tiene un servidor encendido: reparte **ficheros** y ejecuta **funcione
 - El lector de modelos 3D usaba `eval`, que ejecuta texto como código. El paquete trae otra versión sin él y ahora se usa esa.
 - Angular insertaba un pequeño script para cargar los estilos. Se desactivó con `inlineCritical: false`.
 
-Se permiten los estilos en línea (`unsafe-inline` en `style-src`) porque Angular los necesita. También impide mostrar la app dentro de otra web: si el portfolio la incrustara, habría que cambiar `frame-ancestors`.
+Se permiten los estilos en línea (`unsafe-inline` en `style-src`) porque Angular los necesita. También impide mostrar la app dentro de otra web. Se valoró incrustarla en el portfolio y se descartó: en el móvil quedaría pequeña y el arrastre del mapa chocaría con el desplazamiento de la página. El portfolio la enlazará.
 
 **Caché.** Los archivos con código en el nombre (`main.3b1b….js`) se guardan un año, porque si cambian cambia su nombre. Fotos y modelos, un día.
 
 **Qué queda por comprobar al publicar:** la simulación local sigue las reglas de Vercel, pero no es Vercel. Su documentación no dice de forma expresa qué dirección recibe Express tras la redirección a la función. Será lo primero que se mire en la fase 5.
+
+### 2.8 Configuración y documentación
+
+- **Un solo archivo de configuración local:** la API leía `backend/.env.local` y, además, el antiguo `backend/.env`. Ahora solo el primero. Con dos, un valor viejo podía usarse sin que nadie se diera cuenta.
+- **Guías al día:** README con la tabla «Quiero cambiar…», arquitectura con el reparto en Vercel, y retiradas las menciones a MariaDB y a la rama `local` como lugar de trabajo.
+- **`CLAUDE.md` en el repositorio:** son las instrucciones del proyecto para el asistente. Describía MariaDB y archivos que ya no existen.
+
+## Variables de entorno
+
+Son los valores que cambian según dónde se ejecute la aplicación, y los secretos. Nunca van en el código.
+
+| Variable | En tu ordenador | En Vercel | Motivo |
+| --- | --- | --- | --- |
+| `DATABASE_URL` | Sí, rama `dev` | Sí, rama `main` | La API la necesita para conectarse |
+| `JWTSECRETA` | Sí | Sí, **una distinta** | Si se filtrara la local, no serviría para entrar en la publicada |
+| `DIRECT_URL` | Sí | No | Solo crea tablas, y eso se hace desde tu ordenador |
+| `SUPERADMIN_PASSWORD` | Sí | No | Solo se usa al cargar los datos |
+| `PORT`, `MAXSIZEUPLOAD`, `PATHUPLOAD` | Sí | No | Vercel no abre puertos, y allí no se suben fotos |
+
+Cuantos menos secretos haya en Vercel, menos se puede perder. La fase 3 puede añadir alguna para el reinicio diario.
 
 ## Comandos
 

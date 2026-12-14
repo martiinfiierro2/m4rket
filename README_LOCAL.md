@@ -1,6 +1,6 @@
 # Ejecutar m4rket en local
 
-La recuperación se desarrolla en la rama local. Abre la raíz m4rket, donde está este archivo, y ejecuta los comandos desde ella.
+Abre la raíz m4rket, donde está este archivo, y ejecuta los comandos desde ella.
 
 ## Requisitos
 
@@ -9,10 +9,9 @@ La recuperación se desarrolla en la rama local. Abre la raíz m4rket, donde est
 
 ## Primera preparación
 
-1. Selecciona la rama local y ejecuta:
+1. Prepara las dependencias:
 
 ```powershell
-git switch local
 npm run setup
 ```
 
@@ -75,7 +74,7 @@ El registro admite cuentas nuevas con su propia contraseña, de 8 caracteres com
 npm run build
 ```
 
-Genera web en dist/web/browser e Ionic en dist/mobile. También existen npm run build:web y npm run build:mobile. El motor y las fotos se incluyen desde sus fuentes; las compilaciones antiguas se han retirado del versionado.
+Genera web en dist/web/browser e Ionic en dist/mobile. También existen npm run build:web y npm run build:mobile. npm run build:vercel compila la app como lo hará Vercel, con las fotos incluidas. El motor y las fotos se incluyen desde sus fuentes; las compilaciones antiguas se han retirado del versionado.
 
 Para verificar la conexión abre http://127.0.0.1:3030/api/dataset/productos: debe devolver JSON con ok: true. /api a secas devuelve 404 porque no tiene una ruta de bienvenida. npm run check:api prueba permisos, búsqueda y estadísticas en una base temporal que crea y borra en el mismo servidor; no toca la de trabajo.
 

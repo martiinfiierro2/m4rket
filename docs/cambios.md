@@ -211,3 +211,12 @@ Estado: aplicado y verificado en local en la rama **feature/despliegue-vercel**.
 - Content-Security-Policy sin scripts en línea, eval ni orígenes externos. Malla.ts importa la compilación de webgl-obj-loader sin eval e inlineCritical queda desactivado.
 - Retirados el código del chatbot (drawer y home) y la hoja externa de Font Awesome. El panel oculto #lista cierra ahora con cerrarLista(). Título m4rket e idioma es en index.html.
 - Sin dependencias nuevas ni cambios en la API o los datos.
+
+## Núcleo 58 — Configuración y documentación del despliegue (14/12/2026)
+
+Estado: aplicado y verificado en la rama **feature/despliegue-vercel**. Paso 2.8.
+
+- config/entorno.js lee solo backend/.env.local; deja de cargar el antiguo backend/.env.
+- Tabla de variables por entorno en el [diario del despliegue](./despliegue.md) y aviso en .env.example.
+- README con la tabla «Quiero cambiar…». Actualizados README_LOCAL, backend/README, arquitectura y estructura: Vercel, permisos, Node 24, ramas y número de productos.
+- CLAUDE.md actualizado e incorporado al repositorio.

@@ -1,7 +1,6 @@
-// Carga backend/.env.local (o .env) y comprueba lo imprescindible antes de arrancar.
+// En local lee backend/.env.local; en Vercel los valores ya vienen del panel. Después comprueba lo imprescindible.
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env.local') });
-require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 
 const LONGITUD_MINIMA_SECRETO = 32;
 
