@@ -1,15 +1,16 @@
-// Permisos de las dos API. Necesita una base desechable: se niega a usar la de trabajo.
-// Uso: BD_PRUEBAS=<base con database/m4rket_local.sql importado> npm test
+// Permisos, búsqueda y estadísticas de las dos API.
+// «npm run check:api», desde la raíz, crea una base temporal, ejecuta esto y la borra.
+// Sin BD_PRUEBAS_URL solo se prueba lo que no necesita datos.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 
 process.env.JWTSECRETA = crypto.randomBytes(48).toString('hex');
-if (process.env.BD_PRUEBAS) {
-    assert.match(process.env.BD_PRUEBAS, /prueba/i, "El nombre de la base desechable debe contener «prueba»");
-    process.env.BD = process.env.BD_PRUEBAS;
-}
-const conBase = { skip: process.env.BD_PRUEBAS ? false : 'Falta BD_PRUEBAS' };
+const urlPruebas = process.env.BD_PRUEBAS_URL;
+if (urlPruebas) assert.match(new URL(urlPruebas).pathname, /prueba/i, 'El nombre de la base debe contener «prueba»');
+// Sin base de pruebas, una dirección inexistente: así nunca se toca la de trabajo.
+process.env.DATABASE_URL = urlPruebas || 'postgresql://nadie:nada@127.0.0.1:1/sin_base';
+const conBase = { skip: urlPruebas ? false : 'Falta BD_PRUEBAS_URL' };
 
 const { generarJWT } = require('../helpers/jwt');
 const apps = { publica: require('../app/publica'), completa: require('../app/completa') };
@@ -187,4 +188,57 @@ test('la administración sigue funcionando para el personal', conBase, async () 
     const alta = await pedir('completa', 'POST', '/admin/usuarios', { ...jefe, body: persona(`admin-${crypto.randomUUID()}@m4rket.test`, { rol: 'admin' }) });
     assert.equal(alta.datos.usuario.rol, 'admin');
     assert.equal((await pedir('completa', 'DELETE', '/usuarios/' + alta.datos.usuario.id, jefe)).estado, 200);
+});
+
+test('la búsqueda no distingue mayúsculas ni tildes, y trata % y _ como texto', conBase, async () => {
+    const buscar = async texto => (await pedir('publica', 'GET', '/productos/' + encodeURIComponent(texto), { token: tokens.usuario })).datos.productos.map(p => p.nombre);
+    const referencia = await buscar('jabón');
+    assert.ok(referencia.length > 0);
+    for (const variante of ['jabon', 'JABÓN', 'Jabon']) assert.deepEqual(await buscar(variante), referencia, variante);
+    assert.ok((await buscar('manzana')).includes('Manzana roja 1 kg'));
+    assert.deepEqual(await buscar('%'), ['Chocolate negro 85 % 100 g']);
+    assert.deepEqual(await buscar('_'), []);
+    assert.deepEqual(await buscar("' OR 1=1 --"), []);
+    assert.equal((await pedir('completa', 'GET', '/promociones?q=CAMPANA', { token: tokens.admin })).datos.promociones.length, 1);
+});
+
+test('ordena y pagina sin repetir ni saltarse productos', conBase, async () => {
+    const vistos = [];
+    for (let desde = 0; desde < 164; desde += 4) {
+        vistos.push(...(await pedir('publica', 'GET', '/productos?desde=' + desde, { token: tokens.usuario })).datos.productos.map(p => p.id));
+    }
+    assert.equal(new Set(vistos).size, 164);
+    const precios = (await pedir('publica', 'GET', '/productos/precioDESC', { token: tokens.usuario })).datos.productos.map(p => p.precio);
+    assert.ok(precios.every((p, i) => typeof p === 'number' && (i === 0 || p <= precios[i - 1])));
+});
+
+test('las estadísticas cuadran con los eventos guardados', conBase, async () => {
+    const dia = n => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+    const { datos } = await pedir('completa', 'GET', `/estadisticas?inicio=${dia(29)}&fin=${dia(0)}`, { token: tokens.admin });
+    const { panel } = datos;
+    const filas = (await DatosContadores.findAll({ raw: true })).filter(f => f.fecha >= new Date(dia(29)));
+    const contar = nombre => filas.filter(f => f.nombre === nombre).length;
+    for (const nombre of ['buscado', 'anadido', 'eliminado', 'comprado', 'activo']) {
+        assert.ok(contar(nombre) > 0, 'la semilla incluye ' + nombre);
+        assert.equal(panel.indicadores[nombre].actual, contar(nombre), nombre);
+        assert.equal(panel.diario.reduce((suma, d) => suma + d[nombre], 0), contar(nombre), nombre + ' por día');
+    }
+    const uso = filas.filter(f => f.nombre === 'activo' && f.tiempo_uso !== null);
+    assert.equal(panel.uso.actual.segundosTotales, uso.reduce((suma, f) => suma + f.tiempo_uso, 0));
+    assert.equal(panel.uso.actual.usuarioDias, new Set(uso.map(f => f.id_usuario + f.fecha.toISOString().slice(0, 10))).size);
+    assert.equal(panel.usuarios.actual, new Set(filas.map(f => f.id_usuario)).size);
+    assert.equal(panel.zonas.consultasConUbicacion, contar('buscado') + contar('localizado'));
+
+    const ranking = (await pedir('completa', 'GET', '/contadores?nombre=masbuscado', { token: tokens.admin })).datos.datosContadores;
+    assert.ok(ranking.every((f, i) => Number.isInteger(f.totalCount) && (i === 0 || f.totalCount <= ranking[i - 1].totalCount)));
+    for (const nombre of ['buscado&inicio=' + dia(29) + '&fin=' + dia(0), 'mediatiempos', 'usuariounico']) {
+        assert.ok((await pedir('completa', 'GET', '/contadores?nombre=' + nombre, { token: tokens.admin })).datos.datosContadores.length, nombre);
+    }
+});
+
+test('el correo es único aunque cambien las mayúsculas, y el personal no usa la clave pública', conBase, async () => {
+    assert.equal((await pedir('publica', 'POST', '/usuarios', { body: persona('USUARIO@M4RKET.TEST') })).estado, 400);
+    const entrar = email => pedir('publica', 'POST', '/login', { body: { email, pwd: 'M4rketDemo!2026' } });
+    assert.equal((await entrar('Usuario@m4rket.test')).estado, 200);
+    for (const email of ['admin@m4rket.test', 'superadmin@m4rket.test']) assert.equal((await entrar(email)).estado, 400, email);
 });

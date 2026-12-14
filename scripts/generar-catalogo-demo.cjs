@@ -147,25 +147,20 @@ function catalogo() {
   }));
 }
 const columns=['id','nombre','marca','categoria','stock','valor_energetico','grasas','grasas_saturadas','hidratos_carbono','azucares','fibra','proteina','sal','precio_kg','ingredientes','foto','precio'];
-const literal=v=>v===null?'NULL':typeof v==='number'?String(v):"'"+String(v).replace(/\\/g,'\\\\').replace(/'/g,"''")+"'";
+const literal=v=>v===null?'NULL':typeof v==='number'?String(v):"'"+String(v).replace(/'/g,"''")+"'";
 const rows=items=>items.map(p=>'('+columns.map(c=>literal(p[c])).join(', ')+')').join(',\n');
 
 function generar(root=path.resolve(__dirname,'..')) {
   const items=catalogo(),folder=path.join(root,'uploads/fotoproducto');fs.mkdirSync(folder,{recursive:true});
   for(const p of items)fs.writeFileSync(path.join(folder,p.foto),ilustracion(p,p.grupo,p.variante));
-  const sqlPath=path.join(root,'database/m4rket_local.sql');let sql=fs.readFileSync(sqlPath,'utf8').replace(/\r\n/g,'\n');
-  const reemplazar=(tabla,body)=>{const re=new RegExp('INSERT INTO '+tabla+'[\\s\\S]*?ON DUPLICATE KEY UPDATE id=id;');if(!re.test(sql))throw Error('No existe bloque '+tabla);sql=sql.replace(re,()=>body+'\nON DUPLICATE KEY UPDATE id=id;');};
+  const sqlPath=path.join(root,'database/semilla.sql');let sql=fs.readFileSync(sqlPath,'utf8').replace(/\r\n/g,'\n');
+  const reemplazar=(tabla,body)=>{const re=new RegExp('INSERT INTO '+tabla+'[\\s\\S]*?ON CONFLICT DO NOTHING;');if(!re.test(sql))throw Error('No existe bloque '+tabla);sql=sql.replace(re,()=>body+'\nON CONFLICT DO NOTHING;');};
   reemplazar('productos','INSERT INTO productos ('+columns.join(', ')+') VALUES\n'+rows(items));
-  reemplazar('en_ubicacion','INSERT INTO en_ubicacion (id, idProd, idUbi, fecha_ini, fecha_fin) VALUES\n'+items.map((p,i)=>`(${i+1}, ${p.id}, ${p.grupo+1}, NULL, NULL)`).join(',\n'));
+  reemplazar('en_ubicacion','INSERT INTO en_ubicacion (id, "idProd", "idUbi", fecha_ini, fecha_fin) VALUES\n'+items.map((p,i)=>`(${i+1}, ${p.id}, ${p.grupo+1}, NULL, NULL)`).join(',\n'));
   const idsPromos=[1020,1024,1080,1088,1124,1136];
-  reemplazar('en_promocion','INSERT INTO en_promocion (id, fecha, precio, idPromo, idProd) VALUES\n'+idsPromos.map((id,i)=>`(${i+1}, CURRENT_DATE, ${(items.find(p=>p.id===id).precio*.8).toFixed(2)}, ${i<4?1:2}, ${id})`).join(',\n'));
-  reemplazar('lista_compra','INSERT INTO lista_compra (id, idUsu, idProd, fecha, cantidad, comprado) VALUES\n'+items.map((p,i)=>`(${i+1}, 1, ${p.id}, CURRENT_DATE, 1, 0)`).join(',\n'));
-  const oldToNew={10:1160,11:1088,12:1080,13:1124,14:1081,15:1100,16:1082,18:1089,60:1000,61:1003,62:1020,63:1024,64:1136,65:1008,66:1096,67:1116};
-  sql=sql.replace(/(INSERT INTO datos_contadores[\s\S]*?ON DUPLICATE KEY UPDATE id=id;)/,block=>block.replace(/^(\(\d+,\s*'[^']+',\s*)(\d+)(,.*)$/gm,(_m,a,id,b)=>a+(oldToNew[id]||id)+b));
-  sql=sql.replace(/(INSERT INTO datos_tiempo[\s\S]*?ON DUPLICATE KEY UPDATE id=id;)/,block=>block.replace(/,\s*\d+,\s*(\d+)\)(,?\r?)$/gm,', NULL, $1)$2'));
+  reemplazar('en_promocion','INSERT INTO en_promocion (id, fecha, precio, "idPromo", "idProd") VALUES\n'+idsPromos.map((id,i)=>`(${i+1}, CURRENT_DATE, ${(items.find(p=>p.id===id).precio*.8).toFixed(2)}, ${i<4?1:2}, ${id})`).join(',\n'));
+  reemplazar('lista_compra','INSERT INTO lista_compra (id, "idUsu", "idProd", fecha, cantidad, comprado) VALUES\n'+items.map((p,i)=>`(${i+1}, 1, ${p.id}, CURRENT_DATE, 1, FALSE)`).join(',\n'));
   fs.writeFileSync(sqlPath,sql);
-  const migration=`-- Sustituye todo el catálogo y sus asignaciones/listas dependientes. Haz un respaldo antes.\n-- Conserva usuarios, ubicaciones, promociones y el historial de estadísticas.\n-- @usuario_lista permite llenar también la lista del usuario indicado, además de la demo.\nSET NAMES utf8mb4;\nUSE m4rket_local;\nSET @usuario_lista = COALESCE(@usuario_lista, 1);\nSTART TRANSACTION;\nDELETE FROM productos;\nINSERT INTO productos (${columns.join(', ')}) VALUES\n${rows(items)};\nDELETE p FROM productos p WHERE NOT EXISTS (SELECT 1 FROM ubicaciones u WHERE u.referencia=CHAR(65+FLOOR((p.id-1000)/40)) AND u.posicion=FLOOR(MOD(p.id-1000,40)/4));\nINSERT INTO en_ubicacion(idProd,idUbi,fecha_ini,fecha_fin) SELECT p.id,u.id,NULL,NULL FROM productos p JOIN ubicaciones u ON u.referencia=CHAR(65+FLOOR((p.id-1000)/40)) AND u.posicion=FLOOR(MOD(p.id-1000,40)/4) ORDER BY p.id;\nINSERT INTO lista_compra(idUsu,idProd,fecha,cantidad,comprado) SELECT u.id,p.id,CURRENT_DATE,1,0 FROM usuarios u CROSS JOIN productos p WHERE u.email='usuario@m4rket.test' OR u.id=@usuario_lista ORDER BY u.id,p.id;\nCOMMIT;\n`;
-  fs.writeFileSync(path.join(root,'database/sustituir-catalogo.sql'),migration);
   const manifestPath=path.join(root,'database/demo-manifest.json'),manifest=JSON.parse(fs.readFileSync(manifestPath));Object.assign(manifest,{description:'Catálogo genérico sin marcas: cuatro productos por ubicación. Valores nutricionales, precios e imágenes ilustrativos.',originalProductIds:[],products:164,shoppingItems:164,productLocations:Object.fromEntries(items.map(p=>[p.id,p.grupo])),catalogo:{productsPerLocation:4,brand:'Sin marca',imageFormat:'SVG',generatedBy:'scripts/generar-catalogo-demo.cjs'}});fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+'\n');
   return {products:items.length,images:items.length,locations:41};
 }

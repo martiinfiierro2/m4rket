@@ -1,5 +1,5 @@
 const { errorInterno } = require('../helpers/errores');
-const { Op } = require('sequelize');
+const { contiene } = require('../helpers/busqueda');
 const bcrypt = require('bcryptjs'); //Para cifrar contraseñas
 const { tipopromo } = require('../models/tipoPromo');
 const  { Promocion } = require('../models/promociones');
@@ -13,7 +13,7 @@ const obtenerPromociones = async(req, res) => {
     const desde = Math.max(0, Number.parseInt(req.query.desde, 10) || 0); //Si no dan nada o no dan un numero es 0
     const registropp = 10;
     const q = String(req.query.q || '').trim().slice(0, 100);
-    const where = q ? { nombre: { [Op.like]: '%' + q.replace(/[\\%_]/g, '\\$&') + '%' } } : {};
+    const where = q ? contiene(Promocion, 'nombre', q) : {};
 
     try{
         let promociones, total;

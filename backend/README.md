@@ -1,5 +1,30 @@
 # API de m4rket
 
-Express y Sequelize sobre MariaDB. Desde la raíz del repositorio usa npm run start:api o npm start para arrancar los tres servicios. Configuración privada en backend/.env.local; ejemplo en .env.example.
+Express y Sequelize sobre Postgres. Un solo código con dos entradas:
+
+| Entrada | Rutas | Uso |
+| --- | --- | --- |
+| `app/publica.js` | `routes/publicas` | App móvil; es la única que se publicará |
+| `app/completa.js` | Las públicas, `routes/web` y `routes/admin` | Local, con el panel (`index.js`) |
+
+## Quiero cambiar…
+
+| Quiero cambiar… | Archivo |
+| --- | --- |
+| Qué puede hacer la app desde internet | `routes/publicas/` |
+| Una ruta del panel | `routes/admin/` |
+| Qué roles entran en la administración | `routes/admin/index.js`; cuentas, en `routes/admin/usuarios.js` |
+| Longitud de la contraseña y datos del registro | `middleware/validar-usuario.js` |
+| Cantidad máxima por línea (`CANTIDAD_MAXIMA`) | `routes/publicas/listaCompra.js` |
+| Campos editables de un producto (`CAMPOS_EDITABLES`) | `controllers/productos.js` |
+| Duración de la sesión (`expiresIn`) | `helpers/jwt.js` |
+| Cómo se compara el texto al buscar | `helpers/busqueda.js` |
+| Conexiones simultáneas a la base (`CONEXIONES_MAXIMAS`) | `database/conexionDB.js` |
+| Tablas | Un archivo nuevo en `../database/migraciones/` |
+| Cabeceras y respuesta ante errores | `app/crear-app.js` |
+
+## Pruebas
+
+`npm run check:api`, desde la raíz, crea una base temporal, ejecuta todas las pruebas y la borra. `npm test`, en esta carpeta, ejecuta solo las que no necesitan datos.
 
 [Instalación y cuentas](../README_LOCAL.md) · [Arquitectura y datos](../docs/arquitectura.md).

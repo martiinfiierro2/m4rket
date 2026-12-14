@@ -4,7 +4,7 @@ Estado consolidado de la rama local · 07/12/2026.
 
 ## 1. Qué es m4rket
 
-Proyecto académico en equipo para localizar productos en un supermercado 3D y gestionar una lista de compra. La recuperación reúne app Ionic, web Angular, API Express y MariaDB con datos de demostración. La web pública y el panel comparten el puerto 4200; Ionic usa el 4201 y ambos acceden a la API del 3030.
+Proyecto académico en equipo para localizar productos en un supermercado 3D y gestionar una lista de compra. La recuperación reúne app Ionic, web Angular, API Express y Postgres con datos de demostración. La web pública y el panel comparten el puerto 4200; Ionic usa el 4201 y ambos acceden a la API del 3030.
 
 La estructura activa y los puntos de entrada están en [estructura.md](./estructura.md). Los motivos de los cambios se conservan en [cambios.md](./cambios.md).
 
@@ -22,13 +22,13 @@ Versiones principales declaradas en los manifiestos del código de referencia; s
 | Gráficos | Apache ECharts 5 | Panel estadístico web y gráfico nutricional existente en la ficha móvil. |
 | Exportación web | Herramientas CSV, SheetJS/XLSX, pdfmake y file-saver | Exportaciones existentes del dataset. |
 | API | Node.js, Express 4 y JavaScript | Endpoints REST, JSON, validaciones y gestión de imágenes. La raíz declara Node ≥20; se han documentado comprobaciones con Node 20 y 24. |
-| Datos | Sequelize 6 con dialecto `mysql` y controlador mysql2 3 | Modelos y relaciones, consultas y agregaciones sobre MariaDB. |
-| Persistencia | MariaDB, InnoDB y SQL | Diez tablas, claves, relaciones y datos de demostración. Entorno local documentado: MariaDB 10.4.32 en XAMPP. |
+| Datos | Sequelize 6 con dialecto `postgres` y controlador pg 8 | Modelos y relaciones, consultas y agregaciones sobre Postgres. |
+| Persistencia | Postgres en Neon | Diez tablas, claves, relaciones y datos de demostración, creados mediante migraciones. |
 | Sesión y configuración | JWT, bcryptjs, express-validator y dotenv | Verificación de contraseñas, tokens, validaciones y configuración local. No implica una política nueva de permisos. |
 | Recursos | OBJ, PNG, SVG y archivos de fotografías | Mobiliario y relleno estáticos; fotos del catálogo servidas por la API desde `uploads`. |
 | Desarrollo y comprobación | Git/GitHub, npm, Angular CLI, TypeScript, ESLint y Playwright CLI | Historial, preparación, compilaciones, revisión y pruebas de navegador. |
 
-El motor mostrado utiliza WebGL2 directamente. Aunque hay dependencias de Three.js en el manifiesto móvil, no se presenta la escena actual como un motor construido con Three.js. Tampoco se utiliza SQLite como base de la recuperación, aunque figure entre las dependencias heredadas del backend. XAMPP aporta MariaDB; la API está escrita en Node.js, no en PHP.
+El motor mostrado utiliza WebGL2 directamente. Aunque hay dependencias de Three.js en el manifiesto móvil, no se presenta la escena actual como un motor construido con Three.js. Tampoco se utiliza SQLite como base de la recuperación, aunque figure entre las dependencias heredadas del backend. La API está escrita en Node.js, no en PHP.
 
 ## 3. Esquema de arquitectura y tecnologías
 
@@ -39,15 +39,15 @@ flowchart TD
   movil -->|"HTTP /api · JSON y x-token"| proxy["Proxy de desarrollo de cada cliente"]
   web -->|"HTTP /api · JSON y x-token"| proxy
   proxy --> api["API compartida · 3030<br/>Node.js + Express"]
-  api --> orm["Modelos y consultas<br/>Sequelize + mysql2"]
-  orm --> db[("MariaDB · 3306<br/>m4rket_local · 10 tablas")]
+  api --> orm["Modelos y consultas<br/>Sequelize + pg"]
+  orm --> db[("Postgres · Neon<br/>10 tablas")]
   api --> fotos["uploads<br/>Fotografías del catálogo"]
   movil --> motor["Motor propio WebGL2<br/>gl-matrix + GLSL + cargador OBJ"]
   motor --> estaticos["assets/motor<br/>OBJ, texturas y shaders"]
   fotos -->|"Foto usada como textura del pin"| motor
 ```
 
-El proxy corresponde al arranque de desarrollo documentado. MariaDB guarda la referencia de la foto, mientras que el archivo se guarda en `uploads`. El navegador descarga los OBJ y shaders estáticos desde la app, y las fotos de producto mediante la API. El motor y MariaDB no se comunican directamente.
+El proxy corresponde al arranque de desarrollo documentado. Postgres guarda la referencia de la foto, mientras que el archivo se guarda en `uploads`. El navegador descarga los OBJ y shaders estáticos desde la app, y las fotos de producto mediante la API. El motor y Postgres no se comunican directamente.
 
 ## 4. Cómo circulan los datos
 
@@ -58,13 +58,13 @@ El proxy corresponde al arranque de desarrollo documentado. MariaDB guarda la re
 3. Si coincide, devuelve un JWT y los datos de identidad necesarios para la sesión.
 4. Los servicios de frontend envían el token vigente mediante la cabecera `x-token` en las peticiones protegidas. La API dispone también de renovación del token.
 
-Las cuentas de aplicación (`usuario`, `admin`, `superAdmin`) son distintas de la cuenta de conexión de MariaDB. Los roles y guards existentes se conservan; los controles de interfaz no equivalen a una política completa de autorización del servidor.
+Las cuentas de aplicación (`usuario`, `admin`, `superAdmin`) son distintas de la cuenta de conexión de Postgres. Los roles y guards existentes se conservan; los controles de interfaz no equivalen a una política completa de autorización del servidor.
 
 ### Del catálogo al mapa
 
-Los servicios de Angular piden productos, lista, promociones y ubicaciones. La API obtiene las relaciones en MariaDB y devuelve JSON. El drawer presenta las fichas y la lista; el motor crea los pines que corresponden a sus productos.
+Los servicios de Angular piden productos, lista, promociones y ubicaciones. La API obtiene las relaciones en Postgres y devuelve JSON. El drawer presenta las fichas y la lista; el motor crea los pines que corresponden a sus productos.
 
-La ubicación no llega como coordenadas GPS o XYZ. MariaDB guarda una referencia y una posición, por ejemplo `A` y `0`. El motor resuelve `A0` contra el índice del mueble definido en el código. Las 41 posiciones son A0–A9, B0–B9, C0–C9, D0–D9 y E0. La distribución y las transformaciones 3D pertenecen a la escena, no a una tabla de coordenadas.
+La ubicación no llega como coordenadas GPS o XYZ. Postgres guarda una referencia y una posición, por ejemplo `A` y `0`. El motor resuelve `A0` contra el índice del mueble definido en el código. Las 41 posiciones son A0–A9, B0–B9, C0–C9, D0–D9 y E0. La distribución y las transformaciones 3D pertenecen a la escena, no a una tabla de coordenadas.
 
 El pin es el OBJ original, hijo de ese mueble, con la fotografía como textura. Al girar cambia su orientación de dibujo hacia la cámara, conservando el centro mundial. El pase visible y el de selección por color usan la misma transformación; tocarlo abre su ficha existente.
 
@@ -75,7 +75,7 @@ sequenceDiagram
   actor Persona
   participant App as App Ionic / drawer
   participant API as API Express
-  participant DB as MariaDB
+  participant DB as Postgres
   participant Motor as Motor WebGL2
   participant Web as Panel Angular
   Persona->>App: Marcar artículo como comprado
@@ -154,9 +154,9 @@ Notación de cardinalidades: [referencia oficial de Mermaid](https://mermaid.js.
 
 La regla de negocio permite como máximo una ubicación por producto y varios productos por ubicación. La API la valida al crear o cambiar la asignación. El diagrama representa las relaciones físicas del esquema.
 
-El esquema SQL contiene diez tablas InnoDB y nueve claves foráneas. `datos_contadores` se relaciona lógicamente con productos y usuarios mediante sus identificadores, pero esas columnas no tienen claves foráneas en el SQL. Por eso se representa por separado y pueden conservarse eventos de productos eliminados.
+El esquema SQL contiene diez tablas y nueve claves foráneas. `datos_contadores` se relaciona lógicamente con productos y usuarios mediante sus identificadores, pero esas columnas no tienen claves foráneas en el SQL. Por eso se representa por separado y pueden conservarse eventos de productos eliminados.
 
-El SQL de instalación reconstruye la estructura a partir de modelos y peticiones; no es una copia de la antigua base universitaria. Su carga inicial incluye seis usuarios, 164 productos genéricos, cuarenta y una ubicaciones y datos demo de promociones, listas y actividad. Esos recuentos describen la importación inicial, no el estado actual de una base utilizada después. [Esquema SQL](../database/m4rket_local.sql) · [Manifiesto demo](../database/demo-manifest.json).
+El SQL de instalación reconstruye la estructura a partir de modelos y peticiones; no es una copia de la antigua base universitaria. Su carga inicial incluye seis usuarios, 164 productos genéricos, cuarenta y una ubicaciones y datos demo de promociones, listas y actividad. Esos recuentos describen la importación inicial, no el estado actual de una base utilizada después. [Esquema SQL](../database/migraciones/001_esquema.sql) · [Manifiesto demo](../database/demo-manifest.json).
 
 ## 6. Nuestro flujo de trabajo
 
@@ -210,4 +210,4 @@ Los proyectos nativos originales se conservan. Por decisión del usuario, prueba
 
 Texto de referencia para el portfolio:
 
-> Proyecto académico desarrollado en equipo para localizar productos mediante un supermercado 3D y organizar una lista de compra. Participación transversal en la app Ionic/Angular, el panel web, la API y los datos. En su recuperación posterior se reconstruyó el entorno local con MariaDB y se trabajó en la estabilidad y presentación del motor WebGL, la navegación, la sincronización de listas y las estadísticas de interacción del panel.
+> Proyecto académico desarrollado en equipo para localizar productos mediante un supermercado 3D y organizar una lista de compra. Participación transversal en la app Ionic/Angular, el panel web, la API y los datos. En su recuperación posterior se reconstruyó el entorno local con Postgres y se trabajó en la estabilidad y presentación del motor WebGL, la navegación, la sincronización de listas y las estadísticas de interacción del panel.

@@ -1,5 +1,5 @@
 const { errorInterno } = require('../helpers/errores');
-const { Op } = require('sequelize');
+const { contiene, mismoTexto } = require('../helpers/busqueda');
 const { tipopromo } = require('../models/tipoPromo');
 
 const obtenerTipoPromocion = async(req, res) => {
@@ -11,7 +11,7 @@ const obtenerTipoPromocion = async(req, res) => {
     const desde = Math.max(0, Number.parseInt(req.query.desde, 10) || 0); //Si no dan nada o no dan un numero es 0
     const registropp = 10;
     const q = String(req.query.q || '').trim().slice(0, 100);
-    const where = q ? { nombre: { [Op.like]: '%' + q.replace(/[\\%_]/g, '\\$&') + '%' } } : {};
+    const where = q ? contiene(tipopromo, 'nombre', q) : {};
 
     try{
         let tipopromociones, total;
@@ -57,7 +57,7 @@ const crearTipoPromocion = async(req, res) => {
     try{
         const { nombre } = req.body;
 
-        const nombretipopromo = await tipopromo.findOne({ where: { nombre }});
+        const nombretipopromo = await tipopromo.findOne({ where: mismoTexto(tipopromo, 'nombre', nombre)});
         if(nombretipopromo){
             return res.json({
                 ok: false,
@@ -88,7 +88,7 @@ const actualizarTipoPromocion = async(req, res) => {
         const { nombre, descripcion, modificador } = req.body;
 
 
-        const tipopromocion = await tipopromo.findOne({ where: { nombre }});
+        const tipopromocion = await tipopromo.findOne({ where: mismoTexto(tipopromo, 'nombre', nombre)});
         if(tipopromocion && tipopromocion.id !== Number(id)){
             return res.status(400).json({
                 ok: false,

@@ -1,0 +1,123 @@
+# Diario del despliegue: qué se hizo y por qué
+
+Cómo pasa m4rket de funcionar en un ordenador a tener una dirección pública. Cada paso explica **cómo era antes, qué cambió, por qué y dónde está**. El [registro de cambios](./cambios.md) guarda el detalle técnico; este documento es para entender las decisiones.
+
+Última actualización: 14/12/2026. Cada paso se guarda en un commit y cada fase termina con una subida a GitHub.
+
+## Por dónde vamos
+
+| Fase | Contenido | Estado |
+| --- | --- | --- |
+| 1 | Análisis de arquitectura y seguridad | Hecha |
+| 2 | Preparar el código: permisos, Postgres y Vercel | En curso: pasos 2.1 a 2.6 hechos |
+| 3 | Modo demo: cuenta de prueba, límites y reinicio diario | Pendiente |
+| 4 | Base de datos de producción en Neon | Pendiente |
+| 5 | Publicar en Vercel | Pendiente |
+| 6 | Verificar y actualizar el README | Pendiente |
+| 7 | Demo del panel para el portfolio | Pendiente |
+
+## La idea general
+
+| Parte | Dónde estará | Quién entra |
+| --- | --- | --- |
+| App móvil y su API | Vercel, pública | Cualquiera |
+| Panel y API completa | Solo en local | El personal |
+| Base de datos | Neon, en Frankfurt | Las dos API |
+
+## Fase 1 · Análisis
+
+Se revisó el código sin cambiar nada. Lo que impedía publicar:
+
+- **Cualquiera podía crearse una cuenta de superAdmin.** El servidor aceptaba el rol que enviara el navegador.
+- **Los permisos solo estaban en la pantalla.** Ocultar un botón no protege: la API se puede llamar sin usar la web.
+- **Se podían ver y cambiar listas ajenas** cambiando un número en la petición.
+- **La base era MariaDB**, y Neon solo ofrece Postgres.
+
+No se encontraron contraseñas en las ramas publicadas en GitHub.
+
+## Fase 2 · Preparar el código
+
+### 2.1 Ramas
+
+- **Qué:** etiqueta `original-abp-2024` sobre `main` y rama `feature/despliegue-vercel`.
+- **Por qué:** la etiqueta marca para siempre el proyecto original del equipo. Así `main` podrá avanzar sin perder esa referencia.
+
+### 2.2 Dependencias
+
+- **Qué:** entran `pg` (conexión con Postgres) y `helmet` (cabeceras de seguridad). Salen `mysql`, `mysql2`, `sqlite3`, `fs`, `http`, `uuid` y `cors`. Node pasa a la versión 24.
+- **Por qué:** cada paquete es código ajeno que hay que vigilar. Los avisos de seguridad del backend bajaron de 35 a 4, todos moderados. Vercel ya no admite Node 20.
+- **`cors`:** servía para que otras webs llamaran a la API. La app la llama desde su misma dirección, así que es más seguro no permitirlo.
+
+### 2.3 Una API pública y otra completa
+
+- **Antes:** una sola API con todo.
+- **Ahora:** [publica.js](../backend/app/publica.js) para la app y [completa.js](../backend/app/completa.js), que añade la administración. Comparten todo el código.
+- **Por qué:** Vercel publicará solo la primera. Borrar un producto allí responde «no existe», porque esa ruta no está cargada. Lo que no se publica no se puede atacar.
+- **Por qué no dos carpetas:** habría que corregir cada fallo dos veces.
+
+### 2.4 Seguridad
+
+| Antes | Ahora | Por qué |
+| --- | --- | --- |
+| El registro aceptaba cualquier rol | Siempre crea `usuario` | Nadie puede darse permisos a sí mismo |
+| La lista usaba el usuario que enviaba el navegador | Usa el de la sesión | Ese dato lo puede cambiar cualquiera; la sesión va firmada |
+| La sesión viajaba en la dirección de las fotos | Solo en una cabecera | Las direcciones quedan en historiales y registros |
+| Los errores devolvían detalles internos | Un mensaje corto; el detalle queda en el servidor | Esos detalles ayudan a atacar |
+| La foto de un producto admitía cualquier texto | Solo la cambia la subida de archivos | Ese texto se usaba para borrar el archivo anterior |
+| Contraseñas sin mínimo | 8 caracteres o más | Las cortas se adivinan |
+
+### 2.5 Neon
+
+- **Qué:** un proyecto Postgres en Frankfurt con dos ramas de datos, `main` (producción) y `dev` (pruebas).
+- **Por qué Frankfurt:** la API estará en la misma región. Cada petición hace varias consultas, y la distancia se paga en todas.
+- **Por qué dos ramas:** son copias independientes. Un error en `dev` no llega a producción.
+- **Por qué dos direcciones:**
+  - `DATABASE_URL` lleva `-pooler`, un intermediario que reparte pocas conexiones entre muchas peticiones. Vercel puede abrir muchas funciones a la vez y agotaría las conexiones directas.
+  - `DIRECT_URL` conecta sin intermediario. Crear tablas necesita una misma sesión de principio a fin.
+
+### 2.6 De MariaDB a Postgres
+
+Las dos usan SQL, pero no se comportan igual. Estas son las diferencias que afectaban al proyecto:
+
+| Tema | MariaDB | Postgres | Solución |
+| --- | --- | --- | --- |
+| **Tildes y mayúsculas** | Las ignoraba al comparar, por la configuración de la base (`utf8mb4_unicode_ci`) | Las distingue: «platano» no encuentra «Plátano» | [busqueda.js](../backend/helpers/busqueda.js) quita tildes y mayúsculas en los dos lados, con la extensión `unaccent` |
+| **Correo repetido** | `Ana@x.es` y `ana@x.es` eran iguales | Serían dos cuentas | Se guarda en minúsculas y el índice único compara en minúsculas |
+| **Nombres con mayúsculas** | `idProd` funciona tal cual | Sin comillas lo lee como `idprod` y falla | Comillas en el SQL escrito a mano |
+| **Recuentos** | `COUNT` llega como número | Llega como texto, porque admite cifras enormes | Se convierte a entero en la consulta |
+| **Orden sin indicar** | Solía salir por `id` | Puede cambiar tras editar una fila, y la paginación repetiría productos | Todos los listados paginados ordenan por `id` |
+| **Fechas** | `DATE_FORMAT` | No existe | `TO_CHAR` |
+| **Número automático** | `AUTO_INCREMENT` se adelanta solo | No se entera de los `id` puestos a mano | La carga de datos adelanta el contador |
+| **Decimales en un entero** | Los redondea | Da error | La API redondea los segundos de uso |
+
+Otras decisiones:
+
+- **Migraciones** ([database/migraciones](../database/migraciones)): archivos numerados que crean o cambian tablas. La base anota cuáles ha aplicado, así que repetir el comando no hace daño. Sustituyen a importar un SQL a mano en phpMyAdmin.
+- **Todo o nada:** si una migración falla a medias, se deshace entera.
+- **Datos de ejemplo repetibles** ([semilla.sql](../database/semilla.sql)): si algo ya existe, no se duplica ni se modifica.
+- **Contraseña del personal:** la de las cuentas de ejemplo está publicada en el README. Las de `admin` y `superAdmin` usan ahora `SUPERADMIN_PASSWORD`, que solo está en `.env.local`.
+- **Conexión cifrada y comprobada:** además de cifrar, se verifica el certificado de Neon, para no hablar con un servidor que se haga pasar por él.
+- **Pocas conexiones por función** (`CONEXIONES_MAXIMAS` en [conexionDB.js](../backend/database/conexionDB.js)): muchas funciones con muchas conexiones agotarían el límite.
+
+**Qué se nota al usarlo:** hace falta internet, aunque no XAMPP. Tras unos minutos sin uso, Neon se duerme para no gastar, y la primera petición tarda algo más.
+
+**Qué no se ha tocado:** la base MariaDB del ordenador sigue en XAMPP con sus datos, que no se han copiado a Neon.
+
+## Comandos
+
+| Quiero… | Comando |
+| --- | --- |
+| Crear o actualizar las tablas | `npm run db:migrar` |
+| Cargar los datos de ejemplo | `npm run db:semilla` |
+| Probar la API en una base temporal | `npm run check:api` |
+| Arrancar todo | `npm start` |
+
+Los dos primeros actúan sobre la base de `DIRECT_URL` y muestran a cuál se conectan.
+
+## Palabras que aparecen
+
+- **Función serverless:** el servidor solo existe mientras atiende una petición. No hay un ordenador encendido todo el día.
+- **Variable de entorno:** un valor que se configura fuera del código, como una contraseña.
+- **Migración:** un cambio de la estructura de la base guardado como archivo.
+- **Semilla (*seed*):** los datos iniciales de ejemplo.
+- **Pooler:** intermediario que comparte pocas conexiones entre muchas peticiones.

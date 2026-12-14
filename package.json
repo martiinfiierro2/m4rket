@@ -12,7 +12,9 @@
     "build": "node scripts/local.cjs build",
     "build:web": "node scripts/local.cjs build:web",
     "build:mobile": "node scripts/local.cjs build:mobile",
-    "check:api": "node scripts/local.cjs check"
+    "check:api": "node scripts/base-datos.cjs probar",
+    "db:migrar": "node scripts/base-datos.cjs migrar",
+    "db:semilla": "node scripts/base-datos.cjs semilla"
   },
   "engines": {
     "node": "24.x"

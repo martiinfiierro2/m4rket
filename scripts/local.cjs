@@ -40,7 +40,7 @@ function angular(name, args) {
 }
 function serve(name) {
   if (!fs.existsSync(path.join(root,'backend/.env.local'))) {
-    throw new Error('Falta backend/.env.local. Ejecuta npm run setup y configura tu MariaDB.');
+    throw new Error('Falta backend/.env.local. Ejecuta npm run setup y añade las direcciones de Neon.');
   }
   if (name === 'api') return run(['index.js'], projectPath(name));
   return angular(name, ['serve','--host','127.0.0.1','--port',name==='web'?'4200':'4201','--proxy-config','proxy.conf.json']);
@@ -57,9 +57,9 @@ async function setup() {
   if (!fs.existsSync(envFile)) {
     const example = fs.readFileSync(path.join(root,'backend/.env.example'),'utf8');
     fs.writeFileSync(envFile, example.replace('CAMBIA_ESTA_CLAVE_LOCAL',randomBytes(48).toString('base64url')), {flag:'wx'});
-    console.log('Creado backend/.env.local con una clave JWT nueva. Configura ahí tu MariaDB.');
+    console.log('Creado backend/.env.local con una clave JWT nueva. Añade ahí las direcciones de Neon y SUPERADMIN_PASSWORD.');
   } else { console.log('Conservado backend/.env.local sin cambios.'); }
-  console.log('Preparación terminada. Importa database/m4rket_local.sql en tu MariaDB y ejecuta npm start.');
+  console.log('Preparación terminada. Ejecuta npm run db:migrar, npm run db:semilla y npm start.');
 }
 async function build(name) { await angular(name,['build','--output-path',path.join(root,'dist',name)]); }
 (async () => {
@@ -70,6 +70,5 @@ async function build(name) { await angular(name,['build','--output-path',path.jo
   else if (action === 'build') { await build('web'); await build('mobile'); }
   else if (action === 'build:web') await build('web');
   else if (action === 'build:mobile') await build('mobile');
-  else if (action === 'check') await run([path.join(__dirname,'verify-local.cjs')]);
   else throw new Error('Acción desconocida: ' + action);
 })().catch(error => { console.error(error.message); stopChildren(); process.exitCode=1; });

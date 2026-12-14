@@ -3,6 +3,7 @@ const { Producto } = require('../models/productos');
 const { Ubicacion } = require('../models/ubicaciones');
 const { Promocion } = require('../models/promociones');
 const { Op } = require('sequelize');
+const { contiene } = require('../helpers/busqueda');
 
 const FOTO_POR_DEFECTO = 'no-imagen.png';
 const CAMPOS_EDITABLES = ['nombre', 'marca', 'categoria', 'stock', 'precio', 'precio_kg', 'ingredientes', 'valor_energetico',
@@ -224,9 +225,9 @@ const buscarProducto = async(req, res) => {
                             order: [['id', 'ASC']],
                             where: {
                                 [Op.or]: [
-                                    { nombre: { [Op.like]: `%${datos}%` } },
-                                    { marca: { [Op.like]: `%${datos}%` } },
-                                    { categoria: { [Op.like]: `%${datos}%` } },
+                                    contiene(Producto, 'nombre', datos),
+                                    contiene(Producto, 'marca', datos),
+                                    contiene(Producto, 'categoria', datos),
                                 ],
                             },
                             offset: desde,

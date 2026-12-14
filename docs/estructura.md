@@ -4,14 +4,20 @@ Rama local · 07/12/2026. La carpeta m4rket contiene el proyecto; local es una r
 
 ```text
 backend/
+  app/           publica.js (app móvil) y completa.js (pública + administración); crear-app.js es lo común.
+  routes/
+    publicas/    Lo que usa la app: acceso, registro, catálogo, lista propia, eventos y fotos.
+    admin/       Gestión del establecimiento; exige rol admin o superAdmin.
+    web/         Consulta sin sesión de la página dataset.
   controllers/   Peticiones de usuarios, productos, listas, promociones y estadísticas.
-  routes/        Rutas Express y validaciones.
   models/        Diez modelos Sequelize y relaciones.
   services/      Agregación de estadísticas.
   middleware/   Sesión, roles y validación de campos.
+  config/       Carga del entorno y comprobación de la clave JWT.
+  tests/        Permisos de las dos API.
   helpers/      Funciones compartidas de autenticación y datos.
-  database/     Conexión MariaDB.
-  index.js      Arranque de la API.
+  database/     Conexión a Postgres.
+  index.js      Arranque local de la API completa.
 
 frontend/admin-view/frontEnd/
   src/app/auth/                  Acceso del personal.
@@ -43,21 +49,21 @@ frontend/user-view/VersionMovil/
   src/environments/ y src/theme/       Entorno y estilos de Ionic.
   android/, ios/ y resources/          Fuentes y recursos nativos originales.
 
-database/         Esquema con catálogo genérico, manifiesto y SQL de sustitución.
-scripts/          Arranque, comprobación y generadores de relleno OBJ/catálogo.
+database/         Migraciones del esquema, semilla con los datos demo y manifiesto.
+scripts/          Arranque, base de datos, pruebas y generadores de relleno OBJ/catálogo.
 uploads/          Fotografías servidas por la API; sus nombres se guardan en la base.
 docs/             Arquitectura, cambios, fórmulas, pruebas, diseño y capturas.
 ```
 
 ## Puntos de entrada
 
-- scripts/local.cjs coordina los comandos de la raíz.
+- scripts/local.cjs coordina los comandos de la raíz; scripts/base-datos.cjs, las migraciones, la semilla y las pruebas.
 - backend/index.js inicia Express. backend/.env.example documenta su configuración; .env.local es privado.
 - frontend/admin-view/frontEnd/src/app/app.routes.ts define la web y el panel.
 - frontend/user-view/VersionMovil/src/app/app-routing.module.ts define las rutas Ionic.
 - engine/scene/gestor-pines.ts gestiona los productos por ubicación; grupos-pines.ts calcula su disposición.
 - scripts/generar-productos-lineales.cjs conserva la fuente reproducible del relleno genérico del mapa.
-- scripts/generar-catalogo-demo.cjs define 164 productos sin marcas y sus ilustraciones SVG; regenera SQL y manifiesto sin acceder a MariaDB.
+- scripts/generar-catalogo-demo.cjs define 164 productos sin marcas y sus ilustraciones SVG; regenera SQL y manifiesto sin acceder a la base.
 
 ## Material retirado de la rama
 

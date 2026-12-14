@@ -190,3 +190,14 @@ Estado: aplicado y verificado en la rama **feature/despliegue-vercel**. Pasos 2.
 - Dependencias: añadidas pg y helmet; retiradas mysql, sqlite3, fs, http, uuid y cors; actualizadas las demás dentro de su versión mayor. mysql2 se mantiene hasta el paso a Postgres. Node 24.
 
 Verificación en [pruebas](./pruebas.md).
+
+## Núcleo 56 — De MariaDB a Postgres (14/12/2026)
+
+Estado: aplicado y verificado en la rama **feature/despliegue-vercel** y en la rama de datos dev de Neon. Pasos 2.5 y 2.6. Los motivos están en el [diario del despliegue](./despliegue.md).
+
+- Esquema en database/migraciones/001_esquema.sql y datos en database/semilla.sql. scripts/base-datos.cjs los aplica; el generador del catálogo escribe ya la semilla.
+- Conexión con DATABASE_URL, certificado verificado y hasta cinco conexiones por proceso.
+- Búsquedas sin distinguir tildes ni mayúsculas en helpers/busqueda.js; %, _ y \ se buscan como texto. Correo único sin distinguir mayúsculas.
+- Estadísticas adaptadas: nombres entre comillas, TO_CHAR y recuentos numéricos. Orden por id en los listados paginados.
+- admin y superAdmin usan SUPERADMIN_PASSWORD en lugar de la contraseña publicada.
+- Retirados mysql2, scripts/verify-local.cjs, m4rket_local.sql y sustituir-catalogo.sql; siguen en el historial de Git. La MariaDB del equipo no se ha modificado.

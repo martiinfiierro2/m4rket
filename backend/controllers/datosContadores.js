@@ -2,6 +2,10 @@ const { errorInterno } = require('../helpers/errores');
 const { DatosContadores} = require('../models/datosContadores');
 const { Op, Sequelize } = require('sequelize');
 
+// COUNT y AVG llegan como texto desde Postgres; se piden ya como número.
+const total = expresion => Sequelize.cast(expresion, 'integer');
+const recuento = [total(Sequelize.fn('COUNT', Sequelize.col('*'))), 'totalCount'];
+
 async function obtenerDatosContadores(req, res) {
     const nombre = req.query.nombre;
     const inicio = req.query.inicio;
@@ -27,28 +31,28 @@ async function obtenerDatosContadores(req, res) {
             where.nombre = porProducto;
             if (nombre === 'buscadousu') where.id_usuario = idUsuario;
             datosContadores = await DatosContadores.findAll({
-                attributes: ['idProd', [Sequelize.fn('COUNT', Sequelize.col('*')), 'totalCount']],
+                attributes: ['idProd', recuento],
                 where,
                 group: ['idProd'],
-                order: [[Sequelize.literal('totalCount'), 'DESC'], ['idProd', 'ASC']],
+                order: [[Sequelize.literal('"totalCount"'), 'DESC'], ['idProd', 'ASC']],
                 ...(nombre === 'buscadousu' ? { limit: 5 } : {})
             });
         } else if (eventos.includes(nombre)) {
             datosContadores = await DatosContadores.findAll({
-                attributes: [[Sequelize.literal('DATE(fecha)'), 'fecha'], [Sequelize.fn('COUNT', Sequelize.col('*')), 'totalCount']],
+                attributes: [[Sequelize.literal('DATE(fecha)'), 'fecha'], recuento],
                 where: { ...where, nombre },
                 group: [Sequelize.literal('DATE(fecha)')],
                 order: [[Sequelize.literal('fecha'), 'ASC']]
             });
         } else if (nombre === 'mediatiempos') {
             datosContadores = await DatosContadores.findAll({
-                attributes: ['id_usuario', [Sequelize.fn('AVG', Sequelize.col('tiempo_uso')), 'media_tiempo_uso']],
+                attributes: ['id_usuario', [Sequelize.cast(Sequelize.fn('AVG', Sequelize.col('tiempo_uso')), 'double precision'), 'media_tiempo_uso']],
                 where: { ...where, nombre: 'activo', tiempo_uso: { [Op.not]: null } },
                 group: ['id_usuario']
             });
         } else if (nombre === 'usuariounico') {
             datosContadores = await DatosContadores.findAll({
-                attributes: [[Sequelize.literal('COUNT(DISTINCT id_usuario)'), 'total_usuarios']],
+                attributes: [[total(Sequelize.literal('COUNT(DISTINCT id_usuario)')), 'total_usuarios']],
                 where: { ...where, nombre: 'activo' }
             });
         } else {
@@ -65,7 +69,8 @@ const crearDatosContadores = async(req, res) => {
         // Usuario y fecha los pone el servidor: si no, se podrían falsear las estadísticas.
         const { nombre, idProd, tiempo_uso } = req.body;
         const datosContador = await DatosContadores.create({
-            nombre, idProd, id_usuario: String(req.uid), fecha: new Date(), tiempo_uso
+            nombre, idProd, id_usuario: String(req.uid), fecha: new Date(),
+            tiempo_uso: tiempo_uso == null ? null : Math.round(tiempo_uso) // La columna guarda segundos enteros.
         });
 
         res.json({

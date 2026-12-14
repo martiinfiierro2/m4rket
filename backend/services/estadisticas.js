@@ -75,31 +75,31 @@ async function obtenerPanel(inicio, fin) {
     const tiempoValido = "d.nombre = 'activo' AND d.tiempo_uso IS NOT NULL AND d.tiempo_uso >= 0";
     const periodoSql = "CASE WHEN d.fecha >= :inicio THEN 'actual' ELSE 'anterior' END";
     const duraciones = `
-        SUM(CASE WHEN ${tiempoValido} THEN 1 ELSE 0 END) AS tramosConDuracion,
-        SUM(CASE WHEN ${tiempoValido} THEN d.tiempo_uso ELSE 0 END) AS segundosTotales,
-        SUM(CASE WHEN ${tiempoValido} AND ${usuario} IS NOT NULL THEN d.tiempo_uso ELSE 0 END) AS segundosIdentificados`;
-    const vigente = 'e.idProd = d.idProd AND (e.fecha_ini IS NULL OR e.fecha_ini <= d.fecha) AND (e.fecha_fin IS NULL OR d.fecha < e.fecha_fin)';
+        SUM(CASE WHEN ${tiempoValido} THEN 1 ELSE 0 END) AS "tramosConDuracion",
+        SUM(CASE WHEN ${tiempoValido} THEN d.tiempo_uso ELSE 0 END) AS "segundosTotales",
+        SUM(CASE WHEN ${tiempoValido} AND ${usuario} IS NOT NULL THEN d.tiempo_uso ELSE 0 END) AS "segundosIdentificados"`;
+    const vigente = 'e."idProd" = d."idProd" AND (e.fecha_ini IS NULL OR e.fecha_ini <= d.fecha) AND (e.fecha_fin IS NULL OR d.fecha < e.fecha_fin)';
     const queries = [
         `SELECT ${periodoSql} AS periodo, ${columnas}, COUNT(DISTINCT ${usuario}) AS usuarios, ${duraciones}
          FROM datos_contadores d WHERE d.nombre IN (:eventos) AND d.fecha >= :desde AND d.fecha < :hasta
          GROUP BY periodo`,
-        `SELECT ${periodoSql} AS periodo, DATE_FORMAT(d.fecha, '%Y-%m-%d') AS fecha, ${columnas},
+        `SELECT ${periodoSql} AS periodo, TO_CHAR(d.fecha, 'YYYY-MM-DD') AS fecha, ${columnas},
           COUNT(DISTINCT ${usuario}) AS usuarios,
-          COUNT(DISTINCT CASE WHEN ${tiempoValido} THEN ${usuario} END) AS usuariosConTiempo
+          COUNT(DISTINCT CASE WHEN ${tiempoValido} THEN ${usuario} END) AS "usuariosConTiempo"
          FROM datos_contadores d WHERE d.nombre IN (:eventos) AND d.fecha >= :desde AND d.fecha < :hasta
-         GROUP BY periodo, DATE_FORMAT(d.fecha, '%Y-%m-%d') ORDER BY fecha`,
-        `SELECT d.idProd, p.nombre, p.foto, p.categoria, ${columnas}
-         FROM datos_contadores d LEFT JOIN productos p ON p.id = d.idProd
-         WHERE d.nombre IN (:eventosProducto) AND d.idProd > 0 AND d.fecha >= :inicio AND d.fecha < :hasta
-         GROUP BY d.idProd, p.nombre, p.foto, p.categoria ORDER BY d.idProd`,
+         GROUP BY periodo, TO_CHAR(d.fecha, 'YYYY-MM-DD') ORDER BY fecha`,
+        `SELECT d."idProd", p.nombre, p.foto, p.categoria, ${columnas}
+         FROM datos_contadores d LEFT JOIN productos p ON p.id = d."idProd"
+         WHERE d.nombre IN (:eventosProducto) AND d."idProd" > 0 AND d.fecha >= :inicio AND d.fecha < :hasta
+         GROUP BY d."idProd", p.nombre, p.foto, p.categoria ORDER BY d."idProd"`,
         `SELECT TRIM(z.referencia) AS referencia, COUNT(DISTINCT d.id) AS consultas
          FROM datos_contadores d JOIN en_ubicacion e ON ${vigente}
-         JOIN ubicaciones z ON z.id = e.idUbi AND TRIM(z.referencia) <> ''
+         JOIN ubicaciones z ON z.id = e."idUbi" AND TRIM(z.referencia) <> ''
          WHERE d.nombre IN ('buscado', 'localizado') AND d.fecha >= :inicio AND d.fecha < :hasta
          GROUP BY TRIM(z.referencia) ORDER BY consultas DESC, referencia ASC`,
-        `SELECT COUNT(*) AS sinUbicacion FROM datos_contadores d
+        `SELECT COUNT(*) AS "sinUbicacion" FROM datos_contadores d
          WHERE d.nombre IN ('buscado', 'localizado') AND d.fecha >= :inicio AND d.fecha < :hasta
-         AND NOT EXISTS (SELECT 1 FROM en_ubicacion e JOIN ubicaciones z ON z.id = e.idUbi
+         AND NOT EXISTS (SELECT 1 FROM en_ubicacion e JOIN ubicaciones z ON z.id = e."idUbi"
            WHERE ${vigente} AND TRIM(z.referencia) <> '')`
     ];
     // Una misma instantánea para que totales, rankings y zonas sean coherentes durante una carga.

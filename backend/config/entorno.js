@@ -9,3 +9,4 @@ const LONGITUD_MINIMA_SECRETO = 32;
 if ((process.env.JWTSECRETA || '').length < LONGITUD_MINIMA_SECRETO) {
     throw new Error(`JWTSECRETA debe tener al menos ${LONGITUD_MINIMA_SECRETO} caracteres. Revisa backend/.env.local.`);
 }
+if (!process.env.DATABASE_URL) throw new Error('Falta DATABASE_URL, la dirección de Postgres. Revisa backend/.env.local.');

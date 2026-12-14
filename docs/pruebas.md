@@ -81,3 +81,13 @@ Sobre una MariaDB temporal y separada, con los datos de demostración. No se ha 
 | Compilación de producción de web y app | Correctas |
 | Recorrido en navegador | 13/13: registro, búsqueda, alta en la lista, acceso del personal y pantallas del panel, sin errores JavaScript ni tokens en direcciones |
 | Lint de la app | 3 avisos en líneas no modificadas en este núcleo |
+
+## Núcleo 56 — Postgres en Neon (14/12/2026)
+
+| Comprobación | Resultado |
+| --- | --- |
+| npm run check:api, en una base temporal de la rama dev | 15/15: permisos, búsqueda, paginación, estadísticas contrastadas con los eventos guardados y cuentas |
+| Semilla aplicada dos veces | Mismos recuentos: 6 usuarios, 164 productos, 41 ubicaciones y 336 eventos |
+| Compilación de web y app | Correctas |
+| Recorrido en navegador contra Neon | 13/13, sin errores JavaScript |
+| Limpieza | Base temporal borrada; retirados el usuario y los eventos del recorrido |
