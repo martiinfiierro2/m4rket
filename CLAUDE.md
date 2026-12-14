@@ -5,7 +5,8 @@ Proyecto académico del equipo **4AM · ABP 2023/24** (autoría conjunta), recup
 ## Ramas y remotos
 
 - La etiqueta **`original-abp-2024`** conserva el trabajo original del equipo. No moverla ni reescribir `main` o las ramas históricas.
-- Cada desarrollo va en una rama `feature/<nombre>`. El despliegue está en `feature/despliegue-vercel`, que parte de `local` y se fusionará en `main` antes de publicar.
+- Cada desarrollo va en una rama `feature/<nombre>` creada desde `main` actualizada. `main` está protegida: solo admite cambios por petición de cambios, que fusiona Martín con «Create a merge commit».
+- Publicada en https://m4rket.vercel.app. Un merge en `main` compila en Vercel; la versión la publica Martín con **Promote**. Si hay migración, `db:produccion` va antes de publicar.
 - Despliegue por fases ([docs/despliegue.md](docs/despliegue.md)): desglosar los pasos y esperar el OK; un commit por paso y un push por fase.
 - `origin` = GitHub; `espejo-local` = respaldo del repo original dentro de `.git/`. No tocar el espejo.
 

@@ -142,3 +142,14 @@ Con un servidor temporal que aplica las reglas de vercel.json y la función api/
 | Generador del catálogo tras separar los archivos | Salida idéntica |
 | Rama main de Neon, tras npm run db:produccion | 164 productos, 0 cuentas; m4rket_app sin privilegios de administración |
 | API pública con la configuración de producción, desde local | Busca productos; la cuenta demo no entra (400) y la administración no existe (404) |
+
+## Núcleo 61 — revisión de la web publicada (14/12/2026)
+
+| Comprobación en https://m4rket.vercel.app | Resultado |
+| --- | --- |
+| Sesiones, permisos, listas ajenas, SQL, entradas malformadas y límites de acceso | 52 comprobaciones correctas. La búsqueda «%» devuelve el único producto que contiene ese signo |
+| Scripts en línea, onerror, script y envío a otro dominio, e iframe, en Chrome | Los cinco bloqueados |
+| Rutas del panel y archivos privados | 404; subir fotos, 405 |
+| Pantalla de inicio en Chrome a 390 px | Sin errores ni peticiones a otros dominios |
+| Registro, búsqueda, lista y mapa 3D | Probados a mano |
+| Limpieza de producción | Las 2 cuentas de prueba, borradas; 164 productos |

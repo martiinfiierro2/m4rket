@@ -6,6 +6,8 @@ La etiqueta **original-abp-2024** conserva el trabajo original del equipo; la re
 
 Se ha corregido el renderizado que forzaba revisiones continuas de Angular y se han [pulido las imágenes de los productos](./docs/capturas/productos-genericos.png). Las medidas y el código cambiado están en el núcleo 53 del [registro de cambios](./docs/cambios.md).
 
+**Probar la app: [m4rket.vercel.app](https://m4rket.vercel.app)**. Se puede crear una cuenta en la propia app. El panel de administración no está publicado: solo funciona en local.
+
 ![App con el supermercado 3D](./docs/capturas/app-mapa.png)
 
 ## Arrancar
@@ -53,6 +55,10 @@ m4rket/
 ```
 
 Las dependencias, compilaciones, configuración privada y respaldos locales están ignorados por Git. Consulta el [mapa de carpetas](./docs/estructura.md).
+
+## Publicación
+
+La app y su API reducida están en Vercel; los datos, en Postgres de Neon, ambos en Frankfurt. Solo se publica la rama main, que admite cambios únicamente mediante una petición de cambios, y cada versión espera una aprobación manual en Vercel. El [diario del despliegue](./docs/despliegue.md) explica las decisiones y la revisión de seguridad.
 
 ## Quiero cambiar…
 
