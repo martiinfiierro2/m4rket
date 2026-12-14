@@ -16,7 +16,8 @@
     "build:vercel": "node scripts/local.cjs build:vercel",
     "check:api": "node scripts/base-datos.cjs probar",
     "db:migrar": "node scripts/base-datos.cjs migrar",
-    "db:semilla": "node scripts/base-datos.cjs semilla"
+    "db:semilla": "node scripts/base-datos.cjs semilla",
+    "db:produccion": "node scripts/base-datos.cjs produccion"
   },
   "engines": {
     "node": "24.x"

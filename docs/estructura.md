@@ -14,7 +14,7 @@ backend/
   services/      Agregación de estadísticas.
   middleware/   Sesión, roles y validación de campos.
   config/       Carga del entorno y comprobación de la clave JWT.
-  tests/        Permisos de las dos API.
+  tests/        Permisos de las dos API y del usuario de Postgres publicado.
   helpers/      Funciones compartidas de autenticación y datos.
   database/     Conexión a Postgres.
   index.js      Arranque local de la API completa.
@@ -51,7 +51,7 @@ frontend/user-view/VersionMovil/
 
 api/              Función de Vercel: carga la API pública.
 vercel.json       Compilación, región, rutas y cabeceras de la publicación.
-database/         Migraciones del esquema, semilla con los datos demo y manifiesto.
+database/         Migraciones del esquema, catálogo, semilla con las cuentas y la actividad demo, y manifiesto.
 scripts/          Arranque, base de datos, pruebas y generadores de relleno OBJ/catálogo.
 uploads/          Fotografías servidas por la API; sus nombres se guardan en la base.
 docs/             Arquitectura, cambios, fórmulas, pruebas, diseño y capturas.

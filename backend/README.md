@@ -22,6 +22,7 @@ Express y Sequelize sobre Postgres. Un solo código con dos entradas:
 | Cómo se compara el texto al buscar | `helpers/busqueda.js` |
 | Conexiones simultáneas a la base (`CONEXIONES_MAXIMAS`) | `database/conexionDB.js` |
 | Tablas | Un archivo nuevo en `../database/migraciones/` |
+| Qué puede hacer la app publicada en la base (`PERMISOS_APP`) | `../scripts/base-datos.cjs` |
 | Cabeceras y respuesta ante errores | `app/crear-app.js`; las de la app publicada, en `../vercel.json` |
 | Variables obligatorias para arrancar | `config/entorno.js` |
 

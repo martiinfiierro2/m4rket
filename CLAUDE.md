@@ -15,7 +15,7 @@ Proyecto académico del equipo **4AM · ABP 2023/24** (autoría conjunta), recup
 - `api/index.js` y `vercel.json`: función, compilación, rutas y cabeceras de Vercel. La administración nunca se publica.
 - `frontend/admin-view/frontEnd/`: web Angular 17 (pública + panel de trabajadores), puerto 4200.
 - `frontend/user-view/VersionMovil/`: app Ionic 7 / Angular 17 con el motor 3D (`MotorComponent`), puerto 4201.
-- `database/`: `migraciones/` (una ya aplicada no se edita: se añade otra) y `semilla.sql`, que escribe `scripts/generar-catalogo-demo.cjs`.
+- `database/`: `migraciones/` (una ya aplicada no se edita: se añade otra) `catalogo.sql` (dev y producción) y `semilla.sql` (cuentas y actividad, solo dev). Los productos los escribe `scripts/generar-catalogo-demo.cjs`.
 - `scripts/local.cjs`: preparación, arranque y compilación; `scripts/base-datos.cjs`: migraciones, semilla y pruebas. `docs/`: arquitectura, cambios por núcleos, pruebas, estadísticas y diario del despliegue.
 
 ## Comandos (desde la raíz)
@@ -26,14 +26,15 @@ npm start           # API + web + app (requiere internet, por Neon)
 npm run start:api | start:web | start:mobile
 npm run build | build:web | build:mobile | build:vercel
 npm run db:migrar | db:semilla   # escriben en la base de DIRECT_URL: pedir confirmación
+npm run db:produccion            # escribe en producción: pedir siempre confirmación
 npm run check:api   # pruebas de la API en una base temporal que crea y borra
 ```
 
 ## Reglas
 
 - Base de datos: Neon tiene dos ramas de datos, `main` (producción) y `dev`. No escribir en ninguna sin pedirlo. Las pruebas usan la base temporal o simulan las escrituras en el navegador.
-- Secretos: solo en `backend/.env.local` y en Vercel. No mostrarlos ni pedirlos por el chat.
-- Permisos: se comprueban en el servidor. El registro público crea siempre cuentas `usuario`.
+- Secretos: solo en `backend/.env.local`, `backend/.env.produccion.local` y Vercel. No mostrarlos ni pedirlos por el chat.
+- Permisos: se comprueban en el servidor. La app publicada usa el usuario `m4rket_app`; una tabla nueva de la API pública se añade a `PERMISOS_APP`. El registro público crea siempre cuentas `usuario`.
 - Límites de uso en `backend/config/limites.js`: toda ruta pública nueva que escriba lleva `limitar()`.
 - `vercel.json` bloquea scripts externos, en línea y `eval`; cualquier recurso de otro dominio hay que autorizarlo ahí.
 - Catálogo de demostración sin marcas comerciales (164 productos, 4 por ubicación). Un producto tiene como máximo una ubicación.

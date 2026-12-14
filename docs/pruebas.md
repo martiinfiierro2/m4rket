@@ -133,3 +133,10 @@ Con un servidor temporal que aplica las reglas de vercel.json y la función api/
 | npm run check:api | 16/16. Nueva: 25 accesos simultáneos (20 atendidos, 5 rechazados), IP falsificada, caducidad, registro, escrituras por cuenta y claves sin datos legibles |
 | Avisos en Chrome a 390 px, con las escrituras interceptadas | Se ven en acceso, registro y lista |
 | Compilación, tests y lint de la app | Correcta; 35/35; los 3 avisos previos |
+
+## Núcleo 60 — usuario limitado de producción (14/12/2026)
+
+| Comprobación | Resultado |
+| --- | --- |
+| npm run check:api | 16/16 y 2/2 con el usuario limitado: recorrido completo de la API pública y 12 consultas rechazadas por Postgres |
+| Generador del catálogo tras separar los archivos | Salida idéntica |

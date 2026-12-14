@@ -62,7 +62,7 @@ Las dependencias, compilaciones, configuración privada y respaldos locales est�
 | Permisos, validaciones y otras partes de la API | Tabla de [backend/README.md](./backend/README.md) |
 | Compilación, región, rutas, caché y cabeceras de Vercel | [vercel.json](./vercel.json) |
 | Tablas de la base | Un archivo nuevo en [database/migraciones](./database/migraciones) |
-| Catálogo y datos de ejemplo | [scripts/generar-catalogo-demo.cjs](./scripts/generar-catalogo-demo.cjs), que escribe la semilla |
+| Catálogo y datos de ejemplo | [scripts/generar-catalogo-demo.cjs](./scripts/generar-catalogo-demo.cjs), que escribe [catalogo.sql](./database/catalogo.sql) y la lista de ejemplo |
 | Variables de entorno | [backend/.env.example](./backend/.env.example) y tu backend/.env.local |
 | Puertos y comandos de la raíz | [scripts/local.cjs](./scripts/local.cjs) |
 | Lista, búsqueda y ficha de la app | [components/drawer](./frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer) |
@@ -77,7 +77,7 @@ Las dependencias, compilaciones, configuración privada y respaldos locales est�
 | [Instalación y uso local](./README_LOCAL.md) | Preparar la base y arrancar desde otra copia |
 | [Diario del despliegue](./docs/despliegue.md) | Qué se ha cambiado para publicarlo y por qué |
 | [Arquitectura y flujo de datos](./docs/arquitectura.md) | Tecnologías, relaciones y esquemas |
-| [Cambios realizados](./docs/cambios.md) | Qué se corrigió y por qué, incluidos los núcleos 1–59 |
+| [Cambios realizados](./docs/cambios.md) | Qué se corrigió y por qué, incluidos los núcleos 1–60 |
 | [Fórmulas estadísticas](./docs/estadisticas.txt) | Cómo se calcula cada indicador |
 | [Pruebas y alcance](./docs/pruebas.md) | Comprobaciones finales y límites |
 | [Diseño y capturas](./docs/diseno/README.md) | Ocho bocetos seleccionados y pantallas reales |

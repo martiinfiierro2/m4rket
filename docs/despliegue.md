@@ -11,7 +11,7 @@ Cómo pasa m4rket de funcionar en un ordenador a tener una dirección pública. 
 | 1 | Análisis de arquitectura y seguridad | Hecha |
 | 2 | Preparar el código: permisos, Postgres y Vercel | Hecha |
 | 3 | Límites de uso | Hecha |
-| 4 | Base de datos de producción en Neon | Pendiente |
+| 4 | Base de datos de producción en Neon | En curso: código probado; falta ejecutarlo en la rama `main` |
 | 5 | Publicar en Vercel, con control de ramas y accesos | Pendiente |
 | 6 | Comprobar la seguridad en la dirección pública y actualizar el README | Pendiente |
 | 7 | Opcional, ya publicada: entrada sin registro, reinicio nocturno y demo del panel para el portfolio | Pendiente |
@@ -96,7 +96,7 @@ Otras decisiones:
 
 - **Migraciones** ([database/migraciones](../database/migraciones)): archivos numerados que crean o cambian tablas. La base anota cuáles ha aplicado, así que repetir el comando no hace daño. Sustituyen a importar un SQL a mano en phpMyAdmin.
 - **Todo o nada:** si una migración falla a medias, se deshace entera.
-- **Datos de ejemplo repetibles** ([semilla.sql](../database/semilla.sql)): si algo ya existe, no se duplica ni se modifica.
+- **Datos de ejemplo repetibles** ([catalogo.sql](../database/catalogo.sql) y [semilla.sql](../database/semilla.sql)): si algo ya existe, no se duplica ni se modifica.
 - **Contraseña del personal:** la de las cuentas de ejemplo está publicada en el README. Las de `admin` y `superAdmin` usan ahora `SUPERADMIN_PASSWORD`, que solo está en `.env.local`.
 - **Conexión cifrada y comprobada:** además de cifrar, se verifica el certificado de Neon, para no hablar con un servidor que se haga pasar por él.
 - **Pocas conexiones por función** (`CONEXIONES_MAXIMAS` en [conexionDB.js](../backend/database/conexionDB.js)): muchas funciones con muchas conexiones agotarían el límite.
@@ -162,6 +162,30 @@ Los números están en [limites.js](../backend/config/limites.js).
 
 La tabla se crea con [002_limites_uso.sql](../database/migraciones/002_limites_uso.sql), ya aplicada en `dev`. Sin ella, acceso, registro y lista devuelven error.
 
+## Fase 4 · Base de datos de producción
+
+Un solo comando, `npm run db:produccion`, prepara la rama `main` de Neon. Se puede repetir sin duplicar nada.
+
+| Decisión | Por qué |
+| --- | --- |
+| **Solo el catálogo**, separado en [catalogo.sql](../database/catalogo.sql) | Las cuentas de ejemplo tienen su contraseña en el README: cualquiera entraría con ellas |
+| **Ninguna cuenta de administración** | Lo que no existe no se puede atacar |
+| **Un usuario de Postgres propio para la app**, `m4rket_app` | El usuario principal puede borrarlo todo. Este solo tiene los permisos que la app necesita |
+| **Archivo aparte**, `backend/.env.produccion.local` | Así `npm start` nunca se conecta a producción por error. Git lo ignora |
+| **El comando se niega a usar la dirección de `dev`** | Evita confundir las dos bases |
+
+Permisos de `m4rket_app` (`PERMISOS_APP` en [base-datos.cjs](../scripts/base-datos.cjs)):
+
+| Tabla | Puede |
+| --- | --- |
+| Productos, ubicaciones y promociones | Solo leer |
+| Usuarios | Leer y crear. No cambiar roles ni borrar |
+| Actividad | Leer y añadir |
+| Lista de la compra y límites de uso | Leer, añadir, cambiar y borrar |
+| Lo demás | Nada; tampoco crear ni borrar tablas |
+
+Es una segunda barrera: si un fallo de la API permitiera colar una consulta, Postgres la rechazaría. Lo que no evita es que esa consulta leyera la tabla de usuarios, con los correos y las contraseñas cifradas.
+
 ## Variables de entorno
 
 Son los valores que cambian según dónde se ejecute la aplicación, y los secretos. Nunca van en el código.
@@ -170,7 +194,7 @@ Son los valores que cambian según dónde se ejecute la aplicación, y los secre
 | --- | --- | --- | --- |
 | `DATABASE_URL` | Sí, rama `dev` | Sí, rama `main` | La API la necesita para conectarse |
 | `JWTSECRETA` | Sí | Sí, **una distinta** | Si se filtrara la local, no serviría para entrar en la publicada |
-| `DIRECT_URL` | Sí | No | Solo crea tablas, y eso se hace desde tu ordenador |
+| `DIRECT_URL` | Sí; la de producción, en `.env.produccion.local` | No | Solo crea tablas, y eso se hace desde tu ordenador |
 | `SUPERADMIN_PASSWORD` | Sí | No | Solo se usa al cargar los datos |
 | `PORT`, `MAXSIZEUPLOAD`, `PATHUPLOAD` | Sí | No | Vercel no abre puertos, y allí no se suben fotos |
 
@@ -182,11 +206,12 @@ Cuantos menos secretos haya en Vercel, menos se puede perder.
 | --- | --- |
 | Crear o actualizar las tablas | `npm run db:migrar` |
 | Cargar los datos de ejemplo | `npm run db:semilla` |
+| Preparar la base de producción | `npm run db:produccion` |
 | Probar la API en una base temporal | `npm run check:api` |
 | Arrancar todo | `npm start` |
 | Compilar igual que Vercel | `npm run build:vercel` |
 
-Los dos primeros actúan sobre la base de `DIRECT_URL` y muestran a cuál se conectan.
+Los dos primeros actúan sobre la base de `DIRECT_URL` de `.env.local`; el tercero, sobre la de `.env.produccion.local`. Todos muestran a cuál se conectan.
 
 ## Palabras que aparecen
 

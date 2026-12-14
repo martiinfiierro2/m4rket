@@ -228,3 +228,11 @@ Estado: aplicado en la rama **feature/despliegue-vercel** y verificado en una ba
 - database/migraciones/002_limites_uso.sql crea la tabla limites_uso; config/limites.js define los máximos y middleware/limitar.js los aplica a acceso, registro, lista y eventos. Responde 429 con Retry-After.
 - Suma y lectura en una sola consulta. Las claves son huellas HMAC. La IP solo se toma de x-real-ip dentro de Vercel.
 - El drawer muestra el mensaje de espera al recibir un 429; acceso y registro ya mostraban el de la API.
+
+## Núcleo 60 — Preparación de la base de producción (14/12/2026)
+
+Estado: aplicado en la rama **feature/despliegue-vercel** y verificado en una base temporal. Fase 4 del [despliegue](./despliegue.md). Sin ejecutar todavía en producción.
+
+- catalogo.sql separado de semilla.sql; el generador escribe en los dos y produce los mismos datos.
+- npm run db:produccion aplica migraciones y catálogo, crea el usuario m4rket_app con permisos mínimos y guarda DATABASE_URL y JWTSECRETA en backend/.env.produccion.local, sin mostrarlas.
+- tests/usuario-limitado.test.js recorre la app con esos permisos y comprueba que Postgres rechaza lo demás. check:api crea y borra un usuario temporal para ello.

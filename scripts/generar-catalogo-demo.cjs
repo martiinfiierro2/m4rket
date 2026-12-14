@@ -153,14 +153,15 @@ const rows=items=>items.map(p=>'('+columns.map(c=>literal(p[c])).join(', ')+')')
 function generar(root=path.resolve(__dirname,'..')) {
   const items=catalogo(),folder=path.join(root,'uploads/fotoproducto');fs.mkdirSync(folder,{recursive:true});
   for(const p of items)fs.writeFileSync(path.join(folder,p.foto),ilustracion(p,p.grupo,p.variante));
-  const sqlPath=path.join(root,'database/semilla.sql');let sql=fs.readFileSync(sqlPath,'utf8').replace(/\r\n/g,'\n');
-  const reemplazar=(tabla,body)=>{const re=new RegExp('INSERT INTO '+tabla+'[\\s\\S]*?ON CONFLICT DO NOTHING;');if(!re.test(sql))throw Error('No existe bloque '+tabla);sql=sql.replace(re,()=>body+'\nON CONFLICT DO NOTHING;');};
+  // Las listas de ejemplo van aparte: no se cargan en producción.
+  const archivos=['catalogo','semilla'].map(n=>path.join(root,'database',n+'.sql'));const sql=archivos.map(f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n'));
+  const reemplazar=(tabla,body)=>{const re=new RegExp('INSERT INTO '+tabla+'[\\s\\S]*?ON CONFLICT DO NOTHING;');const i=sql.findIndex(s=>re.test(s));if(i<0)throw Error('No existe bloque '+tabla);sql[i]=sql[i].replace(re,()=>body+'\nON CONFLICT DO NOTHING;');};
   reemplazar('productos','INSERT INTO productos ('+columns.join(', ')+') VALUES\n'+rows(items));
   reemplazar('en_ubicacion','INSERT INTO en_ubicacion (id, "idProd", "idUbi", fecha_ini, fecha_fin) VALUES\n'+items.map((p,i)=>`(${i+1}, ${p.id}, ${p.grupo+1}, NULL, NULL)`).join(',\n'));
   const idsPromos=[1020,1024,1080,1088,1124,1136];
   reemplazar('en_promocion','INSERT INTO en_promocion (id, fecha, precio, "idPromo", "idProd") VALUES\n'+idsPromos.map((id,i)=>`(${i+1}, CURRENT_DATE, ${(items.find(p=>p.id===id).precio*.8).toFixed(2)}, ${i<4?1:2}, ${id})`).join(',\n'));
   reemplazar('lista_compra','INSERT INTO lista_compra (id, "idUsu", "idProd", fecha, cantidad, comprado) VALUES\n'+items.map((p,i)=>`(${i+1}, 1, ${p.id}, CURRENT_DATE, 1, FALSE)`).join(',\n'));
-  fs.writeFileSync(sqlPath,sql);
+  archivos.forEach((f,i)=>fs.writeFileSync(f,sql[i]));
   const manifestPath=path.join(root,'database/demo-manifest.json'),manifest=JSON.parse(fs.readFileSync(manifestPath));Object.assign(manifest,{description:'Catálogo genérico sin marcas: cuatro productos por ubicación. Valores nutricionales, precios e imágenes ilustrativos.',originalProductIds:[],products:164,shoppingItems:164,productLocations:Object.fromEntries(items.map(p=>[p.id,p.grupo])),catalogo:{productsPerLocation:4,brand:'Sin marca',imageFormat:'SVG',generatedBy:'scripts/generar-catalogo-demo.cjs'}});fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+'\n');
   return {products:items.length,images:items.length,locations:41};
 }
