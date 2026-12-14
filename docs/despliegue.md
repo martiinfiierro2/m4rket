@@ -12,7 +12,7 @@ Cómo pasa m4rket de funcionar en un ordenador a tener una dirección pública. 
 | 2 | Preparar el código: permisos, Postgres y Vercel | Hecha |
 | 3 | Límites de uso | Hecha |
 | 4 | Base de datos de producción en Neon | Hecha |
-| 5 | Publicar en Vercel, con control de ramas y accesos | Pendiente |
+| 5 | Publicar en Vercel, con control de ramas y accesos | En curso |
 | 6 | Comprobar la seguridad en la dirección pública y actualizar el README | Pendiente |
 | 7 | Opcional, ya publicada: entrada sin registro, reinicio nocturno y demo del panel para el portfolio | Pendiente |
 
@@ -185,6 +185,14 @@ Permisos de `m4rket_app` (`PERMISOS_APP` en [base-datos.cjs](../scripts/base-dat
 | Lo demás | Nada; tampoco crear ni borrar tablas |
 
 Es una segunda barrera: si un fallo de la API permitiera colar una consulta, Postgres la rechazaría. Lo que no evita es que esa consulta leyera la tabla de usuarios, con los correos y las contraseñas cifradas.
+
+## Fase 5 · Publicar en Vercel
+
+### 5.1 Solo publica `main`
+
+- **Antes:** Vercel crea por defecto una web de prueba con cada rama que se sube a GitHub.
+- **Ahora:** `git.deploymentEnabled`, en [vercel.json](../vercel.json), lo desactiva en todas menos en `main`.
+- **Por qué:** subir una rama de trabajo no debe publicar nada. El único camino a producción es aprobar el cambio en `main`.
 
 ## Variables de entorno
 
