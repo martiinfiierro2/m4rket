@@ -1,33 +1,6 @@
-<head>
-  <style>
-    df-messenger {
-      margin: 0;
-      padding: 0;
-      position: fixed;
-      right: 0;
-      transform: translateX(50%) translateY(50%);
-      bottom: -90px;
-    }
-  </style>
-</head> 
-
-<div class="chatbot" #chatbot>
-  <div class="chatbot-header">
-    <button class="cerrar-chatbot" (click)="cerrarChatbot()">
-      X
-    </button>
-  </div>
-  <div class="box-envio">
-      <input class="text-chat" placeholder="Escribe tu pregunta...">
-      <button class="boton-envio">
-        <ion-icon name="send"></ion-icon>
-      </button>
-  </div> 
-</div>
-
 <div class="lista" #lista>
   <div class="lista-header">
-    <button class="cerrar-lista" (click)="cerrarChatbot()">
+    <button class="cerrar-lista" (click)="cerrarLista()">
       X
     </button>
   </div>
@@ -46,13 +19,6 @@
         </div>
 
 <div class="drawer" #drawer>
-    
-  
-  <script>
-    const dfMessenger = document.querySelector('df-messenger').shadowRoot.querySelector('.df-messenger-wrapper').querySelector('#widgetIcon').style.bottom = "5vh";
-
-
-  </script>
   <div class="tarjeta">
     <button #tirador type="button" class="ion-text-center drawer-handle" (click)="toggleDrawer()"
       [attr.aria-expanded]="position !== 3" aria-label="Cambiar altura del panel de productos">

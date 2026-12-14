@@ -121,7 +121,6 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild('buscadorSuperior', { read: ElementRef }) buscadorSuperior!: ElementRef<HTMLElement>;
   @ViewChild('tirador', { read: ElementRef }) tirador!: ElementRef<HTMLButtonElement>;
   // @Output('openStateChanged') openState: EventEmitter<boolean> = new EventEmitter();
-  @ViewChild('chatbot', { read: ElementRef }) chatbot!: ElementRef;
   @ViewChild('lista', { read: ElementRef }) lista!: ElementRef;
 
   isOpen = false;
@@ -712,25 +711,6 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     this.homeService.totalComprados = this.totalComprados;
   }
 
-  //CHATBOT
-  abrirChatbot() {
-    const chatbot = this.chatbot.nativeElement;
-    chatbot.style.display = 'block';
-    setTimeout(() => {
-      chatbot.style.opacity = '1';
-      chatbot.style.transform = 'translateY(25px)';
-    }, 50);
-  }
-
-  cerrarChatbot() {
-    const chatbot = this.chatbot.nativeElement;
-    chatbot.style.opacity = '0';
-    chatbot.style.transform = 'translateY(700px)';
-    setTimeout(() => {
-      chatbot.style.display = 'none';
-    }, 500);
-  }
-
   //Lista
   abrirLista() {
     const lista = this.lista.nativeElement;
@@ -767,15 +747,6 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
       localStorage.removeItem('idUsuario');
       window.location.href = '/login';
     }
-  }
-
-  //CHATBOT
-  //!Chatbot!!!
-  loadChatbotScript() {
-    const script = document.createElement('script');
-    script.src = 'https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1';
-    script.onload = () => {};
-    document.body.appendChild(script);
   }
 
   buscado(producto: any) {

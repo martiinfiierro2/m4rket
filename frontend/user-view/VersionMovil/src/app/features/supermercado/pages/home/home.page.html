@@ -30,22 +30,6 @@
     -->
     <app-motor #mapa></app-motor>
   </div>
-  
-  <!-- ?Chatbot icono!!! -->
-  
- <style>
-    df-messenger{  
-      --df-messenger-bot-message: #171515;
-    --df-messenger-button-titlebar-color: #51877A;
-    --df-messenger-button-titlebar-color: #51877A;
-    --df-messenger-chat-background-color: #ffffff;
-    --df-messenger-font-color: #ffffff;
-    --df-messenger-send-icon: #51877A;
-    --df-messenger-user-message: #51877A;
-    --df-messenger-chip-border-color:#51877A;
-  }
-</style>
-<!-- Chatbot externo excluido de la recuperación local. -->
   <app-drawer
     [attr.inert]="mapa.escenaLista ? null : ''"
     [attr.aria-hidden]="mapa.escenaLista ? null : 'true'">

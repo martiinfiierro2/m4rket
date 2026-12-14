@@ -9,7 +9,7 @@ Cómo pasa m4rket de funcionar en un ordenador a tener una dirección pública. 
 | Fase | Contenido | Estado |
 | --- | --- | --- |
 | 1 | Análisis de arquitectura y seguridad | Hecha |
-| 2 | Preparar el código: permisos, Postgres y Vercel | En curso: pasos 2.1 a 2.6 hechos |
+| 2 | Preparar el código: permisos, Postgres y Vercel | En curso: pasos 2.1 a 2.7 hechos |
 | 3 | Modo demo: cuenta de prueba, límites y reinicio diario | Pendiente |
 | 4 | Base de datos de producción en Neon | Pendiente |
 | 5 | Publicar en Vercel | Pendiente |
@@ -103,6 +103,31 @@ Otras decisiones:
 
 **Qué no se ha tocado:** la base MariaDB del ordenador sigue en XAMPP con sus datos, que no se han copiado a Neon.
 
+### 2.7 Adaptar a Vercel
+
+Vercel no tiene un servidor encendido: reparte **ficheros** y ejecuta **funciones** cuando llega una petición. Este paso prepara las dos cosas. Todavía no se ha publicado nada.
+
+| Qué | Antes | Ahora | Por qué |
+| --- | --- | --- | --- |
+| **API** | Express arrancaba y se quedaba escuchando | [api/index.js](../api/index.js) entrega la API pública como función | Vercel convierte en función lo que encuentra en `api/`. Solo carga `publica.js`: el código de administración ni se sube en la función |
+| **Configuración** | No existía | [vercel.json](../vercel.json): cómo compilar, región y rutas | Queda en el repositorio, y no en ajustes de una web que nadie recuerda |
+| **Región** | — | Frankfurt (`fra1`) | Junto a Neon. Por defecto sería Estados Unidos |
+| **Fotos** | Las entregaba Express | Se copian al compilar, con la misma dirección | Vercel busca primero un fichero y después la función. Son más rápidas y no gastan ejecuciones; la app no cambia |
+| **Recargar en `/home`** | Lo resolvía el servidor de Angular | Las rutas sin extensión devuelven `index.html` | `/home` no es un fichero: es una pantalla de la app |
+| **Chatbot** | Código desactivado que podía cargar un script de Google | Retirado | No se usaba, y era código ajeno con acceso a la página |
+| **Iconos de Font Awesome** | Se descargaban de otra web | Retirados | La app no usaba ninguno |
+
+**Cabeceras de seguridad.** Son instrucciones que el servidor da al navegador. La principal, `Content-Security-Policy`, le dice que solo ejecute código de la propia web: si alguien lograra colar un script, el navegador no lo ejecutaría. Para cumplirla hubo que cambiar dos cosas:
+
+- El lector de modelos 3D usaba `eval`, que ejecuta texto como código. El paquete trae otra versión sin él y ahora se usa esa.
+- Angular insertaba un pequeño script para cargar los estilos. Se desactivó con `inlineCritical: false`.
+
+Se permiten los estilos en línea (`unsafe-inline` en `style-src`) porque Angular los necesita. También impide mostrar la app dentro de otra web: si el portfolio la incrustara, habría que cambiar `frame-ancestors`.
+
+**Caché.** Los archivos con código en el nombre (`main.3b1b….js`) se guardan un año, porque si cambian cambia su nombre. Fotos y modelos, un día.
+
+**Qué queda por comprobar al publicar:** la simulación local sigue las reglas de Vercel, pero no es Vercel. Su documentación no dice de forma expresa qué dirección recibe Express tras la redirección a la función. Será lo primero que se mire en la fase 5.
+
 ## Comandos
 
 | Quiero… | Comando |
@@ -111,12 +136,14 @@ Otras decisiones:
 | Cargar los datos de ejemplo | `npm run db:semilla` |
 | Probar la API en una base temporal | `npm run check:api` |
 | Arrancar todo | `npm start` |
+| Compilar igual que Vercel | `npm run build:vercel` |
 
 Los dos primeros actúan sobre la base de `DIRECT_URL` y muestran a cuál se conectan.
 
 ## Palabras que aparecen
 
 - **Función serverless:** el servidor solo existe mientras atiende una petición. No hay un ordenador encendido todo el día.
+- **Cabecera HTTP:** un dato que acompaña a cada respuesta y que el navegador lee antes de mostrarla.
 - **Variable de entorno:** un valor que se configura fuera del código, como una contraseña.
 - **Migración:** un cambio de la estructura de la base guardado como archivo.
 - **Semilla (*seed*):** los datos iniciales de ejemplo.

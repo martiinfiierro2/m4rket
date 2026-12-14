@@ -91,3 +91,17 @@ Sobre una MariaDB temporal y separada, con los datos de demostración. No se ha 
 | Compilación de web y app | Correctas |
 | Recorrido en navegador contra Neon | 13/13, sin errores JavaScript |
 | Limpieza | Base temporal borrada; retirados el usuario y los eventos del recorrido |
+
+## Núcleo 57 — adaptación a Vercel (14/12/2026)
+
+Con un servidor temporal que aplica las reglas de vercel.json y la función api/index.js, contra la rama dev de Neon. No es una prueba en Vercel.
+
+| Comprobación | Resultado |
+| --- | --- |
+| Instalación y compilación en una copia limpia, con los comandos de vercel.json | Correctas; 165 archivos de fotos copiados |
+| Archivos que incluye la función (@vercel/nft) | 4,7 MB; ningún archivo de routes/admin ni .env |
+| Rutas | 12/12: pantallas, 404 de administración, 401 sin sesión, foto inexistente y archivos privados |
+| Recorrido en Chrome a 390 px | 6/6: registro, mapa 3D, búsqueda, lista, ficha con gráfico y recarga de /home. Sin errores de consola, avisos de la política ni peticiones externas |
+| npm run check:api | 15/15 |
+| Lint de la app | Los 3 avisos previos, en líneas no modificadas |
+| Limpieza | Retirados los dos usuarios de prueba y sus datos |

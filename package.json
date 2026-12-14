@@ -12,6 +12,8 @@
     "build": "node scripts/local.cjs build",
     "build:web": "node scripts/local.cjs build:web",
     "build:mobile": "node scripts/local.cjs build:mobile",
+    "instalar:vercel": "npm ci --prefix backend --omit=dev --ignore-scripts --no-audit --no-fund && npm ci --prefix frontend/user-view/VersionMovil --include=dev --ignore-scripts --no-audit --no-fund",
+    "build:vercel": "node scripts/local.cjs build:vercel",
     "check:api": "node scripts/base-datos.cjs probar",
     "db:migrar": "node scripts/base-datos.cjs migrar",
     "db:semilla": "node scripts/base-datos.cjs semilla"

@@ -13,26 +13,6 @@
 
 .contenido-drawer { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 
-.botonchatbot{
-background: #fff;
-width: 50px;
-height: 50px;
-box-shadow: rgba(0, 0, 0, 0.12) 0px 4px 16px;
-border-radius: 15px;
-font-size: 37px;
-color: #51877a;
-display: flex;
-justify-content: center;
-align-items: center;
-margin-left: 10px;
-margin-bottom: 6px;
-
-@media (prefers-color-scheme: dark) {
-  background: #282828;
-  color: #9dbbb3;  // Cambia el color de fondo en modo oscuro
-}
-}
-
 .ion-text-center{
   display: flex;
   justify-content: center;
@@ -138,44 +118,6 @@ opacity: 1;
   margin-left: auto;
 }
 
-//CHATBOT INTERFACE
-
-.chatbot{
-  position: absolute;
-  display: none;
-  width: 100%;
-  height: 100%;
-  border-radius: 20px;
-  background-color: #fff;
-  box-shadow: rgba(0, 0, 0, 0.12) 0px 4px 16px;
-  z-index: 14;
-  top: 0;
-  left: 0;
-  opacity: 0; 
-  transform: translateY(700px); 
-  transition: opacity 0.5s, transform 0.5s;
-
-  @media (prefers-color-scheme: dark) {
-    background: #282828; // Cambia el color de fondo en modo oscuro
-  }
-}
-
-.chatbot-header{
-  display: flex;
-  justify-content: right;
-  align-items: center;
-  margin: 10px;
-}
-
-.cerrar-chatbot{
-  width: 30px;
-  height: 30px;
-  border-radius: 20px;
-  font-size: 25px;
-  background: none;
-  color: #51877a;
-}
-
 //LISTA INTERFACE
 
 .lista{
@@ -212,40 +154,6 @@ opacity: 1;
   font-size: 25px;
   background: none;
   color: #51877a;
-}
-
-.box-envio{
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: absolute;
-  bottom: 0;
-  margin-bottom: 50px;
-}
-.text-chat{
-  width: 80%;
-  height: 40px;
-  border-radius: 20px;
-  border-color:#cccccc;
-  border-width: 1px;
-}
-
-.text-chat::placeholder{
-  margin-left: 5px;
-}
-
-.text-chat::selection{
-  border-color: #51877a;
-}
-
-.boton-envio{
-  color: white;
-  padding: 6px 10px 6px 10px;
-  border-radius: 50px;
-  background-color: #51877a;
-  font-size: 25px;
-  margin-left: 10px
 }
 
 .localizar{

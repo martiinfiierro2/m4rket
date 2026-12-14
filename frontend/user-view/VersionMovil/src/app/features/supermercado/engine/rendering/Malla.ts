@@ -1,5 +1,6 @@
 import { mat4, vec3, vec4 } from 'gl-matrix';
-import * as OBJ from 'webgl-obj-loader';
+// La entrada por defecto del paquete usa eval, que la política de seguridad de vercel.json no permite.
+import * as OBJ from 'webgl-obj-loader/dist/webgl-obj-loader.js';
 import { motor } from '../../components/motor/motor.component';
 import type { TMotorTAG } from '../scene/TMotorTAG';
 import type { TRecursoTextura } from '../resources/TRecursoTextura';

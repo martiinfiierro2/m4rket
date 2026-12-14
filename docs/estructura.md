@@ -49,6 +49,8 @@ frontend/user-view/VersionMovil/
   src/environments/ y src/theme/       Entorno y estilos de Ionic.
   android/, ios/ y resources/          Fuentes y recursos nativos originales.
 
+api/              Función de Vercel: carga la API pública.
+vercel.json       Compilación, región, rutas y cabeceras de la publicación.
 database/         Migraciones del esquema, semilla con los datos demo y manifiesto.
 scripts/          Arranque, base de datos, pruebas y generadores de relleno OBJ/catálogo.
 uploads/          Fotografías servidas por la API; sus nombres se guardan en la base.

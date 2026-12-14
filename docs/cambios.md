@@ -201,3 +201,13 @@ Estado: aplicado y verificado en la rama **feature/despliegue-vercel** y en la r
 - Estadísticas adaptadas: nombres entre comillas, TO_CHAR y recuentos numéricos. Orden por id en los listados paginados.
 - admin y superAdmin usan SUPERADMIN_PASSWORD en lugar de la contraseña publicada.
 - Retirados mysql2, scripts/verify-local.cjs, m4rket_local.sql y sustituir-catalogo.sql; siguen en el historial de Git. La MariaDB del equipo no se ha modificado.
+
+## Núcleo 57 — Adaptación a Vercel (14/12/2026)
+
+Estado: aplicado y verificado en local en la rama **feature/despliegue-vercel**. Paso 2.7; sin publicar. Los motivos están en el [diario del despliegue](./despliegue.md).
+
+- api/index.js exporta app/publica.js como función. vercel.json define instalación, compilación, región fra1, 30 segundos por petición, rutas y cabeceras.
+- npm run build:vercel compila la app y copia las fotos a dist/mobile/api/uploads/fotoproducto. Una foto inexistente devuelve no-imagen.png.
+- Content-Security-Policy sin scripts en línea, eval ni orígenes externos. Malla.ts importa la compilación de webgl-obj-loader sin eval e inlineCritical queda desactivado.
+- Retirados el código del chatbot (drawer y home) y la hoja externa de Font Awesome. El panel oculto #lista cierra ahora con cerrarLista(). Título m4rket e idioma es en index.html.
+- Sin dependencias nuevas ni cambios en la API o los datos.

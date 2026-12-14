@@ -196,7 +196,6 @@ export class HomePage implements AfterViewInit, OnInit, OnDestroy {
     void this.initializeApp();
     //this.CargarModelo();
     //this.RecargarModelo();
-    // Chatbot externo excluido de la recuperación local.
   }
 
   borrarProductosCompradosEnServidorHome(){
@@ -738,17 +737,5 @@ export class HomePage implements AfterViewInit, OnInit, OnDestroy {
         }
       });
     });
-  }
-
-  //!Chatbot!!!
-  loadChatbotScript() {
-    setTimeout(() => {
-      const script = document.createElement('script');
-      script.src = 'https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1';
-      script.onload = () => {
-  
-      };
-      document.body.appendChild(script);
-    }, 1000); // Espera 3000 milisegundos (3 segundos) antes de ejecutar el código
   }
 }
