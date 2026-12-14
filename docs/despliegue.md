@@ -11,7 +11,7 @@ Cómo pasa m4rket de funcionar en un ordenador a tener una dirección pública. 
 | 1 | Análisis de arquitectura y seguridad | Hecha |
 | 2 | Preparar el código: permisos, Postgres y Vercel | Hecha |
 | 3 | Límites de uso | Hecha |
-| 4 | Base de datos de producción en Neon | En curso: código probado; falta ejecutarlo en la rama `main` |
+| 4 | Base de datos de producción en Neon | Hecha |
 | 5 | Publicar en Vercel, con control de ramas y accesos | Pendiente |
 | 6 | Comprobar la seguridad en la dirección pública y actualizar el README | Pendiente |
 | 7 | Opcional, ya publicada: entrada sin registro, reinicio nocturno y demo del panel para el portfolio | Pendiente |
@@ -164,7 +164,7 @@ La tabla se crea con [002_limites_uso.sql](../database/migraciones/002_limites_u
 
 ## Fase 4 · Base de datos de producción
 
-Un solo comando, `npm run db:produccion`, prepara la rama `main` de Neon. Se puede repetir sin duplicar nada.
+Un solo comando, `npm run db:produccion`, prepara la rama `main` de Neon. Se puede repetir sin duplicar nada. Se ejecutó el 14/12/2026: 164 productos y ninguna cuenta.
 
 | Decisión | Por qué |
 | --- | --- |

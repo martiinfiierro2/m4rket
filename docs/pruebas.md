@@ -140,3 +140,5 @@ Con un servidor temporal que aplica las reglas de vercel.json y la función api/
 | --- | --- |
 | npm run check:api | 16/16 y 2/2 con el usuario limitado: recorrido completo de la API pública y 12 consultas rechazadas por Postgres |
 | Generador del catálogo tras separar los archivos | Salida idéntica |
+| Rama main de Neon, tras npm run db:produccion | 164 productos, 0 cuentas; m4rket_app sin privilegios de administración |
+| API pública con la configuración de producción, desde local | Busca productos; la cuenta demo no entra (400) y la administración no existe (404) |

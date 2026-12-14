@@ -231,7 +231,7 @@ Estado: aplicado en la rama **feature/despliegue-vercel** y verificado en una ba
 
 ## Núcleo 60 — Preparación de la base de producción (14/12/2026)
 
-Estado: aplicado en la rama **feature/despliegue-vercel** y verificado en una base temporal. Fase 4 del [despliegue](./despliegue.md). Sin ejecutar todavía en producción.
+Estado: aplicado en la rama **feature/despliegue-vercel** y verificado en una base temporal. Fase 4 del [despliegue](./despliegue.md). Ejecutado en la rama main de Neon el mismo día.
 
 - catalogo.sql separado de semilla.sql; el generador escribe en los dos y produce los mismos datos.
 - npm run db:produccion aplica migraciones y catálogo, crea el usuario m4rket_app con permisos mínimos y guarda DATABASE_URL y JWTSECRETA en backend/.env.produccion.local, sin mostrarlas.
