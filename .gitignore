@@ -1,1 +1,35 @@
 *.glb
+
+# Entorno y artefactos locales
+.local/
+**/node_modules/
+backend/.env.local
+backend/.env.*.local
+*.log
+**/.angular/
+.playwright-cli/
+/dist/
+.vercel/
+
+# Configuración y copias privadas heredadas
+backend/.env
+backend/cert/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.tar
+*.tgz
+*.zip
+
+# Compilaciones regenerables y archivos del sistema
+/frontend/admin-view/frontEnd/dist/
+/frontend/user-view/VersionMovil/www/
+/frontend/user-view/VersionMovil/ios/App/App/public/
+/frontend/user-view/VersionMovil/android/app/src/main/assets/public/
+**/out-tsc/
+**/coverage/
+.DS_Store
+Thumbs.db
+*.tsbuildinfo

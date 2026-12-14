@@ -1,26 +1,18 @@
 const jwt = require('jsonwebtoken');
 
+// El token solo se acepta en la cabecera: en la URL acabaría en registros e historiales.
 const validarJWT = (req, res, next) => {
-    const token = req.header('x-token') || req.query.token;
-    
-    if (!token) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Falta token de autorización'
-        });
-    }
-    try {
-        const { uid, rol, ...object } = jwt.verify(token, process.env.JWTSECRETA);
+    const token = req.header('x-token');
+    if (!token) return res.status(401).json({ ok: false, msg: 'Falta token de autorización' });
 
+    try {
+        const { uid, rol } = jwt.verify(token, process.env.JWTSECRETA, { algorithms: ['HS256'] });
         req.uid = uid;
         req.rol = rol;
-        
-        next();
-    } catch (err) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Token no válido'
-        })
+    } catch {
+        return res.status(401).json({ ok: false, msg: 'Token no válido' });
     }
-}
-module.exports = { validarJWT }
+    next();
+};
+
+module.exports = { validarJWT };

@@ -1,3 +1,5 @@
+const { errorInterno } = require('../helpers/errores');
+const { contiene, mismoTexto } = require('../helpers/busqueda');
 const { tipopromo } = require('../models/tipoPromo');
 
 const obtenerTipoPromocion = async(req, res) => {
@@ -6,8 +8,10 @@ const obtenerTipoPromocion = async(req, res) => {
     const id = req.query.id;
 
     //Paginación 
-    const desde = Number(req.query.desde) || 0; //Si no dan nada o no dan un numero es 0
+    const desde = Math.max(0, Number.parseInt(req.query.desde, 10) || 0); //Si no dan nada o no dan un numero es 0
     const registropp = 10;
+    const q = String(req.query.q || '').trim().slice(0, 100);
+    const where = q ? contiene(tipopromo, 'nombre', q) : {};
 
     try{
         let tipopromociones, total;
@@ -24,11 +28,13 @@ const obtenerTipoPromocion = async(req, res) => {
             //Promise.All ejecuta todas las peticiones a la vez
             [tipopromociones, total] = await Promise.all([
                 tipopromo.findAll({
+                    where,
+                    order: [['id', 'ASC']],
                     offset: desde,
                     limit: registropp
                 }),
                 //Total de usuarios que hay en la base de datos
-                tipopromo.count()
+                tipopromo.count({ where })
             ]);
         }
 
@@ -43,11 +49,7 @@ const obtenerTipoPromocion = async(req, res) => {
             }
         });
     }catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error obteniendo el tipo de promoción',
-            error: error
-        });
+        return errorInterno(res, error, 'Error obteniendo el tipo de promoción');
     }
 };
 
@@ -55,14 +57,15 @@ const crearTipoPromocion = async(req, res) => {
     try{
         const { nombre } = req.body;
 
-        const nombretipopromo = await tipopromo.findOne({ where: { nombre: nombre }});
+        const nombretipopromo = await tipopromo.findOne({ where: mismoTexto(tipopromo, 'nombre', nombre)});
         if(nombretipopromo){
             return res.json({
                 ok: false,
                 msg: 'Ya existe una promoción con ese nombre'
             });
         }
-        const tipopromocion = new tipopromo(req.body);
+        const { descripcion, modificador } = req.body;
+        const tipopromocion = new tipopromo({ nombre, descripcion, modificador });
         await tipopromocion.save();
 
         res.json({
@@ -85,11 +88,11 @@ const actualizarTipoPromocion = async(req, res) => {
         const { nombre, descripcion, modificador } = req.body;
 
 
-        const tipopromocion = await tipopromo.findOne({ where: {nombre: nombre}});
-        if(!tipopromocion){
+        const tipopromocion = await tipopromo.findOne({ where: mismoTexto(tipopromo, 'nombre', nombre)});
+        if(tipopromocion && tipopromocion.id !== Number(id)){
             return res.status(400).json({
                 ok: false,
-                msg: 'No existe este tipo de promoción'
+                msg: 'Ya existe un tipo de promoción con ese nombre'
             });
         }
 

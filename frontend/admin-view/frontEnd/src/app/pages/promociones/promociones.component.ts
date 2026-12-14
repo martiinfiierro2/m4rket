@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
+import { Subscription, timeout } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -40,7 +41,7 @@ export interface TipoPromocion{
   templateUrl: './promociones.component.html',
   styleUrl: './promociones.component.css'
 })
-export class PromocionesComponent {
+export class PromocionesComponent implements OnDestroy {
 
   promociones: Promocion[] = [];
 
@@ -52,7 +53,11 @@ export class PromocionesComponent {
   modals = document.getElementsByClassName('modal') as HTMLCollectionOf<HTMLElement>;
 
   //Variables paginación
-  public totalregistros=98;
+  public totalregistros=0;
+  busqueda = '';
+  cargando = false;
+  error = '';
+  private listado?: Subscription;
   public posicionactual=0;
   public registrosporpagina=10;
 
@@ -72,11 +77,19 @@ export class PromocionesComponent {
 
   ngOnInit(): void {
     this.getPromociones();
-    this.getTiposPromocion();
   }
 
-  cambioOpcion(opcion: any){
+  ngOnDestroy(): void { this.listado?.unsubscribe(); }
+
+  cambioOpcion(opcion: 'promo' | 'tipo'): void {
     this.opcionMostrar = opcion;
+    this.buscar();
+  }
+
+  buscar(): void {
+    this.posicionactual = 0;
+    if (this.opcionMostrar === 'promo') this.getPromociones();
+    else this.getTiposPromocion();
   }
 
 editPromo(promocion) {
@@ -160,31 +173,43 @@ getTipoPromos(){
     this.posicionactual = ((pagina - 1) * this.registrosporpagina >=0 ? (pagina - 1) * this.registrosporpagina : 0);
     this.paginaUsada = pagina;
 
-    this.getPromociones();
+    if (this.opcionMostrar === 'promo') this.getPromociones();
+    else this.getTiposPromocion();
   }
-
-  
 
   //CRUD
-  getPromociones(){
-    this.promocionesService.getAllPromociones(this.posicionactual)
-      .subscribe(res =>{
-        this.promociones = res.promociones;
-
-        //Paginacion
+  getPromociones(): void {
+    this.listado?.unsubscribe(); this.cargando = true; this.error = '';
+    this.listado = this.promocionesService.getAllPromociones(this.posicionactual, this.busqueda).pipe(timeout(15000)).subscribe({
+      next: res => {
+        this.cargando = false;
+        if (!res.ok) { this.error = res.msg || 'No se pudieron cargar las promociones.'; return; }
+        this.promociones = res.promociones || [];
         this.totalregistros = res.page.total;
-    })
+        if (this.posicionactual > 0 && !this.promociones.length) {
+          this.posicionactual = Math.max(0, Math.ceil(this.totalregistros / this.registrosporpagina) - 1) * this.registrosporpagina;
+          this.getPromociones();
+        }
+      },
+      error: () => { this.cargando = false; this.error = 'No se pudieron cargar las promociones. Comprueba la conexión y reintenta.'; }
+    });
   }
 
-  getTiposPromocion(){
-    this.promocionesService.getAllTipoPromociones()
-      .subscribe(res =>{
-        console.log(res);
-        this.tiposPromocion = res.tipopromociones;
-
-        //Paginacion
+  getTiposPromocion(): void {
+    this.listado?.unsubscribe(); this.cargando = true; this.error = '';
+    this.listado = this.promocionesService.getAllTipoPromociones(this.posicionactual, this.busqueda).pipe(timeout(15000)).subscribe({
+      next: res => {
+        this.cargando = false;
+        if (!res.ok) { this.error = res.msg || 'No se pudieron cargar los tipos de promoción.'; return; }
+        this.tiposPromocion = res.tipopromociones || [];
         this.totalregistros = res.page.total;
-    })
+        if (this.posicionactual > 0 && !this.tiposPromocion.length) {
+          this.posicionactual = Math.max(0, Math.ceil(this.totalregistros / this.registrosporpagina) - 1) * this.registrosporpagina;
+          this.getTiposPromocion();
+        }
+      },
+      error: () => { this.cargando = false; this.error = 'No se pudieron cargar los tipos de promoción. Comprueba la conexión y reintenta.'; }
+    });
   }
 
   borrarPromo(idPromo){

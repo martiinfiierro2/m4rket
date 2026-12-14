@@ -87,7 +87,7 @@ export class UsuariosService {
   }
 
   crearUsuario( datosForm){
-    return this.http.post(environment.base_url + '/usuarios', datosForm, { headers: this.cabeceras});
+    return this.http.post(environment.base_url + '/admin/usuarios', datosForm, { headers: this.cabeceras});
   }
 
   borrarUsuario( idUsu: number){

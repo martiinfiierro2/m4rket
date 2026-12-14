@@ -1,3 +1,4 @@
+const { errorInterno } = require('../helpers/errores');
 const { Enpromocion } = require('../models/Enpromocion');
 const { Producto } = require('../models/productos');
 const { Promocion } = require('../models/promociones');
@@ -13,7 +14,7 @@ async function obtenerProductoPromocion(req, res) {
         let prodPromo, total;
         if (id) {
             prodPromo = await Enpromocion.findOne({ where: { id: id } });
-            if (!prodUbi) {
+            if (!prodPromo) {
                 return res.json({
                     ok: false,
                     msg: 'El id de la relación producto-promoción debe ser válido'
@@ -23,6 +24,7 @@ async function obtenerProductoPromocion(req, res) {
         else {
             [prodPromo, total] = await Promise.all([
                 Enpromocion.findAll({
+                    order: [['id', 'ASC']],
                     offset: desde,
                     limit: registropp,
                 }),
@@ -40,11 +42,7 @@ async function obtenerProductoPromocion(req, res) {
             }
         });
     } catch (error) {
-        res.status(400).json({
-            ok: false,
-            msg: 'Error obteniendo prducoto y su promoción',
-            error: error
-        });
+        return errorInterno(res, error, 'Error obteniendo prducoto y su promoción');
     }
 }
 
@@ -87,11 +85,7 @@ const crearProductoPromocion = async(req, res) => {
             enpromocion: newEnpromocion
         });
     }catch (error) {
-        res.status(400).json({
-            ok: false,
-            msg: 'Error creando la relación producto-promoción',
-            error: error
-        });
+        return errorInterno(res, error, 'Error creando la relación producto-promoción');
     }
 }
 
@@ -134,11 +128,7 @@ const actualizarProductoPromocion = async(req, res) => {
             enpromocion: enpromoModificar
         });
     }catch (error) {
-        res.status(400).json({
-            ok: false,
-            msg: 'Error actualizando la relación producto-promoción',
-            error: error
-        });
+        return errorInterno(res, error, 'Error actualizando la relación producto-promoción');
     }
 }
 

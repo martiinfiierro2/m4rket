@@ -1,3 +1,4 @@
+import { GestorUbicacionesProductoComponent } from '../../ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component';
 import { Component } from '@angular/core';
 import { ProductosService } from "../../services/productos.service";
 import { CommonModule } from '@angular/common';
@@ -76,7 +77,7 @@ export interface en_Promocion{
     standalone: true,
     templateUrl: './productos.component.html',
     styleUrl: './productos.component.css',
-    imports: [CommonModule, FormsModule, PaginationComponent, ReactiveFormsModule]
+    imports: [CommonModule, FormsModule, PaginationComponent, ReactiveFormsModule, GestorUbicacionesProductoComponent]
 })
 
 export class ProductosComponent {
@@ -95,13 +96,13 @@ export class ProductosComponent {
   promocionSeleccionada: string = '';
 
   producto_ubicacion!: Producto;
+  idProductoUbicaciones: number | null = null;
   producto_promocion!: Producto;
 
   idProdSelected: string = '';
 
 
   //variables para mostrar foto
-  tokenUsuario = localStorage.getItem('tokenUsuario');
   urlFotoProducto = environment.base_url + '/uploads/fotoproducto/';
 
   modals = document.getElementsByClassName('modal') as HTMLCollectionOf<HTMLElement>;
@@ -257,9 +258,7 @@ export class ProductosComponent {
   }
 
   ubicarProducto(idProd){
-    this.getProductoId(idProd);
-    this.getUbicaciones();
-    this.mostrarModal('ubicacion');
+    this.idProductoUbicaciones = Number(idProd);
   }
 
   irMostrarProducto(idProd){

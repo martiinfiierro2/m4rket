@@ -1,0 +1,927 @@
+{
+  "date": "2026-12-07",
+  "branch": "local",
+  "functionalSnapshot": "efff0c3e",
+  "scope": "Demo local para portfolio; prueba física y nuevas builds nativas excluidas por el usuario",
+  "cleanup": {
+    "removedFiles": 3189,
+    "removedMegabytes": 77.58,
+    "designFiles": 8,
+    "currentCaptures": 10,
+    "retainedFiles": 541,
+    "activeRuntimeChanges": []
+  },
+  "validation": {
+    "webBuild": true,
+    "mobileBuild": true,
+    "webTests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "ionicTests": {
+      "passed": 35,
+      "failed": 0
+    },
+    "browser": {
+      "checks": [
+        {
+          "name": "Supermercado cargado",
+          "ok": true
+        },
+        {
+          "name": "Pila de ocho visible",
+          "ok": true
+        },
+        {
+          "name": "Estadisticas sin error",
+          "ok": true
+        },
+        {
+          "name": "Buscador filtra en API local",
+          "ok": true
+        },
+        {
+          "name": "Sin errores JavaScript",
+          "ok": true
+        }
+      ],
+      "statisticsWithoutError": true,
+      "javascriptErrors": [],
+      "captures": [
+        "app-login.png",
+        "app-mapa.png",
+        "app-pila.png",
+        "app-lista.png",
+        "app-producto.png",
+        "web-inicio.png",
+        "admin-productos.png",
+        "admin-estadisticas.png",
+        "admin-ubicaciones.png",
+        "admin-promociones.png"
+      ]
+    },
+    "markdownLinksChecked": 55,
+    "brokenLinks": [],
+    "privateVersionedFiles": [],
+    "possibleSecrets": []
+  },
+  "database": "Sin importación, cambios de esquema ni escrituras sobre datos de trabajo; capturas con escrituras de sesión interceptadas",
+  "catalogoGenerico": {
+    "date": "2026-12-07",
+    "products": 160,
+    "locations": 40,
+    "productsPerLocation": 4,
+    "personalList": 160,
+    "demoList": 160,
+    "removedProducts": 24,
+    "archivedImages": 21,
+    "preservedTables": [
+      "usuarios",
+      "ubicaciones",
+      "promociones",
+      "tipo_promocion",
+      "datos_contadores"
+    ],
+    "statisticsPreserved": 451,
+    "timeIntervalsPreserved": 10,
+    "oldPromotionLinksRemoved": 6,
+    "previousListsArchived": true,
+    "backupPrivate": true,
+    "checks": [
+      {
+        "id": 1,
+        "products": 4
+      },
+      {
+        "id": 3,
+        "products": 4
+      },
+      {
+        "id": 4,
+        "products": 4
+      },
+      {
+        "id": 5,
+        "products": 4
+      },
+      {
+        "id": 6,
+        "products": 4
+      },
+      {
+        "id": 7,
+        "products": 4
+      },
+      {
+        "id": 8,
+        "products": 4
+      },
+      {
+        "id": 9,
+        "products": 4
+      },
+      {
+        "id": 10,
+        "products": 4
+      },
+      {
+        "id": 11,
+        "products": 4
+      },
+      {
+        "id": 12,
+        "products": 4
+      },
+      {
+        "id": 13,
+        "products": 4
+      },
+      {
+        "id": 14,
+        "products": 4
+      },
+      {
+        "id": 15,
+        "products": 4
+      },
+      {
+        "id": 16,
+        "products": 4
+      },
+      {
+        "id": 17,
+        "products": 4
+      },
+      {
+        "id": 18,
+        "products": 4
+      },
+      {
+        "id": 19,
+        "products": 4
+      },
+      {
+        "id": 20,
+        "products": 4
+      },
+      {
+        "id": 21,
+        "products": 4
+      },
+      {
+        "id": 22,
+        "products": 4
+      },
+      {
+        "id": 23,
+        "products": 4
+      },
+      {
+        "id": 24,
+        "products": 4
+      },
+      {
+        "id": 25,
+        "products": 4
+      },
+      {
+        "id": 26,
+        "products": 4
+      },
+      {
+        "id": 27,
+        "products": 4
+      },
+      {
+        "id": 28,
+        "products": 4
+      },
+      {
+        "id": 29,
+        "products": 4
+      },
+      {
+        "id": 30,
+        "products": 4
+      },
+      {
+        "id": 31,
+        "products": 4
+      },
+      {
+        "id": 32,
+        "products": 4
+      },
+      {
+        "id": 33,
+        "products": 4
+      },
+      {
+        "id": 34,
+        "products": 4
+      },
+      {
+        "id": 35,
+        "products": 4
+      },
+      {
+        "id": 36,
+        "products": 4
+      },
+      {
+        "id": 37,
+        "products": 4
+      },
+      {
+        "id": 38,
+        "products": 4
+      },
+      {
+        "id": 39,
+        "products": 4
+      },
+      {
+        "id": 40,
+        "products": 4
+      },
+      {
+        "id": 41,
+        "products": 4
+      }
+    ],
+    "initialInstallation": {
+      "products": 164,
+      "locations": 41,
+      "productsPerLocation": 4
+    },
+    "sqlChecks": 25,
+    "imagesChecked": 164,
+    "browser": {
+      "passed": 54,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "Lista demo con 160 productos",
+          "ok": true
+        },
+        {
+          "name": "Cuarenta pilas con cuatro productos",
+          "ok": true
+        },
+        {
+          "name": "Favoritos antiguos no bloquean la carga",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 1",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 3",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 4",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 5",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 6",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 7",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 8",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 9",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 10",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 11",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 12",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 13",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 14",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 15",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 16",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 17",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 18",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 19",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 20",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 21",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 22",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 23",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 24",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 25",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 26",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 27",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 28",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 29",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 30",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 31",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 32",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 33",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 34",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 35",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 36",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 37",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 38",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 39",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 40",
+          "ok": true
+        },
+        {
+          "name": "Cuatro fotos y X en ubicacion 41",
+          "ok": true
+        },
+        {
+          "name": "Pila seleccionable con picking real",
+          "ok": true
+        },
+        {
+          "name": "Click real abre una pila",
+          "ok": true
+        },
+        {
+          "name": "Zoom bloqueado con pila abierta",
+          "ok": true
+        },
+        {
+          "name": "X cierra y recupera mapa",
+          "ok": true
+        },
+        {
+          "name": "Zoom disponible al cerrar",
+          "ok": true
+        },
+        {
+          "name": "Ficha generica con foto cargada",
+          "ok": true
+        },
+        {
+          "name": "API ofrece 160 productos sin marcas",
+          "ok": true
+        },
+        {
+          "name": "Una ubicacion por producto y cuatro por hueco",
+          "ok": true
+        },
+        {
+          "name": "Panel estadistico mantiene su historial",
+          "ok": true
+        },
+        {
+          "name": "Sin errores JavaScript",
+          "ok": true
+        },
+        {
+          "name": "Sin peticiones API fallidas",
+          "ok": true
+        }
+      ],
+      "errors": [],
+      "failures": [],
+      "loadMs": 46558,
+      "medianFrameMs": 16.69999999999709
+    },
+    "assetsSource": "scripts/generar-catalogo-demo.cjs",
+    "markdownLinksChecked": 55,
+    "brokenLinks": [],
+    "runtimeLogicChanges": [],
+    "generatorReproducible": true,
+    "imagesBytes": 148730,
+    "snapshotBeforePublication": {
+      "committed": false,
+      "pushed": false
+    },
+    "publication": {
+      "authorized": true,
+      "branch": "local"
+    }
+  },
+  "rendimientoListaImagenes": {
+    "date": "2026-12-07",
+    "personalList": {
+      "removed": 156,
+      "remaining": 0,
+      "productsPreserved": 160,
+      "otherListsPreserved": true,
+      "backupPrivate": true
+    },
+    "baseline": {
+      "results": [
+        {
+          "count": 0,
+          "loadMs": 2576,
+          "detailRequests": 0,
+          "uniqueDetailProducts": 0,
+          "meshes": 52,
+          "products": 0,
+          "rafRequests": 7540,
+          "rafInsideAngular": 7540,
+          "unstable": 7540,
+          "microtaskEmpty": 7540,
+          "zoneAvailable": true
+        },
+        {
+          "count": 7,
+          "loadMs": 2490,
+          "detailRequests": 14,
+          "uniqueDetailProducts": 7,
+          "meshes": 60,
+          "products": 7,
+          "rafRequests": 8760,
+          "rafInsideAngular": 8760,
+          "unstable": 8760,
+          "microtaskEmpty": 8760,
+          "zoneAvailable": true
+        },
+        {
+          "count": 160,
+          "loadMs": 44940,
+          "detailRequests": 320,
+          "uniqueDetailProducts": 160,
+          "meshes": 212,
+          "products": 160,
+          "rafRequests": 2544,
+          "rafInsideAngular": 2544,
+          "unstable": 2544,
+          "microtaskEmpty": 2544,
+          "zoneAvailable": true
+        }
+      ],
+      "errors": [],
+      "note": "GET list responses limited only in this test browser; no database mutations"
+    },
+    "temporaryBrowserExperiment": {
+      "results": [
+        {
+          "count": 0,
+          "loadMs": 2137,
+          "detailRequests": 0,
+          "uniqueDetailProducts": 0,
+          "meshes": 52,
+          "products": 0,
+          "rafRequests": 7540,
+          "rafInsideAngular": 0,
+          "unstable": 0,
+          "microtaskEmpty": 0,
+          "zoneAvailable": true
+        },
+        {
+          "count": 7,
+          "loadMs": 2471,
+          "detailRequests": 14,
+          "uniqueDetailProducts": 7,
+          "meshes": 60,
+          "products": 7,
+          "rafRequests": 8700,
+          "rafInsideAngular": 0,
+          "unstable": 0,
+          "microtaskEmpty": 0,
+          "zoneAvailable": true
+        },
+        {
+          "count": 160,
+          "loadMs": 9751,
+          "detailRequests": 320,
+          "uniqueDetailProducts": 160,
+          "meshes": 212,
+          "products": 160,
+          "rafRequests": 30740,
+          "rafInsideAngular": 0,
+          "unstable": 0,
+          "microtaskEmpty": 0,
+          "zoneAvailable": true
+        }
+      ],
+      "errors": [],
+      "note": "Aislamiento RAF simulado solo en el navegador; NO aplicado al codigo. Misma API, limites de lista y sin escrituras."
+    },
+    "engineCorrectionApplied": true,
+    "engineCorrectionApprovalPending": false,
+    "individualProductQueriesStillDuplicated": true,
+    "images": {
+      "validated": 164,
+      "errors": []
+    },
+    "designDetector": {
+      "runs": 1,
+      "findings": []
+    },
+    "correctedSourceMeasurement": {
+      "results": [
+        {
+          "count": 0,
+          "loadMs": 2236,
+          "detailRequests": 0,
+          "uniqueDetailProducts": 0,
+          "meshes": 52,
+          "products": 0,
+          "rafRequests": 7540,
+          "rafInsideAngular": 0,
+          "unstable": 0,
+          "microtaskEmpty": 0,
+          "zoneAvailable": true
+        },
+        {
+          "count": 7,
+          "loadMs": 2489,
+          "detailRequests": 14,
+          "uniqueDetailProducts": 7,
+          "meshes": 60,
+          "products": 7,
+          "rafRequests": 8700,
+          "rafInsideAngular": 0,
+          "unstable": 0,
+          "microtaskEmpty": 0,
+          "zoneAvailable": true
+        },
+        {
+          "count": 160,
+          "loadMs": 9831,
+          "detailRequests": 320,
+          "uniqueDetailProducts": 160,
+          "meshes": 212,
+          "products": 160,
+          "rafRequests": 30740,
+          "rafInsideAngular": 0,
+          "unstable": 0,
+          "microtaskEmpty": 0,
+          "zoneAvailable": true
+        }
+      ],
+      "errors": [],
+      "note": "GET list responses limited only in this test browser; no database mutations"
+    },
+    "browserInteractions": {
+      "checks": [
+        {
+          "name": "Escena y 160 productos cargados",
+          "ok": true
+        },
+        {
+          "name": "El contexto usa la corrección del código",
+          "ok": true
+        },
+        {
+          "name": "Abrir una pila mediante clic real en el canvas",
+          "ok": true
+        },
+        {
+          "name": "Zoom y giro bloqueados mientras la pila está abierta",
+          "ok": true
+        },
+        {
+          "name": "Control X visible en el canvas",
+          "ok": true
+        },
+        {
+          "name": "Cerrar la pila mediante su X",
+          "ok": true
+        },
+        {
+          "name": "Reabrir la pila después de ocultar y mostrar sus mallas",
+          "ok": true
+        },
+        {
+          "name": "Tarjeta individual visible al desplegar",
+          "ok": true
+        },
+        {
+          "name": "La selección del motor actualiza la ficha Angular",
+          "ok": true
+        },
+        {
+          "name": "La ficha tiene nombre y fotografía",
+          "ok": true
+        },
+        {
+          "name": "La pila se recoge al elegir producto",
+          "ok": true
+        },
+        {
+          "name": "Zoom vuelve a funcionar al cerrar la pila",
+          "ok": true
+        },
+        {
+          "name": "Giro vuelve a funcionar al cerrar la pila",
+          "ok": true
+        },
+        {
+          "name": "Desplazamiento continúa funcionando",
+          "ok": true
+        },
+        {
+          "name": "Los RAF siguen fuera de Angular después de reactivar tarjetas",
+          "ok": true
+        },
+        {
+          "name": "Sin errores JavaScript",
+          "ok": true
+        }
+      ],
+      "errors": [],
+      "rafAfterInteractions": {
+        "inside": 0,
+        "calls": 9540
+      },
+      "databaseWrites": false
+    },
+    "productionMobileBuild": {
+      "exitCode": 0
+    },
+    "unitTests": {
+      "passed": 36,
+      "existing": 35,
+      "temporaryRegression": 1,
+      "temporaryRegressionRemoved": true,
+      "existingSpecAdapted": true
+    },
+    "finalDatabaseCheck": {
+      "personalItems": 0,
+      "demoItems": 160,
+      "catalogProducts": 160
+    },
+    "profilingServicesRestoredToStopped": true,
+    "snapshotBeforePublication": {
+      "committed": false,
+      "pushed": false
+    },
+    "publication": {
+      "authorized": true,
+      "branch": "local"
+    }
+  },
+  "busquedaPersistente": {
+    "date": "2026-12-07",
+    "branch": "local",
+    "productionMobileBuild": {
+      "exitCode": 0
+    },
+    "checks": [
+      {
+        "name": "Primera alta conserva leche, resultados y panel abierto",
+        "ok": true
+      },
+      {
+        "name": "La X sigue visible después de perder foco",
+        "ok": true
+      },
+      {
+        "name": "Alta 2 conserva la consulta y todos sus resultados",
+        "ok": true
+      },
+      {
+        "name": "Alta 3 conserva la consulta y todos sus resultados",
+        "ok": true
+      },
+      {
+        "name": "Añadir no repite la petición de búsqueda",
+        "ok": true
+      },
+      {
+        "name": "Cambiar cantidad mantiene los resultados",
+        "ok": true
+      },
+      {
+        "name": "Abrir la ficha conserva la búsqueda",
+        "ok": true
+      },
+      {
+        "name": "Cerrar ficha devuelve a los mismos resultados",
+        "ok": true
+      },
+      {
+        "name": "Eliminar desde resultados conserva la búsqueda",
+        "ok": true
+      },
+      {
+        "name": "Se puede volver a añadir sin buscar otra vez",
+        "ok": true
+      },
+      {
+        "name": "X accesible y buscador sin desbordamiento a 320 px",
+        "ok": true
+      },
+      {
+        "name": "X accesible y buscador sin desbordamiento a 390 px",
+        "ok": true
+      },
+      {
+        "name": "X accesible y buscador sin desbordamiento a 1440 px",
+        "ok": true
+      },
+      {
+        "name": "X vacía la consulta y devuelve Tu Lista",
+        "ok": true
+      },
+      {
+        "name": "X desaparece fuera del buscador",
+        "ok": true
+      },
+      {
+        "name": "Los tres productos siguen en la lista",
+        "ok": true
+      },
+      {
+        "name": "Búsqueda vacía abre favoritos y permite salir",
+        "ok": true
+      },
+      {
+        "name": "Búsqueda sin coincidencias conserva consulta y X",
+        "ok": true
+      },
+      {
+        "name": "La X funciona con teclado",
+        "ok": true
+      },
+      {
+        "name": "Una respuesta tardía no reabre la búsqueda",
+        "ok": true
+      },
+      {
+        "name": "Sin errores JavaScript",
+        "ok": true
+      },
+      {
+        "name": "Añadir desde una ficha devuelve a la búsqueda abierta",
+        "ok": true
+      },
+      {
+        "name": "Las imágenes enlazadas mediante Angular cargan correctamente",
+        "ok": true
+      },
+      {
+        "name": "La cabecera de resultados tiene jerarquía tipográfica real",
+        "ok": true
+      },
+      {
+        "name": "Cerrar una ficha abierta desde Tu Lista conserva el modo lista",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "responsive": [
+      {
+        "width": 320,
+        "closeWidth": 44,
+        "closeHeight": 44,
+        "ok": true
+      },
+      {
+        "width": 390,
+        "closeWidth": 44,
+        "closeHeight": 44,
+        "ok": true
+      },
+      {
+        "width": 1440,
+        "closeWidth": 44,
+        "closeHeight": 44,
+        "ok": true
+      }
+    ],
+    "renderedImages": [
+      {
+        "complete": true,
+        "width": 256
+      },
+      {
+        "complete": true,
+        "width": 256
+      },
+      {
+        "complete": true,
+        "width": 256
+      },
+      {
+        "complete": true,
+        "width": 256
+      },
+      {
+        "complete": true,
+        "width": 256
+      }
+    ],
+    "renderedTypography": {
+      "section": "20px",
+      "product": "16px",
+      "body": "16px"
+    },
+    "apiWritesKeptOnlyInBrowser": true,
+    "newDependencies": 0,
+    "permanentTests": 0,
+    "designDetector": {
+      "runs": 1,
+      "staticWarnings": 4,
+      "review": "Bindings de imagen y estilos externos contrastados con el navegador; sin cambios de estilo fuera del botón X."
+    },
+    "snapshotBeforePublication": {
+      "committed": false,
+      "pushed": false
+    },
+    "publication": {
+      "authorized": true,
+      "branch": "local"
+    }
+  }
+}

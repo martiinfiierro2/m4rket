@@ -1,17 +1,17 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
-import { LoginComponent } from './auth/login/login.component';
-import { RecoveryComponent } from './auth/recovery/recovery.component';
-import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component';
-import { SignUpComponent } from './auth/sign-up/sign-up.component';
-import { HomePage } from './home/home.page';
-import { authGuard, authGuard2 } from './guards/auth.guard';
+import { LoginComponent } from './features/auth/pages/login/login.component';
+import { RecoveryComponent } from './features/auth/pages/recovery/recovery.component';
+import { AuthLayoutComponent } from './shared/layouts/auth-layout/auth-layout.component';
+import { SignUpComponent } from './features/auth/pages/sign-up/sign-up.component';
+import { HomePage } from './features/supermercado/pages/home/home.page';
+import { authGuard, authGuard2 } from './core/guards/auth.guard';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 const routes: Routes = [
   
   {
     path: 'home',
-    loadChildren: () => import('./home/home.module').then( m => m.HomePageModule),
+    loadChildren: () => import('./features/supermercado/pages/home/home.module').then( m => m.HomePageModule),
     canActivate: [authGuard]
   },
   {

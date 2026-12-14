@@ -1,0 +1,76 @@
+ESTADÍSTICAS WEB DE M4RKET
+
+Dónde verlas: entra al panel de administración y abre «Estadísticas».
+El panel consulta los registros guardados en la base de datos. No inventa cifras.
+
+PERIODO Y COMPARACIÓN
+Puedes elegir 7, 30 o 365 días, o un intervalo de hasta 366 días.
+Se incluyen el día inicial y el final completos. La comparación usa el mismo
+número de días inmediatamente anteriores, sin solapar ningún día.
+Las fechas se interpretan según están guardadas en la base de datos.
+
+QUÉ SE CUENTA
+- Consultas: número de registros «buscado». Son interacciones registradas con
+  productos/resultados, no el número de palabras escritas en el buscador.
+- Añadidos: número de registros «anadido». Incluye añadir e incrementar cantidad.
+- Reducciones/eliminaciones: número de registros «eliminado».
+- Marcas de compra: número de registros «comprado». Volver a marcar un artículo
+  puede generar otra acción. No representa ventas de caja ni unidades vendidas.
+- Tramos de uso: número de registros «activo», guardados al finalizar o pausar
+  el uso. No es un contador de personas conectadas en este instante.
+- Localizaciones, QR y secciones: número de registros «localizado», «qr» y
+  «secciones», respectivamente, si existen en el periodo.
+
+USUARIOS
+Usuarios con actividad = identificadores de usuario distintos con cualquiera
+de esas acciones en el periodo. Un usuario cuenta una vez aunque repita acciones.
+Usuarios diarios = identificadores distintos dentro de cada día.
+No se cuentan identificadores vacíos o nulos. Los usuarios diarios no se suman
+para obtener los usuarios únicos del periodo, porque una persona puede repetir días.
+
+TIEMPOS
+Tiempo medio por tramo = suma de segundos válidos / tramos con duración válida.
+Son válidas las duraciones de «activo» iguales o mayores que cero. Las duraciones
+nulas o negativas se excluyen. Un tramo de cero segundos sí cuenta.
+Media diaria por usuario = segundos válidos de usuarios identificados / número
+de parejas distintas (usuario, día) con duración válida.
+Ejemplo: 660 segundos entre 4 parejas usuario-día = 165 segundos.
+Si no hay base para la media, aparece «Sin registros».
+Los tramos completos se atribuyen al día en que se guardan, aunque cruzaran medianoche.
+La pantalla redondea el tiempo al segundo y lo presenta en horas, minutos y segundos.
+
+PORCENTAJES
+Variación = (valor actual - valor anterior) / valor anterior x 100.
+Ejemplo: pasar de 1 a 4 marcas de compra supone +300 %.
+Si ambos valores son cero, la variación es 0 %. Si antes había cero y ahora hay
+actividad, aparece «Sin base anterior», porque no existe un porcentaje calculable.
+Relación marcas de compra / añadidos = marcas de compra / añadidos x 100.
+Ejemplo: 4 marcas / 2 añadidos = 200 %. Puede superar el 100 %; no es una conversión.
+Sin añadidos aparece «Sin base».
+
+PRODUCTOS Y EVOLUCIÓN
+El ranking suma las acciones del tipo elegido por producto, dentro del periodo.
+Muestra los 10 primeros, de mayor a menor; en un empate se usa el ID ascendente.
+Si se eliminó un producto del catálogo, sus acciones se conservan con una etiqueta.
+El gráfico y la tabla diaria muestran cada día, incluidos los días sin actividad
+con valor cero. Cambiar de serie o ranking reutiliza los datos ya cargados.
+
+INTERÉS POR ZONAS
+Se toman las consultas y localizaciones de productos y se buscan las zonas donde
+figuraba el producto en la fecha del evento: inicio de ubicación incluido y fin excluido.
+Una acción cuenta una vez por zona, aunque hubiera varias posiciones en esa zona.
+Si el producto estaba en varias zonas, la acción cuenta una vez en cada una.
+Porcentaje de una zona = asociaciones de esa zona / total de asociaciones x 100.
+También se indica cuántas consultas no tienen una ubicación vigente conocida.
+Esto mide interés asociado a productos, no visitas físicas ni recorridos reales.
+Sin un historial de ubicaciones conservado no se puede reconstruir dónde estaba
+un producto en fechas anteriores a ese historial.
+
+ORIGEN Y LÍMITES
+La app actual registra consultas, añadidos, eliminaciones, marcas de compra y uso.
+Localizaciones, QR y secciones solo muestran datos si existen registros históricos
+o importados. Este bloque web no añade seguimiento nuevo a la app móvil.
+Los datos de demostración importados también cuentan; la tabla no guarda una marca
+que permita separarlos automáticamente del resto.
+Las acciones repetidas se cuentan como eventos; no se deducen ventas ni ingresos.
+Los errores de conexión se muestran como errores, sin sustituirlos por cifras cero.

@@ -1,6 +1,5 @@
 const { response } = require('express');
-require('dotenv').config();
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
 const { actualizarBD } = require('../helpers/actualizarbd');
 const fs = require('fs');
 const path = require('path');
@@ -34,7 +33,7 @@ const subirArchivo = async(req, res = response) => {
 
     const archivo = req.files.archivo;
     const nombrePartido = archivo.name.split('.');
-    const extension = nombrePartido[nombrePartido.length - 1];
+    const extension = nombrePartido[nombrePartido.length - 1].toLowerCase();
 
     switch (tipo) {
         case 'fotoproducto':
@@ -55,9 +54,8 @@ const subirArchivo = async(req, res = response) => {
     }
 
     const path = `${process.env.PATHUPLOAD}/${tipo}`;
-    const nombreArchivo = `${uuidv4()}.${extension}`;
+    const nombreArchivo = `${randomUUID()}.${extension}`;
     const patharchivo = `${path}/${nombreArchivo}`;
-    console.log(patharchivo);
 
     archivo.mv(patharchivo, (err) => {
         if (err) {
@@ -67,7 +65,6 @@ const subirArchivo = async(req, res = response) => {
                 tipoOperacion: tipo
             });
         }
-        const token = req.header('x-token');
         actualizarBD(tipo, path, nombreArchivo, id)
             .then(valor => {
                 if (!valor) {
@@ -99,6 +96,10 @@ const enviarArchivo = async(req, res = response) => {
 
     const tipo = req.params.tipo; // fotoproducto
     const nombreArchivo = req.params.nombrearchivo;
+
+    if (tipo !== 'fotoproducto' || !nombreArchivo || /[\\/]/.test(nombreArchivo) || nombreArchivo === '.' || nombreArchivo === '..') {
+        return res.status(400).json({ ok: false, msg: 'Ruta de imagen no válida' });
+    }
 
     const directorio = `${process.env.PATHUPLOAD}/${tipo}`;
     const pathArchivo = path.resolve(directorio, nombreArchivo);

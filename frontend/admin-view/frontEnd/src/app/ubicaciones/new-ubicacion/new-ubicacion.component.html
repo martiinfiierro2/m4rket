@@ -1,20 +1,8 @@
-<body>
-    <div class="add">
-        <h2>Añadir ubicación</h2>
-        <form (ngSubmit)="anyadirUbi()" [formGroup]="ubiForm">
-            <div class="divCampo">
-                <label for="referencia">Referencia</label>
-                    <input type="text" name="referencia" id="referencia" formControlName="referencia">
-            </div>
-           <div class="divCampo">
-                <label for="posicion">Posición</label>
-                <input type="number" name="posicion" id="posicion" formControlName="posicion">
-           </div>
-            <div id="botones">
-                <input type="submit" value="Añadir" class="btnPrimario">
-                <input type="button" value="Cancelar" class="btnSecundario" (click)="atras()">
-            </div>
-        </form>
-    </div>
-</body>
-
+<h2>Añadir ubicación</h2>
+<p>La referencia identifica un hueco del catálogo; no añade un mueble al mapa.</p>
+<p *ngIf="error" role="alert" style="color:#9e342b">{{ error }}</p>
+<form (ngSubmit)="anyadirUbi()" [formGroup]="ubiForm" [attr.aria-busy]="guardando">
+  <div class="divCampo"><label for="referencia">Referencia</label><input id="referencia" type="text" formControlName="referencia" maxlength="255" required [readOnly]="guardando"></div>
+  <div class="divCampo"><label for="posicion">Posición</label><input id="posicion" type="number" min="0" step="1" formControlName="posicion" required [readOnly]="guardando"></div>
+  <div id="botones"><button type="submit" class="btnPrimario" [disabled]="guardando">{{ guardando ? 'Guardando…' : 'Añadir' }}</button><button type="button" class="btnSecundario" (click)="atras()" [disabled]="guardando">Cancelar</button></div>
+</form>

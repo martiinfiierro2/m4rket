@@ -1,0 +1,25 @@
+{
+  "name": "m4rket-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arranque local del proyecto m4rket recuperado",
+  "scripts": {
+    "setup": "node scripts/local.cjs setup",
+    "start": "node scripts/local.cjs dev",
+    "start:api": "node scripts/local.cjs api",
+    "start:web": "node scripts/local.cjs web",
+    "start:mobile": "node scripts/local.cjs mobile",
+    "build": "node scripts/local.cjs build",
+    "build:web": "node scripts/local.cjs build:web",
+    "build:mobile": "node scripts/local.cjs build:mobile",
+    "instalar:vercel": "npm ci --prefix backend --omit=dev --ignore-scripts --no-audit --no-fund && npm ci --prefix frontend/user-view/VersionMovil --include=dev --ignore-scripts --no-audit --no-fund",
+    "build:vercel": "node scripts/local.cjs build:vercel",
+    "check:api": "node scripts/base-datos.cjs probar",
+    "db:migrar": "node scripts/base-datos.cjs migrar",
+    "db:semilla": "node scripts/base-datos.cjs semilla",
+    "db:produccion": "node scripts/base-datos.cjs produccion"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

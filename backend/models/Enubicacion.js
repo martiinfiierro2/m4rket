@@ -6,7 +6,7 @@ const Enubicacion = sequelize.define('en_ubicacion', {
         type: DataTypes.INTEGER,
         primaryKey: true,
         autoIncrement: true,
-    },
+    }, 
     idProd: {
         type: DataTypes.INTEGER,
         allowNull: false,

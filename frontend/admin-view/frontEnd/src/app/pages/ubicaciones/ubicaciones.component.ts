@@ -1,165 +1,84 @@
-import { Component } from '@angular/core';
-import { UbicacionesService } from '../../services/ubicaciones.service';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatIconModule } from '@angular/material/icon';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { A11yModule } from '@angular/cdk/a11y';
+import { Subscription, timeout } from 'rxjs';
+import { UbicacionesService } from '../../services/ubicaciones.service';
 import { PaginationComponent } from '../../pagination/pagination.component';
 import { NewUbicacionComponent } from '../../ubicaciones/new-ubicacion/new-ubicacion.component';
 
-export interface Ubicacion{
-  id: number,
-  referencia: string,
-  posicion: number
-  isEdit: boolean;
+export interface Ubicacion {
+  id: number; referencia: string; posicion: number; isEdit?: boolean;
+  Productos?: { id: number; nombre: string }[];
 }
-
 
 @Component({
-  selector: 'app-ubicaciones',
-  standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, PaginationComponent, NewUbicacionComponent],
-  templateUrl: './ubicaciones.component.html',
-  styleUrl: './ubicaciones.component.css'
+  selector: 'app-ubicaciones', standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink, A11yModule, PaginationComponent, NewUbicacionComponent],
+  templateUrl: './ubicaciones.component.html', styleUrl: './ubicaciones.component.css'
 })
-export class UbicacionesComponent {
-
+export class UbicacionesComponent implements OnDestroy, OnInit {
   ubicaciones: Ubicacion[] = [];
-
-  ubicacionSeleccionada: string = '';
-  idUbiSelected: string = '';
-
-  modals = document.getElementsByClassName('modal') as HTMLCollectionOf<HTMLElement>;
-
-
-  //Variables de paginación
-  public totalregistros=98;
-  public posicionactual=0;
-  public registrosporpagina=12;
-
-  private paginaUsada = 0;
-
-  visualizacionModalUbi = 'display: none';
-
-
-  constructor ( private ubicacionesService: UbicacionesService,
-                private fb:FormBuilder ) {}
-
-  
-  public formUbi =this.fb.group({
-    referencia: ['', Validators.required],
-    posicion: ['', Validators.required]
-  })
-
-  ngOnInit(): void {
-    this.getUbicaciones();
+  totalregistros = 0;
+  posicionactual = 0;
+  registrosporpagina = 10;
+  busqueda = '';
+  cargando = false;
+  guardando = false;
+  error = '';
+  mostrarCreacion = false;
+  editando: number | null = null;
+  borradoPendiente: number | null = null;
+  borrador = { referencia: '', posicion: 0 };
+  private lista?: Subscription;
+  private cambio?: Subscription;
+  constructor(private servicio: UbicacionesService) {}
+  ngOnInit(): void { this.getUbicaciones(); }
+  ngOnDestroy(): void { this.lista?.unsubscribe(); this.cambio?.unsubscribe(); }
+  getUbicaciones(): void {
+    this.lista?.unsubscribe(); this.cargando = true; this.error = '';
+    this.lista = this.servicio.getAllUbicaciones(this.posicionactual, this.busqueda).pipe(timeout(15000)).subscribe({
+      next: res => {
+        this.cargando = false;
+        if (!res.ok) { this.error = res.msg || 'No se pudieron cargar las ubicaciones.'; return; }
+        this.ubicaciones = res.ubicaciones || []; this.totalregistros = res.page.total;
+        this.registrosporpagina = res.page.registropp;
+        if (this.posicionactual > 0 && !this.ubicaciones.length) {
+          this.posicionactual = Math.max(0, Math.ceil(this.totalregistros / this.registrosporpagina) - 1) * this.registrosporpagina;
+          this.getUbicaciones();
+        }
+      },
+      error: () => { this.cargando = false; this.error = 'No se pudieron cargar las ubicaciones. Comprueba la conexión y reintenta.'; }
+    });
   }
-
-  editUbi(ubicacion) {
-
-    ubicacion.isEdit = true;
+  buscar(): void { this.posicionactual = 0; this.editando = null; this.borradoPendiente = null; this.getUbicaciones(); }
+  cambiarPagina(pagina: number): void {
+    if (this.guardando) return;
+    this.posicionactual = Math.max(0, pagina - 1) * this.registrosporpagina;
+    this.editando = null; this.borradoPendiente = null; this.getUbicaciones();
   }
-  
-  saveUbi(ubicacion) {
-    this.ubicacionesService.getUbicacionId(ubicacion.id).subscribe( res => {
-      ubicacion.isEdit = false;
-      console.log(res);
-    })
+  editUbi(u: Ubicacion): void { this.editando = u.id; this.borrador = { referencia: u.referencia, posicion: u.posicion }; this.error = ''; this.borradoPendiente = null; }
+  cancelarEdit(): void { if (!this.guardando) { this.editando = null; this.error = ''; } }
+  saveUbi(u: Ubicacion): void {
+    if (this.guardando) return;
+    const body = { referencia: this.borrador.referencia.trim(), posicion: Number(this.borrador.posicion) };
+    if (!body.referencia || !Number.isInteger(body.posicion) || body.posicion < 0) { this.error = 'Indica una referencia y una posición entera igual o mayor que cero.'; return; }
+    this.guardando = true; this.error = '';
+    this.cambio = this.servicio.putUbicacion(u.id, body).pipe(timeout(15000)).subscribe({
+      next: res => { this.guardando = false; if (!res.ok) { this.error = res.msg; return; } this.editando = null; this.getUbicaciones(); },
+      error: err => { this.guardando = false; this.error = err.error?.msg || 'No se pudo guardar la ubicación. Vuelve a intentarlo.'; }
+    });
   }
-  
-  cancelarEdit(ubicacion) {
-    ubicacion.isEdit = false;
+  borrarUbicacion(u: Ubicacion): void {
+    if (this.guardando) return;
+    this.guardando = true; this.error = '';
+    this.cambio = this.servicio.deleteUbicacion(u.id).pipe(timeout(15000)).subscribe({
+      next: res => { this.guardando = false; if (!res.ok) { this.error = res.msg; return; } this.borradoPendiente = null; this.getUbicaciones(); },
+      error: err => { this.guardando = false; this.error = err.error?.msg || 'No se pudo borrar la ubicación.'; }
+    });
   }
-
-
-  mostrarModal(){
-
-    this.visualizacionModalUbi = 'display: block';
-
-}
-
-  cerrarModal() {
-      this.visualizacionModalUbi = 'display: none';
-  } 
-  //FUNCIONES SELECT
-  ejecutarAccion(idUbicacion: number){
-    this.mostrarModal();
-    this.idUbiSelected = ''+idUbicacion;
-  }
-
-  newUbicacion(){
-   /* let url = 'ubicaciones/newUbicacion';
-    window.location.href = url;*/
-    this.visualizacionModalUbi = 'display: block';
-  }
-/*
-  editUbi(idUbi){
-    let url = 'ubicaciones/editUbicacion?id='+idUbi;
-    window.location.href = url;
-  }
-*/
-
-  //MODAL
-  /*
-  mostrarModal(){
-    for (let i = 0; i < this.modals.length; i++) {
-      this.modals[i].style.display = 'block';
-    }
-  }
-  cerrarModal() {
-    // Oculta el modal al hacer clic en la 'X'
-    for (let i = 0; i < this.modals.length; i++) {
-      this.modals[i].style.display = 'none';
-    }
-
-    let selects = document.querySelectorAll('select');
-    for (let i = 0; i < selects.length; i++) {
-      selects[i].value = '';
-    }
-  } 
-/*
-  confirmarBorrado() {
-    this.cerrarModal();
-    this.borrarUbicacion();
-  }
-
-*/
-
-  //PAGINACIÓN
-  cambiarPagina( pagina:number ){
-    pagina = (pagina < 0 ? 0 : pagina);
-    this.posicionactual = ((pagina - 1) * this.registrosporpagina >=0 ? (pagina - 1) * this.registrosporpagina : 0);
-    this.paginaUsada = pagina;
-
-    this.getUbicaciones();
-  }
-
-
-
-  //CRUD
-  getUbicaciones(){
-    this.ubicacionesService.getAllUbicaciones(this.posicionactual)
-      .subscribe( res => {
-        this.ubicaciones = res.ubicaciones;
-
-        //Paginación
-        this.totalregistros = res.page.total;
-      })
-  }
-
-  borrarUbicacion(idUbi){
-    this.ubicacionesService.deleteUbicacion(idUbi)
-      .subscribe( res =>{
-        console.log(res);
-        window.location.reload();
-      });
-  }
-
-  anyadirUbicacion(){
-    console.log(this.formUbi.value);
-    this.ubicacionesService.postUbicacion(this.formUbi.value)
-      .subscribe( res => {
-        console.log(res);
-        window.location.reload();
-    })
-  }
+  newUbicacion(): void { this.mostrarCreacion = true; }
+  cerrarModal(): void { this.mostrarCreacion = false; }
+  creada(): void { this.cerrarModal(); this.getUbicaciones(); }
 }

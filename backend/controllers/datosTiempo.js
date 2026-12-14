@@ -1,3 +1,4 @@
+const { errorInterno } = require('../helpers/errores');
 const { DatosTiempo} = require('../models/datosTiempo');
 const { Listacompra } = require('../models/listaCompra');
 const { Usuario } = require('../models/usuarios');
@@ -7,7 +8,7 @@ async function obtenerDatosTiempo(req, res) {
 
     try {
         let datosTiempo, total;
-        datosTiempo = await DatosTiempo.findAll({ where: { nombre: nombre } });
+        datosTiempo = await DatosTiempo.findAll({ where: { nombre: nombre }, order: [['id', 'ASC']] });
         if (!datosTiempo) {
             return res.json({
                 ok: false,
@@ -21,11 +22,7 @@ async function obtenerDatosTiempo(req, res) {
             datosTiempo: datosTiempo,
         });
     } catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error obteniendo los datos',
-            error: error
-        });
+        return errorInterno(res, error, 'Error obteniendo los datos');
     }
 }
 
@@ -51,7 +48,8 @@ const crearDatosTiempo = async(req, res) => {
             }
         }
 
-        const datosTiempo = new DatosTiempo(req.body);
+        const { nombre, fecha_ini, fecha_fin, idLista, idUsu } = req.body;
+        const datosTiempo = new DatosTiempo({ nombre, fecha_ini, fecha_fin, idLista, idUsu });
         await datosTiempo.save();
 
         res.json({

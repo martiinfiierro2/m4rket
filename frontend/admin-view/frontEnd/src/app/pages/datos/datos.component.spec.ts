@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DatosComponent } from './datos.component';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 
 describe('DatosComponent', () => {
   let component: DatosComponent;
@@ -8,7 +10,8 @@ describe('DatosComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DatosComponent]
+      imports: [DatosComponent, HttpClientTestingModule],
+      providers: [provideRouter([])]
     })
     .compileComponents();
     
@@ -16,6 +19,8 @@ describe('DatosComponent', () => {
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
+
+  afterEach(() => TestBed.inject(HttpTestingController).verify());
 
   it('should create', () => {
     expect(component).toBeTruthy();

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewEncapsulation } from '@angular/core';
 import { SidebarComponent } from "../../commons/sidebar/sidebar.component";
 import { RouterOutlet } from '@angular/router';
 
@@ -8,7 +8,8 @@ import { RouterOutlet } from '@angular/router';
   standalone: true,
   imports: [SidebarComponent, RouterOutlet],
   templateUrl: './admin-layout.component.html',
-  styleUrl: './admin-layout.component.css'
+  styleUrls: ['./admin-layout.component.css', './admin-forms.css'],
+  encapsulation: ViewEncapsulation.None
 })
 export class AdminLayoutComponent {
 

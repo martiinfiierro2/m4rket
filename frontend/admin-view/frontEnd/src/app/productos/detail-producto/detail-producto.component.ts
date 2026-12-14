@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { GestorUbicacionesProductoComponent } from '../../ubicaciones/gestor-ubicaciones-producto/gestor-ubicaciones-producto.component';
+import { Component, ChangeDetectorRef, OnDestroy, OnInit } from '@angular/core';
 import { Producto } from '../../pages/productos/productos.component';
 import { ProductosService } from '../../services/productos.service';
 import { CommonModule } from '@angular/common';
@@ -9,19 +10,26 @@ import * as echarts from 'echarts';
 @Component({
   selector: 'app-detail-producto',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, GestorUbicacionesProductoComponent],
   templateUrl: './detail-producto.component.html',
   styleUrl: './detail-producto.component.css'
 })
-export class DetailProductoComponent {
+export class DetailProductoComponent implements OnDestroy, OnInit {
+  ubicacionesAbiertas = false;
+  private grafico: echarts.ECharts | null = null;
+  ngOnDestroy(): void { this.grafico?.dispose(); }
+  recargarUbicaciones(): void {
+    this.productoService.getProductoId(this.productoMostrar.id).subscribe(res => {
+      if (res.ok) this.productoMostrar.Ubicacions = res.productos.Ubicacions || [];
+    });
+  }
 
   public productoMostrar: Producto;
 
   //variables para mostrar foto
-  tokenUsuario = localStorage.getItem('tokenUsuario');
   urlFotoProducto = environment.base_url + '/uploads/fotoproducto/';
 
-  constructor( private productoService: ProductosService){}
+  constructor( private productoService: ProductosService, private cambios: ChangeDetectorRef){}
 
   ngOnInit(){
     this.obtenerProducto();
@@ -38,6 +46,7 @@ export class DetailProductoComponent {
     this.productoService.getProductoId(idProd)
       .subscribe( res =>{
         this.productoMostrar = res.productos;
+        this.cambios.detectChanges();
         this.cargaGrafico();
       });
 
@@ -61,7 +70,9 @@ export class DetailProductoComponent {
 
     var dom = document.getElementById('contenedorGrafico');
 
-    var myChart = echarts.init(dom, null, {
+    if (!dom) return;
+    this.grafico?.dispose();
+    var myChart = this.grafico = echarts.init(dom, null, {
       renderer: 'canvas',
       useDirtyRect: false
     });

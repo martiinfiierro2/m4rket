@@ -1,3 +1,5 @@
+const { errorInterno } = require('../helpers/errores');
+const { contiene } = require('../helpers/busqueda');
 const bcrypt = require('bcryptjs'); //Para cifrar contraseñas
 const { tipopromo } = require('../models/tipoPromo');
 const  { Promocion } = require('../models/promociones');
@@ -8,8 +10,10 @@ const obtenerPromociones = async(req, res) => {
     const id = req.query.id;
 
     //Paginación 
-    const desde = Number(req.query.desde) || 0; //Si no dan nada o no dan un numero es 0
+    const desde = Math.max(0, Number.parseInt(req.query.desde, 10) || 0); //Si no dan nada o no dan un numero es 0
     const registropp = 10;
+    const q = String(req.query.q || '').trim().slice(0, 100);
+    const where = q ? contiene(Promocion, 'nombre', q) : {};
 
     try{
         let promociones, total;
@@ -25,12 +29,14 @@ const obtenerPromociones = async(req, res) => {
         else{
             [promociones, total] = await Promise.all([
                 Promocion.findAll({
+                    where,
+                    order: [['id', 'ASC']],
                     offset: desde,
                     limit: registropp,
                     include: [tipopromo]
                 }),
                 //Total de usuarios que hay en la base de datos
-                Promocion.count()
+                Promocion.count({ where })
             ]);
         }
         res.json({
@@ -44,11 +50,7 @@ const obtenerPromociones = async(req, res) => {
             }
         });
     }catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error obteniendo promociones',
-            error: error
-        });
+        return errorInterno(res, error, 'Error obteniendo promociones');
     }
 };
 
@@ -111,11 +113,7 @@ const actualizarPromocion = async(req,res) => {
             promocion: actualizarPromo
         });
     }catch (error){
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error actualizando la promocion',
-            error: error
-        });
+        return errorInterno(res, error, 'Error actualizando la promocion');
     }
 }
 

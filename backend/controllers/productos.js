@@ -1,12 +1,23 @@
+const { errorInterno } = require('../helpers/errores');
 const { Producto } = require('../models/productos');
 const { Ubicacion } = require('../models/ubicaciones');
 const { Promocion } = require('../models/promociones');
 const { Op } = require('sequelize');
+const { contiene } = require('../helpers/busqueda');
+
+const FOTO_POR_DEFECTO = 'no-imagen.png';
+const CAMPOS_EDITABLES = ['nombre', 'marca', 'categoria', 'stock', 'precio', 'precio_kg', 'ingredientes', 'valor_energetico',
+    'grasas', 'grasas_saturadas', 'hidratos_carbono', 'azucares', 'fibra', 'proteina', 'sal'];
+
+// «foto» queda fuera a propósito: solo la cambia la subida, porque al sustituirla se borra el archivo anterior.
+const datosProducto = body => Object.fromEntries(CAMPOS_EDITABLES.filter(campo => campo in body)
+    .map(campo => [campo, body[campo] === '' ? null : body[campo]]));
 
 const obtenerAllProductos = async(req, res) => {
     try{
         let [productos] = await Promise.all([
             Producto.findAll({
+                order: [['id', 'ASC']],
                 include: [
                     Ubicacion,
                     Promocion,
@@ -19,11 +30,7 @@ const obtenerAllProductos = async(req, res) => {
             productos: productos
         });
     }catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error obteniendo todos productos',
-            error: error
-        });
+        return errorInterno(res, error, 'Error obteniendo todos productos');
     }
 }
 
@@ -54,6 +61,7 @@ const obtenerProducto = async(req, res) => {
         else{
             [productos, total] = await Promise.all([
                 Producto.findAll({
+                    order: [['id', 'ASC']],
                     offset: desde,
                     limit: registropp,
                     include: [
@@ -76,11 +84,7 @@ const obtenerProducto = async(req, res) => {
             }
         });
     }catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error obteniendo productos',
-            error: error
-        });
+        return errorInterno(res, error, 'Error obteniendo productos');
     }
 };
 
@@ -111,6 +115,7 @@ const obtenerProductoDataset = async(req, res) => {
         else{
             [productos, total] = await Promise.all([
                 Producto.findAll({
+                    order: [['id', 'ASC']],
                     offset: desde,
                     limit: registropp,
                     include: [
@@ -133,11 +138,7 @@ const obtenerProductoDataset = async(req, res) => {
             }
         });
     }catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error obteniendo productos para el dataset',
-            error: error
-        });
+        return errorInterno(res, error, 'Error obteniendo productos para el dataset');
     }
 };
 
@@ -148,8 +149,6 @@ const buscarProducto = async(req, res) => {
     const desde = Number(req.query.desde) || 0; //Si no dan nada o no dan un numero es 0
     const registropp = 100000;
 
-    console.log(datos);
-
     try{
         let productos, total;
 
@@ -158,7 +157,7 @@ const buscarProducto = async(req, res) => {
             case 'cantidadDESC':
                     [productos, total] = await Promise.all([
                     Producto.findAll({
-                        order: [['stock', 'DESC']],
+                        order: [['stock', 'DESC'], ['id', 'ASC']],
                         offset: desde,
                         limit: registropp,
                         include: [
@@ -174,7 +173,7 @@ const buscarProducto = async(req, res) => {
             case 'cantidadASC':
                     [productos, total] = await Promise.all([
                     Producto.findAll({
-                        order: [['stock', 'ASC']],
+                        order: [['stock', 'ASC'], ['id', 'ASC']],
                         offset: desde,
                         limit: registropp,
                         include: [
@@ -190,7 +189,7 @@ const buscarProducto = async(req, res) => {
             case 'precioASC':
                     [productos, total] = await Promise.all([
                     Producto.findAll({
-                        order: [['precio', 'ASC']],
+                        order: [['precio', 'ASC'], ['id', 'ASC']],
                         offset: desde,
                         limit: registropp,
                         include: [
@@ -206,7 +205,7 @@ const buscarProducto = async(req, res) => {
             case 'precioDESC':
                     [productos, total] = await Promise.all([
                     Producto.findAll({
-                        order: [['precio', 'DESC']],
+                        order: [['precio', 'DESC'], ['id', 'ASC']],
                         offset: desde,
                         limit: registropp,
                         include: [
@@ -223,11 +222,12 @@ const buscarProducto = async(req, res) => {
             default:
                     [productos, total] = await Promise.all([
                         Producto.findAll({
+                            order: [['id', 'ASC']],
                             where: {
                                 [Op.or]: [
-                                    { nombre: { [Op.like]: `%${datos}%` } },
-                                    { marca: { [Op.like]: `%${datos}%` } },
-                                    { categoria: { [Op.like]: `%${datos}%` } },
+                                    contiene(Producto, 'nombre', datos),
+                                    contiene(Producto, 'marca', datos),
+                                    contiene(Producto, 'categoria', datos),
                                 ],
                             },
                             offset: desde,
@@ -256,11 +256,7 @@ const buscarProducto = async(req, res) => {
             }
         });
     }catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error buscando productos',
-            error: error
-        });
+        return errorInterno(res, error, 'Error buscando productos');
     }
 }
 
@@ -269,8 +265,7 @@ const crearProducto = async(req, res) => {
     
     try{
         
-        //Hacemos la request
-        const producto = await Producto.create(req.body);
+        const producto = await Producto.create({ ...datosProducto(req.body), foto: FOTO_POR_DEFECTO });
 
         res.json({
             ok: true,
@@ -278,11 +273,7 @@ const crearProducto = async(req, res) => {
             producto: producto
         });
     }catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error creando el producto',
-            error: error
-        });
+        return errorInterno(res, error, 'Error creando el producto');
     }
     
 }
@@ -290,28 +281,9 @@ const crearProducto = async(req, res) => {
 const actualizarProducto = async(req,res) => {
     try{
         const id = req.params.id;
-        const { nombre, marca, categoria, stock, valor_energetico, grasas, hidratos_carbono, grasas_saturadas, azucares, fibra, proteina, sal, precio_kg, ingredientes, foto, precio } = req.body;
-
         const producto = await Producto.findByPk(id);
 
-        await producto.update( {
-            nombre: nombre, 
-            marca: marca,
-            categoria: categoria, 
-            stock: stock,
-            valor_energetico: valor_energetico,
-            grasas: grasas,
-            grasas_saturadas: grasas_saturadas,
-            hidratos_carbono: hidratos_carbono,
-            azucares: azucares,
-            fibra: fibra,
-            proteina: proteina,
-            sal: sal,
-            precio_kg: precio_kg,
-            ingredientes: ingredientes,
-            foto: foto,
-            precio: precio
-        });
+        await producto.update(datosProducto(req.body));
         
         res.json({
             ok: true,
@@ -319,11 +291,7 @@ const actualizarProducto = async(req,res) => {
             producto: producto
         });
     }catch (error){
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error actualizando el producto',
-            error: error
-        });
+        return errorInterno(res, error, 'Error actualizando el producto');
     }
 }
 

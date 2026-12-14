@@ -1,52 +1,17 @@
-<body>
-    <div id="sidebar_menu" [ngClass]="{'small-sidebar': isSidebarSmall, 'expanded': !isSidebarSmall}">
-        <div id="head">
-            <img src="../../../assets/img/logoBlancoGrande.png" alt="Logo de la aplicación">
-            <h2>M4RKET</h2>
-        </div>
-        <div id="menuContent">
-            <div id="topMenu">
-                <div class="linea" id="lineaProductos">
-                    <span class="icono"><a href="/productos" class="fa-solid fa-file-lines"></a></span>
-                    <span><a href="/productos">Stock</a></span>
-                </div>
-                <div class="linea" id="lineaPromociones">
-                    <span class="icono"><a href="/promociones" class="fa-solid fa-percent"></a></span>
-                    <span><a href="/promociones">Promociones</a></span>
-                </div>
-                <div class="linea" id="lineaUbicaciones">
-                    <span class="icono"><a href="/ubicaciones" class="fa-solid fa-location-dot"></a></span>
-                    <span><a href="/ubicaciones">Ubicaciones</a></span>
-                </div>
-                <div class="linea" id="lineaEstadisticas">
-                    <span class="icono"><a href="/estadisticas" class="fa-solid fa-chart-simple"></a></span>
-                    <span><a href="/estadisticas">Estadísticas</a></span>
-                </div>
-                <div  [ngClass]="clase"  class="linea" id="lineaCuentas" *ngIf="superAdmin">      
-                    <span class="icono"><a href="/usuarios" class="icono fa-solid fa-user-gear"></a></span>
-                    <span><a href="/usuarios">Cuentas</a></span>
-                </div>        
-            </div>
-            <div id="bottomMenu">
-                <div *ngIf="!isSidebarSmall" class="linea minimizar" (click)="toggleSidebarSize()">
-                    <div class="icono" ><i class="fa-solid fa-window-minimize"></i></div>
-                    <span class="enlace">Minimizar</span>
-                </div>
-                <div  *ngIf="isSidebarSmall" class="linea minimizar" (click)="toggleSidebarSize()">
-                    <div class="icono enlace" ><i class="fa-regular fa-window-maximize"></i></div>
-                </div>    
-                <div class="linea">
-                    <span class="icono fa-solid fa-user"></span>
-                    <span id="nombreUsuario" class="enlace"></span>
-                </div>
-                <div class="linea">
-                    <span class="icono fa-solid fa-right-from-bracket"></span>
-                    <span (click)="logOut()" class="enlace">Cerrar sesión</span>
-                </div>
-            </div>
-           
-        </div>
+<aside id="sidebar_menu" [class.small-sidebar]="isSidebarSmall" [class.expanded]="!isSidebarSmall" aria-label="Administración">
+  <div id="head"><img src="assets/img/logoM4RKET.webp" alt="" width="40" height="40" /><h2>M4RKET</h2></div>
+  <div id="menuContent">
+    <nav id="topMenu" aria-label="Secciones del panel">
+      <a class="linea" id="lineaProductos" href="/productos" aria-label="Stock" title="Stock"><i class="icono fa-solid fa-file-lines" aria-hidden="true"></i><span>Stock</span></a>
+      <a class="linea" id="lineaPromociones" href="/promociones" aria-label="Promociones" title="Promociones"><i class="icono fa-solid fa-percent" aria-hidden="true"></i><span>Promociones</span></a>
+      <a class="linea" id="lineaUbicaciones" href="/ubicaciones" aria-label="Ubicaciones" title="Ubicaciones"><i class="icono fa-solid fa-location-dot" aria-hidden="true"></i><span>Ubicaciones</span></a>
+      <a class="linea" id="lineaEstadisticas" href="/estadisticas" aria-label="Estadísticas" title="Estadísticas"><i class="icono fa-solid fa-chart-simple" aria-hidden="true"></i><span>Estadísticas</span></a>
+      <a class="linea" id="lineaCuentas" [ngClass]="clase" href="/usuarios" *ngIf="superAdmin" aria-label="Cuentas" title="Cuentas"><i class="icono fa-solid fa-user-gear" aria-hidden="true"></i><span>Cuentas</span></a>
+    </nav>
+    <div id="bottomMenu">
+      <button type="button" class="linea minimizar" (click)="toggleSidebarSize()" [attr.aria-expanded]="!isSidebarSmall" [attr.aria-label]="isSidebarSmall ? 'Expandir menú' : 'Minimizar menú'" [title]="isSidebarSmall ? 'Expandir menú' : 'Minimizar menú'"><i class="icono fa-solid fa-window-minimize" aria-hidden="true"></i><span>{{ isSidebarSmall ? 'Expandir' : 'Minimizar' }}</span></button>
+      <div class="linea cuenta" [title]="nombreUsuario ? 'Hola, ' + nombreUsuario : 'Tu cuenta'"><i class="icono fa-solid fa-user" aria-hidden="true"></i><span id="nombreUsuario">{{ nombreUsuario ? 'Hola, ' + nombreUsuario : 'Tu cuenta' }}</span></div>
+      <button type="button" class="linea salir" (click)="logOut()" aria-label="Cerrar sesión" title="Cerrar sesión"><i class="icono fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Cerrar sesión</span></button>
     </div>
-    
-
-</body>
+  </div>
+</aside>

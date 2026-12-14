@@ -170,18 +170,4 @@ h2{
       background-color: rgba(0, 0, 0, 0.5);
     }
 
-    .filtro{
-      margin-right: 1.5em;
-  }
-  
-  .filtro .radio .name{
-      margin: 7px;
-  }
-  .filtro .radio input {
-      display: none;
-    }
-  
-    .filtro .radio input:checked + .name {
-      color: #51877a;
-      font-weight: 600;
-    }
+.superior_tabla{gap:16px;flex-wrap:wrap;margin-bottom:20px}.selector-vista{display:inline-flex;padding:4px;gap:4px;border:1px solid #d6dacd;border-radius:14px;background:#e5e9dd;max-width:100%}.selector-vista button{min-height:44px;padding:10px 16px;border:0;border-radius:10px;background:transparent;color:#214b42;font:inherit;font-size:14px;cursor:pointer}.selector-vista button.activo{background:#214b42;color:#fff}.selector-vista button:hover:not(.activo){background:#fcfbf7}@media(max-width:600px){.superior_tabla{justify-content:flex-start}.selector-vista{order:-1;width:100%}.selector-vista button{flex:1;padding:10px 12px}#botonesHeader>button{margin:0}}
