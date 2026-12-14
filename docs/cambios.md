@@ -223,7 +223,7 @@ Estado: aplicado y verificado en la rama **feature/despliegue-vercel**. Paso 2.8
 
 ## Núcleo 59 — Límites de uso (14/12/2026)
 
-Estado: aplicado en la rama **feature/despliegue-vercel** y verificado en una base temporal. Fase 3 del [despliegue](./despliegue.md). Pendiente de migrar dev.
+Estado: aplicado en la rama **feature/despliegue-vercel** y verificado en una base temporal y en dev. Fase 3 del [despliegue](./despliegue.md).
 
 - database/migraciones/002_limites_uso.sql crea la tabla limites_uso; config/limites.js define los máximos y middleware/limitar.js los aplica a acceso, registro, lista y eventos. Responde 429 con Retry-After.
 - Suma y lectura en una sola consulta. Las claves son huellas HMAC. La IP solo se toma de x-real-ip dentro de Vercel.

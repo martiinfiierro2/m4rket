@@ -10,7 +10,7 @@ Cómo pasa m4rket de funcionar en un ordenador a tener una dirección pública. 
 | --- | --- | --- |
 | 1 | Análisis de arquitectura y seguridad | Hecha |
 | 2 | Preparar el código: permisos, Postgres y Vercel | Hecha |
-| 3 | Límites de uso | Código hecho; falta crear la tabla en `dev` |
+| 3 | Límites de uso | Hecha |
 | 4 | Base de datos de producción en Neon | Pendiente |
 | 5 | Publicar en Vercel, con control de ramas y accesos | Pendiente |
 | 6 | Comprobar la seguridad en la dirección pública y actualizar el README | Pendiente |
@@ -160,7 +160,7 @@ Los números están en [limites.js](../backend/config/limites.js).
 - **Cómo se sabe la IP:** en Vercel la indica Vercel. La que escriba el visitante se ignora, porque podría cambiarla en cada intento.
 - **Inconveniente conocido:** si alguien agota los intentos de un correo, su dueño también espera hasta una hora.
 
-Falta aplicar la tabla nueva ([002_limites_uso.sql](../database/migraciones/002_limites_uso.sql)) con `npm run db:migrar`. Sin ella, acceso, registro y lista devuelven error.
+La tabla se crea con [002_limites_uso.sql](../database/migraciones/002_limites_uso.sql), ya aplicada en `dev`. Sin ella, acceso, registro y lista devuelven error.
 
 ## Variables de entorno
 
