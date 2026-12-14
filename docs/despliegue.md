@@ -12,9 +12,11 @@ Cómo pasa m4rket de funcionar en un ordenador a tener una dirección pública. 
 | 2 | Preparar el código: permisos, Postgres y Vercel | Hecha |
 | 3 | Límites de uso | Hecha |
 | 4 | Base de datos de producción en Neon | Hecha |
-| 5 | Publicar en Vercel, con control de ramas y accesos | En curso |
-| 6 | Comprobar la seguridad en la dirección pública y actualizar el README | Pendiente |
+| 5 | Publicar en Vercel, con control de ramas y accesos | Hecha |
+| 6 | Comprobar la seguridad en la dirección pública y actualizar el README | En curso: falta comprobar Promote |
 | 7 | Opcional, ya publicada: entrada sin registro, reinicio nocturno y demo del panel para el portfolio | Pendiente |
+
+La app está en **[m4rket.vercel.app](https://m4rket.vercel.app)**.
 
 El 14/12/2026 se cambió el orden: primero publicar con seguridad y control; lo opcional, después.
 
@@ -193,6 +195,64 @@ Es una segunda barrera: si un fallo de la API permitiera colar una consulta, Pos
 - **Antes:** Vercel crea por defecto una web de prueba con cada rama que se sube a GitHub.
 - **Ahora:** `git.deploymentEnabled`, en [vercel.json](../vercel.json), lo desactiva en todas menos en `main`.
 - **Por qué:** subir una rama de trabajo no debe publicar nada. El único camino a producción es aprobar el cambio en `main`.
+
+### 5.2 El trabajo pasa a `main`
+
+- **Qué:** petición de cambios n.º 1 en GitHub, fusionada con *Create a merge commit*.
+- **Por qué así:** conserva cada commit. *Squash* los habría juntado en uno. El original del equipo sigue en la etiqueta `original-abp-2024`.
+
+### 5.3 Proteger `main`
+
+- **Antes:** un `git push` podía cambiar o borrar `main` directamente.
+- **Ahora:** solo se entra por petición de cambios; no se puede borrar ni reescribir, sin excepciones.
+- **Dónde:** GitHub, Settings → Rules → Rulesets, «Proteger main».
+
+### 5.4 Importar el proyecto
+
+- **Qué:** proyecto `m4rket` en Vercel, con el ajuste **Other** y la raíz `./`. La compilación la indica `vercel.json`.
+- **Por qué Other:** Vercel detectó dos aplicaciones y propuso *Services*, que publica varias juntas. El panel no se publica.
+
+### 5.5 Las dos variables
+
+- **Qué:** `DATABASE_URL` y `JWTSECRETA`, secretas y solo para producción.
+- **Por qué no `DIRECT_URL`:** es la clave del propietario, que puede borrar la base. No sale del ordenador.
+
+### 5.6 Primera publicación
+
+- **Qué:** publicada el 14/12/2026. Registro, acceso, búsqueda, lista y mapa 3D probados en la dirección pública.
+- **Duda resuelta:** la función recibe la ruta completa (`/api/productos`), así que las rutas de Express funcionan sin cambios.
+
+### 5.7 Publicación manual
+
+- **Antes:** cada merge en `main` llegaba al público al terminar de compilar.
+- **Ahora:** la versión nueva espera a que se pulse **Promote**.
+- **Dónde:** Vercel, Settings → Environments → Production → *Auto-assign Custom Production Domains*, desactivado.
+
+## Fase 6 · Comprobar la web publicada
+
+### 6.1 Revisión de seguridad
+
+Se probó desde fuera, con dos cuentas temporales que se borraron al terminar.
+
+| Intento | Resultado |
+| --- | --- |
+| Registrarse como superAdmin | La cuenta se crea como `usuario` |
+| Ver, cambiar o borrar la lista de otra cuenta | No se puede |
+| Falsificar una sesión: otro rol, sin firma o con claves habituales | Rechazado |
+| Usar el panel o editar productos con una sesión normal | Esas rutas no existen |
+| Meter SQL en la búsqueda, los filtros o el acceso | Se trata como texto o se rechaza |
+| Ejecutar un script en línea o de otra web, o enviar datos fuera | Lo bloquea el navegador |
+| Mostrar la app dentro de otra web | Bloqueado |
+| Probar contraseñas sin parar, falsificando la IP | Bloqueo de 15 minutos |
+| Leer `.env`, `.git` o la configuración | No accesibles |
+
+**Detalle menor pendiente:** pedir una página negativa de productos (`desde=-5`) devuelve un error 500 en lugar de un 400. No muestra datos internos ni afecta al uso.
+
+Esta revisión cubre los ataques habituales; no sustituye una auditoría externa. La verificación en dos pasos de GitHub, Vercel y Neon protege las cuentas desde las que se controla todo.
+
+### 6.2 Documentación
+
+README con la dirección pública, este diario y las reglas de publicación de [CLAUDE.md](../CLAUDE.md).
 
 ## Variables de entorno
 

@@ -236,3 +236,11 @@ Estado: aplicado en la rama **feature/despliegue-vercel** y verificado en una ba
 - catalogo.sql separado de semilla.sql; el generador escribe en los dos y produce los mismos datos.
 - npm run db:produccion aplica migraciones y catálogo, crea el usuario m4rket_app con permisos mínimos y guarda DATABASE_URL y JWTSECRETA en backend/.env.produccion.local, sin mostrarlas.
 - tests/usuario-limitado.test.js recorre la app con esos permisos y comprueba que Postgres rechaza lo demás. check:api crea y borra un usuario temporal para ello.
+
+## Núcleo 61 — Publicación y revisión de seguridad (14/12/2026)
+
+Estado: app publicada en https://m4rket.vercel.app y revisada. Fases 5 y 6 del [despliegue](./despliegue.md). Rama **feature/verificacion-despliegue**, solo documentación.
+
+- Proyecto de Vercel conectado a main, con DATABASE_URL y JWTSECRETA como variables secretas de producción y publicación manual. main protegida en GitHub.
+- README con la dirección pública y el apartado Publicación. CLAUDE.md con las reglas de ramas y publicación. README_LOCAL al día.
+- Pendiente: GET /api/productos con desde negativo responde 500 en lugar de 400; sin datos internos en la respuesta.
