@@ -1,3 +1,4 @@
+const { errorInterno } = require('../helpers/errores');
 const { Op } = require('sequelize');
 const bcrypt = require('bcryptjs'); //Para cifrar contraseñas
 const { tipopromo } = require('../models/tipoPromo');
@@ -49,11 +50,7 @@ const obtenerPromociones = async(req, res) => {
             }
         });
     }catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error obteniendo promociones',
-            error: error
-        });
+        return errorInterno(res, error, 'Error obteniendo promociones');
     }
 };
 
@@ -116,11 +113,7 @@ const actualizarPromocion = async(req,res) => {
             promocion: actualizarPromo
         });
     }catch (error){
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error actualizando la promocion',
-            error: error
-        });
+        return errorInterno(res, error, 'Error actualizando la promocion');
     }
 }
 

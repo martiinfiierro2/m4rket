@@ -1,3 +1,4 @@
+const { errorInterno } = require('../helpers/errores');
 const { Op } = require('sequelize');
 const { tipopromo } = require('../models/tipoPromo');
 
@@ -48,11 +49,7 @@ const obtenerTipoPromocion = async(req, res) => {
             }
         });
     }catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error obteniendo el tipo de promoción',
-            error: error
-        });
+        return errorInterno(res, error, 'Error obteniendo el tipo de promoción');
     }
 };
 
@@ -60,14 +57,15 @@ const crearTipoPromocion = async(req, res) => {
     try{
         const { nombre } = req.body;
 
-        const nombretipopromo = await tipopromo.findOne({ where: { nombre: nombre }});
+        const nombretipopromo = await tipopromo.findOne({ where: { nombre }});
         if(nombretipopromo){
             return res.json({
                 ok: false,
                 msg: 'Ya existe una promoción con ese nombre'
             });
         }
-        const tipopromocion = new tipopromo(req.body);
+        const { descripcion, modificador } = req.body;
+        const tipopromocion = new tipopromo({ nombre, descripcion, modificador });
         await tipopromocion.save();
 
         res.json({
@@ -90,7 +88,7 @@ const actualizarTipoPromocion = async(req, res) => {
         const { nombre, descripcion, modificador } = req.body;
 
 
-        const tipopromocion = await tipopromo.findOne({ where: {nombre: nombre}});
+        const tipopromocion = await tipopromo.findOne({ where: { nombre }});
         if(tipopromocion && tipopromocion.id !== Number(id)){
             return res.status(400).json({
                 ok: false,

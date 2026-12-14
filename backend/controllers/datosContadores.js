@@ -1,13 +1,12 @@
+const { errorInterno } = require('../helpers/errores');
 const { DatosContadores} = require('../models/datosContadores');
-const { Producto } = require('../models/productos');
-const { Sequelize } = require('sequelize');
-const { Op } = require('sequelize');
+const { Op, Sequelize } = require('sequelize');
 
 async function obtenerDatosContadores(req, res) {
     const nombre = req.query.nombre;
     const inicio = req.query.inicio;
     const fin = req.query.fin;
-    const idUsuario = req.query.idUsu;
+    const idUsuario = String(req.uid); // «buscadousu» son siempre las búsquedas de quien pregunta.
     const eventos = ['buscado', 'activo', 'anadido', 'eliminado', 'comprado', 'localizado', 'qr', 'secciones'];
     const rankings = { masbuscado: 'buscado', masanadido: 'anadido', maseliminado: 'eliminado', mascomprado: 'comprado' };
 
@@ -57,14 +56,17 @@ async function obtenerDatosContadores(req, res) {
         }
         return res.json({ ok: true, msg: 'getDatosContadores', datosContadores });
     } catch (error) {
-        return res.status(400).json({ ok: false, msg: 'Error obteniendo los datos', error });
+        return errorInterno(res, error, 'Error obteniendo los datos');
     }
 }
 
 const crearDatosContadores = async(req, res) => {
     try{
-        const datosContador = new DatosContadores(req.body);
-        await datosContador.save();
+        // Usuario y fecha los pone el servidor: si no, se podrían falsear las estadísticas.
+        const { nombre, idProd, tiempo_uso } = req.body;
+        const datosContador = await DatosContadores.create({
+            nombre, idProd, id_usuario: String(req.uid), fecha: new Date(), tiempo_uso
+        });
 
         res.json({
             ok: true,
@@ -73,10 +75,7 @@ const crearDatosContadores = async(req, res) => {
         });
 
     }catch(error){
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error añdiendo datos a la estadística'
-        });
+        return errorInterno(res, error, 'Error añadiendo datos a la estadística');
     }
 }
 

@@ -303,9 +303,6 @@ export class ModeloService {
     const height = 1;
     const depth = 0.1; // Profundidad del objeto 3D
     const borderRadius = 0.1; // Radio de los bordes redondeados
-    let tokenUsuario =
-      sessionStorage.getItem('tokenUsuario') ||
-      localStorage.getItem('tokenUsuario');
     let urlFotoProducto = environment.base_url + '/uploads/fotoproducto/';
     let texturePath = '../../assets/images/4.jpg';
     let plano3D = this.crearPlano3D(
@@ -386,9 +383,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -427,9 +422,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -470,9 +463,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -514,9 +505,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -556,9 +545,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -599,9 +586,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -643,9 +628,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -686,9 +669,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -730,9 +711,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -773,9 +752,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -816,9 +793,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -860,9 +835,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -902,9 +875,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -941,9 +912,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }
@@ -984,9 +953,7 @@ export class ModeloService {
 
                 texturePath =
                   urlFotoProducto +
-                  imagenescarrito[h].foto +
-                  '?token=' +
-                  tokenUsuario;
+                  imagenescarrito[h].foto;
               }
             }
           }

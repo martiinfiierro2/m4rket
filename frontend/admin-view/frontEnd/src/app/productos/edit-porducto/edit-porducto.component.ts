@@ -30,7 +30,6 @@ export class EditPorductoComponent implements OnInit {
   }
   currentStep: number = 1; 
 
-  tokenUsuario = sessionStorage.getItem('tokenUsuario') || localStorage.getItem('tokenUsuario');
   urlFotoProducto = environment.base_url + '/uploads/fotoproducto/';
   fotoProductoEditar;
   iconoBorrado = false;
@@ -89,7 +88,7 @@ export class EditPorductoComponent implements OnInit {
         this.productoEditar = res.productos;
 
         this.fotoProductoEditar = res.productos.foto;
-        this.srcImagen = this.urlFotoProducto + this.fotoProductoEditar + '?token=' +this.tokenUsuario
+        this.srcImagen = this.urlFotoProducto + this.fotoProductoEditar
 
         //Carga el formulario con los valores
         this.productoForm = this.fb.group({

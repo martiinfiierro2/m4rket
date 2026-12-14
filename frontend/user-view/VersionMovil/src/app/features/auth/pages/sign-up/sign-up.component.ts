@@ -32,8 +32,7 @@ export class SignUpComponent {
     apellido: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     pwd: ['', Validators.required],
-    genero: ['', Validators.required],
-    rol: ['usuario', Validators.required]
+    genero: ['', Validators.required]
   });
 
 

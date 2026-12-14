@@ -22,7 +22,7 @@
         </thead>
         <tbody>
             <tr *ngFor="let producto of productos; let i = index" [style.background-color]="producto.seleccionado ? '#e2e2e2' : 'transparent'">
-                <td (click)="irMostrarProducto(producto.id)" class="enlace" (mouseenter)="destacarFondo(true, producto.id)" (mouseleave)="destacarFondo(false, producto.id)"><img [src]="urlFotoProducto + producto.foto + '?token=' +tokenUsuario" alt="Imagen del producto"></td>
+                <td (click)="irMostrarProducto(producto.id)" class="enlace" (mouseenter)="destacarFondo(true, producto.id)" (mouseleave)="destacarFondo(false, producto.id)"><img [src]="urlFotoProducto + producto.foto" alt="Imagen del producto"></td>
                 <td (click)="irMostrarProducto(producto.id)" class="enlace nombre" (mouseenter)="destacarFondo(true, producto.id)" (mouseleave)="destacarFondo(false, producto.id)"> {{ producto.nombre }} </td>
                 <td (click)="irMostrarProducto(producto.id)" class="enlace" (mouseenter)="destacarFondo(true, producto.id)" (mouseleave)="destacarFondo(false, producto.id)"> {{ producto.marca }} </td>
                 <td (click)="irMostrarProducto(producto.id)" class="enlace" (mouseenter)="destacarFondo(true, producto.id)" (mouseleave)="destacarFondo(false, producto.id)"><div id="divStock" [ngStyle]="colorStock(producto.stock)"> {{ producto.stock }} </div></td>

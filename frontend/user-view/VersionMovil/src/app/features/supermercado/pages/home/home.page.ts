@@ -144,9 +144,6 @@ export class HomePage implements AfterViewInit, OnInit, OnDestroy {
 
   //variables para mostrar foto
   urlFotoProducto = environment.base_url + '/uploads/fotoproducto/';
-  tokenUsuario =
-    sessionStorage.getItem('tokenUsuario') ||
-    localStorage.getItem('tokenUsuario');
 
   constructor(
     private productosService: ProductosService,
@@ -665,9 +662,6 @@ export class HomePage implements AfterViewInit, OnInit, OnDestroy {
   async getProductosIMG() {
     try {
       this.imagenescarrito.splice(0, this.imagenescarrito.length);
-      let tokenUsuario =
-        sessionStorage.getItem('tokenUsuario') ||
-        localStorage.getItem('tokenUsuario');
       let urlFotoProducto = environment.base_url + '/uploads/fotoproducto/';
 
       await Promise.all(
@@ -676,7 +670,7 @@ export class HomePage implements AfterViewInit, OnInit, OnDestroy {
             .getProductoId(item.idProd)
             .toPromise();
           this.fotosdecarrito.push(
-            urlFotoProducto + res.productos.foto + '?token=' + tokenUsuario
+            urlFotoProducto + res.productos.foto
           );
           this.imagenescarrito.push(res.productos);
         })

@@ -173,3 +173,20 @@ this.EliminarProductoSelect();
 - Anchuras de 320, 390 y 1440 px: X de 44×44 y sin solapes/desbordamiento horizontal. Verificado el render con los estilos existentes.
 - Las escrituras de lista y estadísticas de las pruebas se interceptaron y simularon exclusivamente en el navegador. No se añadieron artículos a la cuenta real. Los servicios del usuario ya estaban activos, se reutilizaron y permanecen activos; solo se cierra el navegador de pruebas.
 - Detector estático ejecutado una vez: tres avisos de imagen por no interpretar los bindings [src] de Angular y un aviso de jerarquía al analizar el HTML sin su SCSS. Contraste con el navegador: todas las fotos cargadas y cabecera de resultados a 20 px frente a productos a 16 px. No se amplía el alcance para cambiar estilos ajenos a la X. Scripts de prueba temporales retirados; sin nuevos specs permanentes.
+
+## Núcleo 55 — API separada y permisos en el servidor (12/12/2026)
+
+Estado: aplicado y verificado en la rama **feature/despliegue-vercel**. Pasos 2.1 a 2.4 del despliegue en Vercel y Neon.
+
+- Etiqueta **original-abp-2024** sobre main para conservar la referencia del proyecto original.
+- Dos entradas sobre el mismo código: app/publica.js (app móvil) y app/completa.js (pública y administración). La pública no carga routes/admin, así que esas rutas devuelven 404.
+- El registro crea siempre cuentas de tipo usuario. Las de personal se crean en POST /api/admin/usuarios, solo con rol superAdmin.
+- La administración exige rol admin o superAdmin; las cuentas, superAdmin. Lista y eventos usan el usuario de la sesión e ignoran el que envíe el cliente.
+- Validación de tipos, rangos e identificadores. Los errores internos se registran en el servidor y no se devuelven. Las respuestas ya no incluyen la contraseña cifrada.
+- El token solo se acepta en la cabecera. Las fotos del catálogo son públicas y los clientes ya no lo añaden a sus direcciones.
+- El campo foto de un producto solo lo cambia la subida de archivos: antes se podía escribir una ruta cualquiera, que después se usaba para borrar el archivo anterior.
+- La clave JWT debe tener 32 caracteres o más; si no, la API no arranca. La API local escucha solo en 127.0.0.1.
+- Retirado /api/usuarios-activos, un contador en memoria que no llegaba a contar y que ninguna pantalla usaba.
+- Dependencias: añadidas pg y helmet; retiradas mysql, sqlite3, fs, http, uuid y cors; actualizadas las demás dentro de su versión mayor. mysql2 se mantiene hasta el paso a Postgres. Node 24.
+
+Verificación en [pruebas](./pruebas.md).

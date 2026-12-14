@@ -67,7 +67,17 @@ Los tests añadidos para esas regresiones fueron temporales y se eliminaron, por
 - La ficha y el buscador del dataset público no tienen una implementación completa recuperada. Su listado y exportaciones sí funcionan.
 - La maqueta de supermercado es ilustrativa; no se ha contrastado contra un establecimiento físico.
 - Los datos y las cifras demo no representan ventas reales ni afluencia medida en pasillos. [Fórmulas estadísticas](./estadisticas.txt).
-- La API conserva el comportamiento de permisos original acordado para esta demostración local.
 - Compatibilidad y rendimiento no se certifican para todos los dispositivos o navegadores.
 
 [Resultado estructurado de la organización](./verificacion.json) · [Guía de arranque](../README_LOCAL.md) · [Capturas reales](./diseno/README.md).
+
+## Núcleo 55 — permisos de la API (12/12/2026)
+
+Sobre una MariaDB temporal y separada, con los datos de demostración. No se ha usado la base de trabajo.
+
+| Comprobación | Resultado |
+| --- | --- |
+| npm test en backend | 11/11: rutas de administración ausentes en la pública, roles, registro, lista propia, eventos, validación, fotos y panel |
+| Compilación de producción de web y app | Correctas |
+| Recorrido en navegador | 13/13: registro, búsqueda, alta en la lista, acceso del personal y pantallas del panel, sin errores JavaScript ni tokens en direcciones |
+| Lint de la app | 3 avisos en líneas no modificadas en este núcleo |

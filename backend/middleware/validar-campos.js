@@ -1,17 +1,14 @@
-//Lo que hace es devolver, los errores si los hay, sin tener que escribirlo en cada controller
-//Se invoca en el router como función exportada y pasa al controller con las validaciones hechas
-//y los errores los muestra en el return
-const { response } = require('express');
 const { validationResult } = require('express-validator');
 
-const validarCampos = (req, res = response, next) => {
+// Corta la petición si alguna validación de la ruta ha fallado.
+const validarCampos = (req, res, next) => {
     const erroresVal = validationResult(req);
     if (!erroresVal.isEmpty()) {
-        return res.status(400).json({
-            ok: false,
-            errores: erroresVal.mapped()
-        });
+        // Solo los mensajes: los errores completos devuelven el valor recibido, incluida la contraseña.
+        const errores = erroresVal.array({ onlyFirstError: true }).map(({ path, msg }) => ({ campo: path, msg }));
+        return res.status(400).json({ ok: false, msg: errores[0].msg, errores });
     }
     next();
-}
-module.exports = { validarCampos }
+};
+
+module.exports = { validarCampos };

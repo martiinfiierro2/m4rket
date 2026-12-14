@@ -1,3 +1,4 @@
+const { errorInterno } = require('../helpers/errores');
 const { Op } = require('sequelize');
 const { Enubicacion } = require('../models/Enubicacion');
 const { Producto } = require('../models/productos');
@@ -75,6 +76,7 @@ async function obtenerProductoUbicacion(req, res) {
         else {
             [prodUbi, total] = await Promise.all([
                 Enubicacion.findAll({
+                    order: [['id', 'ASC']],
                     offset: desde,
                     limit: registropp,
                 }),
@@ -92,11 +94,7 @@ async function obtenerProductoUbicacion(req, res) {
             });
         }
     } catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error obteniendo prducoto y sus ubicaciones',
-            error: error
-        });
+        return errorInterno(res, error, 'Error obteniendo prducoto y sus ubicaciones');
     }
 }
 

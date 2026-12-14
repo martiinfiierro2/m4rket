@@ -69,7 +69,7 @@
         <div *ngIf="mostrarBusqueda && !buscando">
           <div *ngFor="let producto of (valueBusquedaInput.trim() ? productos : favoritos)" class="producto-container" (click)="buscado(producto)">
             <button type="button" class="navegador-producto" (click)="getProducto(producto.id)">
-                <img [src]="urlFotoProducto + producto.foto + '?token=' +tokenUsuario" [alt]="producto.nombre" />
+                <img [src]="urlFotoProducto + producto.foto" [alt]="producto.nombre" />
                <div class="product-text">
                 <h3>{{producto.nombre}}</h3>
                 <p> {{ formatearPrecio(producto.precio) }}</p>
@@ -102,7 +102,7 @@
           <div *ngFor="let producto of productosLista" class="producto-container producto-lista"
             [class.producto-comprado]="producto.comprado">
             <button type="button" class="navegador-producto" (click)="getProducto(producto.id)">
-                <img [src]="urlFotoProducto + producto.foto + '?token=' +tokenUsuario" [alt]="producto.nombre" />
+                <img [src]="urlFotoProducto + producto.foto" [alt]="producto.nombre" />
               <div class="product-text">
                 <h3>{{producto.nombre}}</h3>
                 <p> {{ formatearPrecio(producto.precio) }}</p>
@@ -212,7 +212,7 @@
                 </div>
             </div>
             <div class="foto_producto">
-              <img [src]="urlFotoProducto + productoSelect.foto + '?token=' +tokenUsuario" [alt]="productoSelect.nombre" />
+              <img [src]="urlFotoProducto + productoSelect.foto" [alt]="productoSelect.nombre" />
             </div>
             <div *ngIf="productoSelect.ingredientes && productoSelect.ingredientes.length > 0" class="ingredientes">
               <p>Ingredientes:</p>

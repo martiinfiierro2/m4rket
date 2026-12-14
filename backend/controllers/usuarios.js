@@ -1,163 +1,95 @@
 const { Op } = require('sequelize');
-const bcrypt = require('bcryptjs'); //Para cifrar contraseñas
+const bcrypt = require('bcryptjs');
+const { errorInterno } = require('../helpers/errores');
 const { generarJWT } = require('../helpers/jwt');
 const { Usuario, serializeUsuario, serializarListaUsuarios } = require('../models/usuarios');
 
-const obtenerUsuarios = async(req, res) => {
+const REGISTROS_POR_PAGINA = 10;
+const RONDAS_HASH = 10;
 
-    //Obtenemos el ID del usuario por si solo quiere buscar por usuario
-    const id = req.query.id;
+const correoOcupado = (email, idExcluido) =>
+    Usuario.findOne({ where: { email, ...(idExcluido ? { id: { [Op.ne]: idExcluido } } : {}) } });
 
-    //Paginación 
-    const desde = Number(req.query.desde) || 0; //Si no dan nada o no dan un numero es 0
-    const registropp = 10;
+// Conserva «id» porque los clientes lo leen al crear una cuenta. La contraseña cifrada nunca sale.
+const respuestaUsuario = usuario => ({ id: usuario.id, ...serializeUsuario(usuario) });
 
-    try{
-        let usuarios, usuario2, total;
-        if(id){
-            usuarios = await Usuario.findOne({ where: { id: id } });
-            if(!usuarios){
-                return res.json({
-                    ok: false,
-                    msg: 'El id de usuario debe ser válido'
-                });
-            }
-            usuario2 = serializeUsuario(usuarios);
+// Dos altas simultáneas con el mismo correo las resuelve el índice único de la tabla.
+const responderError = (res, error, msg) => error.name === 'SequelizeUniqueConstraintError'
+    ? res.status(400).json({ ok: false, msg: 'Email ya existe' })
+    : errorInterno(res, error, msg);
+
+async function guardarUsuario({ nombre, apellido, email, genero, pwd }, rol) {
+    const cifrada = await bcrypt.hash(pwd, RONDAS_HASH);
+    return Usuario.create({ nombre, apellido, email, genero, pwd: cifrada, rol });
+}
+
+const obtenerUsuarios = async (req, res) => {
+    const desde = Math.max(0, Number.parseInt(req.query.desde, 10) || 0);
+    const page = { desde, registropp: REGISTROS_POR_PAGINA };
+
+    try {
+        if (req.query.id) {
+            const usuario = await Usuario.findByPk(req.query.id);
+            if (!usuario) return res.json({ ok: false, msg: 'El id de usuario debe ser válido' });
+            return res.json({ ok: true, msg: 'getUsuarios', usuarios: serializeUsuario(usuario), page });
         }
-        else{
-            //Promise.All ejecuta todas las peticiones a la vez
-            [usuarios, total] = await Promise.all([
-                Usuario.findAll({
-                    offset: desde,
-                    limit: registropp
-                }),
-                //Total de usuarios que hay en la base de datos
-                Usuario.count()
-            ]);
-            usuario2 = serializarListaUsuarios(usuarios);
-        }
-
-        res.json({
-            ok: true,
-            msg: 'getUsuarios',
-            usuarios: usuario2,
-            page: {
-                desde,
-                registropp,
-                total
-            }
-        });
-    }catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error obteniendo usuarios',
-            error: error
-        });
+        const [usuarios, total] = await Promise.all([
+            Usuario.findAll({ offset: desde, limit: REGISTROS_POR_PAGINA, order: [['id', 'ASC']] }),
+            Usuario.count(),
+        ]);
+        return res.json({ ok: true, msg: 'getUsuarios', usuarios: serializarListaUsuarios(usuarios), page: { ...page, total } });
+    } catch (error) {
+        return errorInterno(res, error, 'Error obteniendo usuarios');
     }
 };
 
-const crearUsuarios = async (req, res) => {
-    try{
-        //Comprobamos que el email no se repita
-        const { email, pwd } = req.body;
-
-        const exiteEmail = await Usuario.findOne({ where: { email: email } });
-            if (exiteEmail) {
-                return res.status(400).json({
-                ok: false,
-                msg: 'Email ya existe'
-            });
-        }
-
-        //Ciframos la contraseña
-        const salt = bcrypt.genSaltSync(); // generamos un salt, una cadena aleatoria
-        const password = bcrypt.hashSync(pwd, salt); // y aquí ciframos la contraseña
-
-        //Creamos el usuario
-        const usuario = new Usuario(req.body);
-        usuario.pwd = password; //Asignamos contraseña cifrada
-
-        //Hacemos la request
-        await usuario.save();
-
-        //Generamos el token
+// Registro público de la app: la cuenta es siempre «usuario», aunque la petición incluya otro rol.
+const registrarUsuario = async (req, res) => {
+    try {
+        if (await correoOcupado(req.body.email)) return res.status(400).json({ ok: false, msg: 'Email ya existe' });
+        const usuario = await guardarUsuario(req.body, 'usuario');
         const token = await generarJWT(usuario.id, usuario.rol);
-        res.json({
-            ok: true,
-            msg: 'crearUsuarios',
-            usuario: usuario,
-            token: token
-        });
-    }catch (error) {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error creando al usuario',
-            error: error
-        });
+        return res.json({ ok: true, msg: 'crearUsuarios', usuario: respuestaUsuario(usuario), token });
+    } catch (error) {
+        return responderError(res, error, 'Error creando al usuario');
     }
 };
 
-const actualizarUsuario = async(req, res) => {
-    try{
-        const id = req.params.id;
+// Alta desde el panel, donde un superAdmin sí elige el rol. No abre sesión en nombre de la cuenta creada.
+const crearUsuarioConRol = async (req, res) => {
+    try {
+        if (await correoOcupado(req.body.email)) return res.status(400).json({ ok: false, msg: 'Email ya existe' });
+        const usuario = await guardarUsuario(req.body, req.body.rol);
+        return res.json({ ok: true, msg: 'crearUsuarios', usuario: respuestaUsuario(usuario) });
+    } catch (error) {
+        return responderError(res, error, 'Error creando al usuario');
+    }
+};
+
+const actualizarUsuario = async (req, res) => {
+    try {
+        const usuario = await Usuario.findByPk(req.params.id);
+        if (!usuario) return res.status(404).json({ ok: false, msg: 'El usuario no existe' });
+
         const { email, nombre, apellido, genero, pwd, rol } = req.body;
+        if (await correoOcupado(email, usuario.id)) return res.status(400).json({ ok: false, msg: 'Email ya existe' });
 
-        //Comprobamos que el email no se repita
-        const exiteEmail = await Usuario.findOne({ where: { email, id: { [Op.ne]: id } } });
-            if (exiteEmail) {
-                return res.status(400).json({
-                ok: false,
-                msg: 'Email ya existe'
-            });
-        }
-
-        //Ciframos la contraseña
-        const salt = bcrypt.genSaltSync(); // generamos un salt, una cadena aleatoria
-        const password = bcrypt.hashSync(pwd, salt); // y aquí ciframos la contraseña
-
-        const usuario = await Usuario.findByPk(id);
-
-        await usuario.update( {
-            id: id,
-            nombre: nombre, 
-            apellido: apellido, 
-            email: email, 
-            pwd: password,
-            genero: genero,
-            rol: rol
-        });
-        
-        res.json({
-            ok: true,
-            msg: 'actualizarUsuario',
-            usuario: usuario
-        });
-    }catch (error){
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error actualizando el usuario',
-            error: error
-        });
+        await usuario.update({ nombre, apellido, email, genero, rol, pwd: await bcrypt.hash(pwd, RONDAS_HASH) });
+        return res.json({ ok: true, msg: 'actualizarUsuario', usuario: respuestaUsuario(usuario) });
+    } catch (error) {
+        return responderError(res, error, 'Error actualizando el usuario');
     }
-}
+};
 
-const borrarUsuario = async(req, res) => {
-    try{
-        const idUsuario = req.params.id;
-        const usuario = await Usuario.findByPk(idUsuario);
+const borrarUsuario = async (req, res) => {
+    try {
+        const usuario = await Usuario.findByPk(req.params.id);
+        if (!usuario) return res.status(404).json({ ok: false, msg: 'El usuario no existe' });
         await usuario.destroy();
-
-        res.json({
-            ok: true,
-            msg: 'borrarUsuario',
-            usuario: usuario
-        });
-    }catch (error){
-        return res.status(400).json({
-            ok: false,
-            msg: 'Error borrando el usuario'
-        });
+        return res.json({ ok: true, msg: 'borrarUsuario', usuario: respuestaUsuario(usuario) });
+    } catch (error) {
+        return errorInterno(res, error, 'Error borrando el usuario');
     }
-}
+};
 
-module.exports = { obtenerUsuarios, crearUsuarios, actualizarUsuario, borrarUsuario };
+module.exports = { obtenerUsuarios, registrarUsuario, crearUsuarioConRol, actualizarUsuario, borrarUsuario };

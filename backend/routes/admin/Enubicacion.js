@@ -1,16 +1,13 @@
-const { Router } = require('express'); //Carga un aclase Router de express
-const { check } = require('express-validator'); //Permite hacer validacions de campos en las request
-                                                //Check permite validar todo (Hay modulos para partes concretas)
-const { validarCampos } = require('../middleware/validar-campos');
-const { validarJWT } = require('../middleware/validar-jwt');
-const { obtenerProductoUbicacion, crearProductoUbicacion, borrarProductoUbicacion, actualizarProductoUbicacion } = require('../controllers/Enubicacion');
+const { crearRouter } = require('../../helpers/crear-router');
+const { check } = require('express-validator');
+const { validarCampos } = require('../../middleware/validar-campos');
+const { obtenerProductoUbicacion, crearProductoUbicacion, borrarProductoUbicacion, actualizarProductoUbicacion } = require('../../controllers/Enubicacion');
 
-const router = Router(); //Declaramos un router de tipo Router
+const router = crearRouter();
 
-router.get('/enubicacion', validarJWT, obtenerProductoUbicacion);
+router.get('/enubicacion', obtenerProductoUbicacion);
 
 router.post('/enubicacion', [  
-    validarJWT,
     check('idProd', "El id de producto está vacío").not().isEmpty(),
     check('idUbi', "El id de ubicación está vacío").not().isEmpty(),
     check('fecha_ini', 'La fecha de inicio no es válida').optional({ nullable: true, checkFalsy: true }).isISO8601(),
@@ -19,7 +16,6 @@ router.post('/enubicacion', [
 ], crearProductoUbicacion);
 
 router.put('/enubicacion/:id', [ 
-    validarJWT,
     check('idProd', "El id de producto está vacío").not().isEmpty(),
     check('idUbi', "El id de ubicación está vacío").not().isEmpty(),
     check('fecha_ini', 'La fecha de inicio no es válida').optional({ nullable: true, checkFalsy: true }).isISO8601(),
@@ -27,9 +23,6 @@ router.put('/enubicacion/:id', [
     validarCampos,
 ], actualizarProductoUbicacion);
 
-router.delete('/enubicacion/:id', [
-    validarJWT,
-    validarCampos,
-], borrarProductoUbicacion)
+router.delete('/enubicacion/:id', validarCampos, borrarProductoUbicacion)
 
-module.exports = router; // Exportamos el objeto router para que se pueda usar fuera del modulo
+module.exports = router;

@@ -1,89 +1,39 @@
-const { response } = require('express');
 const bcrypt = require('bcryptjs');
+const { errorInterno } = require('../helpers/errores');
+const { generarJWT } = require('../helpers/jwt');
 const { Usuario } = require('../models/usuarios');
 
-const { generarJWT } = require('../helpers/jwt');
-const jwt = require('jsonwebtoken');
-
-
-const token = async(req, res = response) =>{
-
-    const token = req.headers['x-token'];
-    
+// La firma ya la ha comprobado validarJWT. El rol se relee para que un cambio llegue a la sesión.
+const token = async (req, res) => {
     try {
-        const { uid, rol, ...object } = jwt.verify(token, process.env.JWTSECRETA);
-
-        const nuevoToken = await generarJWT(uid, rol);
-        const usuarioExiste = await Usuario.findByPk(uid);
-
-        if (!usuarioExiste) {
-            return res.status(400).json({
-                ok: false,
-                msg: 'Token con usuario no válido',
-                token: ''
-            });
-        }
-       
-        res.json({
-            ok: true,
-            msg: 'Token renovado',
-            token: nuevoToken
-        });
-
-
-    } catch {
-        return res.status(400).json({
-            ok: false,
-            msg: 'Token no válido'
-        });
+        const usuario = await Usuario.findByPk(req.uid);
+        if (!usuario) return res.status(401).json({ ok: false, msg: 'Token con usuario no válido', token: '' });
+        return res.json({ ok: true, msg: 'Token renovado', token: await generarJWT(usuario.id, usuario.rol) });
+    } catch (error) {
+        return errorInterno(res, error, 'No se ha podido renovar la sesión');
     }
-}
+};
 
-
-
-const login = async(req, res = response) => {
+const login = async (req, res) => {
     try {
-        //Comprobamos que el email no se repita
         const { email, pwd } = req.body;
+        const usuario = await Usuario.findOne({ where: { email } });
 
-        const usuarioExiste = await Usuario.findOne({ where: { email: email } });
-        if (!usuarioExiste) {
-                return res.status(400).json({
-                ok: false,
-                msg: 'Campos incorrectos',
-                token: ''
-            });
+        // Mismo mensaje en ambos casos, para no revelar qué correos están registrados.
+        if (!usuario || !await bcrypt.compare(pwd, usuario.pwd)) {
+            return res.status(400).json({ ok: false, msg: 'Campos incorrectos', token: '' });
         }
-
-        //Validamos contraseña
-        const pwdEncrip = bcrypt.compareSync(pwd, usuarioExiste.pwd);
-        
-        if (!pwdEncrip) {
-                return res.status(400).json({
-                ok: false,
-                msg: 'Campos incorrectos',
-                token: ''
-            });
-        }
-
-        //Generamos el token
-        const token = await generarJWT(usuarioExiste.id, usuarioExiste.rol);
-
-        res.json({
+        return res.json({
             ok: true,
             msg: 'login',
-            token: token,
-            idUsuario: usuarioExiste.id,
-            email: usuarioExiste.email,
-            rol: usuarioExiste.rol
-        })
-    }catch(error){
-        return res.status(400).json({
-            ok: false,
-            msg: 'errorLogin',
-            error: error
-        })
+            token: await generarJWT(usuario.id, usuario.rol),
+            idUsuario: usuario.id,
+            email: usuario.email,
+            rol: usuario.rol,
+        });
+    } catch (error) {
+        return errorInterno(res, error, 'errorLogin');
     }
-}
+};
 
-module.exports = { login, token }
+module.exports = { login, token };

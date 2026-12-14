@@ -27,7 +27,6 @@ export class DetailProductoComponent implements OnDestroy, OnInit {
   public productoMostrar: Producto;
 
   //variables para mostrar foto
-  tokenUsuario = localStorage.getItem('tokenUsuario');
   urlFotoProducto = environment.base_url + '/uploads/fotoproducto/';
 
   constructor( private productoService: ProductosService, private cambios: ChangeDetectorRef){}

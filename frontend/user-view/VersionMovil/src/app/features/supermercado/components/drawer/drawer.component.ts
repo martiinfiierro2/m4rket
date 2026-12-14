@@ -214,9 +214,6 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   }
 
   //VARIABLES FOTO
-  tokenUsuario =
-    sessionStorage.getItem('tokenUsuario') ||
-    localStorage.getItem('tokenUsuario');
   urlFotoProducto = environment.base_url + '/uploads/fotoproducto/';
 
   @ViewChild(Malla) malla!: Malla;

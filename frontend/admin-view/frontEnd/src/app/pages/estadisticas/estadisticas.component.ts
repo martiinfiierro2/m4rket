@@ -108,8 +108,7 @@ export class EstadisticasComponent implements OnInit, OnDestroy {
     return (horas ? horas + ' h ' : '') + (minutos ? minutos + ' min ' : '') + (!horas && !minutos || resto ? resto + ' s' : '');
   }
   foto(producto: ProductoEstadisticas): string {
-    const token = sessionStorage.getItem('tokenUsuario') || localStorage.getItem('tokenUsuario') || '';
-    return environment.base_url + '/uploads/fotoproducto/' + encodeURIComponent(producto.foto || '') + '?token=' + encodeURIComponent(token);
+    return environment.base_url + '/uploads/fotoproducto/' + encodeURIComponent(producto.foto || '');
   }
 
   dibujar(): void {

@@ -103,7 +103,6 @@ export class ProductosComponent {
 
 
   //variables para mostrar foto
-  tokenUsuario = localStorage.getItem('tokenUsuario');
   urlFotoProducto = environment.base_url + '/uploads/fotoproducto/';
 
   modals = document.getElementsByClassName('modal') as HTMLCollectionOf<HTMLElement>;
