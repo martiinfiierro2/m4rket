@@ -9,7 +9,7 @@ Cómo pasa m4rket de funcionar en un ordenador a tener una dirección pública. 
 | Fase | Contenido | Estado |
 | --- | --- | --- |
 | 1 | Análisis de arquitectura y seguridad | Hecha |
-| 2 | Preparar el código: permisos, Postgres y Vercel | En curso: pasos 2.1 a 2.8 hechos |
+| 2 | Preparar el código: permisos, Postgres y Vercel | Hecha |
 | 3 | Modo demo: cuenta de prueba, límites y reinicio diario | Pendiente |
 | 4 | Base de datos de producción en Neon | Pendiente |
 | 5 | Publicar en Vercel | Pendiente |
@@ -133,6 +133,12 @@ Se permiten los estilos en línea (`unsafe-inline` en `style-src`) porque Angula
 - **Un solo archivo de configuración local:** la API leía `backend/.env.local` y, además, el antiguo `backend/.env`. Ahora solo el primero. Con dos, un valor viejo podía usarse sin que nadie se diera cuenta.
 - **Guías al día:** README con la tabla «Quiero cambiar…», arquitectura con el reparto en Vercel, y retiradas las menciones a MariaDB y a la rama `local` como lugar de trabajo.
 - **`CLAUDE.md` en el repositorio:** son las instrucciones del proyecto para el asistente. Describía MariaDB y archivos que ya no existen.
+
+### 2.9 Cierre de la fase
+
+- **Qué:** compilaciones, pruebas, recorrido en navegador y subida a GitHub de la rama `feature/despliegue-vercel` y la etiqueta `original-abp-2024`. `main` no cambia.
+- **Revisión de secretos antes de subir:** se buscaron las claves reales de `.env.local` en todos los commits nuevos. Después ya sería tarde: lo subido a GitHub puede quedar copiado aunque se borre.
+- **El `backend/.env` antiguo** se ha borrado del ordenador: nada lo usaba.
 
 ## Variables de entorno
 

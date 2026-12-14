@@ -113,3 +113,15 @@ Con un servidor temporal que aplica las reglas de vercel.json y la función api/
 | npm run check:api, sin leer backend/.env | 15/15 |
 | Arranque de la API completa con backend/.env.local | /api/dataset/productos responde 200 |
 | Enlaces entre documentos | Todos apuntan a archivos existentes |
+
+## Cierre de la fase 2 del despliegue (14/12/2026)
+
+| Comprobación | Resultado |
+| --- | --- |
+| Compilación de la web y de la app para Vercel | Correctas |
+| npm run check:api y tests de la app | 15/15 y 35/35 |
+| Recorrido en Chrome de la app y el panel | 13/13, sin errores JavaScript |
+| Simulación de las reglas de Vercel | 18/18, sin peticiones externas |
+| Lint de la app | Los 3 avisos previos |
+| Claves de .env.local en los commits de la fase | Ninguna |
+| Limpieza de dev | Recuentos iniciales: 6 usuarios, 164 productos, 164 líneas de lista y 336 eventos |
