@@ -23,7 +23,7 @@ Versiones principales declaradas en los manifiestos del código de referencia; s
 | Exportación web | Herramientas CSV, SheetJS/XLSX, pdfmake y file-saver | Exportaciones existentes del dataset. |
 | API | Node.js, Express 4 y JavaScript | Endpoints REST, JSON, validaciones y gestión de imágenes. Node 24. Dos entradas: pública, para la app, y completa, para el uso local con el panel. |
 | Datos | Sequelize 6 con dialecto `postgres` y controlador pg 8 | Modelos y relaciones, consultas y agregaciones sobre Postgres. |
-| Persistencia | Postgres en Neon | Diez tablas, claves, relaciones y datos de demostración, creados mediante migraciones. |
+| Persistencia | Postgres en Neon | Diez tablas de la aplicación y una de límites de uso, claves, relaciones y datos de demostración, creados mediante migraciones. |
 | Sesión y configuración | JWT, bcryptjs, express-validator y dotenv | Verificación de contraseñas, tokens, validaciones, permisos por rol en el servidor y configuración. |
 | Recursos | OBJ, PNG, SVG y archivos de fotografías | Mobiliario y relleno estáticos; fotos del catálogo servidas por la API desde `uploads`. |
 | Desarrollo y comprobación | Git/GitHub, npm, Angular CLI, TypeScript, ESLint y Playwright CLI | Historial, preparación, compilaciones, revisión y pruebas de navegador. |

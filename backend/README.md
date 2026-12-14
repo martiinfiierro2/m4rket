@@ -17,6 +17,7 @@ Express y Sequelize sobre Postgres. Un solo código con dos entradas:
 | Longitud de la contraseña y datos del registro | `middleware/validar-usuario.js` |
 | Cantidad máxima por línea (`CANTIDAD_MAXIMA`) | `routes/publicas/listaCompra.js` |
 | Campos editables de un producto (`CAMPOS_EDITABLES`) | `controllers/productos.js` |
+| Cuántos intentos de acceso, registros y cambios se admiten | `config/limites.js` |
 | Duración de la sesión (`expiresIn`) | `helpers/jwt.js` |
 | Cómo se compara el texto al buscar | `helpers/busqueda.js` |
 | Conexiones simultáneas a la base (`CONEXIONES_MAXIMAS`) | `database/conexionDB.js` |

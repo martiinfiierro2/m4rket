@@ -10,11 +10,13 @@ Cómo pasa m4rket de funcionar en un ordenador a tener una dirección pública. 
 | --- | --- | --- |
 | 1 | Análisis de arquitectura y seguridad | Hecha |
 | 2 | Preparar el código: permisos, Postgres y Vercel | Hecha |
-| 3 | Modo demo: cuenta de prueba, límites y reinicio diario | Pendiente |
+| 3 | Límites de uso | Código hecho; falta crear la tabla en `dev` |
 | 4 | Base de datos de producción en Neon | Pendiente |
-| 5 | Publicar en Vercel | Pendiente |
-| 6 | Verificar y actualizar el README | Pendiente |
-| 7 | Demo del panel para el portfolio | Pendiente |
+| 5 | Publicar en Vercel, con control de ramas y accesos | Pendiente |
+| 6 | Comprobar la seguridad en la dirección pública y actualizar el README | Pendiente |
+| 7 | Opcional, ya publicada: entrada sin registro, reinicio nocturno y demo del panel para el portfolio | Pendiente |
+
+El 14/12/2026 se cambió el orden: primero publicar con seguridad y control; lo opcional, después.
 
 ## La idea general
 
@@ -140,6 +142,26 @@ Se permiten los estilos en línea (`unsafe-inline` en `style-src`) porque Angula
 - **Revisión de secretos antes de subir:** se buscaron las claves reales de `.env.local` en todos los commits nuevos. Después ya sería tarde: lo subido a GitHub puede quedar copiado aunque se borre.
 - **El `backend/.env` antiguo** se ha borrado del ordenador: nada lo usaba.
 
+## Fase 3 · Límites de uso
+
+- **Antes:** se podían probar contraseñas o crear cuentas sin parar.
+- **Ahora:** la API cuenta las peticiones y, al pasarse, responde «Demasiados intentos. Vuelve a probar en 10 minutos».
+
+| Acción | Máximo | Por qué |
+| --- | --- | --- |
+| Iniciar sesión | 20 cada 15 minutos por conexión y 50 por hora por correo | Adivinar una contraseña requiere miles de intentos |
+| Registrarse | 10 por hora por conexión y 200 al día entre todos | Evita que llenen la base de cuentas falsas |
+| Cambiar la lista y guardar actividad | 400 por minuto y 4000 al día por cuenta | Deja margen para vaciar una lista entera, pero no para saturar la base |
+
+Los números están en [limites.js](../backend/config/limites.js).
+
+- **Por qué se cuenta en Postgres:** Vercel puede atender dos peticiones con funciones distintas, y cada una tiene su memoria. La base es lo único que comparten.
+- **Qué se guarda:** una huella de la dirección IP o del correo, no el dato. Así la tabla no sirve para identificar a nadie.
+- **Cómo se sabe la IP:** en Vercel la indica Vercel. La que escriba el visitante se ignora, porque podría cambiarla en cada intento.
+- **Inconveniente conocido:** si alguien agota los intentos de un correo, su dueño también espera hasta una hora.
+
+Falta aplicar la tabla nueva ([002_limites_uso.sql](../database/migraciones/002_limites_uso.sql)) con `npm run db:migrar`. Sin ella, acceso, registro y lista devuelven error.
+
 ## Variables de entorno
 
 Son los valores que cambian según dónde se ejecute la aplicación, y los secretos. Nunca van en el código.
@@ -152,7 +174,7 @@ Son los valores que cambian según dónde se ejecute la aplicación, y los secre
 | `SUPERADMIN_PASSWORD` | Sí | No | Solo se usa al cargar los datos |
 | `PORT`, `MAXSIZEUPLOAD`, `PATHUPLOAD` | Sí | No | Vercel no abre puertos, y allí no se suben fotos |
 
-Cuantos menos secretos haya en Vercel, menos se puede perder. La fase 3 puede añadir alguna para el reinicio diario.
+Cuantos menos secretos haya en Vercel, menos se puede perder.
 
 ## Comandos
 

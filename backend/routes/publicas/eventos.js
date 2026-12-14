@@ -1,5 +1,6 @@
 const { body, query } = require('express-validator');
 const { crearRouter } = require('../../helpers/crear-router');
+const { limitar } = require('../../middleware/limitar');
 const { validarCampos } = require('../../middleware/validar-campos');
 const { validarJWT } = require('../../middleware/validar-jwt');
 const { EVENTOS } = require('../../services/estadisticas');
@@ -22,6 +23,7 @@ router.post('/contadores', [
     body('idProd', 'El producto no es válido').optional({ values: 'null' }).isInt({ min: 1 }).toInt(),
     body('tiempo_uso', 'El tiempo de uso no es válido').optional({ values: 'null' }).isFloat({ min: 0, max: SEGUNDOS_MAXIMOS }).toFloat(),
     validarCampos,
+    limitar('escritura'),
 ], crearDatosContadores);
 
 module.exports = router;

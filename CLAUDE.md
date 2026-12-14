@@ -5,7 +5,7 @@ Proyecto académico del equipo **4AM · ABP 2023/24** (autoría conjunta), recup
 ## Ramas y remotos
 
 - La etiqueta **`original-abp-2024`** conserva el trabajo original del equipo. No moverla ni reescribir `main` o las ramas históricas.
-- Cada desarrollo va en una rama `feature/<nombre>`. El despliegue está en `feature/despliegue-vercel`, que parte de `local` y se fusionará en `main` al terminar la fase 3.
+- Cada desarrollo va en una rama `feature/<nombre>`. El despliegue está en `feature/despliegue-vercel`, que parte de `local` y se fusionará en `main` antes de publicar.
 - Despliegue por fases ([docs/despliegue.md](docs/despliegue.md)): desglosar los pasos y esperar el OK; un commit por paso y un push por fase.
 - `origin` = GitHub; `espejo-local` = respaldo del repo original dentro de `.git/`. No tocar el espejo.
 
@@ -34,6 +34,7 @@ npm run check:api   # pruebas de la API en una base temporal que crea y borra
 - Base de datos: Neon tiene dos ramas de datos, `main` (producción) y `dev`. No escribir en ninguna sin pedirlo. Las pruebas usan la base temporal o simulan las escrituras en el navegador.
 - Secretos: solo en `backend/.env.local` y en Vercel. No mostrarlos ni pedirlos por el chat.
 - Permisos: se comprueban en el servidor. El registro público crea siempre cuentas `usuario`.
+- Límites de uso en `backend/config/limites.js`: toda ruta pública nueva que escriba lleva `limitar()`.
 - `vercel.json` bloquea scripts externos, en línea y `eval`; cualquier recurso de otro dominio hay que autorizarlo ahí.
 - Catálogo de demostración sin marcas comerciales (164 productos, 4 por ubicación). Un producto tiene como máximo una ubicación.
 - El bucle de render 3D va fuera de Angular (NgZone); no reintroducir detección de cambios por fotograma.

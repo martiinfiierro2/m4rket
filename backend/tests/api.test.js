@@ -242,3 +242,48 @@ test('el correo es único aunque cambien las mayúsculas, y el personal no usa l
     assert.equal((await entrar('Usuario@m4rket.test')).estado, 200);
     for (const email of ['admin@m4rket.test', 'superadmin@m4rket.test']) assert.equal((await entrar(email)).estado, 400, email);
 });
+
+test('limita los intentos de acceso, los registros y las escrituras', conBase, async () => {
+    const { LIMITES } = require('../config/limites');
+    const vaciar = () => sequelize.query('DELETE FROM limites_uso');
+    const entrar = (email, cabeceras = {}) => fetch(urls.publica + '/login', {
+        method: 'POST', headers: { 'content-type': 'application/json', ...cabeceras }, body: JSON.stringify({ email, pwd: 'no-es-esta' }),
+    });
+    await vaciar();
+    try {
+        // A la vez: ninguna se queda sin contar. Cambiar la IP en la cabecera o el correo no evita el límite.
+        const maximo = LIMITES.acceso[0].maximo;
+        const estados = (await Promise.all(Array.from({ length: maximo + 5 }, (_, i) =>
+            entrar(`nadie${i}@m4rket.test`, { 'x-real-ip': '10.0.0.' + i, 'x-forwarded-for': '10.0.0.' + i })))).map(r => r.status);
+        assert.equal(estados.filter(e => e === 400).length, maximo);
+        assert.equal(estados.filter(e => e === 429).length, 5);
+        const bloqueado = await entrar('usuario@m4rket.test');
+        assert.ok(Number(bloqueado.headers.get('retry-after')) > 0);
+        assert.match((await bloqueado.json()).msg, /Vuelve a probar en \d+ minutos/);
+
+        const [guardado] = await sequelize.query('SELECT clave FROM limites_uso');
+        assert.ok(guardado.length > 0 && guardado.every(f => /^acceso:(ip|correo):\d+:[0-9a-f]{32}$/.test(f.clave)), 'sin IP ni correos legibles');
+
+        await sequelize.query("UPDATE limites_uso SET caduca = NOW() - INTERVAL '1 second'");
+        assert.equal((await entrar('usuario@m4rket.test')).status, 400, 'al caducar se puede volver a probar');
+
+        // Agota cada regla sin repetir cientos de peticiones.
+        const agotar = async regla => { await sequelize.query('UPDATE limites_uso SET cuenta = 100000 WHERE clave LIKE :regla', { replacements: { regla: regla + ':%' } }); };
+        const email = () => `limite-${crypto.randomUUID()}@m4rket.test`;
+        const alta = await pedir('publica', 'POST', '/usuarios', { body: persona(email()) });
+        assert.equal(alta.estado, 200);
+        await agotar('registro');
+        assert.equal((await pedir('publica', 'POST', '/usuarios', { body: persona(email()) })).estado, 429);
+        await Usuario.destroy({ where: { id: alta.datos.usuario.id } });
+
+        const evento = token => pedir('publica', 'POST', '/contadores', { token, body: { nombre: 'buscado', idProd: 1 } });
+        const primero = await evento(tokens.usuario);
+        await agotar('escritura');
+        assert.equal((await evento(tokens.usuario)).estado, 429);
+        assert.equal((await pedir('publica', 'DELETE', '/listacompra/999999', { token: tokens.usuario })).estado, 429);
+        assert.equal((await pedir('publica', 'GET', '/listacompra', { token: tokens.usuario })).estado, 200, 'leer no se limita');
+        const otra = await evento(tokens.admin);
+        assert.equal(otra.estado, 200, 'el límite es de cada cuenta');
+        await DatosContadores.destroy({ where: { id: [primero.datos.datos.id, otra.datos.datos.id] } });
+    } finally { await vaciar(); }
+});

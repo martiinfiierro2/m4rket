@@ -77,7 +77,7 @@ Las dependencias, compilaciones, configuración privada y respaldos locales est�
 | [Instalación y uso local](./README_LOCAL.md) | Preparar la base y arrancar desde otra copia |
 | [Diario del despliegue](./docs/despliegue.md) | Qué se ha cambiado para publicarlo y por qué |
 | [Arquitectura y flujo de datos](./docs/arquitectura.md) | Tecnologías, relaciones y esquemas |
-| [Cambios realizados](./docs/cambios.md) | Qué se corrigió y por qué, incluidos los núcleos 1–58 |
+| [Cambios realizados](./docs/cambios.md) | Qué se corrigió y por qué, incluidos los núcleos 1–59 |
 | [Fórmulas estadísticas](./docs/estadisticas.txt) | Cómo se calcula cada indicador |
 | [Pruebas y alcance](./docs/pruebas.md) | Comprobaciones finales y límites |
 | [Diseño y capturas](./docs/diseno/README.md) | Ocho bocetos seleccionados y pantallas reales |

@@ -125,3 +125,11 @@ Con un servidor temporal que aplica las reglas de vercel.json y la función api/
 | Lint de la app | Los 3 avisos previos |
 | Claves de .env.local en los commits de la fase | Ninguna |
 | Limpieza de dev | Recuentos iniciales: 6 usuarios, 164 productos, 164 líneas de lista y 336 eventos |
+
+## Núcleo 59 — límites de uso (14/12/2026)
+
+| Comprobación | Resultado |
+| --- | --- |
+| npm run check:api | 16/16. Nueva: 25 accesos simultáneos (20 atendidos, 5 rechazados), IP falsificada, caducidad, registro, escrituras por cuenta y claves sin datos legibles |
+| Avisos en Chrome a 390 px, con las escrituras interceptadas | Se ven en acceso, registro y lista |
+| Compilación, tests y lint de la app | Correcta; 35/35; los 3 avisos previos |

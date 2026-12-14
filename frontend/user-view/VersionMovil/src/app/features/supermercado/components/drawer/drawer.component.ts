@@ -1,5 +1,6 @@
 import { Component, ElementRef, ViewChild, AfterViewInit, OnInit, OnDestroy, Inject, NgZone } from '@angular/core';
 import type { Gesture } from '@ionic/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Observable, Subject, Subscription, firstValueFrom, takeUntil } from 'rxjs';
 import { GestureController, Platform } from '@ionic/angular';
 import { ProductosService } from 'src/app/core/services/productos.service';
@@ -249,9 +250,12 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
       this.avisoError = '';
       try {
         await cambio();
-      } catch {
+      } catch (error) {
         if (!this.destruido) {
-          this.avisoError = 'No se ha podido actualizar tu lista. Inténtalo de nuevo.';
+          // 429: la API indica cuánto hay que esperar.
+          this.avisoError = error instanceof HttpErrorResponse && error.status === 429
+            ? error.error.msg
+            : 'No se ha podido actualizar tu lista. Inténtalo de nuevo.';
           try { await this.getListaCompraUsu(); } catch { /* Se conserva el aviso. */ }
         }
       }

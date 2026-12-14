@@ -1,5 +1,6 @@
 const { body } = require('express-validator');
 const { crearRouter } = require('../../helpers/crear-router');
+const { limitar } = require('../../middleware/limitar');
 const { validarCampos } = require('../../middleware/validar-campos');
 const { validarJWT } = require('../../middleware/validar-jwt');
 const { obtenerListaCompra, crearListaCompra, borrarListaCompra, actualizarListaCompra } = require('../../controllers/listaCompra');
@@ -17,8 +18,8 @@ const validarLinea = [
 ];
 
 router.get('/listacompra', validarJWT, obtenerListaCompra);
-router.post('/listacompra', validarJWT, validarLinea, crearListaCompra);
-router.put('/listacompra/:id', validarJWT, validarLinea, actualizarListaCompra);
-router.delete('/listacompra/:id', validarJWT, borrarListaCompra);
+router.post('/listacompra', validarJWT, validarLinea, limitar('escritura'), crearListaCompra);
+router.put('/listacompra/:id', validarJWT, validarLinea, limitar('escritura'), actualizarListaCompra);
+router.delete('/listacompra/:id', validarJWT, limitar('escritura'), borrarListaCompra);
 
 module.exports = router;
