@@ -3,7 +3,6 @@ Importación de módulos
 */
 const express = require('express');
 // Crear una aplicación de express
-const cors = require('cors');
 const logger = require('morgan');
 const fileUpload = require('express-fileupload');
 
@@ -19,7 +18,6 @@ const app = express();
 app.use(logger('dev')); // Para ver las respuestas de peticiones en la terminal
 app.use(express.json()); // Contruye las request como si fuera JSON y detecta fallos de estructura (Fallos ortográficos en las request)
                          // Y permite acceder a elementos del body: req.body.'campo de la request'
-app.use(cors()); // Se introduce la cabecera CORS
 
 app.use(fileUpload({
     limits: { fileSize: process.env.MAXSIZEUPLOAD * 1024 * 1024 },

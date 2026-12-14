@@ -63,7 +63,7 @@ async function setup() {
 }
 async function build(name) { await angular(name,['build','--output-path',path.join(root,'dist',name)]); }
 (async () => {
-  if (Number(process.versions.node.split('.')[0]) < 20) throw new Error('Se necesita Node 20 o posterior.');
+  if (Number(process.versions.node.split('.')[0]) < 24) throw new Error('Se necesita Node 24 o posterior.');
   if (action === 'setup') await setup();
   else if (action === 'dev') await Promise.all(['api','web','mobile'].map(serve));
   else if (projects[action]) await serve(action);

@@ -15,6 +15,6 @@
     "check:api": "node scripts/local.cjs check"
   },
   "engines": {
-    "node": ">=20"
+    "node": "24.x"
   }
 }
