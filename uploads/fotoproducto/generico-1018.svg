@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><title>Ajo 250 g</title><desc>Ilustración genérica de demostración, sin marca comercial.</desc><rect width="256" height="256" fill="#fff"/><ellipse cx="128" cy="204" rx="66" ry="6" fill="#e5e9dd"/><g transform="translate(-77,-74) scale(1.6)"><g stroke-linecap="round" stroke-linejoin="round"><path d="M127 75q1 23-19 31-30 23-18 45 15 26 44 14 33 8 39-18 4-25-24-43-16-9-14-29" fill="#e1dcc5" stroke="#b1ac96" stroke-width="1.5"/><path d="M127 94v62m-6-52q-19 26-12 48m29-48q19 23 12 47m-40-40q-24 17-13 34" stroke="#bcb79f" stroke-width="2" fill="none"/><path d="M123 76l2-14h8l2 15" fill="#cec8aa"/></g></g><rect x="44" y="213" width="168" height="40" fill="#fff"/><text x="128" y="228" text-anchor="middle" fill="#214b42" font-family="Arial,sans-serif" font-size="13" font-weight="600">Ajo</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><title>Ajo 250 g</title><desc>Ilustración genérica de demostración, sin marca comercial.</desc>
+<defs><radialGradient id="p1018-sombra" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5a6b5f" stop-opacity=".35"/><stop offset="1" stop-color="#5a6b5f" stop-opacity="0"/></radialGradient>
+<linearGradient id="p1018-luz" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect width="256" height="256" fill="#fff"/><ellipse cx="128" cy="207" rx="70" ry="9" fill="url(#p1018-sombra)"/>
+<defs><filter id="p1018-relieve" x="-15%" y="-15%" width="130%" height="130%">
+<feGaussianBlur in="SourceAlpha" stdDeviation="6" result="borroso"/>
+<feOffset in="borroso" dx="6" dy="8" result="abajo"/><feComposite in="SourceAlpha" in2="abajo" operator="out" result="bordeLuz"/>
+<feOffset in="borroso" dx="-6" dy="-8" result="arriba"/><feComposite in="SourceAlpha" in2="arriba" operator="out" result="bordeSombra"/>
+<feFlood flood-color="#fff" flood-opacity=".5"/><feComposite in2="bordeLuz" operator="in" result="luz"/>
+<feFlood flood-color="#2a1a10" flood-opacity=".3"/><feComposite in2="bordeSombra" operator="in" result="sombra"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sombra"/><feMergeNode in="luz"/></feMerge></filter></defs>
+<g filter="url(#p1018-relieve)"><g transform="translate(-77,-74) scale(1.6)"><g stroke-linecap="round" stroke-linejoin="round"><path d="M127 75q1 23-19 31-30 23-18 45 15 26 44 14 33 8 39-18 4-25-24-43-16-9-14-29" fill="#e1dcc5" stroke="#b1ac96" stroke-width="1.5"/><path d="M127 94v62m-6-52q-19 26-12 48m29-48q19 23 12 47m-40-40q-24 17-13 34" stroke="#bcb79f" stroke-width="2" fill="none"/><path d="M123 76l2-14h8l2 15" fill="#cec8aa"/></g></g></g>
+<text x="128" y="232" text-anchor="middle" fill="#214b42" font-family="Arial,sans-serif" font-size="13" font-weight="700">Ajo</text></svg>

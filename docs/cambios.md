@@ -253,3 +253,13 @@ Estado: aplicado y verificado en local en la rama **feature/cuenta-demo**; sin p
 - POST /api/demo, con límite propio, crea una cuenta usuario con la lista de config/demo.js y devuelve un token que dura lo que la cuenta. Antes borra las demos caducadas.
 - Las cuentas demo no entran por /api/login, no alargan su sesión al renovarla y no aparecen en el listado del panel. helpers/jwt.js acepta la duración.
 - App: página /demo, que reutiliza la sesión abierta, y botón «Probar sin registrarse» en el acceso. El acceso se compacta en pantallas de menos de 700 px de alto, para que se vea entero.
+
+## Núcleo 63 — Ajustes de la app e iconos nuevos (15/12/2026)
+
+Estado: aplicado y verificado en local en la rama **feature/ajustes-app**. Sin cambios en la base de datos.
+
+- Menú: se cierra con la X, tocando fuera o con Escape; elegir una opción no lo cierra, para poder encadenar varias. El aviso de toque fuera se escucha fuera de Angular.
+- Registro: en móviles de hasta 760 px de alto, foto más baja, contraseña y género en la misma fila, y el enlace final en una línea. Por debajo de 600 px, sin foto. Valores en el bloque AJUSTES de _auth-form.scss.
+- Ficha de producto: empieza arriba aunque la lista estuviera desplazada; al cerrarla, la lista vuelve a su posición.
+- GET /api/productos con desde negativo o no entero responde 400 en lugar de 500.
+- Iconos: scripts/iconos-catalogo.cjs sustituye el dibujo plano. Envases con volumen por tipo, un color por variante, sello con lo que distingue a cada producto de sus hermanos y relieve en fruta y verdura. Se regeneran los 164 SVG con los mismos nombres; el SQL no cambia.

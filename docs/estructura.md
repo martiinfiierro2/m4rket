@@ -65,7 +65,8 @@ docs/             Arquitectura, cambios, fórmulas, pruebas, diseño y capturas.
 - frontend/user-view/VersionMovil/src/app/app-routing.module.ts define las rutas Ionic.
 - engine/scene/gestor-pines.ts gestiona los productos por ubicación; grupos-pines.ts calcula su disposición.
 - scripts/generar-productos-lineales.cjs conserva la fuente reproducible del relleno genérico del mapa.
-- scripts/generar-catalogo-demo.cjs define 164 productos sin marcas y sus ilustraciones SVG; regenera SQL y manifiesto sin acceder a la base.
+- scripts/generar-catalogo-demo.cjs define 164 productos sin marcas; regenera sus SVG, el SQL y el manifiesto sin acceder a la base.
+- scripts/iconos-catalogo.cjs dibuja cada SVG: envase con volumen, color propio de cada variante y sello con lo que la distingue. Colores, sellos y títulos, en su bloque AJUSTES.
 
 ## Material retirado de la rama
 

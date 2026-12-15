@@ -162,3 +162,14 @@ Con un servidor temporal que aplica las reglas de vercel.json y la función api/
 | Recorrido en Chrome con la API real y una base temporal | 12/12: botón visible sin deslizar a 320×568, 360×640, 390×844 y 430×932; entrada con 13 productos; /demo reutiliza la cuenta; otra visita recibe otra completa; aviso al agotar el límite; sin errores JavaScript |
 | Compilación para Vercel, tests y lint de la app | Correcta; 35/35; sin avisos nuevos |
 | Base temporal | Borrada al terminar. Neon dev y producción sin cambios |
+
+## Núcleo 63 — ajustes e iconos (15/12/2026)
+
+| Comprobación | Resultado |
+| --- | --- |
+| Menú en Chrome a 390×844, táctil | 6/6: se abre; una opción no lo cierra; lo cierran la X, el mapa, la lista y Escape |
+| Ficha con 41 productos | Empieza arriba (antes heredaba 4643 px) y al cerrarla la lista vuelve a 4643 px. Sin errores JavaScript |
+| Registro sin deslizar | 7/7 tamaños, de 320×568 a 430×932 |
+| npm run check:api | 18/18 y 3/3; nueva prueba de páginas no válidas |
+| Iconos | 164 regenerados y revisados en hojas de contacto; el mapa carga 26 texturas sin fallos ni errores. Muestra de 8 aprobada por Martín antes de generar el resto |
+| Compilación, tests y lint de la app | Correcta; 35/35; los 3 avisos previos |

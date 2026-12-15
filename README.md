@@ -69,6 +69,9 @@ La app y su API reducida están en Vercel; los datos, en Postgres de Neon, ambos
 | Compilación, región, rutas, caché y cabeceras de Vercel | [vercel.json](./vercel.json) |
 | Tablas de la base | Un archivo nuevo en [database/migraciones](./database/migraciones) |
 | Catálogo y datos de ejemplo | [scripts/generar-catalogo-demo.cjs](./scripts/generar-catalogo-demo.cjs), que escribe [catalogo.sql](./database/catalogo.sql) y la lista de ejemplo |
+| Dibujo, colores y sellos de los iconos de producto | `AJUSTES` de [scripts/iconos-catalogo.cjs](./scripts/iconos-catalogo.cjs); después, `node scripts/generar-catalogo-demo.cjs` |
+| Menú de la app (cierre con la X o tocando fuera) | [pages/home](./frontend/user-view/VersionMovil/src/app/features/supermercado/pages/home) |
+| Tamaños del acceso y del registro en móviles bajos | `AJUSTES` de [_auth-form.scss](./frontend/user-view/VersionMovil/src/app/features/auth/styles/_auth-form.scss) |
 | Cuenta demo: duración y lista de ejemplo | [backend/config/demo.js](./backend/config/demo.js) |
 | Variables de entorno | [backend/.env.example](./backend/.env.example) y tu backend/.env.local |
 | Puertos y comandos de la raíz | [scripts/local.cjs](./scripts/local.cjs) |

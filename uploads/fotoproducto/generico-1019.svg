@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><title>Boniato 1 kg</title><desc>Ilustración genérica de demostración, sin marca comercial.</desc><rect width="256" height="256" fill="#fff"/><ellipse cx="128" cy="204" rx="66" ry="6" fill="#e5e9dd"/><g transform="translate(-77,-74) scale(1.6)"><g stroke-linecap="round" stroke-linejoin="round"><path d="M84 143q2-38 48-55 23-12 31 8 6 32-42 61-35 21-37-14" fill="#af7553" stroke="#8c5a43" stroke-width="1.8"/><path d="M98 136l3-7m16-15 6-5m13 18 7-5" stroke="#cf9b6b" stroke-width="2"/><ellipse cx="155" cy="148" rx="26" ry="20" transform="rotate(-20 155 148)" fill="#da9b52" stroke="#a06d4d" stroke-width="4"/></g></g><rect x="44" y="213" width="168" height="40" fill="#fff"/><text x="128" y="228" text-anchor="middle" fill="#214b42" font-family="Arial,sans-serif" font-size="13" font-weight="600">Boniato</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><title>Boniato 1 kg</title><desc>Ilustración genérica de demostración, sin marca comercial.</desc>
+<defs><radialGradient id="p1019-sombra" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5a6b5f" stop-opacity=".35"/><stop offset="1" stop-color="#5a6b5f" stop-opacity="0"/></radialGradient>
+<linearGradient id="p1019-luz" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect width="256" height="256" fill="#fff"/><ellipse cx="128" cy="207" rx="70" ry="9" fill="url(#p1019-sombra)"/>
+<defs><filter id="p1019-relieve" x="-15%" y="-15%" width="130%" height="130%">
+<feGaussianBlur in="SourceAlpha" stdDeviation="6" result="borroso"/>
+<feOffset in="borroso" dx="6" dy="8" result="abajo"/><feComposite in="SourceAlpha" in2="abajo" operator="out" result="bordeLuz"/>
+<feOffset in="borroso" dx="-6" dy="-8" result="arriba"/><feComposite in="SourceAlpha" in2="arriba" operator="out" result="bordeSombra"/>
+<feFlood flood-color="#fff" flood-opacity=".5"/><feComposite in2="bordeLuz" operator="in" result="luz"/>
+<feFlood flood-color="#2a1a10" flood-opacity=".3"/><feComposite in2="bordeSombra" operator="in" result="sombra"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sombra"/><feMergeNode in="luz"/></feMerge></filter></defs>
+<g filter="url(#p1019-relieve)"><g transform="translate(-77,-74) scale(1.6)"><g stroke-linecap="round" stroke-linejoin="round"><path d="M84 143q2-38 48-55 23-12 31 8 6 32-42 61-35 21-37-14" fill="#af7553" stroke="#8c5a43" stroke-width="1.8"/><path d="M98 136l3-7m16-15 6-5m13 18 7-5" stroke="#cf9b6b" stroke-width="2"/><ellipse cx="155" cy="148" rx="26" ry="20" transform="rotate(-20 155 148)" fill="#da9b52" stroke="#a06d4d" stroke-width="4"/></g></g></g>
+<text x="128" y="232" text-anchor="middle" fill="#214b42" font-family="Arial,sans-serif" font-size="13" font-weight="700">Boniato</text></svg>
