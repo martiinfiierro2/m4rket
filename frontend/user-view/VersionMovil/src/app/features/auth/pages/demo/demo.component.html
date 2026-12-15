@@ -1,0 +1,19 @@
+<main class="auth-page">
+  <header class="auth-brand">
+    <img src="assets/images/logoM4RKET.webp" alt="" width="48" height="48" />
+    <span>M4RKET</span>
+  </header>
+  <div class="auth-visual" aria-hidden="true">
+    <img src="assets/images/fondo2.jpg" alt="" width="430" height="148" />
+  </div>
+  <section class="auth-panel" aria-labelledby="demo-title">
+    <div class="demo-estado" aria-live="polite">
+      <h1 id="demo-title">{{ avisoError ? 'Demo no disponible' : 'Preparando la demo…' }}</h1>
+      <p *ngIf="!avisoError">Una cuenta solo para ti, con una lista de la compra de ejemplo. Se borra sola al día siguiente.</p>
+      <div class="auth-errors" role="alert" *ngIf="avisoError"><p>{{ avisoError }}</p></div>
+    </div>
+    <div class="auth-footer" *ngIf="avisoError">
+      <a href="/login">Volver a iniciar sesión</a>
+    </div>
+  </section>
+</main>

@@ -70,6 +70,8 @@ flowchart TD
 3. Si coincide, devuelve un JWT y los datos de identidad necesarios para la sesión.
 4. Los servicios de frontend envían el token vigente mediante la cabecera `x-token` en las peticiones protegidas. La API dispone también de renovación del token.
 
+La cuenta demo es otra forma de entrar: `POST /api/demo` crea una cuenta `usuario` para esa visita, con una lista de ejemplo, y devuelve su token. Caduca a las 24 horas y la siguiente demo la borra. No tiene contraseña conocida ni entra por `/api/login`.
+
 Las cuentas de aplicación (`usuario`, `admin`, `superAdmin`) son distintas de la cuenta de conexión de Postgres. El servidor comprueba el rol en cada ruta de administración y cada persona solo accede a su lista; los guards de la interfaz son una comodidad, no la protección.
 
 ### Del catálogo al mapa
@@ -130,7 +132,7 @@ La app actual registra consultas, añadidos, eliminaciones, compras marcadas y t
 
 | Tabla | Responsabilidad |
 | --- | --- |
-| `usuarios` | Identidad, correo, hash de contraseña, género y rol. |
+| `usuarios` | Identidad, correo, hash de contraseña, género y rol. `caduca`, solo en las cuentas demo. |
 | `productos` | Nombre, categoría, marca, precios, stock, nutrición y referencia de fotografía. |
 | `ubicaciones` | Referencia y posición utilizadas para identificar un mueble. |
 | `en_ubicacion` | Relación producto–ubicación y fechas de vigencia. |

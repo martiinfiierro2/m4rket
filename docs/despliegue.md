@@ -13,8 +13,8 @@ Cómo pasa m4rket de funcionar en un ordenador a tener una dirección pública. 
 | 3 | Límites de uso | Hecha |
 | 4 | Base de datos de producción en Neon | Hecha |
 | 5 | Publicar en Vercel, con control de ramas y accesos | Hecha |
-| 6 | Comprobar la seguridad en la dirección pública y actualizar el README | En curso: falta comprobar Promote |
-| 7 | Opcional, ya publicada: entrada sin registro, reinicio nocturno y demo del panel para el portfolio | Pendiente |
+| 6 | Comprobar la seguridad en la dirección pública y actualizar el README | Hecha |
+| 7 | Opcional, ya publicada: cuenta demo para cada visita y capturas del panel para el portfolio | En curso |
 
 La app está en **[m4rket.vercel.app](https://m4rket.vercel.app)**.
 
@@ -253,6 +253,22 @@ Esta revisión cubre los ataques habituales; no sustituye una auditoría externa
 ### 6.2 Documentación
 
 README con la dirección pública, este diario y las reglas de publicación de [CLAUDE.md](../CLAUDE.md).
+
+### 6.3 Publicación manual comprobada
+
+El merge de la petición de cambios n.º 2 se compiló y quedó esperando, sin llegar al público, hasta pulsar **Promote** en Vercel.
+
+## Fase 7 · Mejoras ya publicada
+
+### 7.1 Cuenta demo para cada visita
+
+- **Antes:** para probar la app había que registrarse.
+- **Ahora:** «Probar sin registrarse», en el acceso, y la dirección `/demo`, para enlazar desde el portfolio, entran sin formulario.
+- **Por qué una cuenta por visita:** una cuenta compartida la podría vaciar una persona antes de que entre otra. Así, cada visita recibe su propia cuenta, con la misma lista de ejemplo. Volver a `/demo` desde el mismo navegador reutiliza la suya.
+- **Sin reinicio nocturno:** cada cuenta demo caduca a las 24 horas. La siguiente visita borra las caducadas, con su lista y su actividad.
+- **Seguridad:** la cuenta no tiene correo real ni contraseña conocida, y no se puede usar en el acceso normal. Es una cuenta `usuario` como cualquier otra. La app publicada no puede borrar cuentas: solo ejecutar `borrar_demos_caducadas()`, que borra demos caducadas. Una IP puede crear 20 demos por hora, y entre todas, 500 al día.
+- **Dónde se cambia:** duración y lista de ejemplo, en [backend/config/demo.js](../backend/config/demo.js); límites, en [backend/config/limites.js](../backend/config/limites.js); tabla y función, en [003_cuentas_demo.sql](../database/migraciones/003_cuentas_demo.sql).
+- **Orden para publicar:** primero la migración en producción, con `npm run db:produccion`; después el merge y **Promote**. La migración solo añade, así que la versión publicada sigue funcionando entre los dos pasos.
 
 ## Variables de entorno
 

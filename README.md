@@ -6,7 +6,7 @@ La etiqueta **original-abp-2024** conserva el trabajo original del equipo; la re
 
 Se ha corregido el renderizado que forzaba revisiones continuas de Angular y se han [pulido las imágenes de los productos](./docs/capturas/productos-genericos.png). Las medidas y el código cambiado están en el núcleo 53 del [registro de cambios](./docs/cambios.md).
 
-**Probar la app: [m4rket.vercel.app](https://m4rket.vercel.app)**. Se puede crear una cuenta en la propia app. El panel de administración no está publicado: solo funciona en local.
+**Probar la app: [m4rket.vercel.app/demo](https://m4rket.vercel.app/demo)**, sin registrarse: cada visita recibe su propia cuenta de ejemplo, que se borra al día siguiente. También se puede crear una cuenta en la app. El panel de administración no está publicado: solo funciona en local.
 
 ![App con el supermercado 3D](./docs/capturas/app-mapa.png)
 
@@ -34,7 +34,7 @@ La [guía local](./README_LOCAL.md) explica la importación, las cuentas demo y 
 
 ## Qué incluye
 
-- Acceso y registro con contraseñas propias, sesión y roles existentes.
+- Acceso y registro con contraseñas propias, sesión y roles existentes. «Probar sin registrarse» crea una cuenta demo para esa visita.
 - Supermercado WebGL2 con muebles OBJ, relleno, iluminación, giro y zoom hacia el cursor.
 - Lista, cantidades, comprado, búsqueda y favoritos. La búsqueda conserva texto y resultados al añadir o consultar productos; la X devuelve a Tu Lista. Drawer con tres alturas que se superpone al mapa.
 - Productos de la misma ubicación agrupados en una pila compacta: portada por orden de alta, todas las fotos al abrir y X de cierre. El mapa se bloquea mientras la pila está desplegada.
@@ -69,6 +69,7 @@ La app y su API reducida están en Vercel; los datos, en Postgres de Neon, ambos
 | Compilación, región, rutas, caché y cabeceras de Vercel | [vercel.json](./vercel.json) |
 | Tablas de la base | Un archivo nuevo en [database/migraciones](./database/migraciones) |
 | Catálogo y datos de ejemplo | [scripts/generar-catalogo-demo.cjs](./scripts/generar-catalogo-demo.cjs), que escribe [catalogo.sql](./database/catalogo.sql) y la lista de ejemplo |
+| Cuenta demo: duración y lista de ejemplo | [backend/config/demo.js](./backend/config/demo.js) |
 | Variables de entorno | [backend/.env.example](./backend/.env.example) y tu backend/.env.local |
 | Puertos y comandos de la raíz | [scripts/local.cjs](./scripts/local.cjs) |
 | Lista, búsqueda y ficha de la app | [components/drawer](./frontend/user-view/VersionMovil/src/app/features/supermercado/components/drawer) |

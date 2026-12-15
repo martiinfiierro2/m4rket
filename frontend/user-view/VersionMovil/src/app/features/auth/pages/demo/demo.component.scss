@@ -1,0 +1,6 @@
+/* DEMO · pantalla de espera de /demo · usa la hoja común de acceso (../../styles/_auth-form.scss) */
+@use '../../styles/auth-form';
+
+.demo-estado { width: 100%; max-width: 382px; margin-inline: auto; }
+.demo-estado h1 { margin-bottom: 12px; }
+.demo-estado p { margin: 0; color: var(--m4-secundario); font-size: 15px; line-height: 1.5; }
