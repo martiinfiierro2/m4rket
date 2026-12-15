@@ -153,3 +153,12 @@ Con un servidor temporal que aplica las reglas de vercel.json y la función api/
 | Pantalla de inicio en Chrome a 390 px | Sin errores ni peticiones a otros dominios |
 | Registro, búsqueda, lista y mapa 3D | Probados a mano |
 | Limpieza de producción | Las 2 cuentas de prueba, borradas; 164 productos |
+
+## Núcleo 62 — cuenta demo (15/12/2026)
+
+| Comprobación | Resultado |
+| --- | --- |
+| npm run check:api | 17/17 y 3/3 con el usuario limitado. Nuevas: cuentas independientes, lista de ejemplo completa, sin acceso por /login, renovación limitada, borrado de caducadas con su lista y actividad, límite propio, y la app no puede cambiar la caducidad de otras cuentas |
+| Recorrido en Chrome con la API real y una base temporal | 12/12: botón visible sin deslizar a 320×568, 360×640, 390×844 y 430×932; entrada con 13 productos; /demo reutiliza la cuenta; otra visita recibe otra completa; aviso al agotar el límite; sin errores JavaScript |
+| Compilación para Vercel, tests y lint de la app | Correcta; 35/35; sin avisos nuevos |
+| Base temporal | Borrada al terminar. Neon dev y producción sin cambios |

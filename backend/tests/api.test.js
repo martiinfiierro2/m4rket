@@ -287,3 +287,61 @@ test('limita los intentos de acceso, los registros y las escrituras', conBase, a
         await DatosContadores.destroy({ where: { id: [primero.datos.datos.id, otra.datos.datos.id] } });
     } finally { await vaciar(); }
 });
+
+test('cada visita a la demo recibe su propia cuenta, que caduca y se borra', conBase, async () => {
+    const { DEMO } = require('../config/demo');
+    const vaciar = () => sequelize.query('DELETE FROM limites_uso');
+    const demo = () => pedir('publica', 'POST', '/demo');
+    const lista = token => pedir('publica', 'GET', '/listacompra', { token });
+    await vaciar();
+    const ids = [];
+    try {
+        const a = await demo(), b = await demo();
+        assert.equal(a.estado, 200, a.texto);
+        ids.push(a.datos.idUsuario, b.datos.idUsuario);
+        assert.notEqual(a.datos.idUsuario, b.datos.idUsuario);
+        const sesion = JSON.parse(Buffer.from(a.datos.token.split('.')[1], 'base64url'));
+        assert.equal(sesion.rol, 'usuario');
+        assert.equal(sesion.exp - sesion.iat, DEMO.duracion);
+
+        // Todos los productos de config/demo.js existen en el catálogo.
+        const deA = (await lista(a.datos.token)).datos.listacompra;
+        assert.equal(deA.length, DEMO.lista.length);
+        assert.equal(deA.filter(l => l.comprado).length, DEMO.lista.filter(l => l.comprado).length);
+
+        // Lo que hace una visita no lo ve la otra.
+        for (const linea of deA) assert.equal((await pedir('publica', 'DELETE', '/listacompra/' + linea.id, { token: a.datos.token })).estado, 200);
+        assert.equal((await lista(a.datos.token)).datos.listacompra.length, 0);
+        assert.equal((await lista(b.datos.token)).datos.listacompra.length, DEMO.lista.length);
+
+        // Sin contraseña conocida, no se entra por el acceso normal, y el panel no la lista.
+        const cuentaA = await Usuario.findByPk(a.datos.idUsuario);
+        assert.match(cuentaA.email, /@demo\.invalid$/);
+        assert.equal((await pedir('publica', 'POST', '/login', { body: { email: cuentaA.email, pwd: 'cualquiera' } })).estado, 400);
+        const panel = await pedir('completa', 'GET', '/usuarios', { token: tokens.superAdmin });
+        assert.ok(!panel.texto.includes('@demo.invalid'));
+
+        // Renovar la sesión no la alarga más allá de la caducidad.
+        await cuentaA.update({ caduca: new Date(Date.now() + 60000) });
+        const renovada = await pedir('publica', 'GET', '/token', { token: a.datos.token });
+        const nueva = JSON.parse(Buffer.from(renovada.datos.token.split('.')[1], 'base64url'));
+        assert.ok(nueva.exp - nueva.iat <= 60);
+
+        // Al caducar, la siguiente visita la borra con su lista y su actividad. La otra demo sigue.
+        await pedir('publica', 'POST', '/contadores', { token: a.datos.token, body: { nombre: 'buscado', idProd: deA[0].idProd } });
+        await cuentaA.update({ caduca: new Date(Date.now() - 1000) });
+        assert.equal((await pedir('publica', 'GET', '/token', { token: a.datos.token })).estado, 401);
+        const c = await demo();
+        ids.push(c.datos.idUsuario);
+        assert.equal(await Usuario.count({ where: { id: a.datos.idUsuario } }), 0);
+        assert.equal(await DatosContadores.count({ where: { id_usuario: String(a.datos.idUsuario) } }), 0);
+        assert.equal(await Listacompra.count({ where: { idUsu: a.datos.idUsuario } }), 0);
+        assert.equal(await Usuario.count({ where: { id: b.datos.idUsuario } }), 1);
+
+        await sequelize.query("UPDATE limites_uso SET cuenta = 100000 WHERE clave LIKE 'demo:%'");
+        assert.equal((await demo()).estado, 429);
+    } finally {
+        await Usuario.destroy({ where: { id: ids } });
+        await vaciar();
+    }
+});

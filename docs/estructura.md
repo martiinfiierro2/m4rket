@@ -34,7 +34,7 @@ frontend/admin-view/frontEnd/
 
 frontend/user-view/VersionMovil/
   src/app/core/                        Guards y servicios de API.
-  src/app/features/auth/               Acceso, registro y estilos compartidos.
+  src/app/features/auth/               Acceso, registro, entrada a la demo (/demo) y estilos compartidos.
   src/app/features/supermercado/
     pages/home/                        Vista que reúne mapa y panel.
     components/drawer/                 Lista, búsqueda y ficha.

@@ -112,7 +112,25 @@ h1 { margin: 0 0 28px; color: var(--m4-tinta); font-size: 28px; line-height: 1.2
 .auth-submit:hover:not(:disabled) { background: #193e36; }
 .auth-submit:active:not(:disabled) { background: #12312a; }
 .auth-submit:disabled { opacity: 0.65; cursor: wait; }
-.auth-submit:focus-visible, .auth-footer a:focus-visible { outline: 2px solid var(--m4-acento); outline-offset: 4px; }
+.auth-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+  border: 1.5px solid var(--m4-acento);
+  border-radius: 14px;
+  box-sizing: border-box;
+  color: var(--m4-acento);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-demo:active { background: var(--m4-control); }
+@media (hover: hover) and (pointer: fine) { .auth-demo:hover { background: var(--m4-control); } }
+.auth-submit:focus-visible, .auth-demo:focus-visible, .auth-footer a:focus-visible { outline: 2px solid var(--m4-acento); outline-offset: 4px; }
 .auth-footer { text-align: center; color: var(--m4-secundario); font-size: 14px; line-height: 1.5; }
 .auth-footer p { margin: 0; }
 .auth-footer a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: var(--m4-tinta); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 4px; }
@@ -124,8 +142,19 @@ h1 { margin: 0 0 28px; color: var(--m4-tinta); font-size: 28px; line-height: 1.2
   .auth-fields--registro { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Móviles bajos: el acceso, con «Probar sin registrarse», debe verse entero sin deslizar. */
+@media (max-height: 700px) {
+  .auth-visual { flex-basis: 104px; }
+  .auth-visual img { height: 104px; }
+  h1 { margin-bottom: 20px; }
+  .auth-submit { margin-top: 18px; }
+}
+
 @media (max-height: 600px) {
   .auth-visual, .auth-page--registro .auth-visual { flex-basis: 80px; }
   .auth-visual img, .auth-page--registro .auth-visual img { height: 80px; }
-  .auth-panel { justify-content: flex-start; }
+  .auth-panel { justify-content: flex-start; padding-top: 24px; }
+  .auth-brand { min-height: 56px; padding-bottom: 8px; }
+  h1 { margin-bottom: 16px; }
+  .auth-submit { margin-top: 14px; }
 }

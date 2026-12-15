@@ -13,6 +13,11 @@ const LIMITES = {
         { por: 'ip', maximo: 10, segundos: HORA },
         { por: 'todos', maximo: 200, segundos: DIA },
     ],
+    // Cuentas demo: una por visita. Una oficina comparte IP, así que se deja margen.
+    demo: [
+        { por: 'ip', maximo: 20, segundos: HORA },
+        { por: 'todos', maximo: 500, segundos: DIA },
+    ],
     // Lista y eventos. Vaciar la lista hace dos peticiones por producto: no conviene bajar de 300 por minuto.
     escritura: [
         { por: 'usuario', maximo: 400, segundos: MINUTO },

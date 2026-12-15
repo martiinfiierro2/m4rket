@@ -244,3 +244,12 @@ Estado: app publicada en https://m4rket.vercel.app y revisada. Fases 5 y 6 del [
 - Proyecto de Vercel conectado a main, con DATABASE_URL y JWTSECRETA como variables secretas de producción y publicación manual. main protegida en GitHub.
 - README con la dirección pública y el apartado Publicación. CLAUDE.md con las reglas de ramas y publicación. README_LOCAL al día.
 - Pendiente: GET /api/productos con desde negativo responde 500 en lugar de 400; sin datos internos en la respuesta.
+
+## Núcleo 62 — Cuenta demo para cada visita (15/12/2026)
+
+Estado: aplicado y verificado en local en la rama **feature/cuenta-demo**; sin publicar. Fase 7 del [despliegue](./despliegue.md).
+
+- database/migraciones/003_cuentas_demo.sql añade usuarios.caduca y la función borrar_demos_caducadas(), que solo puede ejecutar la app. scripts/base-datos.cjs la concede con FUNCIONES_APP.
+- POST /api/demo, con límite propio, crea una cuenta usuario con la lista de config/demo.js y devuelve un token que dura lo que la cuenta. Antes borra las demos caducadas.
+- Las cuentas demo no entran por /api/login, no alargan su sesión al renovarla y no aparecen en el listado del panel. helpers/jwt.js acepta la duración.
+- App: página /demo, que reutiliza la sesión abierta, y botón «Probar sin registrarse» en el acceso. El acceso se compacta en pantallas de menos de 700 px de alto, para que se vea entero.

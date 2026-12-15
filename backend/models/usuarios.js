@@ -30,6 +30,10 @@ const Usuario = sequelize.define('Usuario', {
     rol: {
         type: DataTypes.ENUM('usuario', 'admin', 'superAdmin'),
         allowNull: true,
+    },
+    caduca: { // Solo en las cuentas demo; las normales lo tienen a NULL. Ver config/demo.js.
+        type: DataTypes.DATE,
+        allowNull: true,
     }
 },{
     tableName: 'usuarios',

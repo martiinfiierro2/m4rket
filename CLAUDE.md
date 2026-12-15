@@ -35,7 +35,8 @@ npm run check:api   # pruebas de la API en una base temporal que crea y borra
 
 - Base de datos: Neon tiene dos ramas de datos, `main` (producción) y `dev`. No escribir en ninguna sin pedirlo. Las pruebas usan la base temporal o simulan las escrituras en el navegador.
 - Secretos: solo en `backend/.env.local`, `backend/.env.produccion.local` y Vercel. No mostrarlos ni pedirlos por el chat.
-- Permisos: se comprueban en el servidor. La app publicada usa el usuario `m4rket_app`; una tabla nueva de la API pública se añade a `PERMISOS_APP`. El registro público crea siempre cuentas `usuario`.
+- Permisos: se comprueban en el servidor. La app publicada usa el usuario `m4rket_app`; una tabla nueva de la API pública se añade a `PERMISOS_APP`, y una función, a `FUNCIONES_APP`. El registro público y la demo crean siempre cuentas `usuario`.
+- Cuentas demo (`/demo`): una por visita, caducan a las 24 h (`backend/config/demo.js`). La app no puede borrar cuentas: solo ejecutar `borrar_demos_caducadas()`.
 - Límites de uso en `backend/config/limites.js`: toda ruta pública nueva que escriba lleva `limitar()`.
 - `vercel.json` bloquea scripts externos, en línea y `eval`; cualquier recurso de otro dominio hay que autorizarlo ahí.
 - Catálogo de demostración sin marcas comerciales (164 productos, 4 por ubicación). Un producto tiene como máximo una ubicación.

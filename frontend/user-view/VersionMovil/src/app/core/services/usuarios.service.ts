@@ -35,6 +35,11 @@ export class UsuariosService {
     return this.http.post(this.url + '/usuarios', datosFormulario);
   }
 
+  // Cuenta demo propia para esta visita; la crea y la configura la API (backend/config/demo.js).
+  demo(): Observable<any> {
+    return this.http.post(this.url + '/demo', {});
+  }
+
   getUsuario(idUsu: string): Observable<any> {
     let urlCompleta = this.url + '/usuarios/?id=' + idUsu;
 

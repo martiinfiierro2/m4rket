@@ -33,6 +33,7 @@
         <p *ngIf="avisoError" role="alert">{{ avisoError }}</p>
       </div>
       <button class="auth-submit" type="submit" [disabled]="esperando">{{ esperando ? 'Entrando…' : 'Entrar' }}</button>
+      <a class="auth-demo" href="/demo">Probar sin registrarse</a>
     </form>
     <div class="auth-footer">
       <p>¿No tienes una cuenta todavía?</p>

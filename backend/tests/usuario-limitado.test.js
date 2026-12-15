@@ -47,6 +47,16 @@ test('la app funciona entera con los permisos de producción', async () => {
     assert.equal((await pedir('GET', '/contadores?nombre=buscadousu', token)).estado, 200);
 });
 
+test('la demo funciona y solo puede borrar demos caducadas', async () => {
+    const demo = await pedir('POST', '/demo');
+    assert.equal(demo.estado, 200, JSON.stringify(demo.datos));
+    assert.ok((await pedir('GET', '/listacompra', demo.datos.token)).datos.listacompra.length > 0);
+    const [[{ borradas }]] = await sequelize.query('SELECT borrar_demos_caducadas() AS borradas');
+    assert.equal(borradas, 0, 'la demo recién creada no ha caducado');
+    // La app ejecuta la función, pero no puede cambiar la caducidad para borrar otras cuentas.
+    await assert.rejects(sequelize.query('UPDATE usuarios SET caduca = NOW()'), error => error.original?.code === '42501');
+});
+
 test('aunque se colara una consulta, Postgres no la permite', async () => {
     for (const sql of [
         "UPDATE usuarios SET rol = 'superAdmin'", 'DELETE FROM usuarios', 'UPDATE productos SET precio = 0', 'DELETE FROM productos',
