@@ -345,3 +345,10 @@ test('cada visita a la demo recibe su propia cuenta, que caduca y se borra', con
         await vaciar();
     }
 });
+
+test('una página de productos no válida responde 400, no 500', conBase, async () => {
+    for (const desde of ['-5', 'abc', '1.5']) {
+        assert.equal((await pedir('publica', 'GET', '/productos?desde=' + desde, { token: tokens.usuario })).estado, 400, desde);
+    }
+    assert.equal((await pedir('publica', 'GET', '/productos?desde=4', { token: tokens.usuario })).estado, 200);
+});

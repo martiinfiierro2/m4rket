@@ -3,8 +3,8 @@
     <div class="botones-accion"
       [attr.inert]="mapa.escenaLista ? null : ''"
       [attr.aria-hidden]="mapa.escenaLista ? null : 'true'">
-      <div class="boton-desplegar">
-        <input id="menu" type="checkbox" aria-label="Menú de la aplicación" aria-controls="acciones-menu" />
+      <div #zonaMenu class="boton-desplegar">
+        <input #interruptorMenu id="menu" type="checkbox" aria-label="Menú de la aplicación" aria-controls="acciones-menu" />
         <label for="menu"></label>
         <div class="menu" id="acciones-menu">
           <ul>

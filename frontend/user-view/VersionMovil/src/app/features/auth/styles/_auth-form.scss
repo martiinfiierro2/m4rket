@@ -1,4 +1,10 @@
 :host {
+  /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
+  /* Registro en móviles de hasta 760 px de alto: foto más baja y campos más juntos, para verlo entero sin deslizar. */
+  --registro-foto-alto-compacto: 96px; /* Alto de la foto; por debajo de 600 px de alto se quita. */
+  --registro-campo-alto-compacto: 46px; /* Alto de cada campo. */
+  --registro-hueco-compacto: 12px; /* Separación entre campos. */
+
   display: block;
   height: 100%;
   overflow-y: auto;
@@ -139,7 +145,25 @@ h1 { margin: 0 0 28px; color: var(--m4-tinta); font-size: 28px; line-height: 1.2
 
 @media (max-width: 359px) {
   .auth-panel { padding-inline: 20px; }
+  .auth-fields--registro { column-gap: 10px; }
+}
+
+/* Solo en pantallas muy estrechas, una columna: en dos no cabrían las palabras. */
+@media (max-width: 299px) {
   .auth-fields--registro { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Registro en móviles de hasta 760 px de alto: foto más baja, campos más juntos y el enlace final en una línea. */
+@media (max-height: 760px) {
+  .auth-page--registro .auth-visual { flex-basis: var(--registro-foto-alto-compacto); }
+  .auth-page--registro .auth-visual img { height: var(--registro-foto-alto-compacto); }
+  .auth-page--registro .auth-panel { padding-top: 24px; gap: 12px; }
+  .auth-page--registro h1 { margin-bottom: 16px; }
+  .auth-page--registro .auth-fields { gap: var(--registro-hueco-compacto); }
+  .auth-page--registro .formulario { gap: 6px; }
+  .auth-page--registro .formulario input, .auth-page--registro .formulario select { height: var(--registro-campo-alto-compacto); }
+  .auth-page--registro .auth-submit { margin-top: 18px; }
+  .auth-page--registro .auth-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 6px; }
 }
 
 /* Móviles bajos: el acceso, con «Probar sin registrarse», debe verse entero sin deslizar. */
@@ -157,4 +181,6 @@ h1 { margin: 0 0 28px; color: var(--m4-tinta); font-size: 28px; line-height: 1.2
   .auth-brand { min-height: 56px; padding-bottom: 8px; }
   h1 { margin-bottom: 16px; }
   .auth-submit { margin-top: 14px; }
+  .auth-page--registro .auth-visual { display: none; }
+  .auth-page--registro .auth-panel { margin-top: 0; padding-top: 16px; }
 }

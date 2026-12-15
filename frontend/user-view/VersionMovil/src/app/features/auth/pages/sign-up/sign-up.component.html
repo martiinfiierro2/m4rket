@@ -25,16 +25,16 @@
           <input type="email" name="email" id="email" formControlName="email" placeholder="Correo electrónico" autocomplete="email"
             [attr.aria-invalid]="sign_upForm.controls.email.touched && sign_upForm.controls.email.invalid ? 'true' : null" />
         </label>
-        <label for="pwd" class="formulario auth-field-full">
+        <label for="pwd" class="formulario">
           <span>Contraseña</span>
           <input type="password" name="pwd" id="pwd" formControlName="pwd" placeholder="Contraseña" autocomplete="new-password"
             [attr.aria-invalid]="sign_upForm.controls.pwd.touched && sign_upForm.controls.pwd.invalid ? 'true' : null" />
         </label>
-        <label for="genero" class="formulario auth-field-full">
+        <label for="genero" class="formulario">
           <span id="genero-label">Género</span>
           <select name="genero" id="genero" formControlName="genero" aria-labelledby="genero-label"
             [attr.aria-invalid]="sign_upForm.controls.genero.touched && sign_upForm.controls.genero.invalid ? 'true' : null">
-            <option value="" disabled>Selecciona tu género</option>
+            <option value="" disabled>Selecciona</option>
             <option value="Hombre">Hombre</option>
             <option value="Mujer">Mujer</option>
           </select>
