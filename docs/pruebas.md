@@ -173,3 +173,12 @@ Con un servidor temporal que aplica las reglas de vercel.json y la función api/
 | npm run check:api | 18/18 y 3/3; nueva prueba de páginas no válidas |
 | Iconos | 164 regenerados y revisados en hojas de contacto; el mapa carga 26 texturas sin fallos ni errores. Muestra de 8 aprobada por Martín antes de generar el resto |
 | Compilación, tests y lint de la app | Correcta; 35/35; los 3 avisos previos |
+
+## Núcleo 64 — acceso, panel y pilas (15/12/2026)
+
+| Comprobación | Resultado |
+| --- | --- |
+| Acceso entero sin deslizar, incluido «Regístrate aquí» | 13/13 tamaños: 9 móviles de 320×568 a 430×932 y 4 de escritorio de 1366×657 a 1920×937. El registro, 7/7 |
+| Altura del panel al cerrar la ficha | Vuelve a la media (439 px) y a la alta (134 px); sin errores JavaScript |
+| Pila Manzana + Plátano | Al marcar la manzana, el plátano pasa delante y la manzana queda detrás en verde |
+| Tests y lint de la app | 35/35; los 3 avisos previos |

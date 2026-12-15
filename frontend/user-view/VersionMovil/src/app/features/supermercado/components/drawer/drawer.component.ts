@@ -126,6 +126,8 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   // La lista y la ficha comparten esta zona con scroll: la ficha empieza arriba y, al cerrarla, la lista vuelve a donde estaba.
   @ViewChild('contenidoDrawer', { read: ElementRef }) contenidoDrawer?: ElementRef<HTMLElement>;
   private scrollLista = 0;
+  // Altura del panel antes de abrir la ficha: al cerrarla con la X se vuelve a ella.
+  private posicionAntesFicha?: number;
 
   isOpen = false;
   openHeight = 0;
@@ -432,7 +434,10 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     this.fichaPendiente?.unsubscribe();
     if (this.frameGrafico !== null) cancelAnimationFrame(this.frameGrafico);
     const zona = this.contenidoDrawer?.nativeElement;
-    if (zona && !this.productoSelect) this.scrollLista = zona.scrollTop;
+    if (!this.productoSelect) {
+      if (zona) this.scrollLista = zona.scrollTop;
+      this.posicionAntesFicha = this.position;
+    }
     this.seleccionado = true;
     this.toggleDrawer2(1);
     this.fichaPendiente = this.productosService.getProductoId(idProd).pipe(takeUntil(this.destruir$)).subscribe({
@@ -522,7 +527,8 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     this.grafico = undefined;
     this.productoSelect = null;
     this.seleccionado = false;
-    this.toggleDrawer2(this.mostrarBusqueda ? 1 : 3);
+    this.toggleDrawer2(this.mostrarBusqueda ? 1 : this.posicionAntesFicha ?? 3);
+    this.posicionAntesFicha = undefined;
     this.irAlScroll(this.scrollLista);
   }
 

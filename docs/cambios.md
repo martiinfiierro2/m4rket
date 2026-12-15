@@ -263,3 +263,11 @@ Estado: aplicado y verificado en local en la rama **feature/ajustes-app**. Sin c
 - Ficha de producto: empieza arriba aunque la lista estuviera desplazada; al cerrarla, la lista vuelve a su posición.
 - GET /api/productos con desde negativo o no entero responde 400 en lugar de 500.
 - Iconos: scripts/iconos-catalogo.cjs sustituye el dibujo plano. Envases con volumen por tipo, un color por variante, sello con lo que distingue a cada producto de sus hermanos y relieve en fruta y verdura. Se regeneran los 164 SVG con los mismos nombres; el SQL no cambia.
+
+## Núcleo 64 — Acceso en una pantalla, altura del panel y pilas compradas (15/12/2026)
+
+Estado: aplicado y verificado en local en la rama **feature/ajustes-app**. Sin cambios en la API ni en la base de datos.
+
+- Acceso y registro comparten la versión compacta en pantallas de hasta 780 px de alto, portátiles incluidos: foto más baja, campos más juntos y enlace final en una línea. Por debajo de 600 px, sin foto. Variables --auth-*-compacto en _auth-form.scss; sustituyen a las --registro-*.
+- Al cerrar la ficha con la X, el panel vuelve a la altura que tenía antes de abrirla, además de a su posición de scroll.
+- Pila cerrada del mapa: los pendientes van delante y los comprados detrás, cada tarjeta con su propio verde. Antes solo se ponía en verde cuando estaba todo comprado (gestor-pines.ts).
