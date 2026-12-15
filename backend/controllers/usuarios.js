@@ -34,8 +34,9 @@ const obtenerUsuarios = async (req, res) => {
             return res.json({ ok: true, msg: 'getUsuarios', usuarios: serializeUsuario(usuario), page });
         }
         const [usuarios, total] = await Promise.all([
-            Usuario.findAll({ offset: desde, limit: REGISTROS_POR_PAGINA, order: [['id', 'ASC']] }),
-            Usuario.count(),
+            // Las cuentas demo son temporales y no se administran desde el panel.
+            Usuario.findAll({ where: { caduca: null }, offset: desde, limit: REGISTROS_POR_PAGINA, order: [['id', 'ASC']] }),
+            Usuario.count({ where: { caduca: null } }),
         ]);
         return res.json({ ok: true, msg: 'getUsuarios', usuarios: serializarListaUsuarios(usuarios), page: { ...page, total } });
     } catch (error) {

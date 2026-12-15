@@ -4,6 +4,7 @@ const router = Router();
 
 router.use(require('./login'));
 router.use(require('./registro'));
+router.use(require('./demo'));
 router.use(require('./productos'));
 router.use(require('./listaCompra'));
 router.use(require('./eventos'));

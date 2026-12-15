@@ -30,6 +30,8 @@ const PERMISOS_APP = {
     lista_compra: 'SELECT, INSERT, UPDATE, DELETE',
     limites_uso: 'SELECT, INSERT, UPDATE, DELETE',
 };
+// Funciones de la base que puede ejecutar: la de las cuentas demo borra solo las caducadas.
+const FUNCIONES_APP = ['borrar_demos_caducadas()'];
 const PERSONAL = [
     { id: 2, nombre: 'Álex', email: 'admin@m4rket.test', genero: 'Hombre', rol: 'admin' },
     { id: 3, nombre: 'Marina', email: 'superadmin@m4rket.test', genero: 'Mujer', rol: 'superAdmin' },
@@ -111,8 +113,10 @@ async function darPermisos(cliente, usuario, clave) {
     // CREATE ROLE no admite parámetros; la clave es hexadecimal y la genera este archivo.
     if (clave) await cliente.query(`${existe ? 'ALTER' : 'CREATE'} ROLE ${usuario} LOGIN PASSWORD '${clave}'`);
     await cliente.query(`REVOKE ALL ON ALL TABLES IN SCHEMA public FROM ${usuario}`);
+    await cliente.query(`REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM ${usuario}`);
     await cliente.query(`GRANT USAGE ON SCHEMA public TO ${usuario}`);
     for (const [tabla, permisos] of Object.entries(PERMISOS_APP)) await cliente.query(`GRANT ${permisos} ON ${tabla} TO ${usuario}`);
+    for (const funcion of FUNCIONES_APP) await cliente.query(`GRANT EXECUTE ON FUNCTION ${funcion} TO ${usuario}`);
 }
 
 function conUsuario(url, usuario, clave) {
