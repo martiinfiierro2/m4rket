@@ -156,12 +156,14 @@ export class GestorPinesAgrupados {
     if (!productos.length) { for (const m of g.rotulos.values()) this.destruirModelo(m); this.grupos.delete(id); if (this.grupoAbierto === id) this.grupoAbierto = null; return; }
     if (productos.length === 1 && this.grupoAbierto === id) this.grupoAbierto = null;
     const abierto = this.grupoAbierto === id;
-    const visibles = abierto ? productos : productos.slice(0, 3);
+    // Cerrada, la pila pone delante los pendientes y detrás los comprados, cada tarjeta con su propio estado:
+    // así se ve en verde lo ya comprado sin abrirla, y la portada solo queda en verde cuando está todo.
+    const visibles = abierto ? productos : [...productos].sort((a, b) => Number(a.comprado) - Number(b.comprado)).slice(0, 3);
     // Dibujar del fondo hacia la portada; el primero añadido queda delante.
     for (let i = visibles.length - 1; i >= 0; i--) {
       const p = visibles[i], m = await this.modelo(g, p.idProducto, p.foto); if (!m) continue;
       const objetivo: ObjetivoPicking = abierto || productos.length === 1 ? { tipo:'producto', idProducto:p.idProducto, idUbicacion:id } : { tipo:'grupo', idUbicacion:id };
-      this.mostrar(m, objetivo, g, abierto ? 'producto' : 'portada', i, abierto || productos.length === 1 ? p.comprado : productos.every(p => p.comprado));
+      this.mostrar(m, objetivo, g, abierto ? 'producto' : 'portada', i, p.comprado);
     }
     if (productos.length > 1) await this.rotulo(g, 'contador', abierto ? 'cerrar' : String(productos.length), abierto ? 'cerrar' : 'grupo');
     if (this.vigente() && this.grupos.get(id) === g) {

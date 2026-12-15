@@ -1,9 +1,9 @@
 :host {
   /* AJUSTES: cambia estos valores antes de modificar las reglas de debajo. */
-  /* Registro en móviles de hasta 760 px de alto: foto más baja y campos más juntos, para verlo entero sin deslizar. */
-  --registro-foto-alto-compacto: 96px; /* Alto de la foto; por debajo de 600 px de alto se quita. */
-  --registro-campo-alto-compacto: 46px; /* Alto de cada campo. */
-  --registro-hueco-compacto: 12px; /* Separación entre campos. */
+  /* Acceso y registro en pantallas de hasta 780 px de alto: foto más baja y campos más juntos, para verlos enteros sin deslizar. */
+  --auth-foto-alto-compacto: 96px; /* Alto de la foto; por debajo de 600 px de alto se quita. */
+  --auth-campo-alto-compacto: 46px; /* Alto de cada campo. */
+  --auth-hueco-compacto: 12px; /* Separación entre campos. */
 
   display: block;
   height: 100%;
@@ -153,34 +153,24 @@ h1 { margin: 0 0 28px; color: var(--m4-tinta); font-size: 28px; line-height: 1.2
   .auth-fields--registro { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Registro en móviles de hasta 760 px de alto: foto más baja, campos más juntos y el enlace final en una línea. */
-@media (max-height: 760px) {
-  .auth-page--registro .auth-visual { flex-basis: var(--registro-foto-alto-compacto); }
-  .auth-page--registro .auth-visual img { height: var(--registro-foto-alto-compacto); }
-  .auth-page--registro .auth-panel { padding-top: 24px; gap: 12px; }
-  .auth-page--registro h1 { margin-bottom: 16px; }
-  .auth-page--registro .auth-fields { gap: var(--registro-hueco-compacto); }
-  .auth-page--registro .formulario { gap: 6px; }
-  .auth-page--registro .formulario input, .auth-page--registro .formulario select { height: var(--registro-campo-alto-compacto); }
-  .auth-page--registro .auth-submit { margin-top: 18px; }
-  .auth-page--registro .auth-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 6px; }
-}
-
-/* Móviles bajos: el acceso, con «Probar sin registrarse», debe verse entero sin deslizar. */
-@media (max-height: 700px) {
-  .auth-visual { flex-basis: 104px; }
-  .auth-visual img { height: 104px; }
-  h1 { margin-bottom: 20px; }
-  .auth-submit { margin-top: 18px; }
-}
-
-@media (max-height: 600px) {
-  .auth-visual, .auth-page--registro .auth-visual { flex-basis: 80px; }
-  .auth-visual img, .auth-page--registro .auth-visual img { height: 80px; }
-  .auth-panel { justify-content: flex-start; padding-top: 24px; }
-  .auth-brand { min-height: 56px; padding-bottom: 8px; }
+/* Pantallas de hasta 780 px de alto (móviles bajos y portátiles): acceso y registro, enteros sin deslizar. */
+@media (max-height: 780px) {
+  .auth-visual, .auth-page--registro .auth-visual { flex-basis: var(--auth-foto-alto-compacto); }
+  .auth-visual img, .auth-page--registro .auth-visual img { height: var(--auth-foto-alto-compacto); }
+  .auth-panel { padding-top: 24px; gap: 12px; }
   h1 { margin-bottom: 16px; }
+  .auth-fields { gap: var(--auth-hueco-compacto); }
+  .formulario { gap: 6px; }
+  .formulario input, .formulario select { height: var(--auth-campo-alto-compacto); }
+  .auth-remember { min-height: 40px; margin-top: 6px; }
   .auth-submit { margin-top: 14px; }
-  .auth-page--registro .auth-visual { display: none; }
-  .auth-page--registro .auth-panel { margin-top: 0; padding-top: 16px; }
+  .auth-demo { margin-top: 10px; }
+  .auth-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 6px; }
+}
+
+/* Por debajo de 600 px de alto, sin foto. */
+@media (max-height: 600px) {
+  .auth-visual, .auth-page--registro .auth-visual { display: none; }
+  .auth-panel { justify-content: flex-start; margin-top: 0; padding-top: 16px; }
+  .auth-brand { min-height: 56px; padding-bottom: 8px; }
 }
