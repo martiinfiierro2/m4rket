@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Inject, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Inject, NgZone, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { ProductosService } from 'src/app/core/services/productos.service';
 import { DrawerComponent } from '../../components/drawer/drawer.component';
 import { environment } from 'src/environments/environment';
@@ -118,6 +118,20 @@ export class HomePage implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild(MotorComponent) motorComponent!: MotorComponent;
   @ViewChild(DrawerComponent) drawerComponent!: DrawerComponent;
 
+  // MENÚ: se cierra con la X o tocando fuera, no al elegir una opción (así se pueden encadenar varias).
+  @ViewChild('interruptorMenu') interruptorMenu?: ElementRef<HTMLInputElement>;
+  @ViewChild('zonaMenu') zonaMenu?: ElementRef<HTMLElement>;
+  private cerrarMenuFuera = (evento: Event) => {
+    const interruptor = this.interruptorMenu?.nativeElement;
+    if (interruptor?.checked && !this.zonaMenu?.nativeElement.contains(evento.target as Node)) interruptor.checked = false;
+  };
+  private cerrarMenuConEscape = (evento: KeyboardEvent) => {
+    const interruptor = this.interruptorMenu?.nativeElement;
+    if (evento.key !== 'Escape' || !interruptor?.checked) return;
+    interruptor.checked = false;
+    interruptor.focus();
+  };
+
 
   startTime = 0;
   private readonly eventosPlataforma = new Subscription();
@@ -153,6 +167,7 @@ export class HomePage implements AfterViewInit, OnInit, OnDestroy {
 
     //TIempo de uso
     private platform: Platform,
+    private zona: NgZone,
   ) {
     this.scene = new THREE.Scene();
     this.primeravez = true;
@@ -161,6 +176,12 @@ export class HomePage implements AfterViewInit, OnInit, OnDestroy {
   ngAfterViewInit(): void {
     this.motorServicio.setMotor(this.motorComponent);
     this.motorServicio.setDrawer(this.drawerComponent);
+    // Fuera de Angular: solo cambia el interruptor, no hace falta revisar la vista en cada toque del mapa.
+    // En captura, para enterarse también de los toques que el mapa no deja pasar.
+    this.zona.runOutsideAngular(() => {
+      document.addEventListener('pointerdown', this.cerrarMenuFuera, true);
+      document.addEventListener('keydown', this.cerrarMenuConEscape);
+    });
   }
 
   async ionViewDidEnter(): Promise<void> {
@@ -184,6 +205,8 @@ export class HomePage implements AfterViewInit, OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    document.removeEventListener('pointerdown', this.cerrarMenuFuera, true);
+    document.removeEventListener('keydown', this.cerrarMenuConEscape);
     this.destruido = true;
     this.vistaActiva = false;
     this.eventosPlataforma.unsubscribe();

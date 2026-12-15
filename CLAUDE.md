@@ -16,7 +16,7 @@ Proyecto académico del equipo **4AM · ABP 2023/24** (autoría conjunta), recup
 - `api/index.js` y `vercel.json`: función, compilación, rutas y cabeceras de Vercel. La administración nunca se publica.
 - `frontend/admin-view/frontEnd/`: web Angular 17 (pública + panel de trabajadores), puerto 4200.
 - `frontend/user-view/VersionMovil/`: app Ionic 7 / Angular 17 con el motor 3D (`MotorComponent`), puerto 4201.
-- `database/`: `migraciones/` (una ya aplicada no se edita: se añade otra) `catalogo.sql` (dev y producción) y `semilla.sql` (cuentas y actividad, solo dev). Los productos los escribe `scripts/generar-catalogo-demo.cjs`.
+- `database/`: `migraciones/` (una ya aplicada no se edita: se añade otra) `catalogo.sql` (dev y producción) y `semilla.sql` (cuentas y actividad, solo dev). Los productos los escribe `scripts/generar-catalogo-demo.cjs`; sus iconos los dibuja `scripts/iconos-catalogo.cjs`.
 - `scripts/local.cjs`: preparación, arranque y compilación; `scripts/base-datos.cjs`: migraciones, semilla y pruebas. `docs/`: arquitectura, cambios por núcleos, pruebas, estadísticas y diario del despliegue.
 
 ## Comandos (desde la raíz)

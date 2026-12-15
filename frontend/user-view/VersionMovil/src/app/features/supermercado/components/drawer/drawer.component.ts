@@ -123,6 +123,9 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild('tirador', { read: ElementRef }) tirador!: ElementRef<HTMLButtonElement>;
   // @Output('openStateChanged') openState: EventEmitter<boolean> = new EventEmitter();
   @ViewChild('lista', { read: ElementRef }) lista!: ElementRef;
+  // La lista y la ficha comparten esta zona con scroll: la ficha empieza arriba y, al cerrarla, la lista vuelve a donde estaba.
+  @ViewChild('contenidoDrawer', { read: ElementRef }) contenidoDrawer?: ElementRef<HTMLElement>;
+  private scrollLista = 0;
 
   isOpen = false;
   openHeight = 0;
@@ -428,6 +431,8 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     this.buscadorSuperior.nativeElement.querySelector('input')?.blur();
     this.fichaPendiente?.unsubscribe();
     if (this.frameGrafico !== null) cancelAnimationFrame(this.frameGrafico);
+    const zona = this.contenidoDrawer?.nativeElement;
+    if (zona && !this.productoSelect) this.scrollLista = zona.scrollTop;
     this.seleccionado = true;
     this.toggleDrawer2(1);
     this.fichaPendiente = this.productosService.getProductoId(idProd).pipe(takeUntil(this.destruir$)).subscribe({
@@ -437,6 +442,7 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
         this.grafico = undefined;
         this.productoSelect = result.productos;
         this.getDetalle(idProd);
+        this.irAlScroll(0);
         this.frameGrafico = requestAnimationFrame(() => {
           this.frameGrafico = null;
           if (!this.destruido && this.productoSelect?.id === result.productos.id) this.actualizarGraficoPie();
@@ -517,6 +523,15 @@ export class DrawerComponent implements AfterViewInit, OnInit, OnDestroy {
     this.productoSelect = null;
     this.seleccionado = false;
     this.toggleDrawer2(this.mostrarBusqueda ? 1 : 3);
+    this.irAlScroll(this.scrollLista);
+  }
+
+  // Tras pintar la vista nueva: antes, la altura todavía es la del contenido anterior.
+  private irAlScroll(posicion: number) {
+    const zona = this.contenidoDrawer?.nativeElement;
+    if (!zona) return;
+    zona.scrollTop = posicion;
+    requestAnimationFrame(() => { if (!this.destruido) zona.scrollTop = posicion; });
   }
 
   //FUNCIONES BUSCADOR

@@ -26,7 +26,7 @@
     </button>
     <div class="recientes cabecera-panel" *ngIf="!productoSelect"><p>{{ mostrarBusqueda ? (valueBusquedaInput.trim() ? 'Resultados' : 'Búsquedas favoritas') : 'Tu Lista' }}</p></div>
     <p *ngIf="avisoError" class="aviso-drawer" role="alert">{{ avisoError }}</p>
-    <div class="contenido-drawer">
+    <div class="contenido-drawer" #contenidoDrawer>
       <div class="contenido-buscador" *ngIf="!productoSelect" [@fadeAnimation]>
 
         <p class="estado-vacio" *ngIf="mostrarBusqueda && !valueBusquedaInput.trim() && !favoritos.length && !avisoError">Tus búsquedas frecuentes aparecerán aquí.</p>
