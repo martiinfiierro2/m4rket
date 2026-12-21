@@ -3,16 +3,25 @@
 # Entorno y artefactos locales
 .local/
 **/node_modules/
-backend/.env.local
-backend/.env.*.local
 *.log
 **/.angular/
 .playwright-cli/
 /dist/
 .vercel/
+*.local
+.claude/settings.local.json
 
-# Configuración y copias privadas heredadas
-backend/.env
+# Capturas y resultados de pruebas
+output/
+playwright-report/
+test-results/
+
+# Claves: solo se sube el ejemplo sin valores
+.env
+.env.*
+!.env.example
+
+# Certificados y copias privadas heredadas
 backend/cert/
 *.pem
 *.key
@@ -32,4 +41,5 @@ backend/cert/
 **/coverage/
 .DS_Store
 Thumbs.db
+desktop.ini
 *.tsbuildinfo
